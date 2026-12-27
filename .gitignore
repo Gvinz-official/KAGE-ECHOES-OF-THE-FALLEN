@@ -1,0 +1,18 @@
+# Кэш Godot — создаётся заново при открытии проекта
+.godot/
+.import/
+*.translation
+
+# Сборки
+/build/
+/android/
+*.apk
+*.aab
+
+# Ключи подписи и настройки экспорта с паролями — НИКОГДА не коммитить
+*.keystore
+*.jks
+export_credentials.cfg
+
+.DS_Store
+Thumbs.db

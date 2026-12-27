@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="WorldGraph" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/connection_data.gd" id="1_p7ug6"]
+[ext_resource type="Script" path="res://scripts/world/room_data.gd" id="2_hkou2"]
+[ext_resource type="Script" path="res://scripts/world/world_graph.gd" id="3_asij6"]
+
+[sub_resource type="Resource" id="Resource_ovog3"]
+script = ExtResource("1_p7ug6")
+room_a = &"dojo_hall"
+exit_a = &"east"
+room_b = &"village_gate"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="Resource_yp705"]
+script = ExtResource("1_p7ug6")
+room_a = &"village_gate"
+exit_a = &"east"
+room_b = &"market_street"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="Resource_fayv2"]
+script = ExtResource("1_p7ug6")
+room_a = &"market_street"
+exit_a = &"well"
+room_b = &"old_well"
+exit_b = &"up"
+
+[sub_resource type="Resource" id="Resource_6o866"]
+script = ExtResource("1_p7ug6")
+room_a = &"old_well"
+exit_a = &"west"
+room_b = &"buried_passage"
+exit_b = &"east"
+
+[sub_resource type="Resource" id="Resource_ox8l6"]
+script = ExtResource("1_p7ug6")
+room_a = &"buried_passage"
+exit_a = &"up"
+room_b = &"dojo_hall"
+exit_b = &"trapdoor"
+
+[sub_resource type="Resource" id="Resource_sr4k2"]
+script = ExtResource("2_hkou2")
+id = &"dojo_hall"
+region_id = &"dojo"
+display_name = "Додзё"
+scene_path = "res://scenes/rooms/dojo/dojo_hall.tscn"
+
+[sub_resource type="Resource" id="Resource_866my"]
+script = ExtResource("2_hkou2")
+id = &"village_gate"
+region_id = &"ash_village"
+display_name = "Врата пепла"
+scene_path = "res://scenes/rooms/ash_village/village_gate.tscn"
+
+[sub_resource type="Resource" id="Resource_wawvf"]
+script = ExtResource("2_hkou2")
+id = &"market_street"
+region_id = &"ash_village"
+display_name = "Торговая улица"
+scene_path = "res://scenes/rooms/ash_village/market_street.tscn"
+
+[sub_resource type="Resource" id="Resource_wg7y5"]
+script = ExtResource("2_hkou2")
+id = &"old_well"
+region_id = &"ash_village"
+display_name = "Старый колодец"
+scene_path = "res://scenes/rooms/ash_village/old_well.tscn"
+
+[sub_resource type="Resource" id="Resource_2kt4d"]
+script = ExtResource("2_hkou2")
+id = &"buried_passage"
+region_id = &"ash_village"
+display_name = "Погребённый ход"
+scene_path = "res://scenes/rooms/ash_village/buried_passage.tscn"
+
+[resource]
+script = ExtResource("3_asij6")
+start_room = &"dojo_hall"
+rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d")])
+connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6")])

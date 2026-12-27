@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/placeholder/bg_sky.png" id="1_vty21"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bg_roofs_far.png" id="2_mm6pe"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bg_roofs_near.png" id="3_qh00q"]
+
+[node name="OutdoorBackground" type="Node2D" unique_id=254618441]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="." unique_id=763468160]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Sky" unique_id=262147749]
+texture = ExtResource("1_vty21")
+centered = false
+
+[node name="RoofsFar" type="Parallax2D" parent="." unique_id=1715538518]
+scroll_scale = Vector2(0.2, 0.1)
+scroll_offset = Vector2(0, 85)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="RoofsFar" unique_id=248932835]
+texture = ExtResource("2_mm6pe")
+centered = false
+
+[node name="RoofsNear" type="Parallax2D" parent="." unique_id=1594148289]
+scroll_scale = Vector2(0.45, 0.25)
+scroll_offset = Vector2(0, 130)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="RoofsNear" unique_id=13460311]
+texture = ExtResource("3_qh00q")
+centered = false
+
+[node name="Ash" type="Parallax2D" parent="." unique_id=51348259]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Ash" unique_id=892644978]
+position = Vector2(450, 150)
+amount = 36
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 260)
+direction = Vector2(-1, 0.5)
+spread = 25.0
+gravity = Vector2(0, 2)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_max = 2.0
+color = Color(0.7, 0.68, 0.78, 0.7)

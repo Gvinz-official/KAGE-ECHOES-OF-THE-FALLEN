@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_ivd0l"]
+[ext_resource type="Resource" path="res://resources/enemies/fallen_warrior.tres" id="2_4iyxd"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_doxe1"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_hqexu"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="5_huttm"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/fallen_warrior_frames.tres" id="6_e05k6"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_visual.gd" id="7_lrfqo"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="8_2i48q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4ilk"]
+size = Vector2(14, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qxoi"]
+size = Vector2(16, 34)
+
+[node name="FallenWarrior" type="CharacterBody2D" unique_id=1344784651 groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_ivd0l")
+data = ExtResource("2_4iyxd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876148713]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_u4ilk")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1505442239]
+position = Vector2(0, -17)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_doxe1")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=883390437]
+shape = SubResource("RectangleShape2D_8qxoi")
+
+[node name="Health" type="Node" parent="." unique_id=1823614055]
+script = ExtResource("4_hqexu")
+
+[node name="AttackRunner" type="Node" parent="." unique_id=1941848101]
+script = ExtResource("5_huttm")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=297610616 node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("6_e05k6")
+animation = &"idle"
+script = ExtResource("7_lrfqo")
+enemy = NodePath("..")
+
+[node name="SlashVisual" type="Node2D" parent="." unique_id=788487868 node_paths=PackedStringArray("runner")]
+script = ExtResource("8_2i48q")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.62, 0.5, 1)
+color_heavy = Color(0.9, 0.25, 0.25, 1)

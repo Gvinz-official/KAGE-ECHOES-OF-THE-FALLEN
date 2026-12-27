@@ -1,0 +1,120 @@
+class_name AttackRunner
+extends Node
+## Проигрывает один AttackData по тикам и ищет цели в зоне удара.
+## Общий для Рэя и врагов, позже — и для Эхо.
+
+signal connected(hit: HitInfo, result: HitInfo.Result)
+
+enum Phase { NONE, STARTUP, ACTIVE, RECOVERY }
+
+const MAX_FALL_TICKS := 90
+
+## По каким слоям искать цели (слои *_hurtbox).
+@export_flags_2d_physics var target_mask: int = 0
+
+var attack: AttackData
+var facing: int = 1
+var phase: Phase = Phase.NONE
+var phase_tick: int = 0 ## сколько тиков прошло в текущей фазе
+
+var _already_hit: Array[Hurtbox] = []
+
+
+func is_running() -> bool:
+	return phase != Phase.NONE
+
+
+func can_chain() -> bool:
+	return phase == Phase.RECOVERY and phase_tick >= attack.chain_delay
+
+
+## От 0 до 1 внутри текущей фазы — для рисования.
+func get_phase_progress() -> float:
+	var length := 1
+	match phase:
+		Phase.STARTUP: length = attack.startup
+		Phase.ACTIVE: length = attack.active
+		Phase.RECOVERY: length = attack.recovery
+	return clampf(float(phase_tick) / maxf(length, 1.0), 0.0, 1.0)
+
+
+func start(new_attack: AttackData, new_facing: int) -> void:
+	attack = new_attack
+	facing = new_facing
+	_already_hit.clear()
+	_enter(Phase.STARTUP)
+
+
+func stop() -> void:
+	phase = Phase.NONE
+
+
+func tick(body: CharacterBody2D) -> void:
+	if not is_running():
+		return
+	phase_tick += 1
+	match phase:
+		Phase.STARTUP:
+			if phase_tick >= attack.startup:
+				_enter(Phase.ACTIVE)
+				if attack.self_velocity_y != 0.0:
+					body.velocity.y = attack.self_velocity_y
+				CombatEvents.attack_swung.emit(attack)
+		Phase.ACTIVE:
+			_find_targets(body)
+			# Во время поиска удар могли парировать — тогда он уже остановлен.
+			if phase == Phase.ACTIVE and _is_active_over(body):
+				_enter(Phase.RECOVERY)
+		Phase.RECOVERY:
+			if phase_tick >= attack.recovery:
+				stop()
+
+
+## Зона удара в мировых координатах с учётом направления.
+func get_world_hitbox(body: Node2D) -> Rect2:
+	var rect := attack.hitbox
+	if facing < 0:
+		rect.position.x = -rect.end.x
+	rect.position += body.global_position
+	return rect
+
+
+func _enter(new_phase: Phase) -> void:
+	phase = new_phase
+	phase_tick = 0
+
+
+func _is_active_over(body: CharacterBody2D) -> bool:
+	if attack.active_until_land:
+		return body.is_on_floor() or phase_tick >= MAX_FALL_TICKS
+	return phase_tick >= attack.active
+
+
+func _find_targets(body: CharacterBody2D) -> void:
+	var rect := get_world_hitbox(body)
+	var shape := RectangleShape2D.new()
+	shape.size = rect.size
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, rect.get_center())
+	query.collision_mask = target_mask
+	query.collide_with_bodies = false
+	query.collide_with_areas = true
+
+	for found in body.get_world_2d().direct_space_state.intersect_shape(query, 16):
+		var hurtbox := found.collider as Hurtbox
+		if hurtbox == null or hurtbox in _already_hit:
+			continue
+		_already_hit.append(hurtbox)
+		var hit := HitInfo.new()
+		hit.attacker = body
+		hit.attack = attack
+		hit.facing = facing
+		var result := hurtbox.receive(hit)
+		if result == HitInfo.Result.IGNORED:
+			continue
+		var point := hurtbox.global_position.clamp(rect.position, rect.end)
+		CombatEvents.attack_connected.emit(hit, result, point)
+		connected.emit(hit, result)
+		if phase != Phase.ACTIVE:
+			return

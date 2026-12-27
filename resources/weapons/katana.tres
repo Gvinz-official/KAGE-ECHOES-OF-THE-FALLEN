@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_61mt1"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/light_1.tres" id="2_xqrj2"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/light_2.tres" id="3_j621b"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/light_3.tres" id="4_2unkc"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/finisher.tres" id="5_qrwwd"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/flow_heavy.tres" id="6_vu3m0"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/heavy.tres" id="7_hy6fd"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/follow_light.tres" id="8_yw37h"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/air_light.tres" id="9_2uws4"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/air_slam.tres" id="10_d27xp"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/dodge_thrust.tres" id="11_4ek2u"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/counter.tres" id="12_xnhtg"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/launcher.tres" id="13_1u0gi"]
+[ext_resource type="Resource" path="res://resources/attacks/katana/moon_cut.tres" id="14_q2xds"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="15_xgpn7"]
+
+[resource]
+script = ExtResource("15_xgpn7")
+id = &"katana"
+display_name = "Катана"
+attacks = Array[ExtResource("1_61mt1")]([ExtResource("2_xqrj2"), ExtResource("3_j621b"), ExtResource("4_2unkc"), ExtResource("5_qrwwd"), ExtResource("6_vu3m0"), ExtResource("7_hy6fd"), ExtResource("8_yw37h"), ExtResource("9_2uws4"), ExtResource("10_d27xp"), ExtResource("11_4ek2u"), ExtResource("12_xnhtg"), ExtResource("13_1u0gi"), ExtResource("14_q2xds")])
+ground_light = &"light_1"
+ground_heavy = &"heavy"
+air_light = &"air_light"
+air_heavy = &"air_slam"
+dodge_heavy = &"dodge_thrust"
+parry_heavy = &"counter"
+launcher = &"launcher"
+technique = &"moon_cut"

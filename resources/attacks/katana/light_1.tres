@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_yjob4"]
+
+[resource]
+script = ExtResource("1_yjob4")
+id = &"light_1"
+startup = 4
+recovery = 11
+chain_delay = 1
+knockback = Vector2(55, 0)
+concentration_gain = 2
+hitbox = Rect2(0, -36, 42, 30)
+next_light = &"light_2"
+next_heavy = &"flow_heavy"

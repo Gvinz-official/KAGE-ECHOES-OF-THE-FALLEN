@@ -1,0 +1,8 @@
+extends Node
+## AutoLoad «CombatEvents». Нужен, потому что бойцы появляются вместе с
+## комнатами, а камера, искры и звук живут постоянно и о бойцах не знают.
+## Только для вида и звука: игровую логику сюда не добавлять.
+
+@warning_ignore_start("unused_signal")
+signal attack_swung(attack: AttackData)
+signal attack_connected(hit: HitInfo, result: HitInfo.Result, point: Vector2)

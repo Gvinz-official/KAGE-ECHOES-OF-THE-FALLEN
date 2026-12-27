@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_wiaw6"]
+
+[resource]
+script = ExtResource("1_wiaw6")
+id = &"launcher"
+animation = &"launch"
+startup = 8
+active = 4
+recovery = 20
+chain_delay = 3
+damage = 14
+poise_damage = 60
+knockback = Vector2(35, -330)
+hitstop = 6
+shake = 2.0
+concentration_gain = 5
+lunge_speed = 60.0
+hitbox = Rect2(-2, -52, 44, 52)

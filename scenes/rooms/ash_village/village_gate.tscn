@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/fallen_warrior.tscn" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_juggm"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="2_040yl"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/prop_torii.png" id="3_j1pj1"]
@@ -69,3 +70,8 @@ shape = SubResource("RectangleShape2D_0msx4")
 
 [node name="Arrival" type="Marker2D" parent="Exits/East" unique_id=309628290]
 position = Vector2(-48, 32)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="FallenWarrior1" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(880, 288)

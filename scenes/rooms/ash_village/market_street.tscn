@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/fallen_warrior.tscn" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_r1ec8"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="2_113i2"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/prop_house.png" id="3_p3hb0"]
@@ -79,3 +80,14 @@ shape = SubResource("RectangleShape2D_40gt5")
 
 [node name="Arrival" type="Marker2D" parent="Exits/Well" unique_id=2045338000]
 position = Vector2(64, -96)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="FallenWarrior1" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(384, 416)
+
+[node name="FallenWarrior2" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(832, 416)
+
+[node name="FallenWarrior3" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1136, 416)

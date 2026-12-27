@@ -1,0 +1,236 @@
+class_name PlayerCombat
+extends Node
+## Боевые состояния Рэя. Сами удары — AttackRunner, серии — ComboController,
+## защита — GuardController. Здесь только решается, что сейчас можно делать.
+
+signal parried
+signal dodged_perfectly
+
+enum State { FREE, ATTACK, GUARD, HURT, DEAD }
+
+const HURT_TICKS := 16
+const HURT_INVULNERABLE_TICKS := 55
+const BLOCK_STUN_TICKS := 9
+## Сколько тиков после уклонения тяжёлый удар станет выпадом.
+const DODGE_LINK_TICKS := 9
+## Сколько тиков после парирования тяжёлый удар станет контратакой.
+const COUNTER_TICKS := 32
+const PARRY_CONCENTRATION := 25
+const DODGE_CONCENTRATION := 15
+const PARRY_HITSTOP := 9
+
+@export var player: Player
+@export var movement: MovementController
+@export var runner: AttackRunner
+@export var combo: ComboController
+@export var guard: GuardController
+@export var health: Health
+@export var concentration: Concentration
+@export var hurtbox: Hurtbox
+
+var state: State = State.FREE
+
+var _stun_left: int = 0
+var _invulnerable_left: int = 0
+var _dodge_link_left: int = 0
+var _counter_left: int = 0
+var _dodge_rewarded: bool = false
+var _air_attack_used: bool = false
+
+
+func _ready() -> void:
+	hurtbox.handler = _receive_hit
+	runner.connected.connect(_on_attack_connected)
+	movement.dodge_started.connect(func() -> void: _dodge_rewarded = false)
+
+
+func reset() -> void:
+	state = State.FREE
+	runner.stop()
+	combo.reset()
+	guard.reset()
+	_stun_left = 0
+	_invulnerable_left = 0
+	_dodge_link_left = 0
+	_counter_left = 0
+	_air_attack_used = false
+	_update_movement_lock()
+
+
+func is_invulnerable() -> bool:
+	return _invulnerable_left > 0
+
+
+func tick(frame: InputFrame) -> void:
+	_update_timers()
+	combo.tick(frame, state == State.ATTACK)
+	guard.tick(frame)
+
+	match state:
+		State.ATTACK:
+			_tick_attack(frame)
+		State.GUARD:
+			_tick_guard(frame)
+		State.HURT:
+			_stun_left -= 1
+			if _stun_left <= 0:
+				state = State.FREE
+	if state == State.FREE and not _try_attack():
+		if frame.is_held(InputFrame.Btn.BLOCK) and _can_guard():
+			state = State.GUARD
+	_update_movement_lock()
+
+
+func _update_timers() -> void:
+	_invulnerable_left = maxi(_invulnerable_left - 1, 0)
+	_counter_left = maxi(_counter_left - 1, 0)
+	_dodge_link_left = maxi(_dodge_link_left - 1, 0)
+	if movement.is_dodging():
+		_dodge_link_left = DODGE_LINK_TICKS
+	if player.is_on_floor():
+		_air_attack_used = false
+
+
+func _tick_attack(frame: InputFrame) -> void:
+	runner.tick(player)
+	if not runner.is_running():
+		state = State.FREE
+		return
+	# Лёгкий удар в воздухе не должен «приклеивать» к земле.
+	if runner.attack.id == combo.weapon.air_light and player.is_on_floor():
+		_stop_attack()
+		return
+	if not runner.can_chain() or _try_attack():
+		return
+	if movement.has_buffered_action(player) or frame.is_held(InputFrame.Btn.BLOCK):
+		_stop_attack()
+
+
+func _tick_guard(frame: InputFrame) -> void:
+	_stun_left = maxi(_stun_left - 1, 0)
+	if _stun_left > 0:
+		return
+	if _try_attack():
+		return
+	if not frame.is_held(InputFrame.Btn.BLOCK) or not _can_guard():
+		state = State.FREE
+
+
+func _can_guard() -> bool:
+	return player.is_on_floor() and not movement.is_dodging() \
+		and not movement.has_buffered_action(player)
+
+
+func _stop_attack() -> void:
+	runner.stop()
+	state = State.FREE
+
+
+func _try_attack() -> bool:
+	if not combo.wants_attack():
+		return false
+	var attack := combo.weapon.get_attack(_pick_attack())
+	if attack == null or not concentration.has(attack.concentration_cost):
+		return false
+	if movement.is_dodging():
+		movement.end_dodge(player)
+	concentration.spend(attack.concentration_cost)
+	movement.face_input()
+	combo.commit(attack)
+	runner.start(attack, movement.facing)
+	state = State.ATTACK
+	_counter_left = 0
+	_dodge_link_left = 0
+	if not player.is_on_floor():
+		_air_attack_used = true
+	return true
+
+
+## Пустой id — сейчас бить нельзя, нажатие останется в памяти на несколько тиков.
+func _pick_attack() -> StringName:
+	var weapon := combo.weapon
+	var heavy := combo.wants_heavy()
+	if not player.is_on_floor():
+		if heavy:
+			return weapon.air_heavy
+		return &"" if _air_attack_used else weapon.air_light
+
+	if heavy and _counter_left > 0:
+		return weapon.parry_heavy
+	if heavy and _dodge_link_left > 0:
+		return weapon.dodge_heavy
+	if movement.is_dodging():
+		return &""
+	if heavy and movement.input_y < 0:
+		return weapon.launcher
+	if heavy and movement.input_y > 0 \
+			and concentration.has(weapon.get_attack(weapon.technique).concentration_cost):
+		return weapon.technique
+	var link := combo.get_link()
+	if not link.is_empty():
+		return link
+	return weapon.ground_heavy if heavy else weapon.ground_light
+
+
+func _update_movement_lock() -> void:
+	movement.locked = state != State.FREE
+	movement.drive_speed = 0.0
+	movement.gravity_scale = 1.0
+	if state != State.ATTACK:
+		return
+	if runner.phase != AttackRunner.Phase.RECOVERY:
+		movement.drive_speed = runner.facing * runner.attack.lunge_speed
+	if runner.attack.id == combo.weapon.air_light:
+		movement.gravity_scale = 0.4 # лёгкое зависание, чтобы успеть продолжить
+
+
+func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
+	player.freeze(hit.attack.hitstop)
+	if result == HitInfo.Result.HIT:
+		concentration.add(hit.attack.concentration_gain)
+
+
+func _receive_hit(hit: HitInfo) -> HitInfo.Result:
+	if state == State.DEAD or is_invulnerable():
+		return HitInfo.Result.IGNORED
+	if movement.is_dodge_invulnerable():
+		if not _dodge_rewarded:
+			_dodge_rewarded = true
+			concentration.add(DODGE_CONCENTRATION)
+			dodged_perfectly.emit()
+		return HitInfo.Result.IGNORED
+
+	var from_front := (hit.attacker.global_position.x - player.global_position.x) * movement.facing >= 0.0
+	if state == State.GUARD and from_front:
+		if guard.is_parrying():
+			guard.parry_succeeded()
+			concentration.add(PARRY_CONCENTRATION)
+			_counter_left = COUNTER_TICKS
+			_stun_left = 0
+			player.freeze(PARRY_HITSTOP)
+			parried.emit()
+			return HitInfo.Result.PARRIED
+		_stun_left = BLOCK_STUN_TICKS
+		player.velocity.x = hit.get_knockback().x * 0.6
+		player.freeze(hit.attack.hitstop / 2)
+		_take_damage(roundi(hit.attack.damage * guard.block_damage))
+		return HitInfo.Result.BLOCKED
+
+	runner.stop()
+	combo.reset()
+	if movement.is_dodging():
+		movement.end_dodge(player)
+	state = State.HURT
+	_stun_left = HURT_TICKS
+	_invulnerable_left = HURT_INVULNERABLE_TICKS
+	player.velocity = hit.get_knockback() + Vector2(0.0, -90.0)
+	player.freeze(hit.attack.hitstop)
+	_take_damage(hit.attack.damage)
+	return HitInfo.Result.HIT
+
+
+func _take_damage(amount: int) -> void:
+	health.damage(amount)
+	if health.current == 0:
+		state = State.DEAD
+		runner.stop()

@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/placeholder/training_dummy.png" id="1_j0l3r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nypwc"]
+atlas = ExtResource("1_j0l3r")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xm2i"]
+atlas = ExtResource("1_j0l3r")
+region = Rect2(80, 0, 80, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nypwc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xm2i")
+}],
+"loop": 1,
+"name": &"stagger",
+"speed": 5.0
+}]

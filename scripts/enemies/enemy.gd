@@ -1,0 +1,198 @@
+class_name Enemy
+extends CharacterBody2D
+## Обычный враг: патруль -> погоня -> атака с явным замахом.
+## Лёгкие удары его не прерывают, пока цела стойка; тяжёлые ломают её.
+
+signal defeated
+
+enum State { PATROL, CHASE, ATTACK, STAGGER, DEAD }
+
+const GRAVITY := 1100.0
+const FRICTION := 700.0
+const FLINCH_TICKS := 9
+const DEATH_TICKS := 45
+const SOLID_MASK := 3 ## world + platforms
+
+@export var data: EnemyData
+@export_enum("Влево:-1", "Вправо:1") var facing: int = -1
+
+var state: State = State.PATROL
+var flash_left: int = 0 ## тики белой вспышки после попадания
+
+var _freeze_left: int = 0
+var _stun_left: int = 0
+var _flinch_left: int = 0
+var _cooldown_left: int = 0
+var _poise_damage: int = 0
+var _since_hit: int = 0
+var _target: Player
+
+@onready var runner: AttackRunner = $AttackRunner
+@onready var health: Health = $Health
+@onready var hurtbox: Hurtbox = $Hurtbox
+
+
+func _ready() -> void:
+	health.maximum = data.max_health
+	health.restore()
+	hurtbox.handler = _receive_hit
+	runner.connected.connect(_on_attack_connected)
+	_target = get_tree().get_first_node_in_group(&"player") as Player
+
+
+func is_frozen() -> bool:
+	return _freeze_left > 0
+
+
+func _physics_process(delta: float) -> void:
+	flash_left = maxi(flash_left - 1, 0)
+	if _freeze_left > 0:
+		_freeze_left -= 1
+		return
+	_update_timers()
+
+	var speed := 0.0
+	match state:
+		State.PATROL:
+			speed = _tick_patrol()
+		State.CHASE:
+			speed = _tick_chase()
+		State.ATTACK:
+			speed = _tick_attack()
+		State.STAGGER, State.DEAD:
+			_tick_stun()
+
+	if _flinch_left > 0 and state != State.ATTACK:
+		speed = 0.0
+	velocity.x = move_toward(velocity.x, speed, FRICTION * delta)
+	if not is_on_floor():
+		velocity.y = minf(velocity.y + GRAVITY * delta, 420.0)
+	move_and_slide()
+
+
+func _update_timers() -> void:
+	_cooldown_left = maxi(_cooldown_left - 1, 0)
+	_flinch_left = maxi(_flinch_left - 1, 0)
+	_since_hit += 1
+	if _since_hit >= data.poise_recovery_ticks:
+		_poise_damage = 0
+		if data.immortal and health.current < health.maximum:
+			health.restore()
+
+
+func _tick_patrol() -> float:
+	if data.attack != null and _sees_target():
+		state = State.CHASE
+		return 0.0
+	if data.patrol_speed <= 0.0:
+		return 0.0
+	if is_on_floor() and not _can_walk(facing):
+		facing = -facing
+	return facing * data.patrol_speed
+
+
+func _tick_chase() -> float:
+	var to_target := _target.global_position - global_position
+	if _target.health.current == 0 or absf(to_target.x) > data.lose_distance \
+			or absf(to_target.y) > data.sight.y * 2.0:
+		state = State.PATROL
+		return 0.0
+	if _flinch_left == 0 and absf(to_target.x) > 4.0:
+		facing = 1 if to_target.x > 0.0 else -1
+	if absf(to_target.x) <= data.attack_range:
+		if _cooldown_left == 0 and _flinch_left == 0 and absf(to_target.y) < 40.0:
+			state = State.ATTACK
+			runner.start(data.attack, facing)
+		return 0.0
+	return facing * data.chase_speed if _can_walk(facing) else 0.0
+
+
+func _tick_attack() -> float:
+	runner.tick(self)
+	if state != State.ATTACK:
+		return 0.0 # удар парировали
+	if not runner.is_running():
+		_cooldown_left = data.attack_cooldown_ticks
+		state = State.CHASE
+		return 0.0
+	if runner.phase == AttackRunner.Phase.ACTIVE and _can_walk(facing):
+		return facing * runner.attack.lunge_speed
+	return 0.0
+
+
+func _tick_stun() -> void:
+	_stun_left -= 1
+	if _stun_left > 0:
+		return
+	if state == State.DEAD:
+		queue_free()
+	elif is_on_floor():
+		state = State.CHASE if data.attack != null else State.PATROL
+
+
+func _sees_target() -> bool:
+	if _target == null or _target.health.current == 0:
+		return false
+	var distance := (_target.global_position - global_position).abs()
+	if distance.x > data.sight.x or distance.y > data.sight.y:
+		return false
+	# Стены закрывают обзор.
+	var eyes := Vector2(0.0, -24.0)
+	var ray := PhysicsRayQueryParameters2D.create(
+		global_position + eyes, _target.global_position + eyes, 1)
+	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+## Впереди нет стены и есть пол.
+func _can_walk(direction: int) -> bool:
+	if test_move(global_transform, Vector2(direction * 4.0, -1.0)):
+		return false
+	var edge := global_position + Vector2(direction * 12.0, -4.0)
+	var ray := PhysicsRayQueryParameters2D.create(edge, edge + Vector2(0.0, 12.0), SOLID_MASK)
+	return not get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+func _receive_hit(hit: HitInfo) -> HitInfo.Result:
+	if state == State.DEAD:
+		return HitInfo.Result.IGNORED
+	_freeze_left = maxi(_freeze_left, hit.attack.hitstop)
+	flash_left = hit.attack.hitstop + 3
+	_since_hit = 0
+	_poise_damage += hit.attack.poise_damage
+
+	var amount := hit.attack.damage
+	if data.immortal:
+		amount = mini(amount, health.current - 1)
+	health.damage(amount)
+
+	if health.current == 0:
+		_stagger(hit, DEATH_TICKS)
+		state = State.DEAD
+		defeated.emit()
+	elif _poise_damage >= data.poise:
+		_stagger(hit, data.stagger_ticks)
+	elif state != State.ATTACK:
+		_flinch_left = FLINCH_TICKS
+		velocity.x = hit.get_knockback().x * data.knockback_scale
+		if state == State.PATROL and data.attack != null:
+			facing = -hit.facing
+			state = State.CHASE
+	return HitInfo.Result.HIT
+
+
+func _stagger(hit: HitInfo, ticks: int) -> void:
+	runner.stop()
+	state = State.STAGGER
+	_poise_damage = 0
+	_stun_left = ticks
+	velocity = hit.get_knockback() * data.knockback_scale
+
+
+func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
+	_freeze_left = maxi(_freeze_left, hit.attack.hitstop)
+	if result == HitInfo.Result.PARRIED:
+		runner.stop()
+		state = State.STAGGER
+		_poise_damage = 0
+		_stun_left = data.parried_ticks
+		velocity.x = -facing * 90.0

@@ -1,0 +1,46 @@
+class_name AttackData
+extends Resource
+## Один удар. Время — в тиках (60 тиков = 1 секунда).
+## Удар состоит из трёх фаз: замах -> активная (наносит урон) -> возврат.
+
+@export var id: StringName
+## Анимация из трёх кадров: замах, удар, возврат.
+@export var animation: StringName = &"slash"
+
+@export_group("Время")
+@export var startup: int = 5
+@export var active: int = 3
+@export var recovery: int = 10
+## Через сколько тиков возврата можно продолжить комбо. Меньше — плавнее.
+@export var chain_delay: int = 2
+## Активная фаза длится до касания земли (удар в падении).
+@export var active_until_land: bool = false
+
+@export_group("Сила")
+@export var damage: int = 8
+## Урон стойке. Когда стойка врага сломана, он оглушён.
+@export var poise_damage: int = 10
+## Отбрасывание: x — вперёд по удару, y — вверх (отрицательное).
+@export var knockback: Vector2 = Vector2(60.0, 0.0)
+## Насколько замирают оба бойца при попадании — «вес» удара.
+@export var hitstop: int = 2
+@export var shake: float = 0.0
+@export var concentration_gain: int = 3
+@export var concentration_cost: int = 0
+
+@export_group("Движение и зона")
+## Скорость шага вперёд во время замаха и удара.
+@export var lunge_speed: float = 70.0
+## Вертикальная скорость бойца в начале активной фазы (0 — не менять).
+@export var self_velocity_y: float = 0.0
+## Зона удара относительно ступней бойца, который смотрит вправо.
+@export var hitbox: Rect2 = Rect2(2, -36, 40, 30)
+
+@export_group("Комбо")
+## id следующего удара. Пусто — серия закончена.
+@export var next_light: StringName
+@export var next_heavy: StringName
+
+
+func get_total_ticks() -> int:
+	return startup + active + recovery

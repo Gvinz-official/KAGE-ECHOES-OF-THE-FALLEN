@@ -7,6 +7,8 @@ signal room_entered(data: RoomData)
 const FADE_TIME := 0.16
 ## Насколько ниже комнаты нужно упасть, чтобы вернуться к последнему входу.
 const FALL_MARGIN := 96.0
+## Сколько секунд видна смерть, прежде чем Рэй вернётся ко входу.
+const DEATH_PAUSE := 1.1
 
 @export var world: WorldGraph
 @export var player: Player
@@ -25,6 +27,7 @@ func _ready() -> void:
 	_load_room(world.start_room)
 	var start := current_room.get_node("PlayerStart") as Marker2D
 	_place_player(start.global_position, 1)
+	player.died.connect(_on_player_died)
 
 
 func _physics_process(_delta: float) -> void:
@@ -36,15 +39,21 @@ func is_changing() -> bool:
 	return _is_changing
 
 
+## Пустой exit_id — появиться в точке PlayerStart.
 func change_room(room_id: StringName, exit_id: StringName) -> void:
 	if _is_changing:
 		return
 	_is_changing = true
+	await _switch_room(room_id, exit_id)
+
+
+func _switch_room(room_id: StringName, exit_id: StringName) -> void:
 	player.set_active(false)
 	await fader.fade_out(FADE_TIME)
 
 	_load_room(room_id)
-	_place_at_exit(exit_id)
+	_last_exit_id = exit_id
+	_respawn()
 
 	player.set_active(true)
 	_is_changing = false
@@ -82,6 +91,17 @@ func _respawn() -> void:
 		_place_player((current_room.get_node("PlayerStart") as Marker2D).global_position, 1)
 	else:
 		_place_at_exit(_last_exit_id)
+
+
+## Комната загружается заново, поэтому обычные враги возвращаются.
+## Полноценные контрольные точки появятся в блоке 4.
+func _on_player_died() -> void:
+	if _is_changing:
+		return
+	_is_changing = true
+	await get_tree().create_timer(DEATH_PAUSE).timeout
+	player.revive()
+	await _switch_room(current_data.id, _last_exit_id)
 
 
 func _on_exit_triggered(exit_id: StringName) -> void:

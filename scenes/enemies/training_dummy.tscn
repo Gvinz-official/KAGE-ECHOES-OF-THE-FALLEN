@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_07ohk"]
+[ext_resource type="Resource" path="res://resources/enemies/training_dummy.tres" id="2_hgpl1"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_lktxg"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_qld4m"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="5_h444b"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/training_dummy_frames.tres" id="6_hirbh"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_visual.gd" id="7_ppdau"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu6vx"]
+size = Vector2(14, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6plgq"]
+size = Vector2(16, 34)
+
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=1294630305 groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_07ohk")
+data = ExtResource("2_hgpl1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355521980]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_eu6vx")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=165016981]
+position = Vector2(0, -17)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_lktxg")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=1951100813]
+shape = SubResource("RectangleShape2D_6plgq")
+
+[node name="Health" type="Node" parent="." unique_id=2061175292]
+script = ExtResource("4_qld4m")
+
+[node name="AttackRunner" type="Node" parent="." unique_id=1870882788]
+script = ExtResource("5_h444b")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=461014074 node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("6_hirbh")
+animation = &"idle"
+script = ExtResource("7_ppdau")
+enemy = NodePath("..")

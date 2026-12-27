@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/fallen_warrior.tscn" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_le3jp"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="2_0a2kb"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/prop_lantern.png" id="3_ui1cb"]
@@ -67,3 +68,11 @@ shape = SubResource("RectangleShape2D_7dtwx")
 
 [node name="Arrival" type="Marker2D" parent="Exits/Up" unique_id=549568227]
 position = Vector2(0, 62)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="FallenWarrior1" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(992, 352)
+
+[node name="FallenWarrior2" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(528, 352)

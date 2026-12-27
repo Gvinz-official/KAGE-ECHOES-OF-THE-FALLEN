@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_f8pw8"]
+
+[resource]
+script = ExtResource("1_f8pw8")
+id = &"dodge_thrust"
+animation = &"thrust"
+active = 6
+recovery = 18
+chain_delay = 5
+damage = 20
+poise_damage = 30
+knockback = Vector2(200, 0)
+hitstop = 6
+shake = 2.5
+concentration_gain = 8
+lunge_speed = 270.0
+hitbox = Rect2(0, -32, 60, 18)

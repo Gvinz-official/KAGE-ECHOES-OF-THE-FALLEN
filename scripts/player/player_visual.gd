@@ -1,6 +1,6 @@
 class_name PlayerVisual
 extends AnimatedSprite2D
-## Выбирает анимацию по состоянию движения. На игровую логику не влияет.
+## Выбирает анимацию по состоянию движения и боя. На игровую логику не влияет.
 
 @export var player: Player
 
@@ -14,10 +14,23 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	flip_h = player.movement.facing < 0
+	speed_scale = 0.0 if player.is_frozen() else 1.0
+	var combat := player.combat
+	# Мигание, пока Рэй неуязвим после удара.
+	var blink := combat.is_invulnerable() and Engine.get_physics_frames() % 8 < 4
+	modulate.a = 0.35 if blink and combat.state != PlayerCombat.State.DEAD else 1.0
+
 	var on_floor := player.is_on_floor()
 	if on_floor and not _was_on_floor:
 		_landing = true
 	_was_on_floor = on_floor
+
+	if combat.state == PlayerCombat.State.ATTACK:
+		# Кадр зависит от фазы удара, поэтому картинка всегда совпадает с уроном.
+		_landing = false
+		animation = combat.runner.attack.animation
+		frame = combat.runner.phase - 1
+		return
 
 	var next := _pick_animation(on_floor)
 	if next != &"land":
@@ -27,6 +40,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func _pick_animation(on_floor: bool) -> StringName:
+	match player.combat.state:
+		PlayerCombat.State.GUARD: return &"guard"
+		PlayerCombat.State.HURT: return &"hurt"
+		PlayerCombat.State.DEAD: return &"death"
 	if player.movement.is_dodging():
 		return &"dodge"
 	if not on_floor:

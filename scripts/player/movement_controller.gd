@@ -13,7 +13,15 @@ const PLATFORM_LAYER := 2 ## номер физического слоя «platfo
 @export var stats: MovementStats
 
 var facing: int = 1
+var input_y: int = 0 ## последнее направление вверх/вниз — для выбора удара
 
+## Управляет бой: пока true, игрок не бегает, не прыгает и не уклоняется.
+var locked: bool = false
+var drive_speed: float = 0.0 ## шаг вперёд во время удара
+var gravity_scale: float = 1.0
+
+var _input_x: int = 0
+var _dodge_buffer: int = 0
 var _coyote: int = 0
 var _jump_buffer: int = 0
 var _dodge_left: int = 0
@@ -26,6 +34,24 @@ func is_dodging() -> bool:
 	return _dodge_left > 0
 
 
+func is_dodge_invulnerable() -> bool:
+	var passed := stats.dodge_ticks - _dodge_left
+	return is_dodging() and passed >= stats.dodge_invulnerable_from \
+		and passed <= stats.dodge_invulnerable_to
+
+
+## Игрок просит прыжок или уклонение, и оно сейчас возможно.
+func has_buffered_action(body: CharacterBody2D) -> bool:
+	return (_jump_buffer > 0 and _coyote > 0) \
+		or (_dodge_buffer > 0 and _dodge_cooldown == 0 and body.is_on_floor())
+
+
+## Повернуться туда, куда нажато: удар можно начать в другую сторону.
+func face_input() -> void:
+	if _input_x != 0:
+		facing = _input_x
+
+
 ## Сбросить всё временное состояние: переход в другую комнату, возрождение.
 func reset(body: CharacterBody2D) -> void:
 	body.velocity = Vector2.ZERO
@@ -33,8 +59,12 @@ func reset(body: CharacterBody2D) -> void:
 	_coyote = 0
 	_jump_buffer = 0
 	_dodge_left = 0
+	_dodge_buffer = 0
 	_dodge_cooldown = 0
 	_drop_left = 0
+	locked = false
+	drive_speed = 0.0
+	gravity_scale = 1.0
 	_can_cut_jump = false
 
 
@@ -42,10 +72,14 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	var on_floor := body.is_on_floor()
 	_update_timers(body, frame, on_floor)
 
+	if locked:
+		_apply_locked(body, on_floor, delta)
+		return
+
 	if not is_dodging() and frame.move_x != 0:
 		facing = frame.move_x
 
-	_try_dodge(frame, on_floor)
+	_try_dodge(on_floor)
 	if _dodge_left > 0:
 		_dodge_left -= 1
 		body.velocity.x = facing * stats.dodge_speed
@@ -58,7 +92,19 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 
 	# Уклонение — только по земле: пропасти оставлены для будущего Shadow Dash.
 	if is_dodging() and not body.is_on_floor():
-		_end_dodge(body)
+		end_dodge(body)
+
+
+## Запомнить направление. Вызывается до боя, чтобы удар начался в нужную сторону.
+func read_direction(frame: InputFrame) -> void:
+	_input_x = frame.move_x
+	input_y = frame.move_y
+
+
+func _apply_locked(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
+	body.velocity.x = move_toward(body.velocity.x, drive_speed, stats.locked_friction * delta)
+	_apply_gravity(body, on_floor, delta)
+	body.move_and_slide()
 
 
 func _update_timers(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void:
@@ -67,23 +113,27 @@ func _update_timers(body: CharacterBody2D, frame: InputFrame, on_floor: bool) ->
 	_dodge_cooldown = maxi(_dodge_cooldown - 1, 0)
 	if frame.is_pressed(InputFrame.Btn.JUMP):
 		_jump_buffer = stats.jump_buffer_ticks
+	_dodge_buffer = maxi(_dodge_buffer - 1, 0)
+	if frame.is_pressed(InputFrame.Btn.DODGE):
+		_dodge_buffer = stats.dodge_buffer_ticks
 	if _drop_left > 0:
 		_drop_left -= 1
 		if _drop_left == 0:
 			body.set_collision_mask_value(PLATFORM_LAYER, true)
 
 
-func _try_dodge(frame: InputFrame, on_floor: bool) -> void:
-	if not frame.is_pressed(InputFrame.Btn.DODGE):
+func _try_dodge(on_floor: bool) -> void:
+	if _dodge_buffer == 0:
 		return
 	if not on_floor or is_dodging() or _dodge_cooldown > 0:
 		return
+	_dodge_buffer = 0
 	_dodge_left = stats.dodge_ticks
 	_dodge_cooldown = stats.dodge_ticks + stats.dodge_cooldown_ticks
 	dodge_started.emit()
 
 
-func _end_dodge(body: CharacterBody2D) -> void:
+func end_dodge(body: CharacterBody2D) -> void:
 	_dodge_left = 0
 	body.velocity.x = clampf(body.velocity.x, -stats.run_speed, stats.run_speed)
 
@@ -96,9 +146,9 @@ func _apply_run(body: CharacterBody2D, frame: InputFrame, on_floor: bool, delta:
 
 
 func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
-	if on_floor:
+	if on_floor and body.velocity.y >= 0.0:
 		return
-	var gravity := stats.get_gravity()
+	var gravity := stats.get_gravity() * gravity_scale
 	if body.velocity.y > 0.0:
 		gravity *= stats.fall_gravity_multiplier
 	body.velocity.y = minf(body.velocity.y + gravity * delta, stats.max_fall_speed)
@@ -111,7 +161,7 @@ func _try_jump(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void
 		if on_floor and frame.move_y > 0 and _start_drop(body):
 			return
 		if is_dodging():
-			_end_dodge(body)
+			end_dodge(body)
 		body.velocity.y = stats.get_jump_velocity()
 		_can_cut_jump = true
 		jumped.emit()

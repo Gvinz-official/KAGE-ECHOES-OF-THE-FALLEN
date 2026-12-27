@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/fallen_swing.tres" id="1_o4crl"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2_8l7eh"]
+
+[resource]
+script = ExtResource("2_8l7eh")
+id = &"fallen_warrior"
+display_name = "Падший воин"
+max_health = 75
+poise = 32
+attack = ExtResource("1_o4crl")

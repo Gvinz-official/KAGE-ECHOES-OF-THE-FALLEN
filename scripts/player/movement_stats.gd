@@ -29,6 +29,15 @@ extends Resource
 @export var dodge_speed: float = 330.0
 @export var dodge_ticks: int = 16
 @export var dodge_cooldown_ticks: int = 24
+## Сколько тиков помним нажатие уклонения (например, в конце удара).
+@export var dodge_buffer_ticks: int = 7
+## Неуязвимость: с какого по какой тик уклонения.
+@export var dodge_invulnerable_from: int = 1
+@export var dodge_invulnerable_to: int = 12
+
+@export_group("Бой")
+## Как быстро гасится скорость во время удара, блока и отбрасывания.
+@export var locked_friction: float = 900.0
 
 
 func get_gravity() -> float:

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_yqnov"]
+
+[resource]
+script = ExtResource("1_yqnov")
+id = &"moon_cut"
+animation = &"heavy"
+startup = 10
+active = 6
+recovery = 28
+chain_delay = 12
+damage = 50
+poise_damage = 100
+knockback = Vector2(330, -90)
+hitstop = 13
+shake = 7.0
+concentration_gain = 0
+concentration_cost = 50
+lunge_speed = 240.0
+hitbox = Rect2(-10, -52, 80, 52)

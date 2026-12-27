@@ -12,12 +12,18 @@ const INK := Color(0.72, 0.82, 1.0)
 
 ## Кнопка: отступ центра от правого нижнего угла и радиус.
 const BUTTONS: Dictionary[StringName, Vector3] = {
-	&"jump": Vector3(62.0, 62.0, 32.0),
-	&"dodge": Vector3(136.0, 50.0, 26.0),
+	&"jump": Vector3(54.0, 58.0, 30.0),
+	&"light_attack": Vector3(126.0, 50.0, 29.0),
+	&"dodge": Vector3(192.0, 44.0, 24.0),
+	&"heavy_attack": Vector3(112.0, 118.0, 27.0),
+	&"block": Vector3(44.0, 126.0, 24.0),
 }
 const LABELS: Dictionary[StringName, String] = {
 	&"jump": "Прыжок",
+	&"light_attack": "Удар",
 	&"dodge": "Рывок",
+	&"heavy_attack": "Сила",
+	&"block": "Блок",
 }
 
 var _stick_finger: int = -1
@@ -68,13 +74,23 @@ func _finger_down(finger: int, point: Vector2) -> void:
 			_stick_center = point
 			_move_stick(point)
 		return
+	var action := _find_button(point)
+	if not action.is_empty():
+		_button_fingers[finger] = action
+		Input.action_press(action)
+		queue_redraw()
+
+
+## Ближайшая кнопка. Зона нажатия больше рисунка: пальцу не нужно целиться.
+func _find_button(point: Vector2) -> StringName:
+	var best: StringName = &""
+	var best_distance := 1.3
 	for action in BUTTONS:
-		# Зона нажатия больше рисунка: пальцу не нужно целиться.
-		if point.distance_to(get_button_center(action)) <= BUTTONS[action].z * 1.25:
-			_button_fingers[finger] = action
-			Input.action_press(action)
-			queue_redraw()
-			return
+		var distance := point.distance_to(get_button_center(action)) / BUTTONS[action].z
+		if distance < best_distance:
+			best = action
+			best_distance = distance
+	return best
 
 
 func _finger_up(finger: int) -> void:

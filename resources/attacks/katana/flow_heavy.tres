@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_o40oj"]
+
+[resource]
+script = ExtResource("1_o40oj")
+id = &"flow_heavy"
+animation = &"heavy"
+startup = 8
+active = 4
+recovery = 20
+chain_delay = 6
+damage = 19
+poise_damage = 32
+knockback = Vector2(170, 0)
+hitstop = 6
+shake = 2.5
+concentration_gain = 6
+lunge_speed = 120.0
+hitbox = Rect2(-2, -44, 52, 42)
+next_light = &"follow_light"

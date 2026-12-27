@@ -1,0 +1,27 @@
+class_name EnemyData
+extends Resource
+## Характеристики врага. Сложность — в поведении, а не в огромном здоровье.
+
+@export var id: StringName
+@export var display_name: String
+@export var max_health: int = 60
+## Стойка: сколько урона стойке нужно, чтобы оглушить.
+@export var poise: int = 30
+## Через сколько тиков без ударов стойка восстанавливается.
+@export var poise_recovery_ticks: int = 100
+@export var stagger_ticks: int = 34
+@export var parried_ticks: int = 55
+@export_range(0.0, 2.0) var knockback_scale: float = 1.0
+## Не умирает (манекен).
+@export var immortal: bool = false
+
+@export_group("Поведение")
+@export var patrol_speed: float = 28.0
+@export var chase_speed: float = 72.0
+@export var sight: Vector2 = Vector2(180.0, 56.0)
+## Когда игрок дальше этого, враг теряет его из виду.
+@export var lose_distance: float = 280.0
+## Пусто — враг не атакует.
+@export var attack: AttackData
+@export var attack_range: float = 40.0
+@export var attack_cooldown_ticks: int = 50

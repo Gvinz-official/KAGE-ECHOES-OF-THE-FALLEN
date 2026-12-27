@@ -6,6 +6,9 @@ extends InputSource
 const BUTTON_ACTIONS: Dictionary[InputFrame.Btn, StringName] = {
 	InputFrame.Btn.JUMP: &"jump",
 	InputFrame.Btn.DODGE: &"dodge",
+	InputFrame.Btn.LIGHT: &"light_attack",
+	InputFrame.Btn.HEAVY: &"heavy_attack",
+	InputFrame.Btn.BLOCK: &"block",
 }
 
 

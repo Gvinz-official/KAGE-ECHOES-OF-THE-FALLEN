@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_knwp7"]
+
+[resource]
+script = ExtResource("1_knwp7")
+id = &"follow_light"
+animation = &"slash_up"
+startup = 6
+active = 4
+recovery = 14
+chain_delay = 3
+damage = 13
+poise_damage = 20
+knockback = Vector2(110, 0)
+hitstop = 4
+shake = 1.2
+concentration_gain = 8
+lunge_speed = 100.0
+hitbox = Rect2(0, -40, 46, 34)

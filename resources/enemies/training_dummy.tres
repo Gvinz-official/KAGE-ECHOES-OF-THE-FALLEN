@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_xkm7l"]
+
+[resource]
+script = ExtResource("1_xkm7l")
+id = &"training_dummy"
+display_name = "Манекен"
+max_health = 300
+poise = 40
+stagger_ticks = 20
+knockback_scale = 0.0
+immortal = true
+patrol_speed = 0.0

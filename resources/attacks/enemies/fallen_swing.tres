@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_qv5g8"]
+
+[resource]
+script = ExtResource("1_qv5g8")
+id = &"fallen_swing"
+animation = &"attack"
+startup = 30
+active = 4
+recovery = 30
+chain_delay = 30
+damage = 18
+poise_damage = 0
+knockback = Vector2(170, 0)
+hitstop = 6
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 130.0
+hitbox = Rect2(0, -40, 46, 38)

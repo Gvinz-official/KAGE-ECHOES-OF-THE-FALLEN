@@ -17,6 +17,8 @@ const BUTTONS: Dictionary[StringName, Vector3] = {
 	&"dodge": Vector3(192.0, 44.0, 24.0),
 	&"heavy_attack": Vector3(112.0, 118.0, 27.0),
 	&"block": Vector3(44.0, 126.0, 24.0),
+	&"echo": Vector3(174.0, 104.0, 25.0),
+	&"echo_record": Vector3(232.0, 92.0, 21.0),
 }
 const LABELS: Dictionary[StringName, String] = {
 	&"jump": "Прыжок",
@@ -24,6 +26,8 @@ const LABELS: Dictionary[StringName, String] = {
 	&"dodge": "Рывок",
 	&"heavy_attack": "Сила",
 	&"block": "Блок",
+	&"echo": "Эхо",
+	&"echo_record": "Запись",
 }
 
 var _stick_finger: int = -1

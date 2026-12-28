@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/fighter.gd" id="1_75vfm"]
+[ext_resource type="Script" path="res://scripts/player/movement_controller.gd" id="2_0owmy"]
+[ext_resource type="Resource" path="res://resources/player/rei_movement.tres" id="3_qek5x"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="5_h17s1"]
+[ext_resource type="Script" path="res://scripts/player/player_visual.gd" id="6_je7p5"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="7_fcs02"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="8_myrg7"]
+[ext_resource type="Script" path="res://scripts/combat/concentration.gd" id="9_kvlxm"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="10_uf5tr"]
+[ext_resource type="Script" path="res://scripts/combat/combo_controller.gd" id="11_lgqa7"]
+[ext_resource type="Resource" path="res://resources/weapons/katana.tres" id="12_8ydkj"]
+[ext_resource type="Script" path="res://scripts/combat/guard_controller.gd" id="13_3j4b4"]
+[ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="14_yj68g"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="15_ioxgp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm80t"]
+size = Vector2(12, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cnsyf"]
+size = Vector2(10, 28)
+
+[node name="Fighter" type="CharacterBody2D" unique_id=1737628840]
+collision_layer = 0
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_75vfm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2051005309]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_fm80t")
+
+[node name="MovementController" type="Node" parent="." unique_id=1498788153]
+script = ExtResource("2_0owmy")
+stats = ExtResource("3_qek5x")
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=457822077 node_paths=PackedStringArray("player")]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("5_h17s1")
+animation = &"idle"
+script = ExtResource("6_je7p5")
+player = NodePath("..")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1923942774]
+position = Vector2(0, -14)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_fcs02")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=66249876]
+shape = SubResource("RectangleShape2D_cnsyf")
+
+[node name="Health" type="Node" parent="." unique_id=626659997]
+script = ExtResource("8_myrg7")
+
+[node name="Concentration" type="Node" parent="." unique_id=753848241]
+script = ExtResource("9_kvlxm")
+
+[node name="AttackRunner" type="Node" parent="." unique_id=1994694831]
+script = ExtResource("10_uf5tr")
+target_mask = 32
+
+[node name="ComboController" type="Node" parent="." unique_id=468103635]
+script = ExtResource("11_lgqa7")
+weapon = ExtResource("12_8ydkj")
+
+[node name="GuardController" type="Node" parent="." unique_id=1349395609]
+script = ExtResource("13_3j4b4")
+
+[node name="PlayerCombat" type="Node" parent="." unique_id=1491195034 node_paths=PackedStringArray("player", "movement", "runner", "combo", "guard", "health", "concentration", "hurtbox")]
+script = ExtResource("14_yj68g")
+player = NodePath("..")
+movement = NodePath("../MovementController")
+runner = NodePath("../AttackRunner")
+combo = NodePath("../ComboController")
+guard = NodePath("../GuardController")
+health = NodePath("../Health")
+concentration = NodePath("../Concentration")
+hurtbox = NodePath("../Hurtbox")
+
+[node name="SlashVisual" type="Node2D" parent="." unique_id=197168719 node_paths=PackedStringArray("runner")]
+script = ExtResource("15_ioxgp")
+runner = NodePath("../AttackRunner")

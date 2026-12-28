@@ -160,7 +160,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	_since_hit = 0
 	_poise_damage += hit.attack.poise_damage
 
-	var amount := hit.attack.damage
+	var amount := hit.damage
 	if data.immortal:
 		amount = mini(amount, health.current - 1)
 	health.damage(amount)

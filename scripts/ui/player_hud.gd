@@ -1,9 +1,12 @@
 class_name PlayerHud
 extends Control
-## Здоровье и концентрация Рэя. Метка на синей полосе — цена приёма.
+## Здоровье, концентрация и Эхо. Метка на полосе — цена приёма или вызова.
+## Кружок слева: пустой — записи нет, синий — готова, красный — идёт запись.
 
 const HEALTH_BAR := Rect2(28, 18, 132, 8)
 const FOCUS_BAR := Rect2(28, 30, 96, 4)
+const ECHO_BAR := Rect2(28, 38, 96, 4)
+const ECHO_ICON := Vector2(18, 40)
 
 @export var player: Player
 
@@ -28,8 +31,31 @@ func _draw() -> void:
 	var cost := weapon.get_attack(weapon.technique).concentration_cost
 	var ready_color := Color(0.62, 0.86, 1.0) if focus.has(cost) else Color(0.28, 0.42, 0.68)
 	_draw_bar(FOCUS_BAR, float(focus.current) / Concentration.MAXIMUM, ready_color)
-	var mark := FOCUS_BAR.position.x + FOCUS_BAR.size.x * cost / Concentration.MAXIMUM
-	draw_rect(Rect2(mark, FOCUS_BAR.position.y - 1.0, 1.0, 6.0), Color(0.8, 0.85, 1.0, 0.8))
+	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
+	_draw_echo(player.echo)
+
+
+func _draw_echo(echo: EchoController) -> void:
+	var stats := echo.stats
+	_draw_bar(ECHO_BAR, 1.0, Color(0.06, 0.05, 0.1, 0.85))
+	if echo.is_recording():
+		# Во время записи полоса показывает, сколько места осталось.
+		_draw_bar(ECHO_BAR, 1.0 - echo.get_record_progress(), Color(0.95, 0.3, 0.32))
+		draw_circle(ECHO_ICON, 4.0, Color(0.95, 0.3, 0.32))
+		return
+	var enough := echo.energy >= (stats.swap_cost if echo.echo.is_present() else stats.replay_cost)
+	var color := Color(0.6, 0.52, 1.0) if enough else Color(0.32, 0.28, 0.55)
+	_draw_bar(ECHO_BAR, echo.energy / stats.max_energy, color)
+	_draw_mark(ECHO_BAR, stats.replay_cost / stats.max_energy)
+	if echo.recording != null:
+		draw_circle(ECHO_ICON, 4.0, Color(0.55, 0.85, 1.0) if enough else color)
+	else:
+		draw_arc(ECHO_ICON, 4.0, 0.0, TAU, 16, Color(0.55, 0.6, 0.8), 1.0)
+
+
+func _draw_mark(bar: Rect2, part: float) -> void:
+	draw_rect(Rect2(bar.position.x + bar.size.x * part, bar.position.y - 1.0, 1.0, 6.0),
+		Color(0.8, 0.85, 1.0, 0.8))
 
 
 func _draw_bar(rect: Rect2, part: float, color: Color) -> void:

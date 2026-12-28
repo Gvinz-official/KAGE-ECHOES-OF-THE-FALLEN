@@ -27,6 +27,8 @@ extends Resource
 @export var shake: float = 0.0
 @export var concentration_gain: int = 3
 @export var concentration_cost: int = 0
+## Рассеивает Эхо при попадании (удары особых врагов).
+@export var breaks_echo: bool = false
 
 @export_group("Движение и зона")
 ## Скорость шага вперёд во время замаха и удара.

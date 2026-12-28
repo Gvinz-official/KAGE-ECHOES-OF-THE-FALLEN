@@ -2,7 +2,7 @@ class_name PlayerVisual
 extends AnimatedSprite2D
 ## Выбирает анимацию по состоянию движения и боя. На игровую логику не влияет.
 
-@export var player: Player
+@export var player: Fighter
 
 var _was_on_floor: bool = true
 var _landing: bool = false

@@ -6,6 +6,7 @@ extends Node
 const SUITES: Array[GDScript] = [
 	preload("res://tests/test_foundation.gd"),
 	preload("res://tests/test_combat.gd"),
+	preload("res://tests/test_echo.gd"),
 ]
 
 

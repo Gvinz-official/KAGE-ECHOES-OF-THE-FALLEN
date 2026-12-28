@@ -1,6 +1,6 @@
 class_name PlayerCombat
 extends Node
-## Боевые состояния Рэя. Сами удары — AttackRunner, серии — ComboController,
+## Боевые состояния Рэя и Эхо. Сами удары — AttackRunner, серии — ComboController,
 ## защита — GuardController. Здесь только решается, что сейчас можно делать.
 
 signal parried
@@ -19,7 +19,7 @@ const PARRY_CONCENTRATION := 25
 const DODGE_CONCENTRATION := 15
 const PARRY_HITSTOP := 9
 
-@export var player: Player
+@export var player: Fighter
 @export var movement: MovementController
 @export var runner: AttackRunner
 @export var combo: ComboController
@@ -39,7 +39,7 @@ var _air_attack_used: bool = false
 
 
 func _ready() -> void:
-	hurtbox.handler = _receive_hit
+	hurtbox.handler = receive_hit
 	runner.connected.connect(_on_attack_connected)
 	movement.dodge_started.connect(func() -> void: _dodge_rewarded = false)
 
@@ -59,6 +59,10 @@ func reset() -> void:
 
 func is_invulnerable() -> bool:
 	return _invulnerable_left > 0
+
+
+func grant_invulnerability(ticks: int) -> void:
+	_invulnerable_left = maxi(_invulnerable_left, ticks)
 
 
 func tick(frame: InputFrame) -> void:
@@ -190,7 +194,7 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
 		concentration.add(hit.attack.concentration_gain)
 
 
-func _receive_hit(hit: HitInfo) -> HitInfo.Result:
+func receive_hit(hit: HitInfo) -> HitInfo.Result:
 	if state == State.DEAD or is_invulnerable():
 		return HitInfo.Result.IGNORED
 	if movement.is_dodge_invulnerable():
@@ -213,7 +217,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 		_stun_left = BLOCK_STUN_TICKS
 		player.velocity.x = hit.get_knockback().x * 0.6
 		player.freeze(hit.attack.hitstop / 2)
-		_take_damage(roundi(hit.attack.damage * guard.block_damage))
+		_take_damage(roundi(hit.damage * guard.block_damage))
 		return HitInfo.Result.BLOCKED
 
 	runner.stop()
@@ -225,7 +229,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	_invulnerable_left = HURT_INVULNERABLE_TICKS
 	player.velocity = hit.get_knockback() + Vector2(0.0, -90.0)
 	player.freeze(hit.attack.hitstop)
-	_take_damage(hit.attack.damage)
+	_take_damage(hit.damage)
 	return HitInfo.Result.HIT
 
 

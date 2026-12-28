@@ -12,6 +12,8 @@ const MAX_FALL_TICKS := 90
 ## По каким слоям искать цели (слои *_hurtbox).
 @export_flags_2d_physics var target_mask: int = 0
 
+## Множитель урона бойца.
+var damage_scale: float = 1.0
 var attack: AttackData
 var facing: int = 1
 var phase: Phase = Phase.NONE
@@ -110,6 +112,7 @@ func _find_targets(body: CharacterBody2D) -> void:
 		hit.attacker = body
 		hit.attack = attack
 		hit.facing = facing
+		hit.damage = roundi(attack.damage * damage_scale)
 		var result := hurtbox.receive(hit)
 		if result == HitInfo.Result.IGNORED:
 			continue

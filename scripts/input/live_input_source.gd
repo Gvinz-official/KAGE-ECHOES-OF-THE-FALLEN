@@ -9,6 +9,8 @@ const BUTTON_ACTIONS: Dictionary[InputFrame.Btn, StringName] = {
 	InputFrame.Btn.LIGHT: &"light_attack",
 	InputFrame.Btn.HEAVY: &"heavy_attack",
 	InputFrame.Btn.BLOCK: &"block",
+	InputFrame.Btn.ECHO: &"echo",
+	InputFrame.Btn.RECORD: &"echo_record",
 }
 
 

@@ -46,6 +46,20 @@ func has_buffered_action(body: CharacterBody2D) -> bool:
 		or (_dodge_buffer > 0 and _dodge_cooldown == 0 and body.is_on_floor())
 
 
+func get_dodge_cooldown() -> int:
+	return _dodge_cooldown
+
+
+func set_dodge_cooldown(ticks: int) -> void:
+	_dodge_cooldown = ticks
+
+
+## Забыть нажатия, сделанные раньше.
+func clear_buffers() -> void:
+	_jump_buffer = 0
+	_dodge_buffer = 0
+
+
 ## Повернуться туда, куда нажато: удар можно начать в другую сторону.
 func face_input() -> void:
 	if _input_x != 0:

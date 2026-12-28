@@ -14,7 +14,10 @@
 [ext_resource type="Resource" path="res://resources/world/world_graph.tres" id="7_trceg"]
 [ext_resource type="AudioStream" path="res://assets/placeholder/audio/block.wav" id="8_gqmmt"]
 [ext_resource type="AudioStream" path="res://assets/placeholder/audio/parry.wav" id="9_yc10j"]
+[ext_resource type="AudioStream" path="res://assets/placeholder/audio/echo_record.wav" id="10_dp3eg"]
 [ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="10_jscy8"]
+[ext_resource type="AudioStream" path="res://assets/placeholder/audio/echo_appear.wav" id="11_0ld40"]
+[ext_resource type="AudioStream" path="res://assets/placeholder/audio/echo_swap.wav" id="12_gqmmt"]
 
 [node name="Main" type="Node" unique_id=1540467825]
 
@@ -36,6 +39,9 @@ sound_hit_light = ExtResource("6_dp3eg")
 sound_hit_heavy = ExtResource("7_0ld40")
 sound_block = ExtResource("8_gqmmt")
 sound_parry = ExtResource("9_yc10j")
+sound_echo_record = ExtResource("10_dp3eg")
+sound_echo_appear = ExtResource("11_0ld40")
+sound_echo_swap = ExtResource("12_gqmmt")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=634252887]
 layer = 10
@@ -45,6 +51,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("10_jscy8")
 player = NodePath("../../Player")

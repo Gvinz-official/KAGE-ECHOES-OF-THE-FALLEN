@@ -39,6 +39,13 @@ exit_a = &"up"
 room_b = &"dojo_hall"
 exit_b = &"trapdoor"
 
+[sub_resource type="Resource" id="Resource_p7ug6"]
+script = ExtResource("1_p7ug6")
+room_a = &"old_well"
+exit_a = &"east"
+room_b = &"echo_chamber"
+exit_b = &"west"
+
 [sub_resource type="Resource" id="Resource_sr4k2"]
 script = ExtResource("2_hkou2")
 id = &"dojo_hall"
@@ -74,8 +81,15 @@ region_id = &"ash_village"
 display_name = "Погребённый ход"
 scene_path = "res://scenes/rooms/ash_village/buried_passage.tscn"
 
+[sub_resource type="Resource" id="Resource_hkou2"]
+script = ExtResource("2_hkou2")
+id = &"echo_chamber"
+region_id = &"ash_village"
+display_name = "Зал отголосков"
+scene_path = "res://scenes/rooms/ash_village/echo_chamber.tscn"
+
 [resource]
 script = ExtResource("3_asij6")
 start_room = &"dojo_hall"
-rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d")])
-connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6")])
+rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2")])
+connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6")])

@@ -4,6 +4,7 @@ extends Node2D
 
 const SPARK_POOL := 8
 const HEAVY_DAMAGE := 18
+const ECHO_COLOR := Color(0.5, 0.8, 1.0)
 
 @export var camera: RoomCamera
 @export var sound_swing_light: AudioStream
@@ -12,16 +13,22 @@ const HEAVY_DAMAGE := 18
 @export var sound_hit_heavy: AudioStream
 @export var sound_block: AudioStream
 @export var sound_parry: AudioStream
+@export var sound_echo_record: AudioStream
+@export var sound_echo_appear: AudioStream
+@export var sound_echo_swap: AudioStream
 
 var _sparks: Array[CPUParticles2D] = []
 var _next_spark: int = 0
 var _swing_player := AudioStreamPlayer.new()
 var _hit_player := AudioStreamPlayer.new()
+var _echo_player := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
 	add_child(_swing_player)
 	add_child(_hit_player)
+	add_child(_echo_player)
+	_echo_player.volume_db = -12.0
 	_swing_player.volume_db = -14.0
 	_hit_player.volume_db = -7.0
 	_hit_player.max_polyphony = 4
@@ -29,6 +36,10 @@ func _ready() -> void:
 		_sparks.append(_create_spark())
 	CombatEvents.attack_swung.connect(_on_attack_swung)
 	CombatEvents.attack_connected.connect(_on_attack_connected)
+	CombatEvents.echo_record_changed.connect(_on_echo_record_changed)
+	CombatEvents.echo_appeared.connect(_on_echo_appeared)
+	CombatEvents.echo_vanished.connect(_on_echo_vanished)
+	CombatEvents.echo_swapped.connect(_on_echo_swapped)
 
 
 func _create_spark() -> CPUParticles2D:
@@ -66,6 +77,37 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result, point: Vector2) 
 			_burst(point, hit.facing, amount, 110.0 + hit.attack.damage * 5.0, Color(0.85, 0.16, 0.22))
 			_play_hit(sound_hit_heavy if heavy else sound_hit_light)
 			camera.shake(hit.attack.shake)
+
+
+func _on_echo_record_changed(is_recording: bool) -> void:
+	_play_echo(sound_echo_record, 1.25 if is_recording else 0.9)
+
+
+func _on_echo_appeared(point: Vector2) -> void:
+	_puff(point)
+	_play_echo(sound_echo_appear, 1.0)
+
+
+func _on_echo_vanished(point: Vector2) -> void:
+	_puff(point)
+
+
+func _on_echo_swapped(from: Vector2, to: Vector2) -> void:
+	_puff(from)
+	_puff(to)
+	_play_echo(sound_echo_swap, 1.0)
+	camera.shake(1.5)
+
+
+func _puff(point: Vector2) -> void:
+	for side: int in [-1, 1]:
+		_burst(point + Vector2(0.0, -18.0), side, 12, 95.0, ECHO_COLOR)
+
+
+func _play_echo(stream: AudioStream, pitch: float) -> void:
+	_echo_player.stream = stream
+	_echo_player.pitch_scale = pitch
+	_echo_player.play()
 
 
 func _play_hit(stream: AudioStream) -> void:

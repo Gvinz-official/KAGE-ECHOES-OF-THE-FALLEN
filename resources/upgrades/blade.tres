@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/upgrade_data.gd" id="1_ffniw"]
+
+[resource]
+script = ExtResource("1_ffniw")
+id = &"blade"
+display_name = "Закалка клинка"
+description = "Удары Рэя и Эхо сильнее на 10%"
+costs = Array[int]([20, 45, 80])
+step = 0.1

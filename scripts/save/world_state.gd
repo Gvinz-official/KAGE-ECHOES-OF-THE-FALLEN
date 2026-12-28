@@ -6,6 +6,7 @@ extends RefCounted
 signal changed
 signal shards_changed(amount: int)
 signal ability_unlocked(id: StringName)
+signal upgrades_changed
 
 ## Порядок важен: состояние комнаты только растёт.
 enum RoomStatus { UNKNOWN, DISCOVERED, VISITED, COMPLETED }
@@ -16,6 +17,8 @@ const DEATH_LOSS := 0.5
 var shards: int = 0
 var checkpoint_room: StringName
 var abilities: Array[StringName] = []
+## id улучшения -> купленный уровень.
+var upgrades: Dictionary[StringName, int] = {}
 
 ## Осколки на месте гибели. Пустая комната — ничего не потеряно.
 var drop_room: StringName
@@ -68,6 +71,21 @@ func unlock_ability(id: StringName) -> void:
 		changed.emit()
 
 
+func get_upgrade_level(id: StringName) -> int:
+	return upgrades.get(id, 0)
+
+
+## false — не хватает осколков или уровень уже последний.
+func buy_upgrade(data: UpgradeData) -> bool:
+	var level := get_upgrade_level(data.id)
+	if level >= data.costs.size() or shards < data.costs[level]:
+		return false
+	upgrades[data.id] = level + 1
+	add_shards(-data.costs[level])
+	upgrades_changed.emit()
+	return true
+
+
 func set_checkpoint(room_id: StringName) -> void:
 	checkpoint_room = room_id
 	changed.emit()
@@ -99,10 +117,14 @@ func to_dict() -> Dictionary:
 	var rooms := {}
 	for id in _rooms:
 		rooms[String(id)] = int(_rooms[id])
+	var levels := {}
+	for id in upgrades:
+		levels[String(id)] = upgrades[id]
 	return {
 		"shards": shards,
 		"checkpoint_room": String(checkpoint_room),
 		"abilities": abilities.map(func(id: StringName) -> String: return String(id)),
+		"upgrades": levels,
 		"rooms": rooms,
 		"flags": _flags.keys().map(func(id: StringName) -> String: return String(id)),
 		"drop": {"room": String(drop_room), "x": drop_position.x, "y": drop_position.y, "amount": drop_amount},
@@ -118,6 +140,9 @@ static func from_dict(data: Dictionary) -> WorldState:
 	for id: Variant in _list(data.get("abilities")):
 		if id is String and not StringName(id) in state.abilities:
 			state.abilities.append(StringName(id))
+	var levels := _dict(data.get("upgrades"))
+	for id: Variant in levels:
+		state.upgrades[StringName(str(id))] = maxi(_int(levels[id]), 0)
 	var rooms := _dict(data.get("rooms"))
 	for id: Variant in rooms:
 		state._rooms[StringName(str(id))] = clampi(_int(rooms[id]), 0, RoomStatus.COMPLETED) as RoomStatus

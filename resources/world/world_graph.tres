@@ -57,6 +57,35 @@ exit_a = &"chasm"
 room_b = &"forgotten_chasm"
 exit_b = &"east"
 
+[sub_resource type="Resource" id="Resource_ngmkp"]
+script = ExtResource("1_p7ug6")
+room_a = &"forgotten_chasm"
+exit_a = &"west"
+room_b = &"shrine_path"
+exit_b = &"east"
+
+[sub_resource type="Resource" id="Resource_5vfh0"]
+script = ExtResource("1_p7ug6")
+room_a = &"shrine_path"
+exit_a = &"west"
+room_b = &"guardian_arena"
+exit_b = &"east"
+
+[sub_resource type="Resource" id="Resource_2dqv3"]
+script = ExtResource("1_p7ug6")
+room_a = &"guardian_arena"
+exit_a = &"west"
+room_b = &"silent_archive"
+exit_b = &"east"
+
+[sub_resource type="Resource" id="Resource_cbnvr"]
+script = ExtResource("1_p7ug6")
+room_a = &"silent_archive"
+exit_a = &"dojo"
+room_b = &"dojo_hall"
+exit_b = &"west"
+required_flag = &"archive_door"
+
 [sub_resource type="Resource" id="Resource_sr4k2"]
 script = ExtResource("2_hkou2")
 id = &"dojo_hall"
@@ -119,9 +148,38 @@ scene_path = "res://scenes/rooms/ash_village/forgotten_chasm.tscn"
 map_rect = Rect2i(15, 7, 9, 4)
 secret_count = 1
 
+[sub_resource type="Resource" id="Resource_4owt8"]
+script = ExtResource("2_hkou2")
+id = &"shrine_path"
+region_id = &"ash_village"
+display_name = "Тропа святилища"
+scene_path = "res://scenes/rooms/ash_village/shrine_path.tscn"
+map_rect = Rect2i(8, 6, 6, 3)
+has_checkpoint = true
+secret_count = 1
+
+[sub_resource type="Resource" id="Resource_bts6d"]
+script = ExtResource("2_hkou2")
+id = &"guardian_arena"
+region_id = &"ash_village"
+display_name = "Двор стража"
+scene_path = "res://scenes/rooms/ash_village/guardian_arena.tscn"
+map_rect = Rect2i(-8, 6, 7, 3)
+secret_count = 1
+boss_flag = &"guardian_arena/FallenGuardian"
+
+[sub_resource type="Resource" id="Resource_mfiof"]
+script = ExtResource("2_hkou2")
+id = &"silent_archive"
+region_id = &"ash_village"
+display_name = "Безмолвный архив"
+scene_path = "res://scenes/rooms/ash_village/silent_archive.tscn"
+map_rect = Rect2i(-16, 1, 7, 8)
+secret_count = 1
+
 [resource]
 script = ExtResource("3_asij6")
 start_room = &"dojo_hall"
 regions = Array[ExtResource("2_ovog3")]([ExtResource("3_yp705"), ExtResource("4_fayv2")])
-rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2"), SubResource("Resource_scld2")])
-connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6"), SubResource("Resource_ihk5s")])
+rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2"), SubResource("Resource_scld2"), SubResource("Resource_4owt8"), SubResource("Resource_bts6d"), SubResource("Resource_mfiof")])
+connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6"), SubResource("Resource_ihk5s"), SubResource("Resource_ngmkp"), SubResource("Resource_5vfh0"), SubResource("Resource_2dqv3"), SubResource("Resource_cbnvr")])

@@ -12,6 +12,8 @@ signal energy_changed(current: float, maximum: float)
 @export var echo_scene: PackedScene
 
 var energy: float = 0.0
+## Растёт с улучшениями, поэтому отдельно от неизменных EchoStats.
+var max_energy: float = 0.0
 var echo: Echo
 var recording: EchoRecording ## последняя готовая запись
 
@@ -22,6 +24,7 @@ var _echo_hit_at: int = -1000
 
 
 func _ready() -> void:
+	max_energy = stats.max_energy
 	restore_energy()
 	echo = echo_scene.instantiate()
 	# Рядом с Рэем, а не внутри него: Эхо двигается само по себе.
@@ -54,7 +57,7 @@ func can_summon() -> bool:
 
 
 func restore_energy() -> void:
-	_set_energy(stats.max_energy)
+	_set_energy(max_energy)
 
 
 ## Рэя перенесли (дверь, возрождение): запись закончить, Эхо убрать.
@@ -142,6 +145,7 @@ func _summon() -> void:
 	_set_energy(energy - stats.replay_cost)
 	echo.movement.can_air_dodge = player.movement.can_air_dodge
 	echo.start(recording, player.global_position, player.movement.facing, stats)
+	echo.combat.runner.damage_scale *= player.combat.runner.damage_scale
 	CombatEvents.echo_appeared.emit(player.global_position)
 
 
@@ -165,10 +169,10 @@ func _is_free(fighter: Fighter, point: Vector2) -> bool:
 
 
 func _set_energy(value: float) -> void:
-	value = clampf(value, 0.0, stats.max_energy)
+	value = clampf(value, 0.0, max_energy)
 	if value != energy:
 		energy = value
-		energy_changed.emit(energy, stats.max_energy)
+		energy_changed.emit(energy, max_energy)
 
 
 func _on_echo_dissolved() -> void:

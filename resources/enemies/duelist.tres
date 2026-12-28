@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/duelist_cut.tres" id="1_uhd1b"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/duelist_rise.tres" id="2_44vdq"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="3_srgbs"]
+
+[resource]
+script = ExtResource("3_srgbs")
+id = &"duelist"
+display_name = "Дуэлянт"
+poise = 26
+shards = 9
+patrol_speed = 36.0
+chase_speed = 105.0
+attack = ExtResource("1_uhd1b")
+follow_up = ExtResource("2_44vdq")
+attack_range = 42.0
+attack_cooldown_ticks = 42

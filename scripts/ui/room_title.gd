@@ -10,6 +10,10 @@ var _tween: Tween
 func _ready() -> void:
 	modulate.a = 0.0
 	room_manager.room_entered.connect(func(data: RoomData) -> void: show_text(data.display_name, 1.4))
+	# Место под названием занимает полоса босса.
+	CombatEvents.boss_woke.connect(func(_boss: Enemy) -> void: hide())
+	room_manager.boss_defeated.connect(func(data: EnemyData) -> void:
+		show_text("%s повержен" % data.display_name, 3.5))
 	room_manager.save_manager.state.ability_unlocked.connect(_show_ability)
 
 
@@ -20,6 +24,7 @@ func _show_ability(id: StringName) -> void:
 
 func show_text(message: String, seconds: float) -> void:
 	text = message
+	show()
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()

@@ -26,5 +26,7 @@ extends Resource
 @export var lose_distance: float = 280.0
 ## Пусто — враг не атакует.
 @export var attack: AttackData
+## Второй удар серии. Пусто — враг бьёт один раз.
+@export var follow_up: AttackData
 @export var attack_range: float = 40.0
 @export var attack_cooldown_ticks: int = 50

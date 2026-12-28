@@ -17,9 +17,7 @@ var openness: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
-	var open := _doorway.has_overlapping_bodies() and openness > 0.0
-	for plate in plates:
-		open = open or plate.is_pressed
+	var open := _wants_open() or (_doorway.has_overlapping_bodies() and openness > 0.0)
 	var target := 1.0 if open else 0.0
 	if openness == target:
 		return
@@ -27,6 +25,13 @@ func _physics_process(delta: float) -> void:
 	# Проход свободен сразу, как решётка пошла вверх.
 	_shape.disabled = openness > 0.0
 	queue_redraw()
+
+
+func _wants_open() -> bool:
+	for plate in plates:
+		if plate.is_pressed:
+			return true
+	return false
 
 
 func is_open() -> bool:

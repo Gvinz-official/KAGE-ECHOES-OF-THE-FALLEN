@@ -30,7 +30,7 @@ func _draw() -> void:
 	var color := color_light.lerp(color_heavy, weight)
 	color.a = fade * lerpf(0.65, 0.95, weight)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(runner.facing, 1.0))
-	if attack.animation == &"thrust":
+	if attack.animation in [&"thrust", &"charge", &"charge_2"]:
 		_draw_thrust(attack.hitbox, sweep, color)
 	else:
 		_draw_arc(attack, sweep, lerpf(4.0, 13.0, weight), color)

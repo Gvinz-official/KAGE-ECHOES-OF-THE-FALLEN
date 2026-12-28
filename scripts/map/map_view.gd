@@ -99,6 +99,8 @@ func _draw_room(data: RoomData) -> void:
 	if state.get_room_status(data.id) != WorldState.RoomStatus.COMPLETED:
 		# В комнате осталась находка.
 		_draw_diamond_at(rect.end - Vector2(7.0, 8.0), 4.0, Color(1.0, 0.82, 0.45, 0.85))
+	if not data.boss_flag.is_empty():
+		_draw_boss(middle, state.has_flag(data.boss_flag))
 	if zoom >= 0.9:
 		draw_string(get_theme_default_font(), rect.position + Vector2(4.0, 11.0), data.display_name,
 			HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 6.0, 9, Color(INK, 0.9))
@@ -154,6 +156,17 @@ func _draw_diamond(point: Vector2, half: float, color: Color) -> void:
 func _draw_diamond_at(point: Vector2, half: float, color: Color) -> void:
 	draw_colored_polygon(PackedVector2Array([point + Vector2(0, -half - 1), point + Vector2(half * 0.7, 0),
 		point + Vector2(0, half + 1), point + Vector2(-half * 0.7, 0)]), color)
+
+
+## Рогатая маска: красная — босс ждёт, серая — побеждён.
+func _draw_boss(point: Vector2, is_defeated: bool) -> void:
+	var color := Color(0.5, 0.5, 0.62) if is_defeated else Color(0.95, 0.3, 0.32)
+	draw_colored_polygon(PackedVector2Array([point + Vector2(-6, -3), point + Vector2(6, -3),
+		point + Vector2(4, 5), point + Vector2(0, 8), point + Vector2(-4, 5)]), color)
+	draw_line(point + Vector2(-5, -3), point + Vector2(-9, -9), color, 2.0)
+	draw_line(point + Vector2(5, -3), point + Vector2(9, -9), color, 2.0)
+	for side: int in [-1, 1]:
+		draw_rect(Rect2(point + Vector2(side * 2.5 - 1.0, 0), Vector2(2, 2)), Color(0.05, 0.04, 0.09))
 
 
 func _draw_shrine(point: Vector2) -> void:

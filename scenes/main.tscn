@@ -20,7 +20,14 @@
 [ext_resource type="AudioStream" path="res://assets/placeholder/audio/echo_appear.wav" id="11_0ld40"]
 [ext_resource type="AudioStream" path="res://assets/placeholder/audio/pickup.wav" id="11_jscy8"]
 [ext_resource type="AudioStream" path="res://assets/placeholder/audio/echo_swap.wav" id="12_gqmmt"]
+[ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="16_2f3dj"]
 [ext_resource type="PackedScene" path="res://scenes/map/map_screen.tscn" id="18_pm3ni"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_screen.tscn" id="20_yq6so"]
+[ext_resource type="Script" path="res://scripts/progression/player_progression.gd" id="22_fv21b"]
+[ext_resource type="Script" path="res://scripts/progression/upgrade_data.gd" id="23_tel4y"]
+[ext_resource type="Resource" path="res://resources/upgrades/blade.tres" id="24_qkpxi"]
+[ext_resource type="Resource" path="res://resources/upgrades/body.tres" id="25_5q0nq"]
+[ext_resource type="Resource" path="res://resources/upgrades/echo.tres" id="26_dgi5k"]
 
 [node name="Main" type="Node" unique_id=1540467825]
 
@@ -65,6 +72,18 @@ script = ExtResource("10_jscy8")
 player = NodePath("../../Player")
 save_manager = NodePath("../../SaveManager")
 
+[node name="BossBar" type="Control" parent="UI" unique_id=1806931127]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 52.0
+offset_right = 150.0
+offset_bottom = 80.0
+mouse_filter = 2
+script = ExtResource("16_2f3dj")
+
 [node name="RoomTitle" type="Label" parent="UI" unique_id=565683496 node_paths=PackedStringArray("room_manager")]
 anchors_preset = 10
 anchor_right = 1.0
@@ -90,7 +109,15 @@ script = ExtResource("4_choun")
 
 [node name="MapScreen" parent="UI" unique_id=768161865 node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("18_pm3ni")]
 anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 room_manager = NodePath("../../RoomManager")
+touch_controls = NodePath("../TouchControls")
+
+[node name="UpgradeScreen" parent="UI" unique_id=78225373 node_paths=PackedStringArray("room_manager", "progression", "touch_controls") instance=ExtResource("20_yq6so")]
+anchors_preset = 15
+room_manager = NodePath("../../RoomManager")
+progression = NodePath("../../PlayerProgression")
 touch_controls = NodePath("../TouchControls")
 
 [node name="FadeLayer" type="CanvasLayer" parent="." unique_id=494399128]
@@ -103,6 +130,12 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("5_ya4ey")
+
+[node name="PlayerProgression" type="Node" parent="." unique_id=679615416 node_paths=PackedStringArray("save_manager", "player")]
+script = ExtResource("22_fv21b")
+save_manager = NodePath("../SaveManager")
+player = NodePath("../Player")
+upgrades = Array[ExtResource("23_tel4y")]([ExtResource("24_qkpxi"), ExtResource("25_5q0nq"), ExtResource("26_dgi5k")])
 
 [node name="RoomManager" type="Node" parent="." unique_id=1562770740 node_paths=PackedStringArray("save_manager", "player", "camera", "room_container", "fader")]
 script = ExtResource("6_eb6dy")

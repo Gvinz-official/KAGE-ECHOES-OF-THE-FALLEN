@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/duelist.gd" id="1_qefol"]
+[ext_resource type="Resource" path="res://resources/enemies/duelist.tres" id="2_esvc3"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_imwva"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_5a0ws"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="5_qmq2x"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/duelist_frames.tres" id="6_tf5k5"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_visual.gd" id="7_7d3km"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="8_4mgin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qx40n"]
+size = Vector2(14, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xae8"]
+size = Vector2(16, 34)
+
+[node name="Duelist" type="CharacterBody2D" unique_id=263006139 groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_qefol")
+data = ExtResource("2_esvc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1341664910]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_qx40n")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2066097402]
+position = Vector2(0, -17)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_imwva")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=1180479149]
+shape = SubResource("RectangleShape2D_4xae8")
+
+[node name="Health" type="Node" parent="." unique_id=538157787]
+script = ExtResource("4_5a0ws")
+
+[node name="AttackRunner" type="Node" parent="." unique_id=1194202833]
+script = ExtResource("5_qmq2x")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=312498617 node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("6_tf5k5")
+animation = &"idle"
+script = ExtResource("7_7d3km")
+enemy = NodePath("..")
+
+[node name="SlashVisual" type="Node2D" parent="." unique_id=1521098835 node_paths=PackedStringArray("runner")]
+script = ExtResource("8_4mgin")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.62, 0.5, 1)
+color_heavy = Color(0.9, 0.25, 0.25, 1)

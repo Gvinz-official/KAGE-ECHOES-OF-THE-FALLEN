@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/shockwave.gd" id="1_qg2ir"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_wave.tres" id="2_wbsgo"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="3_742w4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_471q7"]
+size = Vector2(10, 8)
+
+[node name="Shockwave" type="CharacterBody2D" unique_id=879417956]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_qg2ir")
+attack = ExtResource("2_wbsgo")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=169654089]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_471q7")
+
+[node name="AttackRunner" type="Node" parent="." unique_id=1476229931]
+script = ExtResource("3_742w4")
+target_mask = 16

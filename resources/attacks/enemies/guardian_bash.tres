@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_tv61p"]
+
+[resource]
+script = ExtResource("1_tv61p")
+id = &"guardian_bash"
+animation = &"bash"
+startup = 24
+active = 5
+recovery = 34
+chain_delay = 34
+damage = 12
+poise_damage = 0
+knockback = Vector2(280, -60)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 150.0
+hitbox = Rect2(0, -52, 40, 48)

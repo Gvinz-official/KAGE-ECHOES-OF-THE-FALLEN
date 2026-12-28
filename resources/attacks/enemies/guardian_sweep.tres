@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_smtxt"]
+
+[resource]
+script = ExtResource("1_smtxt")
+id = &"guardian_sweep"
+animation = &"sweep"
+startup = 36
+active = 5
+recovery = 38
+chain_delay = 38
+damage = 20
+poise_damage = 0
+knockback = Vector2(220, 0)
+hitstop = 7
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 110.0
+hitbox = Rect2(0, -46, 68, 42)

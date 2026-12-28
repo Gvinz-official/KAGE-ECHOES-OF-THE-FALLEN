@@ -3,6 +3,7 @@ extends Node
 ## Держит в памяти одну текущую комнату и выполняет переходы между ними.
 
 signal room_entered(data: RoomData)
+signal boss_defeated(data: EnemyData)
 
 const DROP_SCENE := preload("res://scenes/world/objects/shard_drop.tscn")
 const FADE_TIME := 0.16
@@ -31,8 +32,6 @@ var _last_ground: Vector2
 
 func _ready() -> void:
 	state = save_manager.state
-	state.ability_unlocked.connect(func(_id: StringName) -> void: _apply_abilities())
-	_apply_abilities()
 	player.died.connect(_on_player_died)
 	_load_room(_get_respawn_room())
 	_respawn()
@@ -118,10 +117,6 @@ func _update_discovery() -> void:
 		state.raise_room_status(current_data.id, WorldState.RoomStatus.COMPLETED)
 
 
-func _apply_abilities() -> void:
-	player.movement.can_air_dodge = state.has_ability(&"shadow_dash")
-
-
 ## Комната последнего святилища. Если в новой версии игры его убрали — начало.
 func _get_respawn_room() -> StringName:
 	var data := world.get_room(state.checkpoint_room)
@@ -152,6 +147,7 @@ func _on_enemy_defeated(enemy: Enemy, key: StringName) -> void:
 	state.add_shards(enemy.data.shards)
 	if enemy.data.unique:
 		state.set_flag(key)
+		boss_defeated.emit(enemy.data)
 
 
 ## Половина осколков остаётся на месте гибели, Рэй возвращается к святилищу.

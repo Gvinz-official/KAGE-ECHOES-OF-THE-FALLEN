@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1_eg2gl"]
+[ext_resource type="Script" path="res://scripts/ui/upgrade_screen.gd" id="2_bd1lb"]
+
+[node name="UpgradeScreen" type="Control" unique_id=78225373]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_eg2gl")
+script = ExtResource("2_bd1lb")
+
+[node name="Background" type="ColorRect" parent="." unique_id=798301329]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.07, 0.82)
+
+[node name="Panel" type="CenterContainer" parent="." unique_id=1711989822]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="List" type="VBoxContainer" parent="Panel" unique_id=513965028]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panel/List" unique_id=1499922380]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Алтарь клинка"
+horizontal_alignment = 1
+
+[node name="Shards" type="Label" parent="Panel/List" unique_id=1662344306]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="Panel/List" unique_id=1357018124]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Закрыть"

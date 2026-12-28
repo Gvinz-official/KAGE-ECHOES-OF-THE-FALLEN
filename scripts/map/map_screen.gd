@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func open() -> void:
-	if visible or room_manager.is_changing() or room_manager.player.health.current == 0:
+	if visible or get_tree().paused or room_manager.is_changing() or room_manager.player.health.current == 0:
 		return
 	touch_controls.release_all()
 	view.world = room_manager.world

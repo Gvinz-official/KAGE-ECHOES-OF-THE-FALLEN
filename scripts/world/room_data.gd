@@ -11,5 +11,7 @@ extends Resource
 ## Место и размер на карте. 1 клетка — примерно 8 тайлов комнаты.
 @export var map_rect: Rect2i
 @export var has_checkpoint: bool = false
-## Сколько в комнате находок (узлы, которые собираются один раз).
+## Сколько в комнате находок: собираются один раз. Уникальный враг — тоже находка.
 @export var secret_count: int = 0
+## Флаг победы над боссом комнаты: «id_комнаты/ИмяУзла». Пусто — босса нет.
+@export var boss_flag: StringName

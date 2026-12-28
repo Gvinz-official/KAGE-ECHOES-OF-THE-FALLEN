@@ -143,7 +143,7 @@ func test_drop_lies_on_ground() -> void:
 # --- Комнаты ----------------------------------------------------------------
 
 func test_objects_stand_on_floor() -> void:
-	var manager := await _setup_game()
+	var manager := await _setup_game(true)
 	for data in manager.world.rooms:
 		await manager.change_room(data.id, _first_exit(data))
 		await _ticks(2)
@@ -157,6 +157,8 @@ func test_objects_stand_on_floor() -> void:
 			var query := PhysicsRayQueryParameters2D.create(point + Vector2(0, -6), point + Vector2(0, 3), 3)
 			var hit := space.intersect_ray(query)
 			_check(not hit.is_empty() and absf(hit.position.y - point.y) < 1.5, "%s/%s не на полу" % [data.id, node.name])
+		for enemy in manager.current_room.get_enemies():
+			found += 1 if enemy.data.unique else 0
 		_check(found == data.secret_count, "%s: находок %d, в данных %d" % [data.id, found, data.secret_count])
 		_check((manager.current_room.find_checkpoint() != null) == data.has_checkpoint,
 			"%s: святилище не совпадает с данными" % data.id)

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_8ks77"]
+
+[resource]
+script = ExtResource("1_8ks77")
+id = &"guardian_cleave_up"
+animation = &"cleave_up"
+startup = 20
+active = 5
+recovery = 42
+chain_delay = 42
+damage = 22
+poise_damage = 0
+knockback = Vector2(220, -120)
+hitstop = 7
+shake = 4.5
+concentration_gain = 0
+lunge_speed = 120.0
+hitbox = Rect2(0, -60, 62, 56)

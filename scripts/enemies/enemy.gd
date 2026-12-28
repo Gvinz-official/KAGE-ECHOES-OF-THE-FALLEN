@@ -2,6 +2,9 @@ class_name Enemy
 extends CharacterBody2D
 ## Обычный враг: патруль -> погоня -> атака с явным замахом.
 ## Лёгкие удары его не прерывают, пока цела стойка; тяжёлые ломают её.
+##
+## Особые враги наследуют этот класс и меняют только отдельные решения:
+## _select_target, _choose_attack, _get_follow_up, _face, _attack_finished.
 
 signal defeated
 
@@ -25,7 +28,8 @@ var _flinch_left: int = 0
 var _cooldown_left: int = 0
 var _poise_damage: int = 0
 var _since_hit: int = 0
-var _target: Player
+var _player: Player
+var _target: Fighter
 
 @onready var runner: AttackRunner = $AttackRunner
 @onready var health: Health = $Health
@@ -37,7 +41,8 @@ func _ready() -> void:
 	health.restore()
 	hurtbox.handler = _receive_hit
 	runner.connected.connect(_on_attack_connected)
-	_target = get_tree().get_first_node_in_group(&"player") as Player
+	_player = get_tree().get_first_node_in_group(&"player") as Player
+	_target = _player
 
 
 func is_frozen() -> bool:
@@ -50,6 +55,7 @@ func _physics_process(delta: float) -> void:
 		_freeze_left -= 1
 		return
 	_update_timers()
+	_target = _select_target()
 
 	var speed := 0.0
 	match state:
@@ -98,11 +104,14 @@ func _tick_chase() -> float:
 		state = State.PATROL
 		return 0.0
 	if _flinch_left == 0 and absf(to_target.x) > 4.0:
-		facing = 1 if to_target.x > 0.0 else -1
-	if absf(to_target.x) <= data.attack_range:
-		if _cooldown_left == 0 and _flinch_left == 0 and absf(to_target.y) < 40.0:
+		_face(1 if to_target.x > 0.0 else -1)
+	if _cooldown_left == 0 and _flinch_left == 0 and absf(to_target.y) < 40.0:
+		var attack := _choose_attack(to_target)
+		if attack != null:
 			state = State.ATTACK
-			runner.start(data.attack, facing)
+			runner.start(attack, facing)
+			return 0.0
+	if absf(to_target.x) <= data.attack_range:
 		return 0.0
 	return facing * data.chase_speed if _can_walk(facing) else 0.0
 
@@ -114,11 +123,44 @@ func _tick_attack() -> float:
 	if not runner.is_running():
 		_cooldown_left = data.attack_cooldown_ticks
 		state = State.CHASE
+		_attack_finished()
 		return 0.0
+	if runner.can_chain():
+		var next := _get_follow_up(runner.attack)
+		if next != null:
+			runner.start(next, facing)
+			return 0.0
 	if runner.phase == AttackRunner.Phase.ACTIVE and _can_walk(facing):
 		return facing * runner.attack.lunge_speed
 	return 0.0
 
+
+# --- Решения, которые меняют наследники -------------------------------------
+
+## За кем охотиться. Обычные враги Эхо не замечают.
+func _select_target() -> Fighter:
+	return _player
+
+
+## Каким ударом атаковать сейчас. null — ещё рано.
+func _choose_attack(to_target: Vector2) -> AttackData:
+	return data.attack if absf(to_target.x) <= data.attack_range else null
+
+
+## Удар, который продолжает серию. null — серия закончена.
+func _get_follow_up(attack: AttackData) -> AttackData:
+	return data.follow_up if attack == data.attack else null
+
+
+func _face(direction: int) -> void:
+	facing = direction
+
+
+func _attack_finished() -> void:
+	pass
+
+
+# ----------------------------------------------------------------------------
 
 func _tick_stun() -> void:
 	_stun_left -= 1

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hunter_lunge.tres" id="1_6fet4"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2_57wor"]
+
+[resource]
+script = ExtResource("2_57wor")
+id = &"echo_hunter"
+display_name = "Охотник на Эхо"
+max_health = 70
+poise = 34
+shards = 11
+chase_speed = 96.0
+sight = Vector2(220, 64)
+lose_distance = 320.0
+attack = ExtResource("1_6fet4")
+attack_range = 56.0
+attack_cooldown_ticks = 55

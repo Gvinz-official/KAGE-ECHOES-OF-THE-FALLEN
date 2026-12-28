@@ -4,6 +4,8 @@ extends Node2D
 ## Объекты комнаты берут прогресс игрока отсюда:  (owner as Room).state
 
 signal exit_triggered(exit_id: StringName)
+## Рэй у алтаря в додзё попросил улучшения.
+signal upgrades_requested
 
 ## Размер комнаты в пикселях — границы камеры.
 @export var size: Vector2i = Vector2i(896, 384)

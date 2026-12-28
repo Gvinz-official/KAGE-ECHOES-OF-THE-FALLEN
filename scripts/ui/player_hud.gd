@@ -3,6 +3,7 @@ extends Control
 ## Здоровье, концентрация и Эхо. Метка на полосе — цена приёма или вызова.
 ## Кружок слева: пустой — записи нет, синий — готова, красный — идёт запись.
 
+## Длина полос при 100 единицах; улучшения делают их длиннее.
 const HEALTH_BAR := Rect2(28, 18, 132, 8)
 const FOCUS_BAR := Rect2(28, 30, 96, 4)
 const ECHO_BAR := Rect2(28, 38, 96, 4)
@@ -26,9 +27,10 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var health := player.health
 	var focus := player.concentration
-	_draw_bar(HEALTH_BAR, 1.0, Color(0.06, 0.05, 0.1, 0.85))
-	_draw_bar(HEALTH_BAR, _shown_health / health.maximum, Color(0.85, 0.75, 0.75))
-	_draw_bar(HEALTH_BAR, float(health.current) / health.maximum, Color(0.68, 0.12, 0.2))
+	var health_bar := _stretch(HEALTH_BAR, health.maximum)
+	_draw_bar(health_bar, 1.0, Color(0.06, 0.05, 0.1, 0.85))
+	_draw_bar(health_bar, _shown_health / health.maximum, Color(0.85, 0.75, 0.75))
+	_draw_bar(health_bar, float(health.current) / health.maximum, Color(0.68, 0.12, 0.2))
 	_draw_bar(FOCUS_BAR, 1.0, Color(0.06, 0.05, 0.1, 0.85))
 	var weapon := player.combat.combo.weapon
 	var cost := weapon.get_attack(weapon.technique).concentration_cost
@@ -44,20 +46,25 @@ func _draw() -> void:
 
 func _draw_echo(echo: EchoController) -> void:
 	var stats := echo.stats
-	_draw_bar(ECHO_BAR, 1.0, Color(0.06, 0.05, 0.1, 0.85))
+	var bar := _stretch(ECHO_BAR, echo.max_energy)
+	_draw_bar(bar, 1.0, Color(0.06, 0.05, 0.1, 0.85))
 	if echo.is_recording():
 		# Во время записи полоса показывает, сколько места осталось.
-		_draw_bar(ECHO_BAR, 1.0 - echo.get_record_progress(), Color(0.95, 0.3, 0.32))
+		_draw_bar(bar, 1.0 - echo.get_record_progress(), Color(0.95, 0.3, 0.32))
 		draw_circle(ECHO_ICON, 4.0, Color(0.95, 0.3, 0.32))
 		return
 	var enough := echo.energy >= (stats.swap_cost if echo.echo.is_present() else stats.replay_cost)
 	var color := Color(0.6, 0.52, 1.0) if enough else Color(0.32, 0.28, 0.55)
-	_draw_bar(ECHO_BAR, echo.energy / stats.max_energy, color)
-	_draw_mark(ECHO_BAR, stats.replay_cost / stats.max_energy)
+	_draw_bar(bar, echo.energy / echo.max_energy, color)
+	_draw_mark(bar, stats.replay_cost / echo.max_energy)
 	if echo.recording != null:
 		draw_circle(ECHO_ICON, 4.0, Color(0.55, 0.85, 1.0) if enough else color)
 	else:
 		draw_arc(ECHO_ICON, 4.0, 0.0, TAU, 16, Color(0.55, 0.6, 0.8), 1.0)
+
+
+func _stretch(bar: Rect2, maximum: float) -> Rect2:
+	return Rect2(bar.position, Vector2(bar.size.x * maximum / 100.0, bar.size.y))
 
 
 func _draw_mark(bar: Rect2, part: float) -> void:

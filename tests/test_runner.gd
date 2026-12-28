@@ -9,6 +9,7 @@ const SUITES: Dictionary[String, GDScript] = {
 	"combat": preload("res://tests/test_combat.gd"),
 	"echo": preload("res://tests/test_echo.gd"),
 	"world": preload("res://tests/test_world.gd"),
+	"slice": preload("res://tests/test_slice.gd"),
 }
 
 

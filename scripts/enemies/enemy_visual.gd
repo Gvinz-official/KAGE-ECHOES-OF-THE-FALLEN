@@ -6,6 +6,8 @@ const BAR_WIDTH := 26.0
 const WARNING_TICKS := 12
 
 @export var enemy: Enemy
+## У босса своя полоса внизу экрана.
+@export var show_bar: bool = true
 
 
 func _physics_process(_delta: float) -> void:
@@ -37,7 +39,7 @@ func _pick_animation() -> StringName:
 
 func _draw() -> void:
 	var health := enemy.health
-	if health.current == health.maximum or enemy.state == Enemy.State.DEAD:
+	if not show_bar or health.current == health.maximum or enemy.state == Enemy.State.DEAD:
 		return
 	var origin := Vector2(-BAR_WIDTH * 0.5, -24.0)
 	draw_rect(Rect2(origin, Vector2(BAR_WIDTH, 3.0)), Color(0.05, 0.04, 0.09, 0.9))

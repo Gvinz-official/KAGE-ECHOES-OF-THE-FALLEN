@@ -37,6 +37,7 @@ func _ready() -> void:
 		_sparks.append(_create_spark())
 	CombatEvents.attack_swung.connect(_on_attack_swung)
 	CombatEvents.attack_connected.connect(_on_attack_connected)
+	CombatEvents.impact.connect(_on_impact)
 	CombatEvents.pickup_collected.connect(_on_pickup_collected)
 	CombatEvents.echo_record_changed.connect(_on_echo_record_changed)
 	CombatEvents.echo_appeared.connect(_on_echo_appeared)
@@ -79,6 +80,13 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result, point: Vector2) 
 			_burst(point, hit.facing, amount, 110.0 + hit.attack.damage * 5.0, Color(0.85, 0.16, 0.22))
 			_play_hit(sound_hit_heavy if heavy else sound_hit_light)
 			camera.shake(hit.attack.shake)
+
+
+func _on_impact(point: Vector2, strength: float) -> void:
+	for side: int in [-1, 1]:
+		_burst(point, side, 14, 190.0, Color(0.62, 0.56, 0.52))
+	_play_hit(sound_hit_heavy)
+	camera.shake(strength)
 
 
 func _on_pickup_collected(point: Vector2) -> void:

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/objects/upgrade_altar.gd" id="1_xp0ub"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ht30f"]
+size = Vector2(44, 32)
+
+[node name="UpgradeAltar" type="Area2D" unique_id=628992237]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_xp0ub")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=207073726]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_ht30f")
+
+[node name="Hint" type="Label" parent="." unique_id=1835865524]
+offset_left = -70.0
+offset_top = -68.0
+offset_right = 84.0
+offset_bottom = -45.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+text = "Вверх — улучшить"
+horizontal_alignment = 1

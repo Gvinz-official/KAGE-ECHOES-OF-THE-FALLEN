@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/monk.ogg-41aa3d95a2588547efc40cece48da280.ogg
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

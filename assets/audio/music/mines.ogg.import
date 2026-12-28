@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/mines.ogg-30c9df41f1fe7548d2fd67217c19edf8.og
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

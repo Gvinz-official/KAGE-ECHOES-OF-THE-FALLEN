@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/empire.ogg-6b124a8ce2dca26c21be1b642d7445fd.o
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

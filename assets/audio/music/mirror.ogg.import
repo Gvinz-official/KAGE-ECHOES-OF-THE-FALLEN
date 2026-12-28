@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/mirror.ogg-2b1f98f2fd34b2aef29c96f0b1a74733.o
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

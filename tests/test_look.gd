@@ -92,8 +92,8 @@ func test_music_loops_and_every_region_has_it() -> void:
 	var world := load("res://resources/world/world_graph.tres") as WorldGraph
 	for region in world.regions:
 		_check(region.music != null, "нет музыки: %s" % region.id)
-	for file in ["title", "village", "dojo", "cave", "boss"]:
-		var music := load("res://assets/audio/music/%s.ogg" % file) as AudioStreamOggVorbis
+	for file in ResourceLoader.list_directory("res://assets/audio/music"):
+		var music := load("res://assets/audio/music/" + file) as AudioStreamOggVorbis
 		_check(music.loop, "%s не повторяется" % file)
 
 

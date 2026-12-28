@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"master_iai_return"
+animation = &"iai"
+startup = 24
+active = 16
+recovery = 48
+chain_delay = 48
+damage = 22
+poise_damage = 0
+knockback = Vector2(240, -90)
+hitstop = 8
+shake = 5.0
+concentration_gain = 0
+lunge_speed = 520.0
+hitbox = Rect2(-12, -34, 58, 30)

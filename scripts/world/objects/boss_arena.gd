@@ -3,7 +3,7 @@ extends Area2D
 ## Когда Рэй входит в зону, будит босса и закрывает решётки до его поражения.
 ## Если Рэй погиб, комната загрузится заново и бой начнётся сначала.
 
-@export var boss: FallenGuardian
+@export var boss: Boss
 @export var gates: Array[ArenaGate]
 
 

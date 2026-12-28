@@ -144,6 +144,7 @@ func _summon() -> void:
 		return
 	_set_energy(energy - stats.replay_cost)
 	echo.movement.can_air_dodge = player.movement.can_air_dodge
+	echo.movement.can_wall_cling = player.movement.can_wall_cling
 	echo.start(recording, player.global_position, player.movement.facing, stats)
 	echo.combat.runner.damage_scale *= player.combat.runner.damage_scale
 	CombatEvents.echo_appeared.emit(player.global_position)

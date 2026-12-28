@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spear_thrust"
+animation = &"thrust"
+startup = 32
+active = 5
+recovery = 38
+chain_delay = 38
+damage = 17
+poise_damage = 0
+knockback = Vector2(190, 0)
+hitstop = 6
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 110.0
+hitbox = Rect2(0, -32, 86, 18)

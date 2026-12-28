@@ -17,6 +17,7 @@ var _players: Array[AudioStreamPlayer] = []
 var _active: int = 0
 var _positions: Dictionary[AudioStream, float] = {}
 var _tween: Tween
+var _battle: AudioStream
 
 
 func _ready() -> void:
@@ -29,7 +30,9 @@ func _ready() -> void:
 	if room_manager == null:
 		play(opening)
 		return
-	CombatEvents.boss_woke.connect(func(_boss: Enemy) -> void: play(boss_music, 0.4))
+	CombatEvents.boss_woke.connect(func(boss: Enemy) -> void:
+		_battle = boss.data.music if boss != null and boss.data.music != null else boss_music
+		play(_battle, 0.4))
 	room_manager.room_entered.connect(_on_room_entered)
 	room_manager.boss_defeated.connect(func(_data: EnemyData) -> void:
 		play(_get_room_music(room_manager.current_data), 4.0))
@@ -51,7 +54,7 @@ func play(stream: AudioStream, fade: float = FADE_TIME) -> void:
 	if stream != null:
 		# Бой с боссом каждый раз начинается с начала.
 		new.stream = stream
-		new.play(0.0 if stream == boss_music else _positions.get(stream, 0.0))
+		new.play(0.0 if stream == _battle else _positions.get(stream, 0.0))
 	_tween = create_tween().set_parallel()
 	_tween.tween_property(new, ^"volume_db", 0.0, fade).from(-24.0)
 	_tween.tween_property(old, ^"volume_db", SILENCE, fade)

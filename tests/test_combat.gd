@@ -251,7 +251,7 @@ func test_enemies_stand_on_floor_in_rooms() -> void:
 		if enemies == null:
 			continue
 		for enemy: Enemy in enemies.get_children():
-			_check(enemy.is_on_floor(), "%s/%s не на полу" % [data.id, enemy.name])
+			_check(enemy.is_on_floor() or enemy is VoiceSpirit, "%s/%s не на полу" % [data.id, enemy.name])
 			_check(not enemy.test_move(enemy.global_transform.translated(Vector2(0, -1)), Vector2.ZERO),
 				"%s/%s застрял в стене" % [data.id, enemy.name])
 

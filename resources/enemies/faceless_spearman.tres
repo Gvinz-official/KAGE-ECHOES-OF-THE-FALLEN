@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/spear_thrust.tres" id="a"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"faceless_spearman"
+display_name = "Безликий копейщик"
+max_health = 58
+poise = 34
+shards = 11
+patrol_speed = 26.0
+chase_speed = 66.0
+sight = Vector2(210, 60)
+attack = ExtResource("a")
+attack_range = 82.0
+attack_cooldown_ticks = 46

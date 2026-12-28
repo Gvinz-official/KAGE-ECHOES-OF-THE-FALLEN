@@ -3,16 +3,20 @@ extends TestSuite
 ## все ли кадры и звуки на месте и не меняет ли красота саму игру.
 
 const FRAMES: Dictionary[String, Array] = {
-	"res://resources/player/rei_frames.tres": [&"idle", &"run", &"jump", &"fall", &"land", &"dodge", &"guard", &"hurt", &"death"],
+	"res://resources/player/rei_frames.tres": [&"idle", &"run", &"jump", &"fall", &"land", &"dodge", &"guard", &"hurt", &"death", &"cling"],
 	"res://resources/enemies/fallen_warrior_frames.tres": [&"idle", &"walk", &"stagger", &"death"],
 	"res://resources/enemies/duelist_frames.tres": [&"idle", &"walk", &"stagger", &"death"],
 	"res://resources/enemies/echo_hunter_frames.tres": [&"idle", &"walk", &"stagger", &"death"],
 	"res://resources/enemies/fallen_guardian_frames.tres": [&"idle", &"idle_2", &"walk", &"walk_2", &"stagger", &"stagger_2", &"roar", &"death"],
+	"res://resources/enemies/faceless_spearman_frames.tres": [&"idle", &"walk", &"stagger", &"death", &"thrust", &"sweep"],
+	"res://resources/enemies/voice_spirit_frames.tres": [&"idle", &"walk", &"stagger", &"death", &"voice"],
+	"res://resources/enemies/blind_master_frames.tres": [&"idle", &"walk", &"rest", &"stagger", &"roar", &"death", &"slash", &"slash_up", &"iai", &"tap", &"voices"],
 }
 const FIGHTER_SCENES: Array[String] = [
 	"res://scenes/player/fighter.tscn", "res://scenes/enemies/fallen_warrior.tscn",
 	"res://scenes/enemies/duelist.tscn", "res://scenes/enemies/echo_hunter.tscn",
-	"res://scenes/enemies/fallen_guardian.tscn",
+	"res://scenes/enemies/fallen_guardian.tscn", "res://scenes/enemies/faceless_spearman.tscn",
+	"res://scenes/enemies/blind_master.tscn",
 ]
 
 

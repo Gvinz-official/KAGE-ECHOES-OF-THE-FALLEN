@@ -164,6 +164,46 @@ BOSS = dict(scale=1.9, leg=7.6, torso=9.6, width=13.0, arm=5.8, arm_w=2.5, thigh
     weapon=katana(26, (236, 234, 244), (150, 144, 164), guard=(206, 166, 92), width=4, glow=False), rim=(210, 170, 170), rim_power=.32)
 
 
+def basket(k):  # плетёная корзина комусо закрывает всю голову
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.poly([pt(-3.6, 6), pt(3.8, 6), pt(5.2, -4.4), pt(-4.8, -4.4)], m['hat'], base=2, folds=[(pt(-4, 3), pt(4.4, 3), 1), (pt(-4.6, 0), pt(4.8, 0), 1), (pt(-4.8, -3), pt(5, -3), 1), (pt(0, 6), pt(0, -4), 1)])
+    c.line(pt(1.6, 1.4), pt(4.2, 1.4), (22, 18, 30)); c.dot(pt(3.0, 1.4), (190, 130, 255))
+
+
+def spear(front, back):
+    def fn(k):
+        c, s, h, a = k['c'], k['s'], k['hand_f'], k['P']['blade']
+        tip = ang(h, a, front * s)
+        c.line(ang(h, a + 180, back * s), tip, (96, 124, 74), width=2, sep=True)
+        for i in range(-back + 4, front, 9): c.line(ang(ang(h, a, i * s), a + 90, 1), ang(ang(h, a, i * s), a - 90, 1), (158, 184, 112))
+        c.poly([ang(tip, a + 90, 2.2 * s), ang(tip, a, 9 * s), ang(tip, a - 90, 2.2 * s)], ramp((120, 126, 150), (214, 222, 238)), base=2)
+        c.line(ang(tip, a + 90, 2 * s), ang(ang(tip, a + 180, 5 * s), a + 90, 3.4 * s), (150, 44, 60), width=2)
+    return fn
+
+
+def blind_face(k):  # седые волосы, борода и повязка на глазах
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    ribbon(c, pt(-2.6, 2.6), 13 * s, 5, 150 - k['P']['wind'] * 8, 16, k['P']['phase'] + 1, 1.7 * s, .6 * s, m['hair'], droop=50)
+    c.ellipse(pt(-.6, 1.6), 4.0 * s, 3.2 * s, m['hair']); c.ellipse(pt(-2.2, 5.0), 1.5 * s, 1.4 * s, m['hair'])
+    c.line(pt(-3.6, 1.0), pt(4.0, .7), (150, 34, 50), width=max(2, round(1.9 * s)))
+    ribbon(c, pt(-3.4, .9), 10 * s, 4, 165 - k['P']['wind'] * 9, 22, k['P']['phase'], 1.0 * s, .5 * s, RED, droop=25)
+    ribbon(c, pt(2.6, -3.0), 8 * s, 4, 98 - k['P']['wind'] * 6, 10, k['P']['phase'] + 2, 1.7 * s, .4 * s, m['hair'])
+
+
+SPEAR = dict(scale=1.04, leg=8.4, torso=9.4, width=8.6, arm=5.8, arm_w=2.1, thigh=2.5, shin=2.0, skirt=9.0,
+    mat=dict(torso=ramp((26, 40, 44), (64, 92, 88), (106, 142, 126)), skirt=ramp((20, 30, 36), (48, 70, 70), (78, 108, 98)), leg=ramp((18, 26, 32), (40, 58, 60)), shin=ramp((44, 48, 46), (104, 110, 92)), boot=ramp((26, 24, 26), (80, 70, 54)),
+             sleeve=ramp((24, 38, 42), (60, 86, 84), (100, 134, 120)), skin=ramp((56, 52, 58), (138, 126, 118)), sash=ramp((62, 30, 74), (132, 76, 156)), hat=ramp((74, 60, 48), (164, 138, 92), (214, 190, 138))),
+    behind=[scarf(ramp((50, 28, 66), (112, 66, 138)), 10, 8)], body=[patches], face=[basket], front=[], weapon=spear(25, 20), rim=(150, 200, 180), rim_power=.32)
+
+MASTER = dict(scale=1.22, leg=8.4, torso=9.6, width=8.8, arm=6.0, arm_w=2.2, thigh=2.5, shin=2.0, skirt=9.5,
+    mat=dict(torso=ramp((86, 84, 108), (178, 176, 194), (224, 222, 232)), skirt=ramp((34, 30, 54), (74, 68, 104), (112, 104, 146)), leg=ramp((28, 26, 46), (60, 56, 88)), shin=ramp((70, 66, 80), (150, 144, 152)), mask=ramp((110, 100, 120), (210, 200, 206)), boot=ramp((30, 24, 30), (92, 76, 66)),
+             sleeve=ramp((80, 78, 104), (170, 168, 190), (220, 218, 230)), skin=ramp((92, 74, 78), (190, 162, 148)), sash=RED, sheath=(52, 30, 40), hair=ramp((112, 112, 134), (206, 206, 220), (246, 246, 252))),
+    behind=[cape(ramp((40, 34, 66), (84, 74, 122), (126, 114, 168)), 15, .9)], body=[], face=[blind_face], front=[bandage],
+    weapon=katana(25, (246, 244, 255), (168, 160, 206), guard=(190, 160, 110)), rim=(190, 180, 255), rim_power=.36)
+
+
 # --- Позы ---------------------------------------------------------------------
 def rows_for(style, table, size=(W, H), foot=FOOT):
     out = []
@@ -209,7 +249,8 @@ def rei():
       ('thrust', strike(P(lean=20, arm=(150, 20), blade=0, bob=5, **WIDE), P(lean=6, arm=(170, 10), off=(20, 0), blade=0, bob=5, wind=1, **WIDE), P(lean=38, arm=(2, 0), off=(160, 190), blade=0, bob=6, wind=6, head=-24, back=(-17, 0), front=(12, 0)), P(lean=26, arm=(20, 8), blade=6, bob=4.5, wind=3, back=(-13, 0), front=(10, 0)))),
       ('guard', breathe(P(lean=-2, arm=(28, -50), blade=-112, two=True, bob=2.5, wind=.8, back=(-8, 0), front=(6, 0)), 4, .5, 1)),
       ('hurt', keys([P(lean=-24, head=16, arm=(120, 90), off=(20, -20), blade=120, bob=1.5, wind=-4, back=(-8, 0), front=(3, 4)), P(lean=-14, head=10, arm=(110, 80), off=(40, 0), blade=100, bob=3, wind=-1, back=(-9, 0), front=(3, 0))], 3)),
-      ('death', fall_down(P(lean=-20, head=14, arm=(120, 90), blade=120, bob=2, **STEP)))]
+      ('death', fall_down(P(lean=-20, head=14, arm=(120, 90), blade=120, bob=2, **STEP))),
+      ('cling', [P(lean=-4, head=8, hip=1, bob=-1, back=(3, 1 + i % 2 * .6), front=(5.5, 8), arm=(-52, -30), off=(120, 150), blade=-86, wind=-2.6, phase=i * 1.7, skirt=1) for i in range(3)])]
     return rows_for(REI, t)
 
 
@@ -240,6 +281,60 @@ def hunter():
       ('slash_up', strike(idle, P(lean=20, arm=(110, 110), blade=140, bob=5, **WIDE), P(lean=4, arm=(-24, -38), blade=-42, bob=1, wind=4, **WIDE), P(lean=0, arm=(-70, -84), blade=-100, bob=1, wind=2, **STEP))),
       ('stagger', keys([P(lean=-24, head=18, arm=(130, 100), off=(10, -30), blade=110, bob=3, wind=-3, back=(-9, 0), front=(4, 2)), P(lean=-16, head=18, arm=(110, 90), off=(60, 40), blade=100, bob=5, back=(-10, 0), front=(5, 0))], 3)),
       ('death', fall_down(P(lean=-20, arm=(120, 90), blade=110, bob=3, **STEP)))])
+
+
+STAGGER = lambda: keys([P(lean=-26, head=18, arm=(130, 100), off=(10, -30), blade=110, bob=3, wind=-3, back=(-9, 0), front=(4, 2)), P(lean=-16, head=18, arm=(110, 90), off=(60, 40), blade=100, bob=5, back=(-10, 0), front=(5, 0))], 3)
+
+
+def spearman():
+    size, foot = (176, 64), (88, 63)
+    idle = P(lean=8, arm=(70, 10), off=(80, 20), blade=-24, bob=1.4, back=(-8, 0), front=(6, 0))
+    return rows_for(SPEAR, [('idle', breathe(idle)), ('walk', walk_of(P(lean=12, arm=(74, 14), off=(80, 20), blade=-18, bob=1.6, wind=1.4), 8, 6.5, 3.5, 8)),
+      ('thrust', strike(idle, P(lean=-6, arm=(150, 30), off=(60, 0), blade=-2, bob=4, wind=.6, back=(-10, 0), front=(8, 0)), P(lean=36, arm=(4, -2), off=(150, 170), blade=0, bob=5.4, wind=5, head=-20, back=(-17, 0), front=(12, 0)), P(lean=26, arm=(24, 8), off=(130, 150), blade=4, bob=4.4, wind=2, back=(-13, 0), front=(10, 0)))),
+      ('sweep', strike(idle, P(lean=-10, arm=(-140, -170), off=(40, 0), blade=-160, bob=4, wind=1, **WIDE), P(lean=24, arm=(30, 24), off=(150, 170), blade=22, bob=6, wind=5, head=-10, back=(-13, 0), front=(11, 0)), P(lean=20, arm=(90, 120), off=(140, 160), blade=130, bob=5, wind=3, **WIDE))),
+      ('stagger', STAGGER()), ('death', fall_down(P(lean=-20, arm=(120, 90), blade=110, bob=3, **STEP)))], size, foot)
+
+
+def master():
+    size, foot = (144, 80), (72, 79)
+    rest = P(lean=22, head=16, arm=(80, 84), off=(70, 80), blade=90, bob=7.5, back=(-8, 0), front=(6, 0))
+    idle = P(lean=3, head=6, arm=(96, 40), off=(110, 60), blade=100, bob=.8, wind=.6, back=(-5, 0), front=(5, 0))
+    coil = P(lean=30, arm=(120, 160), off=(130, 170), blade=-178, bob=6, wind=1, head=-12, back=(-14, 0), front=(9, 0))
+    dash = P(lean=46, arm=(2, -4), off=(170, 190), blade=-2, bob=6.6, wind=7, head=-30, back=(-20, 0), front=(13, 0))
+    return rows_for(MASTER, [('idle', breathe(idle)), ('walk', walk_of(P(lean=9, head=2, arm=(92, 44), off=(100, 50), blade=110, bob=1.2, wind=1.6), 8, 6.5, 3, 10)), ('rest', breathe(rest, 6, .5, 0)),
+      ('slash', strike(idle, P(lean=-8, arm=(-130, -160), blade=-176, two=True, bob=3, wind=1, **WIDE), P(lean=28, arm=(8, 4), blade=8, two=True, bob=4, wind=4.5, head=-14, back=(-13, 0), front=(11, 0)), P(lean=24, arm=(56, 70), blade=80, two=True, bob=4, wind=2, **WIDE))),
+      ('slash_up', strike(P(lean=24, arm=(60, 74), blade=84, two=True, bob=4, **WIDE), P(lean=20, arm=(104, 112), blade=146, two=True, bob=5, wind=1, **WIDE), P(lean=4, arm=(-26, -38), blade=-42, two=True, bob=0, wind=4, **WIDE), P(lean=0, arm=(-70, -84), blade=-100, two=True, bob=0, wind=2, **STEP))),
+      ('iai', strike(idle, coil, dash, P(lean=30, arm=(30, 20), off=(150, 170), blade=24, bob=5, wind=3, back=(-14, 0), front=(10, 0)))),
+      ('tap', strike(idle, P(lean=-6, arm=(-60, -70), off=(-50, -60), blade=92, bob=-.6, wind=.6, head=8, **STEP), P(lean=14, head=14, arm=(70, 80), off=(70, 80), blade=90, bob=4.4, wind=4, **WIDE), P(lean=12, head=16, arm=(74, 82), off=(70, 80), blade=90, bob=4.2, wind=1, **WIDE))),
+      ('voices', strike(idle, P(lean=-10, head=14, arm=(60, -40), off=(70, -50), blade=-80, bob=1.6, wind=1.5, **WIDE), P(lean=10, head=-6, arm=(-20, -60), off=(10, -40), blade=-80, bob=2.4, wind=6, **WIDE), P(lean=6, arm=(20, -30), off=(40, -10), blade=-70, bob=2, wind=3, **WIDE))),
+      ('stagger', STAGGER()), ('roar', [P(lean=-12 - i % 2 * 3, head=18, arm=(150, 175), off=(20, -30), blade=170, bob=2, wind=3 + i % 2, phase=i * 1.6, **WIDE) for i in range(4)]),
+      ('death', fall_down(P(lean=-14, head=14, arm=(110, 90), blade=100, bob=3, **STEP)))], size, foot)
+
+
+def spirit():
+    """Голос: маска но, волосы и рваное одеяние без ног."""
+    robe, hair, mask = ramp((52, 40, 92), (118, 100, 176), (178, 164, 226)), ramp((22, 18, 44), (52, 44, 92), (92, 82, 148)), ramp((150, 144, 170), (228, 222, 230), (255, 252, 250))
+    def one(t, mouth=0.0, tilt=0.0, spread=0.0, eye=(30, 22, 44), rise=0.0, k=1.0):
+        c = Canvas(64, 64); x, y = 32, 26 - rise
+        for i, dx in enumerate((-6, -2, 2, 6)):  # полы одеяния тают книзу
+            ribbon(c, (x + dx - tilt * .1, y + 8), (24 + (i % 2) * 5) * k, 5, 92 - dx * (1.2 + spread) + tilt, 13, t + i * 1.3, 4.2, .5, robe)
+        for sgn in (-1, 1):  # рукава
+            ribbon(c, (x + sgn * 4, y + 9), 15 * k, 4, 90 - sgn * (28 + spread * 9), 12, t + sgn, 3.2, 1.0, robe)
+        c.ellipse((x, y + 8), 6.6, 5.4, robe)
+        for sgn in (-1, 1): ribbon(c, (x + sgn * 4 - 1, y - 6), 25 * k, 6, 93 - sgn * (9 + spread * 4) + tilt, 12, t * 1.0 + sgn * 2, 2.6, .5, hair)
+        c.ellipse((x - 1, y - 4), 7.0, 7.2, hair); c.ellipse((x + 1.4, y - 2), 5.2, 6.6, mask)
+        c.line((x - 1.5, y - 5), (x + .6, y - 5.4), (70, 56, 84)); c.line((x + 3.2, y - 5.4), (x + 5, y - 5), (70, 56, 84))
+        c.line((x - 1.4, y - 2.4), (x + .4, y - 2.4), eye, glow=True); c.line((x + 3.2, y - 2.4), (x + 4.8, y - 2.4), eye, glow=True)
+        c.ellipse((x + 2.0, y + 2.0), 1.3 + mouth * .8, .7 + mouth * 2.2, ramp((90, 20, 60), (90, 20, 60)) if mouth < .5 else ramp((180, 90, 255), (240, 210, 255)), sep=False)
+        return c.finish((200, 180, 255), .4)
+    tau = 2 * math.pi
+    def fade(im, a):
+        v = np.array(im); v[..., 3] = (v[..., 3] * a).astype('uint8'); return Image.fromarray(v)
+    calm = [one(i / 6 * tau, tilt=6 * math.sin(i / 6 * tau)) for i in range(6)]
+    cry = [one(i * .7, m, spread=sp, tilt=tl, eye=(170, 90, 255) if m > .3 else (30, 22, 44)) for i, (m, sp, tl) in enumerate(((.1, .5, 6), (.3, 1.4, 10), (.5, 2.2, 12), (1, 3, -8), (1, 3, -10), (.8, 2.4, -6), (.5, 1.5, 0), (.3, .8, 2), (.1, .3, 3)))]
+    hurt = [one(i * 1.3, .7, tilt=24 - i * 4, spread=1.5, eye=(255, 90, 90)) for i in range(3)]
+    dead = [fade(one(i * .8, .9, tilt=10, spread=1 + i * .7, rise=i * 1.6, k=1 - i * .1, eye=(255, 90, 90)), 1 - i / 8) for i in range(8)]
+    return [('idle', [fade(f, .9) for f in calm]), ('walk', [fade(f, .9) for f in calm]), ('voice', cry), ('stagger', hurt), ('death', dead)]
 
 
 def guardian():
@@ -284,6 +379,7 @@ def dummy():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name, make, w, h in (('rei', rei, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H)):
+    for name, make, w, h in (('rei', rei, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H),
+            ('faceless_spearman', spearman, 176, 64), ('voice_spirit', spirit, 64, 64), ('blind_master', master, 144, 80)):
         META[name] = dict(w=w, h=h, rows=save_sheet(OUT + name + '.png', make(), w, h))
     json.dump(META, open('tools/art/frames.json', 'w'), indent=1)

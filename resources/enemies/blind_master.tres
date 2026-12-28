@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_cut.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/master.ogg" id="m"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"blind_master"
+display_name = "Слепой мастер"
+max_health = 430
+poise = 85
+poise_recovery_ticks = 150
+stagger_ticks = 60
+parried_ticks = 58
+knockback_scale = 0.2
+unique = true
+shards = 140
+music = ExtResource("m")
+patrol_speed = 0.0
+chase_speed = 58.0
+sight = Vector2(2000, 400)
+lose_distance = 5000.0
+attack = ExtResource("a")
+attack_range = 56.0
+attack_cooldown_ticks = 46

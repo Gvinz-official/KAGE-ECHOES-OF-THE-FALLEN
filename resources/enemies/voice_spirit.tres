@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/spirit_voice.tres" id="a"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"voice_spirit"
+display_name = "Голос"
+max_health = 34
+poise = 16
+shards = 8
+stagger_ticks = 40
+patrol_speed = 24.0
+chase_speed = 62.0
+sight = Vector2(260, 170)
+lose_distance = 380.0
+attack = ExtResource("a")
+attack_range = 220.0
+attack_cooldown_ticks = 85

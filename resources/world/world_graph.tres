@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://resources/regions/dojo.tres" id="3_yp705"]
 [ext_resource type="Resource" path="res://resources/regions/ash_village.tres" id="4_fayv2"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/cave.ogg" id="cave"]
+[ext_resource type="Resource" path="res://resources/regions/forest.tres" id="forest"]
 
 [sub_resource type="Resource" id="Resource_ovog3"]
 script = ExtResource("1_p7ug6")
@@ -113,7 +114,7 @@ display_name = "Торговая улица"
 scene_path = "res://scenes/rooms/ash_village/market_street.tscn"
 map_rect = Rect2i(18, 0, 13, 4)
 has_checkpoint = true
-secret_count = 1
+secret_count = 2
 
 [sub_resource type="Resource" id="Resource_wg7y5"]
 script = ExtResource("2_hkou2")
@@ -141,7 +142,7 @@ region_id = &"ash_village"
 display_name = "Зал отголосков"
 scene_path = "res://scenes/rooms/ash_village/echo_chamber.tscn"
 map_rect = Rect2i(33, 9, 9, 3)
-secret_count = 1
+secret_count = 2
 
 [sub_resource type="Resource" id="Resource_scld2"]
 script = ExtResource("2_hkou2")
@@ -183,9 +184,141 @@ scene_path = "res://scenes/rooms/ash_village/silent_archive.tscn"
 map_rect = Rect2i(-16, 1, 7, 8)
 secret_count = 1
 
+[sub_resource type="Resource" id="room_forest_edge"]
+script = ExtResource("2_hkou2")
+id = &"forest_edge"
+region_id = &"forest"
+display_name = "Опушка голосов"
+scene_path = "res://scenes/rooms/forest/forest_edge.tscn"
+map_rect = Rect2i(34, 0, 10, 3)
+secret_count = 1
+
+[sub_resource type="Resource" id="room_bamboo_court"]
+script = ExtResource("2_hkou2")
+id = &"bamboo_court"
+region_id = &"forest"
+display_name = "Бамбуковый двор"
+scene_path = "res://scenes/rooms/forest/bamboo_court.tscn"
+map_rect = Rect2i(46, 0, 13, 4)
+has_checkpoint = true
+secret_count = 2
+
+[sub_resource type="Resource" id="room_silent_falls"]
+script = ExtResource("2_hkou2")
+id = &"silent_falls"
+region_id = &"forest"
+display_name = "Глухой водопад"
+scene_path = "res://scenes/rooms/forest/silent_falls.tscn"
+map_rect = Rect2i(47, 5, 6, 9)
+secret_count = 1
+
+[sub_resource type="Resource" id="room_whisper_hall"]
+script = ExtResource("2_hkou2")
+id = &"whisper_hall"
+region_id = &"forest"
+display_name = "Зал шёпота"
+scene_path = "res://scenes/rooms/forest/whisper_hall.tscn"
+map_rect = Rect2i(54, 11, 8, 3)
+secret_count = 1
+
+[sub_resource type="Resource" id="room_bell_temple"]
+script = ExtResource("2_hkou2")
+id = &"bell_temple"
+region_id = &"forest"
+display_name = "Храм без колокола"
+scene_path = "res://scenes/rooms/forest/bell_temple.tscn"
+map_rect = Rect2i(63, 1, 6, 13)
+has_checkpoint = true
+secret_count = 2
+
+[sub_resource type="Resource" id="room_silence_court"]
+script = ExtResource("2_hkou2")
+id = &"silence_court"
+region_id = &"forest"
+display_name = "Двор безмолвия"
+scene_path = "res://scenes/rooms/forest/silence_court.tscn"
+map_rect = Rect2i(71, 1, 8, 3)
+secret_count = 2
+boss_flag = &"silence_court/BlindMaster"
+
+[sub_resource type="Resource" id="room_voice_nest"]
+script = ExtResource("2_hkou2")
+id = &"voice_nest"
+region_id = &"forest"
+display_name = "Гнездо голосов"
+scene_path = "res://scenes/rooms/forest/voice_nest.tscn"
+map_rect = Rect2i(38, 5, 7, 3)
+secret_count = 1
+
+[sub_resource type="Resource" id="link_f0"]
+script = ExtResource("1_p7ug6")
+room_a = &"market_street"
+exit_a = &"east"
+room_b = &"forest_edge"
+exit_b = &"west"
+required_flag = &"guardian_arena/FallenGuardian"
+
+[sub_resource type="Resource" id="link_f1"]
+script = ExtResource("1_p7ug6")
+room_a = &"forest_edge"
+exit_a = &"east"
+room_b = &"bamboo_court"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_f2"]
+script = ExtResource("1_p7ug6")
+room_a = &"bamboo_court"
+exit_a = &"down"
+room_b = &"silent_falls"
+exit_b = &"up"
+
+[sub_resource type="Resource" id="link_f3"]
+script = ExtResource("1_p7ug6")
+room_a = &"bamboo_court"
+exit_a = &"east"
+room_b = &"bell_temple"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_f4"]
+script = ExtResource("1_p7ug6")
+room_a = &"silent_falls"
+exit_a = &"west"
+room_b = &"echo_chamber"
+exit_b = &"east"
+required_flag = &"echo_shortcut"
+
+[sub_resource type="Resource" id="link_f5"]
+script = ExtResource("1_p7ug6")
+room_a = &"silent_falls"
+exit_a = &"east"
+room_b = &"whisper_hall"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_f6"]
+script = ExtResource("1_p7ug6")
+room_a = &"silent_falls"
+exit_a = &"nest"
+room_b = &"voice_nest"
+exit_b = &"east"
+
+[sub_resource type="Resource" id="link_f7"]
+script = ExtResource("1_p7ug6")
+room_a = &"whisper_hall"
+exit_a = &"east"
+room_b = &"bell_temple"
+exit_b = &"low"
+required_flag = &"whisper_hall/ClingShrine"
+
+[sub_resource type="Resource" id="link_f8"]
+script = ExtResource("1_p7ug6")
+room_a = &"bell_temple"
+exit_a = &"east"
+room_b = &"silence_court"
+exit_b = &"west"
+
 [resource]
 script = ExtResource("3_asij6")
 start_room = &"dojo_hall"
-regions = Array[ExtResource("2_ovog3")]([ExtResource("3_yp705"), ExtResource("4_fayv2")])
-rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2"), SubResource("Resource_scld2"), SubResource("Resource_4owt8"), SubResource("Resource_bts6d"), SubResource("Resource_mfiof")])
-connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6"), SubResource("Resource_ihk5s"), SubResource("Resource_ngmkp"), SubResource("Resource_5vfh0"), SubResource("Resource_2dqv3"), SubResource("Resource_cbnvr")])
+regions = Array[ExtResource("2_ovog3")]([ExtResource("3_yp705"), ExtResource("4_fayv2"), ExtResource("forest")])
+rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2"), SubResource("Resource_scld2"), SubResource("Resource_4owt8"), SubResource("Resource_bts6d"), SubResource("Resource_mfiof"), SubResource("room_forest_edge"), SubResource("room_bamboo_court"), SubResource("room_silent_falls"), SubResource("room_whisper_hall"), SubResource("room_bell_temple"), SubResource("room_silence_court"), SubResource("room_voice_nest")])
+connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6"), SubResource("Resource_ihk5s"), SubResource("Resource_ngmkp"), SubResource("Resource_5vfh0"), SubResource("Resource_2dqv3"), SubResource("Resource_cbnvr"), SubResource("link_f0"), SubResource("link_f1"), SubResource("link_f2"), SubResource("link_f3"), SubResource("link_f4"), SubResource("link_f5"), SubResource("link_f6"), SubResource("link_f7"), SubResource("link_f8")])

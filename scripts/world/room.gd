@@ -3,6 +3,9 @@ extends Node2D
 ## Корень сцены комнаты. Левый верхний угол комнаты всегда в точке (0, 0).
 ## Объекты комнаты берут прогресс игрока отсюда:  (owner as Room).state
 
+## Насколько толст невидимый потолок над комнатой.
+const LID := 64.0
+
 signal exit_triggered(exit_id: StringName)
 ## Рэй у алтаря в додзё попросил улучшения.
 signal upgrades_requested
@@ -17,8 +20,34 @@ var state: WorldState = WorldState.new()
 
 func _ready() -> void:
 	RoomDresser.dress(self)
+	_add_lid()
 	for room_exit in get_exits():
 		room_exit.triggered.connect(exit_triggered.emit)
+
+
+## Невидимый потолок: по стенам нельзя вылезти за верхний край комнаты.
+## Над выходами наверх он разорван.
+func _add_lid() -> void:
+	var lid := StaticBody2D.new()
+	lid.name = "Lid"
+	lid.collision_mask = 0
+	var from := 0.0
+	var gaps: Array[Vector2] = []
+	for room_exit in get_exits():
+		if room_exit.position.y < 0.0:
+			gaps.append(Vector2(room_exit.position.x - 64.0, room_exit.position.x + 64.0))
+	gaps.sort()
+	gaps.append(Vector2(size.x, size.x))
+	for gap in gaps:
+		if gap.x > from:
+			var shape := CollisionShape2D.new()
+			var box := RectangleShape2D.new()
+			box.size = Vector2(gap.x - from, LID)
+			shape.shape = box
+			shape.position = Vector2((from + gap.x) * 0.5, -LID * 0.5)
+			lid.add_child(shape)
+		from = gap.y
+	add_child(lid)
 
 
 ## Ключ, под которым находка этого узла хранится в сохранении.

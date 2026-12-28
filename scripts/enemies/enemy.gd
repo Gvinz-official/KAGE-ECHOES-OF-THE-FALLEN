@@ -4,7 +4,8 @@ extends CharacterBody2D
 ## Лёгкие удары его не прерывают, пока цела стойка; тяжёлые ломают её.
 ##
 ## Особые враги наследуют этот класс и меняют только отдельные решения:
-## _select_target, _choose_attack, _get_follow_up, _face, _attack_finished.
+## _select_target, _choose_attack, _get_follow_up, _face, _attack_finished,
+## _move и _can_recover (летающие).
 
 signal defeated
 
@@ -70,10 +71,7 @@ func _physics_process(delta: float) -> void:
 
 	if _flinch_left > 0 and state != State.ATTACK:
 		speed = 0.0
-	velocity.x = move_toward(velocity.x, speed, FRICTION * delta)
-	if not is_on_floor():
-		velocity.y = minf(velocity.y + GRAVITY * delta, 420.0)
-	move_and_slide()
+	_move(speed, delta)
 
 
 func _update_timers() -> void:
@@ -160,6 +158,17 @@ func _attack_finished() -> void:
 	pass
 
 
+func _move(speed: float, delta: float) -> void:
+	velocity.x = move_toward(velocity.x, speed, FRICTION * delta)
+	if not is_on_floor():
+		velocity.y = minf(velocity.y + GRAVITY * delta, 420.0)
+	move_and_slide()
+
+
+## Можно ли прийти в себя после оглушения.
+func _can_recover() -> bool:
+	return is_on_floor()
+
 # ----------------------------------------------------------------------------
 
 func _tick_stun() -> void:
@@ -168,7 +177,7 @@ func _tick_stun() -> void:
 		return
 	if state == State.DEAD:
 		queue_free()
-	elif is_on_floor():
+	elif _can_recover():
 		state = State.CHASE if data.attack != null else State.PATROL
 
 

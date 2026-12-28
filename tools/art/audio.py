@@ -223,6 +223,53 @@ def boss():
     return tr.finish('boss', 1.5, -18, 5000)
 
 
+def forest():
+    """Лес: флейты перекликаются, каждая фраза возвращается с другой стороны чужим голосом."""
+    tr = Track(69, 96)
+    for i, ch in enumerate((('D2', 'A2', 'E3'), ('Bb1', 'F2', 'C3'), ('G1', 'D2', 'A2'), ('A1', 'E2', 'Bb2'), ('F1', 'C2', 'G2'), ('Eb2', 'Bb2', 'D3'))):
+        for r in (0, 48): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.8 * tr.spb, .85, 2.6), 1.5, send=.6)
+    arp = ('D3 A3 E4 F4 A4 F4', 'Bb2 F3 C4 D4 F4 D4', 'G2 D3 A3 Bb3 D4 Bb3', 'A2 E3 Bb3 D4 E4 Bb3', 'F2 C3 G3 A3 C4 A3', 'Eb3 Bb3 D4 F4 Bb4 F4')
+    for r in (0, 48):
+        for i, a in enumerate(arp):
+            for k, n in enumerate(a.split()): tr.add(r + i * 8 + (0, 1, 1.5, 3, 4.5, 6)[k], koto(hz(n), 1), .34 + (r > 0) * .06, -.45 + k * .18, .5)
+    calls = ('A4:1 D5:2 C5:.5 A4:1.5 -:3', 'F4:1 A4:1.5 G4:.5 F4:2 -:3', 'D5:.75 C5:.25 A4:2 Bb4:1 A4:1.5 -:2.5', 'E4:1 F4:1 A4:3 -:3')
+    for b, c, p in ((4, 0, -.5), (20, 1, .5), (36, 2, -.4), (52, 0, .5), (68, 3, -.5), (84, 2, .4)):
+        line(tr, shaku, b, calls[c], .5, p, .75); line(tr, shaku, b + 3.5, calls[c], .2, -p * 1.6, 1.3); line(tr, soft, b + 6, calls[c], .16, 0, 1.3)
+    for b, n in ((12, 'A5'), (30, 'E5'), (44, 'D6'), (62, 'F5'), (78, 'A5'), (92, 'D5')): tr.add(b, bell(hz(n), 5, 1.1), .12, rng.uniform(-.7, .7), 1.1)
+    for b in np.arange(48, 96, 8): tr.add(b, taiko(50, 1.3, .4), .4, 0, .6); tr.add(b + 5, taiko(66, .8, .4), .2, .2, .6)
+    for b in range(96):  # бамбук постукивает на ветру
+        if rng.random() < .2: tr.add(b + rng.random(), rim(.1, rng.uniform(420, 700)), rng.uniform(.05, .12), rng.uniform(-.8, .8), .9)
+    wind(tr, .17, 300, 1500); return tr.finish('forest', 3.4, -21, 4200)
+
+
+def master():
+    """Бой со Слепым мастером: внезапные паузы, в которых слышно только дыхание."""
+    tr = Track(132, 128)
+    roots = ['D2', 'D2', 'F2', 'D2', 'Bb1', 'C2', 'Eb2', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); quiet = i % 8 == 7
+        if quiet:  # тишина: один удар ножен о землю
+            tr.add(b, bell(hz('D5'), 4, .9), .3, 0, 1.0); tr.add(b + 2, rim(.12, 640), .5, 0, .9); tr.add(b + 3.5, taiko(70, .5, 1.2), .5, 0, .3)
+            continue
+        for k, g in ((0, 1.0), (.75, .5), (1.5, .8), (2.5, .85), (3.25, .5)): tr.add(b + k, taiko(50 if k == 0 else 62), .66 * g, 0, .2)
+        for k in np.arange(0, 4, .5): tr.add(b + k, rim(.08, 900 if k % 1 else 1200), .11 + (k == 2) * .08, .5 - k * .25, .25)
+        for k, m in enumerate((1, 1, 2, 1, 1.5, 1, 2.12, 2)): tr.add(b + k * .5, shamisen(r * 2 * m, .35), .4, -.35, .25)
+        if i % 8 in (2, 5): tr.add(b + 3, metal((1400, 2230, 3170), .9, 5), .06, .6, .9)
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (2, 3, 4.5)], 8.6 * tr.spb, .6, .8), .8, send=.5)
+    mel = 'D5:1 -:.5 A4:.5 Bb4:1 A4:1 F4:3 -:1 Eb5:1 D5:.5 C5:.5 A4:2 Bb4:1 A4:2 -:1 F4:1 G4:.5 A4:.5 D5:2 C5:1 A4:2 -:1 Eb4:1 F4:1 Eb4:1 D4:3 -:2'
+    line(tr, shaku, 16, mel, .6, -.2, .5); line(tr, shaku, 80, mel, .55, -.2, .5); line(tr, koto, 81, mel, .34, .55, .7)
+    line(tr, sham, 48, 'A4:.5 Bb4:.5 A4:.5 F4:.5 D4:1 -:1 G4:.5 A4:.5 G4:.5 Eb4:.5 D4:1 -:1 ' * 2, .5, .3, .4)
+    for b in (0, 64): tr.add(b, gong(4.5), .55, 0, .5)
+    return tr.finish('master', 1.9, -18, 5000)
+
+
+def forest_sounds():
+    rng2 = np.random.default_rng(5); t = tm(.9); f = 330 * (1 + .5 * np.exp(-t * 5)) * (1 + .03 * np.sin(2 * np.pi * 6.5 * t)); ph = 2 * np.pi * np.cumsum(f) / R
+    save('voice', (sum(np.sin(ph * k) * a for k, a in ((1, .5), (2, .9), (3, .5), (5, .25))) + band(len(t), 800, 3200) * .5) * np.sin(np.pi * np.minimum(t / .9, 1)) ** .7 * np.exp(-t * 1.6), .6, .9)
+    t = tm(.35); save('voice_burst', pad_to((0, band(len(t), 900, 6000) * np.exp(-t * 16)), (0, np.sin(2 * np.pi * np.cumsum(900 * np.exp(-t * 7)) / R) * np.exp(-t * 11) * .6)), .55, .5)
+    save('master_tap', pad_to((0, rim(.14, 520) * 1.2), (0, thud(70, .4, 1.4, .6)), (.02, bell(660, 2.4, .8) * .8)), .8, 1.4)
+
+
 # --- Звуки ---------------------------------------------------------------------
 def save(name, x, peak=.85, room=0.0):
     if room:
@@ -289,5 +336,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'report']
     for n in todo: globals()[n]()

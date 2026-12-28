@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_sky.png" id="forest_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_far.png" id="forest_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_mid.png" id="forest_mid"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_near.png" id="forest_near"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+
+[node name="ForestBackground" type="Node2D"]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+texture = ExtResource("forest_sky")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.12, 0.05)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+texture = ExtResource("forest_far")
+centered = false
+
+[node name="Fog" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 0.1)
+scroll_offset = Vector2(0, 150)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-6, 0)
+modulate = Color(0.75, 0.95, 1, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Fog"]
+texture = ExtResource("fog")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.28, 0.1)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+texture = ExtResource("forest_mid")
+centered = false
+
+[node name="FogNear" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.38, 0.14)
+scroll_offset = Vector2(0, 240)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-11, 0)
+modulate = Color(0.7, 0.85, 1, 0.8)
+
+[node name="Sprite" type="Sprite2D" parent="FogNear"]
+texture = ExtResource("fog")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.14)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+texture = ExtResource("forest_near")
+centered = false
+
+[node name="Petals" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 480)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Petals"]
+position = Vector2(450, 240)
+amount = 22
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 240)
+direction = Vector2(-1, 0.7)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10
+initial_velocity_max = 24
+scale_amount_max = 2.0
+color = Color(0.96, 0.7, 0.78, 0.85)
+
+[node name="Fireflies" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 480)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Fireflies"]
+position = Vector2(450, 240)
+amount = 12
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 240)
+direction = Vector2(1, -0.4)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 10
+scale_amount_max = 2.0
+color = Color(0.7, 0.62, 1, 0.9)

@@ -17,6 +17,8 @@ extends Resource
 ## Побеждённый уникальный враг больше не возвращается.
 @export var unique: bool = false
 @export var shards: int = 0
+## Музыка боя с боссом. Пусто — общая.
+@export var music: AudioStream
 
 @export_group("Поведение")
 @export var patrol_speed: float = 28.0

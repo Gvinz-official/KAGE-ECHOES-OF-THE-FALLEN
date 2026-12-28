@@ -7,5 +7,5 @@ script = ExtResource("1_611l2")
 id = &"body"
 display_name = "Крепость тела"
 description = "На 20 больше здоровья"
-costs = Array[int]([20, 45, 80])
+costs = Array[int]([20, 45, 80, 170])
 step = 20.0

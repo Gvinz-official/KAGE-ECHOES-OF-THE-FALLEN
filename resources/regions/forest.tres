@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1_ekl1d"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/forest.ogg" id="2"]
+
+[resource]
+script = ExtResource("1_ekl1d")
+id = &"forest"
+display_name = "Лес тысячи голосов"
+map_color = Color(0.26, 0.62, 0.56, 1)
+music = ExtResource("2")

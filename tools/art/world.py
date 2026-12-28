@@ -98,6 +98,7 @@ THEMES = [
     dict(tex=lambda: blocks(64, [(24, 24, 38), (34, 34, 50), (44, 44, 62), (58, 58, 78)], (15, 14, 25)), top=[(44, 40, 54), (88, 84, 102), (128, 126, 146), (170, 170, 190)], side=[(24, 24, 38), (62, 62, 84)], plat=[(38, 28, 38), (78, 58, 60), (116, 88, 80), (160, 128, 108)]),
     dict(tex=lambda: planks(64, [(28, 19, 27), (40, 27, 34), (52, 35, 40), (66, 45, 47)], (18, 12, 20)), top=[(50, 32, 36), (98, 64, 56), (146, 98, 74), (194, 142, 102)], side=[(28, 19, 27), (78, 52, 50)], plat=[(46, 28, 34), (92, 60, 54), (140, 94, 72), (190, 140, 102)]),
     dict(tex=lambda: voronoi(17, 64, [(20, 20, 38), (28, 29, 52), (37, 39, 66), (52, 56, 88)], (12, 11, 24)), top=[(34, 38, 64), (62, 74, 112), (92, 112, 158), (134, 162, 208)], side=[(20, 20, 38), (56, 64, 100)], plat=[(30, 30, 52), (56, 60, 92), (84, 92, 132), (126, 142, 186)]),
+    dict(tex=lambda: voronoi(20, 64, [(18, 23, 31), (25, 32, 39), (33, 42, 47), (46, 57, 58)], (11, 13, 21)), top=[(24, 46, 48), (44, 86, 76), (74, 126, 98), (126, 176, 130)], side=[(18, 23, 31), (48, 64, 64)], plat=[(30, 44, 42), (64, 92, 68), (108, 140, 86), (164, 190, 124)]),
 ]
 
 
@@ -182,17 +183,32 @@ def tuft(theme, kind):
                 d.polygon([(x - 2, 15), (x + b - 1, 15 - h), (x + b + 1, 16 - h), (x + 2, 15)], fill=(92, 78, 190)); d.line([x, 15, x + b, 16 - h], fill=(186, 172, 255))
         else:
             d.ellipse([3, 12, 8, 18], fill=(40, 44, 72)); d.line([4, 12, 6, 12], fill=(84, 100, 146)); d.ellipse([8, 13, 13, 18], fill=(32, 34, 58))
+    elif theme == 3 and not hang:
+        if kind < 4:  # папоротник и трава
+            for _ in range(4 + kind * 2):
+                x = r.randint(1, 14); h = r.randint(4, 7 + kind * 2); b = r.choice([-4, -3, 3, 4]); c = r.choice([(40, 82, 74), (62, 112, 88), (34, 62, 64)])
+                d.line([x, 15, x + b // 3, 15 - h * 2 // 3, x + b, 15 - h], fill=c)
+        elif kind == 4:  # светящиеся фиолетовые грибы
+            for x, h in ((5, 6), (10, 9)):
+                d.line([x, 15, x, 15 - h], fill=(120, 106, 150)); d.rectangle([x - 2, 15 - h, x + 2, 16 - h], fill=(150, 96, 232)); d.line([x - 1, 14 - h, x + 1, 14 - h], fill=(222, 190, 255))
+        elif kind == 5:  # ликорис, цветок мёртвых
+            for x, h in ((4, 9), (10, 12)):
+                d.line([x, 15, x, 15 - h], fill=(46, 88, 72)); d.line([x - 3, 13 - h, x + 3, 13 - h], fill=(206, 40, 58)); d.line([x - 2, 15 - h, x + 2, 15 - h], fill=(150, 24, 48)); d.point([(x - 3, 12 - h), (x + 3, 12 - h), (x, 12 - h)], fill=(255, 110, 100))
+        else:  # маленький дзидзо
+            d.rounded_rectangle([4, 7, 11, 15], 3, fill=(82, 92, 104)); d.ellipse([5, 2, 10, 8], fill=(112, 122, 134)); d.line([4, 9, 11, 9], fill=(168, 40, 52)); d.line([5, 10, 10, 10], fill=(168, 40, 52)); d.point([(7, 5), (9, 5)], fill=(30, 30, 44))
     elif hang and theme != 1:
         for _ in range(kind - 5):
             x, h = r.randint(2, 13), r.randint(4, 13 if kind > 7 else 8)
             if theme == 0: d.line([x, 0, x + r.choice([-1, 0, 1]), h // 2, x + r.choice([-2, 0, 2]), h], fill=(48, 40, 54))
+            elif theme == 3:
+                d.line([x, 0, x, h], fill=(40, 72, 62)); [d.point([(x - 1, k), (x + 1, k + 1)], fill=(74, 122, 90)) for k in range(2, h, 3)]
             else: d.polygon([(x - 2, 0), (x, h), (x + 2, 0)], fill=(30, 32, 56)); d.line([x + 1, 0, x, h - 1], fill=(62, 74, 112))
     return np.array(im)
 
 
 def tiles():
     seed(11)
-    base = np.zeros((T * 3, T * 20, 4), np.uint8); det = np.zeros((T * 12, T * 20, 4), np.uint8)
+    base = np.zeros((T * 4, T * 20, 4), np.uint8); det = np.zeros((T * 16, T * 20, 4), np.uint8)
     for r, th in enumerate(THEMES):
         tex = th['tex'](); o = r * 64
         det[o:o + 64, :64] = rgba(tex, np.ones((64, 64), bool))
@@ -315,6 +331,43 @@ def cave():
     for x in (165, 208, 402, 440, 590):
         for y in range(0, 512, 8): d.ellipse([x - 1, y, x + 2, y + 6], outline=(30, 32, 58)) if x in (208, 440) else d.line([x + math.sin(y / 81.49) * 5, y, x + math.sin((y + 8) / 81.49) * 5, y + 8], fill=(22, 21, 40), width=2)
     img.save('assets/backgrounds/cave_near.png')
+
+
+def bamboo_layer(name, sd, count, wide, body, rim, foot, leaves):
+    """Стволы во всю высоту: слой годится и для низких, и для высоких комнат."""
+    seed(sd); w, h = 960, 520; im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im)
+    fade = lambda c, y: tuple(int(a + (b - a) * min(1, max(0, (y - 150) / 330)) * .75) for a, b in zip(c, foot))
+    for i in range(count):
+        x = (i + random.uniform(.1, .9)) * w / count; lean = random.uniform(-.05, .05); t = random.choice(wide); joint = random.randint(0, 40)
+        for y in range(h):
+            cx = int(x + lean * (h - y)) % w
+            c = fade(body, y); d.line([cx, y, cx + t, y], fill=c)
+            if t > 2: d.point([(cx + t - 1, y)], fill=fade(rim, y))
+            if (y + joint) % (34 + t * 3) == 0: d.line([cx - 1, y, cx + t + 1, y], fill=fade(rim, y)); d.line([cx, y + 1, cx + t, y + 1], fill=(10, 14, 24))
+        for _ in range(leaves):  # пучки листьев
+            y = random.randint(0, 230); cx = int(x + lean * (h - y)) % w; s = random.choice([-1, 1]); ex, ey = cx + s * random.randint(8, 26), y - random.randint(2, 12)
+            d.line([cx, y, ex, ey], fill=fade(body, y))
+            for _ in range(5):
+                lx, ly = ex + random.randint(-6, 6), ey + random.randint(-3, 5); l = random.randint(6, 12)
+                d.polygon([(lx, ly), (lx + s * l * .5, ly + 1), (lx + s * l, ly + l * .7), (lx + s * l * .4, ly + 3)], fill=fade(random.choice([body, rim]), y))
+    im.save('assets/backgrounds/' + name)
+
+
+def forest_sky():
+    seed(51); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]
+    im = tones((y / h) ** .9, [(10, 14, 28), (13, 22, 38), (18, 32, 50), (27, 46, 62), (42, 62, 76), (62, 80, 92), (86, 100, 112)])
+    b = np.tile(BAYER, (h // 4, w // 4)); d = np.hypot((x - 300), (y - 96))
+    for rad, col in ((150, (20, 36, 54)), (104, (30, 50, 70)), (66, (50, 74, 94))): im[(d < rad) & ((rad - d) / 30 > b)] = col
+    im[d < 27] = (206, 220, 224); im[(d < 27) & (np.hypot(x - 306, y - 101) > 25)] = (240, 248, 246)
+    n = noise(h, w, 10, 5) * np.clip(1 - np.abs(y - 200) / 170, 0, 1); im[(n > .55) & ((n - .55) * 5 > b)] = (56, 74, 92)
+    Image.fromarray(im).save('assets/backgrounds/forest_sky.png')
+
+
+def forest():
+    forest_sky()
+    bamboo_layer('forest_far.png', 52, 46, (2, 3, 4), (26, 46, 62), (36, 60, 74), (70, 88, 102), 2)
+    bamboo_layer('forest_mid.png', 53, 21, (5, 6, 8), (18, 36, 48), (34, 62, 68), (46, 66, 80), 3)
+    bamboo_layer('forest_near.png', 54, 7, (10, 13), (11, 20, 32), (22, 40, 48), (20, 32, 46), 4)
 
 
 def dojo():
@@ -449,6 +502,34 @@ def props():
     prop('bamboo', 64, 112, bamboo)
 
 
+def forest_props():
+    seed(61)
+    def sakura(d, im):
+        ends = []
+        def br(x, y, l, a, w, k=0):
+            if k > 5 or l < 4: ends.append((x, y)); return
+            e = (x + math.cos(a) * l, y + math.sin(a) * l); d.line([x, y, *e], fill=(44, 32, 48), width=max(1, int(w)))
+            if w >= 2: d.line([x + w * .3, y, e[0] + w * .3, e[1]], fill=(92, 74, 96))
+            for s in (-1, 1): br(*e, l * random.uniform(.66, .84), a + s * random.uniform(.3, .75), w * .62, k + 1)
+        d.polygon([(62, 128), (70, 112), (84, 112), (94, 128)], fill=(44, 32, 48)); br(76, 118, 32, -1.62, 11)
+        for shade, dy, n in (((96, 46, 84), 3, 5), ((160, 84, 122), 0, 5), ((222, 146, 172), -2, 3), ((250, 206, 214), -4, 1)):
+            for x, y in ends:
+                for _ in range(n):
+                    px, py = x + random.gauss(0, 7), y + random.gauss(0, 5) + dy; r = random.randint(1, 3); d.ellipse([px - r, py - r, px + r, py + r * .7], fill=shade)
+    prop('sakura', 160, 128, sakura)
+    def fox(c):
+        c.poly([(4, 40), (28, 40), (30, 47), (2, 47)], DARKST); c.poly([(9, 40), (10, 26), (16, 18), (22, 22), (25, 40)], STONE, folds=[((17, 24), (14, 38), 0)])
+        c.capsule((8, 38), (4, 24), 2.2, 3.0, STONE); c.ellipse((20, 15), 5.0, 4.6, STONE); c.poly([(22, 14), (30, 17), (22, 19)], STONE)
+        for x in (16, 21): c.poly([(x - 2, 12), (x, 4), (x + 2.4, 11)], STONE)
+        c.line((20, 14), (23, 15), (255, 90, 80), glow=True); c.poly([(13, 22), (24, 21), (24, 26), (13, 27)], REDW)
+    part('fox_statue', 32, 48, fox, 'props')
+    def bell(c):  # расколотый храмовый колокол на земле
+        bronze = ramp((30, 44, 48), (74, 100, 92), (134, 164, 140))
+        c.poly([(6, 46), (9, 18), (17, 8), (35, 8), (43, 18), (47, 46)], bronze, base=1, folds=[((10, 22), (43, 22), 0), ((8, 34), (45, 34), 0), ((20, 8), (17, 46), 2), ((35, 9), (38, 46), 0)])
+        c.capsule((22, 6), (30, 6), 2.6, 2.6, bronze); c.line((30, 46), (27, 36), (12, 14, 24), width=2); c.line((27, 36), (32, 28), (12, 14, 24))
+    part('broken_bell', 52, 48, bell, 'props')
+
+
 def objects():
     BLUE = ramp((40, 110, 180), (150, 226, 255), (232, 252, 255))
     def shrine(lit):
@@ -528,3 +609,4 @@ if __name__ == '__main__':
     village('village_far.png', 14, (48, 38, 74), (78, 62, 106), None, 236, .8, 9, (3,))
     village('village_near.png', 19, (24, 20, 41), (54, 46, 78), (206, 112, 62), 236, 1.15, 6, (1, 4))
     fog(); cave(); dojo(); props(); objects(); effects()
+    forest(); forest_props()

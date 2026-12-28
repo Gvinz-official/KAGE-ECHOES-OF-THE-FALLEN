@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/blind_master.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/blind_master.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/blind_master_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/blind_master_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_cut.tres" id="cut"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_cut_back.tres" id="cut_back"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_iai.tres" id="iai"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_tap.tres" id="tap"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_iai_return.tres" id="iai_return"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/master_voices.tres" id="voices"]
+[ext_resource type="PackedScene" path="res://scenes/combat/voice_orb.tscn" id="orb"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(16, 40)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(20, 44)
+
+[node name="BlindMaster" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+cut = ExtResource("cut")
+cut_back = ExtResource("cut_back")
+iai = ExtResource("iai")
+tap = ExtResource("tap")
+iai_return = ExtResource("iai_return")
+voices = ExtResource("voices")
+orb_scene = ExtResource("orb")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -39)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(0.86, 0.8, 1, 1)
+color_heavy = Color(0.75, 0.35, 0.9, 1)

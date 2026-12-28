@@ -1,0 +1,33 @@
+"""Собирает анимации Godot (SpriteFrames) из картинок и frames.json.
+Запуск из корня проекта после characters.py: python3 tools/art/frames.py [имя ...]
+Скорость анимаций, которую вы поменяли в редакторе, сохраняется."""
+import json, os, re, sys
+
+LOOP = {'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard'}
+SPEED = {'idle': 7, 'walk': 10, 'run': 14, 'cling': 6, 'rest': 5, 'stagger': 8, 'roar': 10, 'death': 11}
+
+
+def old_values(path):
+    if not os.path.exists(path): return {}
+    text = open(path).read()
+    return {n: (l in ('1', 'true'), v) for l, n, v in re.findall(r'"loop": (\d+|true|false),\s*"name": &"([^"]+)",\s*"speed": ([\d.]+)', text)}
+
+
+def build(name, meta):
+    path = f'resources/{"player" if name == "rei" else "enemies"}/{name}_frames.tres'
+    keep = old_values(path); w, h = meta['w'], meta['h']; subs, anims, k = [], [], 0
+    for anim, (row, count) in sorted(meta['rows'].items()):
+        frames = []
+        for i in range(count):
+            subs.append(f'[sub_resource type="AtlasTexture" id="f{k}"]\natlas = ExtResource("1")\nregion = Rect2({i * w}, {row * h}, {w}, {h})\n')
+            frames.append('{\n"duration": 1.0,\n"texture": SubResource("f%d")\n}' % k); k += 1
+        base = anim.removesuffix('_2')
+        loop, speed = keep.get(anim, (base in LOOP, f'{SPEED.get(base, 10)}.0'))
+        anims.append('{\n"frames": [%s],\n"loop": %s,\n"name": &"%s",\n"speed": %s\n}' % (', '.join(frames), int(loop), anim, speed))
+    open(path, 'w').write(f'[gd_resource type="SpriteFrames" format=3]\n\n[ext_resource type="Texture2D" path="res://assets/characters/{name}.png" id="1"]\n\n' + '\n'.join(subs) + '\n[resource]\nanimations = [' + ', '.join(anims) + ']\n')
+    print(path, len(anims), 'анимаций')
+
+
+if __name__ == '__main__':
+    meta = json.load(open('tools/art/frames.json'))
+    for name in sys.argv[1:] or meta: build(name, meta[name])

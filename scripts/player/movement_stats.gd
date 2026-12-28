@@ -35,6 +35,18 @@ extends Resource
 @export var dodge_invulnerable_from: int = 1
 @export var dodge_invulnerable_to: int = 12
 
+@export_group("Стена")
+## Скорость сползания, пока Рэй держится за стену.
+@export var wall_slide_speed: float = 46.0
+## Толчок в сторону от стены.
+@export var wall_jump_push: float = 130.0
+## Доля обычной силы прыжка.
+@export_range(0.0, 1.2) var wall_jump_scale: float = 1.0
+## Сколько тиков после толчка направление не слушается игрока.
+@export var wall_jump_lock_ticks: int = 5
+## Сколько тиков после отрыва от стены ещё можно оттолкнуться.
+@export var wall_coyote_ticks: int = 6
+
 @export_group("Бой")
 ## Как быстро гасится скорость во время удара, блока и отбрасывания.
 @export var locked_friction: float = 900.0

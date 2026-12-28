@@ -15,7 +15,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if not runner.is_running() or runner.phase == AttackRunner.Phase.STARTUP:
+	if not runner.is_running() or runner.phase == AttackRunner.Phase.STARTUP or runner.attack.hitbox.size.x < 6.0:
 		return
 	var fade := 1.0
 	var sweep := runner.get_phase_progress()
@@ -30,7 +30,7 @@ func _draw() -> void:
 	var color := color_light.lerp(color_heavy, weight)
 	color.a = fade * lerpf(0.65, 0.95, weight)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(runner.facing, 1.0))
-	if attack.animation in [&"thrust", &"charge", &"charge_2"]:
+	if attack.animation in [&"thrust", &"charge", &"charge_2", &"iai"]:
 		_draw_thrust(attack.hitbox, sweep, color)
 	else:
 		_draw_arc(attack, sweep, lerpf(4.0, 13.0, weight), color)

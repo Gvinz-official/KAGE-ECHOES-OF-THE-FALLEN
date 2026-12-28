@@ -4,13 +4,16 @@
 [ext_resource type="Script" path="res://scripts/echo/echo.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/echo/echo_input_source.gd" id="3"]
 
+[ext_resource type="Material" path="res://resources/echo/spirit_material.tres" id="4"]
+
 [node name="Echo" node_paths=PackedStringArray("input_source") instance=ExtResource("1")]
 collision_layer = 128
 script = ExtResource("2")
 input_source = NodePath("EchoInputSource")
 
 [node name="Visual" parent="." index="2"]
-self_modulate = Color(1.6, 3.2, 6, 0.72)
+self_modulate = Color(1, 1, 1, 0.85)
+material = ExtResource("4")
 
 [node name="EchoInputSource" type="Node" parent="." node_paths=PackedStringArray("fighter")]
 script = ExtResource("3")

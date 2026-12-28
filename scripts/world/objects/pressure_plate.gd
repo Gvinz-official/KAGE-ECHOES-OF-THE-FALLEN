@@ -4,7 +4,8 @@ extends Area2D
 
 signal changed(is_pressed: bool)
 
-const SIZE := Vector2(32.0, 4.0)
+const UP := preload("res://assets/objects/plate_up.png")
+const DOWN := preload("res://assets/objects/plate_down.png")
 
 var is_pressed: bool = false
 
@@ -14,12 +15,11 @@ func _physics_process(_delta: float) -> void:
 	if pressed_now != is_pressed:
 		is_pressed = pressed_now
 		changed.emit(is_pressed)
+		CombatEvents.sound_requested.emit(&"plate", global_position)
 		queue_redraw()
 
 
 func _draw() -> void:
-	var height := 2.0 if is_pressed else SIZE.y
-	var glow := Color(0.5, 0.8, 1.0) if is_pressed else Color(0.3, 0.36, 0.55)
-	draw_rect(Rect2(-SIZE.x * 0.5, -height, SIZE.x, height), Color(0.2, 0.2, 0.32))
-	draw_rect(Rect2(-SIZE.x * 0.5, -height, SIZE.x, 1.0), glow)
-	draw_rect(Rect2(-4.0, -height, 8.0, 1.0), Color(0.8, 0.95, 1.0) if is_pressed else glow)
+	draw_texture(DOWN if is_pressed else UP, Vector2(-17, -8))
+	if is_pressed:
+		Glow.draw(self, Vector2(0, -4), 26.0, Color(0.4, 0.75, 1.0, 0.45))

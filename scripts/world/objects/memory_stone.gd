@@ -2,6 +2,8 @@ class_name MemoryStone
 extends Area2D
 ## Камень памяти: показывает короткую надпись, когда Рэй рядом.
 
+const STONE := preload("res://assets/objects/memory_stone.png")
+
 @export_multiline var text: String
 
 @onready var _label: Label = $Label
@@ -24,8 +26,5 @@ func _fade(alpha: float) -> void:
 
 
 func _draw() -> void:
-	draw_colored_polygon(PackedVector2Array([Vector2(-8, 0), Vector2(-7, -20), Vector2(-3, -25),
-		Vector2(4, -24), Vector2(7, -18), Vector2(8, 0)]), Color(0.21, 0.22, 0.34))
-	draw_line(Vector2(-7, -20), Vector2(-3, -25), Color(0.42, 0.46, 0.68), 1.0)
-	for i in 3:
-		draw_rect(Rect2(-3 + i % 2, -18 + i * 5, 5 - i, 1), Color(0.5, 0.78, 1.0))
+	Glow.draw(self, Vector2(0, -14), 22.0, Color(0.4, 0.7, 1.0, 0.35))
+	draw_texture(STONE, Vector2(-10, -28))

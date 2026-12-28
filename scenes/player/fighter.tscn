@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="14_yj68g"]
 [ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="15_ioxgp"]
 
+[ext_resource type="Script" path="res://scripts/player/fighter_feedback.gd" id="16"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fm80t"]
 size = Vector2(12, 30)
 
@@ -36,7 +38,7 @@ script = ExtResource("2_0owmy")
 stats = ExtResource("3_qek5x")
 
 [node name="Visual" type="AnimatedSprite2D" parent="." unique_id=457822077 node_paths=PackedStringArray("player")]
-position = Vector2(0, -24)
+position = Vector2(0, -31)
 sprite_frames = ExtResource("5_h17s1")
 animation = &"idle"
 script = ExtResource("6_je7p5")
@@ -83,3 +85,8 @@ hurtbox = NodePath("../Hurtbox")
 [node name="SlashVisual" type="Node2D" parent="." unique_id=197168719 node_paths=PackedStringArray("runner")]
 script = ExtResource("15_ioxgp")
 runner = NodePath("../AttackRunner")
+
+[node name="Feedback" type="Node2D" parent="." node_paths=PackedStringArray("fighter", "visual")]
+script = ExtResource("16")
+fighter = NodePath("..")
+visual = NodePath("../Visual")

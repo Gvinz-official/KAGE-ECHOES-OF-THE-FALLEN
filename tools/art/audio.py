@@ -1,0 +1,293 @@
+"""Музыка и звуки, синтез без чужих записей. Запуск из корня: python3 tools/art/audio.py
+
+Мелодии — в функциях title(), village(), dojo(), cave(), boss(). Ноты: 'D4', 'Eb5'.
+Хвосты нот и эхо заворачиваются в начало, поэтому циклы звучат без шва."""
+import math, os, subprocess, sys, wave
+import numpy as np
+
+R = 32000
+MUSIC, SFX = 'assets/audio/music/', 'assets/audio/sfx/'
+rng = np.random.default_rng(5)
+STEP = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+
+
+def hz(n):
+    if not isinstance(n, str): return float(n)
+    k = STEP[n[0]] + (1 if '#' in n else -1 if 'b' in n else 0)
+    return 440.0 * 2 ** ((k + 12 * (int(n[-1]) + 1) - 69) / 12)
+
+
+def tm(s): return np.arange(int(R * s)) / R
+
+
+def band(n, lo, hi, soft=.35):
+    """Шум в полосе частот."""
+    f = np.fft.rfft(rng.normal(size=n)); q = np.fft.rfftfreq(n, 1 / R) + 1e-3
+    g = np.exp(-(np.clip(np.log2(lo / q), 0, None) / soft) ** 2) * np.exp(-(np.clip(np.log2(q / hi), 0, None) / soft) ** 2)
+    v = np.fft.irfft(f * g, n); return v / (np.std(v) + 1e-9) * .33
+
+
+def ad(t, a, d): return np.minimum(t / max(a, 1e-4), 1) * np.exp(-np.maximum(t - a, 0) / d)
+
+
+# --- Инструменты ---------------------------------------------------------------
+def pluck(f, dur=2.6, bright=1.0, decay=1.0, pos=.17, bend=0.0):
+    """Кото: струна с быстрым угасанием верхних гармоник."""
+    t = tm(dur); out = np.zeros_like(t); bendv = 1 + bend * np.exp(-t * 14)
+    ph = 2 * np.pi * f * np.cumsum(bendv) / R
+    for n in range(1, 26):
+        if f * n > R * .45: break
+        a = abs(math.sin(math.pi * n * pos)) / n ** (1.35 - .35 * bright)
+        out += a * np.sin(ph * n * (1 + .00012 * n * n)) * np.exp(-t * (.9 + .5 * n ** 1.25) / decay)
+    k = int(.012 * R); out[:k] += band(k, 1500, 6000) * np.linspace(1, 0, k) * .35 * bright
+    return out * np.minimum(t / .002, 1) * np.minimum((dur - t) / .05, 1) * .6
+
+
+def shamisen(f, dur=.7): 
+    t = tm(dur); s = pluck(f, dur, 1.7, .28, .1, .01); k = min(len(t), int(.03 * R)); s[:k] += band(k, 700, 3500) * np.linspace(1, 0, k) ** 2 * .7
+    return np.tanh(s * 2.2) * .55
+
+
+def flute(f, dur, breath=1.0, bend=-.045):
+    """Сякухати: дыхание, вибрато к концу ноты и подъезд снизу."""
+    t = tm(dur); e = np.minimum(t / .09, 1) * np.minimum((dur - t) / min(.22, dur * .4), 1)
+    vib = 1 + .006 * np.sin(2 * np.pi * 5.1 * t) * np.clip((t - .35) / .5, 0, 1); ph = 2 * np.pi * f * np.cumsum(vib * (1 + bend * np.exp(-t * 16))) / R
+    s = np.sin(ph) + .28 * np.sin(2 * ph) + .13 * np.sin(3 * ph) + .04 * np.sin(4 * ph)
+    n = band(len(t), f * .9, f * 3.2) * (.16 + .6 * np.exp(-t * 11)) * breath
+    return (s * (.86 + .14 * np.sin(2 * np.pi * 5.1 * t + 1) * np.clip(t - .35, 0, 1)) + n) * e * .34
+
+
+def taiko(f=62, dur=1.1, hard=1.0):
+    t = tm(dur); ph = 2 * np.pi * np.cumsum(f * (1 + 1.1 * np.exp(-t * 32))) / R
+    s = np.sin(ph) * np.exp(-t * 4.8) + .4 * np.sin(ph * 1.59) * np.exp(-t * 10); k = int(.05 * R)
+    s[:k] += band(k, 180, 2200) * np.exp(-np.arange(k) / R * 80) * 1.3 * hard
+    return np.tanh(s * 1.5) * .75
+
+
+def rim(dur=.12, f=880):
+    t = tm(dur); return (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 1.73 * t) + band(len(t), 1200, 5000) * .8) * np.exp(-t * 55) * .4
+
+
+def bell(f, dur=6.0, decay=1.6):
+    t = tm(dur); return sum(a * np.sin(2 * np.pi * f * r * t + r) * np.exp(-t / (decay * d)) for r, a, d in ((1, 1, 1), (2.01, .5, .7), (2.76, .42, .55), (4.07, .22, .35), (5.4, .17, .25), (8.93, .07, .12))) * np.minimum(t / .003, 1) * .3
+
+
+def pad(fs, dur, dark=1.0, attack=2.0):
+    """Мягкий хор из расстроенных голосов."""
+    t = tm(dur); out = np.zeros((2, len(t)))
+    for f in fs:
+        for c in (0, 1):
+            for det in (-.0035, .0009, .004):
+                lfo = .7 + .3 * np.sin(2 * np.pi * rng.uniform(.05, .13) * t + rng.uniform(0, 6.3))
+                for n in range(1, 9):
+                    out[c] += np.sin(2 * np.pi * f * n * (1 + det) * t + rng.uniform(0, 6.3)) * lfo / n ** (1.5 + .5 * dark)
+    e = np.minimum(t / attack, 1) * np.minimum((dur - t) / attack, 1); return out * e * .045
+
+
+def gong(dur=5.0, f=86):
+    t = tm(dur); s = sum(rng.uniform(.4, 1) * np.sin(2 * np.pi * f * r * t + rng.uniform(0, 6)) * np.exp(-t / (1.7 / r ** .55)) for r in (1, 1.48, 1.97, 2.56, 3.1, 3.9, 4.7, 6.2, 7.7))
+    return (s * .13 + band(len(t), 900, 5000) * np.minimum(t / .25, 1) * np.exp(-t * 1.7) * .16) * np.minimum(t / .006, 1)
+
+
+# --- Сведение ------------------------------------------------------------------
+class Track:
+    def __init__(self, bpm, beats):
+        self.spb = 60 / bpm; self.n = int(round(beats * self.spb * R)); self.dry = np.zeros((2, self.n)); self.wet = np.zeros((2, self.n))
+
+    def add(self, beat, snd, gain=1.0, pan=0.0, send=.3):
+        i = int(beat * self.spb * R) + int(rng.normal(0, .0025) * R)
+        s = snd if snd.ndim == 2 else np.stack([snd * math.cos((pan + 1) * math.pi / 4), snd * math.sin((pan + 1) * math.pi / 4)]) * 1.2
+        idx = (i + np.arange(s.shape[1])) % self.n
+        for c in (0, 1): np.add.at(self.dry[c], idx, s[c] * gain); np.add.at(self.wet[c], idx, s[c] * gain * send)
+
+    def finish(self, name, room=2.4, level=-19.0, dark=3600):
+        m = min(int(room * 2.2 * R), self.n); t = np.arange(m) / R; out = self.dry.copy(); q = np.fft.rfftfreq(self.n, 1 / R)
+        for c in (0, 1):  # зал: свёртка по кругу
+            ir = np.zeros(self.n); ir[:m] = band(m, 160, dark) * np.exp(-t * 6.9 / room) * np.minimum(t / .015, 1); ir /= math.sqrt((ir ** 2).sum())
+            out[c] += np.fft.irfft(np.fft.rfft(self.wet[c]) * np.fft.rfft(ir), self.n) * 1.15
+            out[c] = np.fft.irfft(np.fft.rfft(out[c]) * (q > 28), self.n)
+        out *= 10 ** (level / 20) / np.sqrt((out ** 2).mean()); out = np.tanh(out * 1.05) / 1.05
+        out *= min(1, .93 / np.abs(out).max())
+        os.makedirs(MUSIC, exist_ok=True); raw = (out.T * 32767).astype('<i2').tobytes()
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(R), '-ac', '2', '-i', '-', '-c:a', 'libvorbis', '-q:a', '3', '-map_metadata', '-1', '-fflags', '+bitexact', MUSIC + name + '.ogg'], input=raw, check=True)
+        return out
+
+
+def line(tr, inst, start, notes, gain=1.0, pan=0.0, send=.35, hold=1.0):
+    """notes: 'D4:2 Eb4:1 -:1' — нота и длительность в долях."""
+    b = start
+    for tok in notes.split():
+        n, d = tok.split(':'); d = float(d)
+        if n != '-':
+            for one in n.split('+'): tr.add(b, inst(hz(one), d * tr.spb * hold), gain * rng.uniform(.9, 1.06), pan, send)
+        b += d
+    return b
+
+
+koto = lambda f, d: pluck(f, 3.0, .9)
+soft = lambda f, d: pluck(f, 3.4, .45, 1.3, .3)
+shaku = lambda f, d: flute(f, max(d, .3))
+sham = lambda f, d: shamisen(f)
+# Тема игры: фраза, которую через два такта повторяет «эхо» — тише и другим голосом.
+THEME_A = 'A4:1.5 Bb4:.5 A4:1 F4:1 D4:3 -:1'
+THEME_B = 'D5:1.5 C5:.5 A4:1 Bb4:1 A4:3 -:1'
+THEME_C = 'F4:1 G4:1 A4:1.5 Bb4:.5 G4:3 -:1'
+THEME_D = 'Eb4:1.5 D4:.5 C4:1 Eb4:1 D4:3 -:1'
+
+
+def wind(tr, gain, lo=220, hi=900):
+    for c in (0, 1):
+        n = band(tr.n, lo, hi); t = np.arange(tr.n) / tr.n * 2 * np.pi
+        k = int(.5 * R); n[:k] = n[:k] * np.linspace(0, 1, k) + np.roll(n, k)[:k] * 0
+        n[-k:] *= np.linspace(1, 0, k)
+        tr.dry[c] += n * gain * (.55 + .28 * np.sin(3 * t + c) + .17 * np.sin(7 * t + 2 * c))
+
+
+def title():
+    tr = Track(66, 64)
+    for i, ch in enumerate((('D2', 'A2', 'D3', 'F3'), ('Bb1', 'F2', 'D3', 'F3'), ('G1', 'D2', 'Bb2', 'D3'), ('A1', 'E2', 'A2', 'D3'))):
+        for r in (0, 32): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.4 * tr.spb, 1, 2.2), 1.5, send=.5)
+    for r, voice, g, p in ((0, shaku, .8, -.15), (32, shaku, .8, -.15)):
+        for i, th in enumerate((THEME_A, THEME_B, THEME_C, THEME_D)):
+            line(tr, voice, r + i * 8, th, g, p, .6); line(tr, soft, r + i * 8 + 4, th.replace(':3 ', ':2.5 '), .26, .45, .8)
+    for i, ar in enumerate(('D3 A3 D4 F4', 'Bb2 F3 Bb3 D4', 'G2 D3 G3 Bb3', 'A2 E3 A3 D4') * 2):
+        for k, n in enumerate(ar.split() + ['A4', ar.split()[2]]): tr.add(i * 8 + k * 1.0, koto(hz(n), 1), .42 if i < 4 else .5, -.4 + k * .16, .4)
+    for b in (0, 32): tr.add(b, gong(), .55, 0, .6)
+    for b in (16, 48): tr.add(b, bell(hz('D5')), .22, .3, .8)
+    wind(tr, .10); return tr.finish('title', 3.2, -20)
+
+
+def village():
+    tr = Track(76, 96)
+    for i, ch in enumerate((('D2', 'A2', 'D3'), ('D2', 'Bb2', 'F3'), ('C2', 'G2', 'Eb3'), ('A1', 'E2', 'A2'), ('Bb1', 'F2', 'D3'), ('G1', 'D2', 'Bb2'))):
+        for r in (0, 48): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.6 * tr.spb, 1.3, 2.0), 1.5, send=.5)
+    ost = ('D3:.5 -:.5 A3:.5 D4:.5 Eb4:1 D4:.5 A3:.5 -:1 G3:.5 A3:.5 D3:2', 'D3:.5 -:.5 Bb3:.5 D4:.5 F4:1 D4:.5 Bb3:.5 -:1 A3:.5 Bb3:.5 D3:2', 'C3:.5 -:.5 G3:.5 C4:.5 Eb4:1 D4:.5 C4:.5 -:1 G3:.5 Bb3:.5 C3:2', 'A2:.5 -:.5 E3:.5 A3:.5 Bb3:1 A3:.5 E3:.5 -:1 D3:.5 E3:.5 A2:2',
+           'Bb2:.5 -:.5 F3:.5 Bb3:.5 D4:1 Bb3:.5 F3:.5 -:1 Eb3:.5 F3:.5 Bb2:2', 'G2:.5 -:.5 D3:.5 G3:.5 Bb3:1 A3:.5 G3:.5 -:1 D3:.5 Eb3:.5 G2:2')
+    for r in (0, 48):
+        for i, o in enumerate(ost): line(tr, koto, r + i * 8, o, .5, -.35, .4)
+    for b, th in ((8, THEME_A), (24, THEME_D), (56, THEME_A), (64, THEME_B), (72, THEME_C), (88, THEME_D)):
+        line(tr, shaku, b, th, .62, .2, .65); line(tr, soft, b + 4, th, .2, .55, .85)
+    for b in range(0, 96, 8):
+        tr.add(b, taiko(54), .55, 0, .4); tr.add(b + 3.5, taiko(66, .8, .6), .26, .1, .4)
+        if b >= 48: tr.add(b + 4, taiko(60), .4, -.1, .4); tr.add(b + 6.5, rim(), .16, .4, .5); tr.add(b + 7, rim(), .22, .4, .5)
+    wind(tr, .13); return tr.finish('village', 2.8, -21)
+
+
+def dojo():
+    tr = Track(60, 64)
+    for i, ch in enumerate((('D2', 'A2', 'F3'), ('F2', 'C3', 'A3'), ('G2', 'D3', 'Bb3'), ('C2', 'G2', 'E3'))):
+        for r in (0, 32): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.2 * tr.spb, 1.5, 2.2), 1.3, send=.4)
+    a = ('D3:1 A3:1 D4:1 F4:1 A4:2 G4:1 F4:1', 'F3:1 C4:1 F4:1 A4:1 C5:2 A4:1 G4:1', 'G3:1 D4:1 G4:1 A4:1 Bb4:2 A4:1 G4:1', 'C3:1 G3:1 C4:1 E4:1 G4:3 -:1')
+    b = ('D3+A4:1 A3:1 D4+C5:1 A4:1 F4:2 G4:1 A4:1', 'F3+C5:1 C4:1 F4+D5:1 C5:1 A4:2 G4:1 F4:1', 'G3+Bb4:1 D4:1 G4+A4:1 G4:1 D4:2 F4:1 G4:1', 'C3+E4:1 G3:1 C4+G4:1 F4:1 D4:3 -:1')
+    for i, o in enumerate(a + b): line(tr, soft, i * 8, o, .8, -.2 + .4 * (i % 2), .4)
+    for i, o in ((4, 'A4:4 C5:2 D5:2'), (5, 'C5:5 -:3'), (6, 'D5:3 C5:1 Bb4:2 A4:2'), (7, 'G4:5 -:3')): line(tr, shaku, i * 8, o, .3, .3, .7)
+    for x in (0, 16, 32, 48): tr.add(x, bell(hz('A5'), 5, 1.2), .12, .5, .8)
+    return tr.finish('dojo', 2.2, -22)
+
+
+def cave():
+    tr = Track(60, 72)
+    for i, ch in enumerate((('D1', 'D2', 'A2'), ('D1', 'Eb2', 'Bb2'), ('C1', 'C2', 'G2'))):
+        for r in (0, 36): tr.add(r + i * 12, pad([hz(x) for x in ch], 14.5 * tr.spb, .9, 3.5), 2.0, send=.7)
+    for b, n, p in ((3, 'A5', -.6), (10, 'Bb5', .5), (17.5, 'D6', -.2), (26, 'Eb5', .7), (33, 'A5', -.5), (41, 'D5', .3), (49.5, 'Bb5', -.7), (57, 'G5', .4), (65, 'A5', 0)):
+        tr.add(b, bell(hz(n), 5, 1.0), .17, p, 1.0); tr.add(b + 1.5, bell(hz(n), 5, .8), .07, -p, 1.0)
+    for b in range(0, 72):  # капли
+        if rng.random() < .42:
+            f = rng.uniform(900, 2100); t = tm(.12); tr.add(b + rng.random(), np.sin(2 * np.pi * f * np.cumsum(1 + 2.4 * t) / R) * np.exp(-t * 44), rng.uniform(.05, .16), rng.uniform(-.9, .9), 1.4)
+    line(tr, soft, 12, 'D4:3 Eb4:3 A3:6', .4, -.3, .9); line(tr, soft, 48, 'G4:3 Eb4:3 D4:6', .4, .3, .9)
+    line(tr, shaku, 24, 'A3:4 Bb3:2 A3:5', .34, .1, 1.1); line(tr, shaku, 60, 'D4:3 C4:3 A3:5', .34, -.1, 1.1)
+    for b in (0, 36): tr.add(b, taiko(44, 1.6, .3), .4, 0, .9)
+    wind(tr, .08, 90, 380); return tr.finish('cave', 4.0, -22, 2600)
+
+
+def boss():
+    tr = Track(148, 128)
+    roots = ['D2', 'D2', 'Bb1', 'C2', 'D2', 'Eb2', 'G1', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); part = i // 8
+        for k, g in ((0, 1.0), (1.5, .7), (2, .85), (3.5, .6)): tr.add(b + k, taiko(52 if k == 0 else 60), .7 * g, 0, .18)
+        for k in (.75, 1.25, 2.75, 3, 3.25): tr.add(b + k, taiko(92, .35, 1.2), .24, .45 if k < 2 else -.45, .2)
+        for k in np.arange(0, 4, .5): tr.add(b + k, rim(.09, 760 if k % 1 else 980), .13, .55, .2)
+        if i % 8 == 7:
+            for k in np.arange(2, 4, .25): tr.add(b + k, taiko(74, .4, 1.3), .2 + k * .1, (k % 1) - .5, .25)
+        t = tm(4 * tr.spb); low = sum(np.sin(2 * np.pi * r * n * t * (1 + d)) / n for n in range(1, 9) for d in (-.003, .003)); gate = np.interp((t / tr.spb * 2) % 1, (0, .06, .6, 1), (0, 1, .5, .1))
+        tr.add(b, np.tanh(low * .55) * gate, .24, 0, .1)
+        pat = [1, 1, 1.5, 1, 1.06, 1, 1.5, 2] if part % 2 == 0 else [2, 1.5, 2, 1, 2.12, 2, 1.5, 1]
+        for k, m in enumerate(pat): tr.add(b + k * .5, shamisen(r * 2 * m, .4), .36, -.4, .2)
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (2, 3, 4)], 8.5 * tr.spb, .4, .5), .9, send=.4)
+    mel = 'A4:1.5 Bb4:.5 A4:1 F4:1 D4:4 D5:1.5 C5:.5 A4:1 Bb4:1 A4:4 F4:1 G4:1 A4:1.5 Bb4:.5 G4:4 Eb4:1.5 D4:.5 C4:1 Eb4:1 D4:4'
+    up = lambda s: ' '.join(x if x[0] == '-' else x.split(':')[0][:-1] + str(int(x.split(':')[0][-1]) + 1) + ':' + x.split(':')[1] for x in s.split())
+    line(tr, shaku, 32, mel, .62, .15, .5); line(tr, shaku, 96, up(mel), .5, .15, .5); line(tr, koto, 98, mel, .4, -.5, .5)
+    line(tr, sham, 64, 'D4:.5 Eb4:.5 D4:.5 A3:.5 G3:.5 A3:.5 D4:1 ' * 4 + 'F4:.5 G4:.5 F4:.5 D4:.5 Eb4:.5 D4:.5 A3:1 ' * 4, .5, .3, .3)
+    for b in (0, 32, 64, 96): tr.add(b, gong(4.5), .6, 0, .5)
+    return tr.finish('boss', 1.5, -18, 5000)
+
+
+# --- Звуки ---------------------------------------------------------------------
+def save(name, x, peak=.85, room=0.0):
+    if room:
+        m = int(room * R); x = np.concatenate([x, np.zeros(m)]); ir = band(m, 300, 4200) * np.exp(-np.arange(m) / R * 7 / room); ir /= math.sqrt((ir ** 2).sum())
+        n = len(x) + m; x = x + np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)] * .35
+    k = min(len(x), int(.006 * R)); x = x.copy(); x[-k:] *= np.linspace(1, 0, k); x = x / np.abs(x).max() * peak
+    os.makedirs(SFX, exist_ok=True)
+    with wave.open(SFX + name + '.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x * 32767).astype('<i2').tobytes())
+
+
+def whoosh(d, lo, hi, bend=1.0):
+    t = tm(d); out = np.zeros_like(t); e = np.sin(np.pi * (t / d) ** .55) ** 2
+    for i in range(6):  # полоса шума едет вверх и обратно
+        f = lo * (hi / lo) ** (i / 5); c = math.sin(math.pi * (i + .5) / 6); out += band(len(t), f * .8, f * 1.25) * np.exp(-((t / d - (.18 + i * .09)) / .2) ** 2) * (.6 + c) * bend
+    return out * e
+
+
+def metal(fs, d, decay, bite=.6):
+    t = tm(d); s = sum(np.sin(2 * np.pi * f * t + i) * np.exp(-t * decay * (1 + i * .35)) / (1 + i * .45) for i, f in enumerate(fs)); return s * .5 + band(len(t), 2500, 9000) * np.exp(-t * 90) * bite
+
+
+def thud(f, d, drop=1.2, noise=.6, lo=150, hi=1800, dec=14):
+    t = tm(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + drop * np.exp(-t * 40))) / R) * np.exp(-t * dec) + band(len(t), lo, hi) * np.exp(-t * dec * 2.6) * noise * 2
+
+
+def pad_to(*parts):
+    n = max(int(o * R) + len(x) for o, x in parts); out = np.zeros(n)
+    for o, x in parts: out[int(o * R):int(o * R) + len(x)] += x
+    return out
+
+
+def sounds():
+    save('swing_light', whoosh(.17, 900, 3800)); save('swing_heavy', whoosh(.32, 340, 2100)); save('swing_enemy', whoosh(.28, 260, 1500))
+    save('hit_light', pad_to((0, thud(150, .16, 1.4, .9, 400, 4200, 26)), (0, whoosh(.09, 1500, 5000) * .6))); save('hit_heavy', np.tanh(pad_to((0, thud(82, .45, 1.8, 1.0, 180, 3000, 9)), (.012, thud(140, .2, 1, .8, 800, 5000, 24) * .6)) * 1.6))
+    save('block', pad_to((0, metal((540, 1130, 1710, 2480), .28, 20)), (0, thud(120, .15, 1, .5) * .6))); save('parry', pad_to((0, metal((1480, 2230, 3390, 4710, 6120), 1.0, 5.5, 1.0)), (.03, metal((2960, 4460), .8, 7, 0) * .4), (0, thud(170, .12) * .5)), room=.6)
+    save('hurt', pad_to((0, thud(110, .3, 1.4, 1.0, 200, 2400, 13)), (.02, whoosh(.18, 300, 1100) * .7))); save('death', pad_to((0, thud(64, .9, 1.5, .7, 90, 900, 5)), (.12, bell(hz('D4'), 2.2, .7) * .7), (.45, thud(84, .3, .6, .7) * .5)), room=1.0)
+    save('jump', whoosh(.16, 420, 1300) * .7 + np.pad(thud(170, .06, .3, .5), (0, len(tm(.16)) - len(tm(.06)))) * .3, .5); save('land', thud(92, .16, .7, .9, 160, 1200, 24), .6); save('dodge', whoosh(.26, 600, 2600), .7)
+    for i in range(3):
+        save(f'step_stone_{i}', thud(rng.uniform(150, 200), .08, .5, 1.3, 700, 3600, 50), .45); save(f'step_wood_{i}', pad_to((0, thud(rng.uniform(190, 250), .11, .3, .5, 300, 1500, 34)), (0, rim(.06, rng.uniform(380, 460)) * .5)), .5)
+    t = tm(.24); save('echo_record', (np.sin(2 * np.pi * 740 * t) + .5 * np.sin(2 * np.pi * 1110 * t)) * ad(t, .01, .07), .5, .4)
+    t = tm(.8); g = np.sin(2 * np.pi * np.cumsum(300 + 620 * (t / .8) ** 1.6) / R) * np.sin(np.pi * t / .8) ** 1.5; save('echo_appear', g * .6 + band(len(t), 1500, 6000) * np.sin(np.pi * t / .8) ** 2 * .7 + np.pad(bell(hz('A5'), .5, .3), (len(t) - len(tm(.5)), 0)) * .9, .6, .7)
+    save('echo_vanish', (g * .5 + band(len(t), 1200, 5000) * np.sin(np.pi * t / .8) * .6)[::-1], .45, .5)
+    save('echo_swap', pad_to((0, whoosh(.16, 700, 5000)), (.07, whoosh(.2, 400, 3000)[::-1]), (.12, bell(hz('D6'), .6, .25))), .7, .5)
+    save('pickup', pad_to(*[(i * .055, pluck(hz(n), .7, 1.3, .6)) for i, n in enumerate(('D5', 'A5', 'D6'))]), .55, .4); save('ability', pad_to(*[(i * .13, bell(hz(n), 2.6, .9)) for i, n in enumerate(('D4', 'A4', 'Bb4', 'D5', 'A5'))], (0, whoosh(.9, 300, 3000) * .4)), .7, 1.2)
+    save('checkpoint', pad_to((0, bell(hz('D5'), 3.0, 1.2)), (.02, bell(hz('A5'), 2.4, .8) * .5), (.16, pluck(hz('D4'), 1.6) * .8)), .6, 1.0); save('upgrade', pad_to((0, metal((980, 1470, 2210, 3080), .7, 7)), (.28, metal((980, 1470, 2210, 3080), .9, 5)), (.3, pluck(hz('D5'), 1.2) * .7)), .65, .6)
+    save('lever', pad_to((0, rim(.1, 420)), (.07, thud(130, .2, .5, .8, 300, 1800, 20)), (.1, metal((410, 890), .2, 24) * .4)), .7)
+    t = tm(.7); save('gate', band(len(t), 220, 1300) * (.4 + .6 * (np.sin(2 * np.pi * 17 * t) > 0)) * np.sin(np.pi * t / .7) ** .5 * .5 + np.pad(thud(90, .3, .6, .9, 200, 1600, 14), (len(t) - len(tm(.3)), 0)), .7, .4)
+    save('plate', pad_to((0, thud(140, .12, .3, .8, 400, 2000, 30)), (.05, bell(hz('A5'), .5, .16) * .5)), .5)
+    t = tm(.22); save('warning', (np.sin(2 * np.pi * 1180 * t) + .7 * np.sin(2 * np.pi * 1770 * t) + .3 * np.sin(2 * np.pi * 2655 * t)) * ad(t, .012, .06), .45, .25)
+    t = tm(.7); save('enemy_death', band(len(t), 180, 1300) * np.exp(-t * 5) * .8 + np.sin(2 * np.pi * np.cumsum(210 * np.exp(-t * 2.2)) / R) * np.exp(-t * 5) * .5 + band(len(t), 2500, 7000) * np.sin(np.pi * t / .7) ** 3 * .22, .6, .6)
+    t = tm(1.7); f = 74 * (1 + .35 * np.sin(np.pi * t / 1.7)) * (1 + .03 * np.sin(2 * np.pi * 27 * t)); ph = 2 * np.pi * np.cumsum(f) / R
+    save('boss_roar', np.tanh(sum(np.sin(ph * n + n) / n ** .8 for n in range(1, 16)) * (.8 + .4 * band(len(t), 20, 60)) + band(len(t), 250, 1600) * .9) * np.minimum(t / .12, 1) * np.minimum((1.7 - t) / .6, 1), .85, 1.0)
+    save('boss_slam', np.tanh(pad_to((0, thud(46, 1.0, 2.2, 1.0, 60, 900, 4.6)), (0, thud(90, .4, 1, 1.0, 300, 3500, 12) * .7), (.09, band(int(.6 * R), 300, 2600) * np.exp(-tm(.6) * 7) * .5)) * 1.7), .95, .6)
+    t = tm(.5); save('wave', band(len(t), 140, 900) * np.sin(np.pi * t / .5) ** 1.2, .55)
+    save('ui_move', rim(.05, 1250), .3); save('ui_confirm', pad_to((0, pluck(hz('A4'), .5, 1.0, .5)), (.05, pluck(hz('D5'), .6, 1.0, .5))), .45)
+
+
+def report():
+    import glob
+    for p in sorted(glob.glob(MUSIC + '*.ogg')):
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 's16le', '-'], capture_output=True).stdout, '<i2').reshape(-1, 2) / 32768
+        seam = np.abs(x[0] - x[-1]).max(); step = np.percentile(np.abs(np.diff(x, axis=0)), 99.9)
+        print(f'{os.path.basename(p):13s} {len(x) / R:5.1f} с  {os.path.getsize(p) // 1024:4d} КБ  громкость {20 * np.log10(x.std()):.1f} дБ  пик {np.abs(x).max():.2f}  шов {seam:.4f} (обычный шаг до {step:.4f})')
+
+
+if __name__ == '__main__':
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'sounds', 'report']
+    for n in todo: globals()[n]()

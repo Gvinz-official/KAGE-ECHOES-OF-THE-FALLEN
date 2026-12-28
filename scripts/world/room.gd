@@ -16,6 +16,7 @@ var state: WorldState = WorldState.new()
 
 
 func _ready() -> void:
+	RoomDresser.dress(self)
 	for room_exit in get_exits():
 		room_exit.triggered.connect(exit_triggered.emit)
 

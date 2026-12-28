@@ -2,6 +2,8 @@ class_name ShardCluster
 extends Area2D
 ## Находка: осколки, которые собираются один раз за игру.
 
+const GOLD := preload("res://assets/objects/shards_gold.png")
+
 @export var amount: int = 10
 
 @onready var _room := owner as Room
@@ -26,15 +28,11 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_shards(self, Color(1.0, 0.82, 0.45))
+	draw_shards(self, GOLD, Color(1.0, 0.75, 0.35))
 
 
 ## Общий рисунок для находок и потерянных осколков.
-static func draw_shards(canvas: CanvasItem, color: Color) -> void:
+static func draw_shards(canvas: CanvasItem, texture: Texture2D, glow: Color) -> void:
 	var time := Time.get_ticks_msec() * 0.003
-	canvas.draw_circle(Vector2(0, -10), 13.0, Color(color, 0.1 + 0.05 * sin(time)))
-	for i in 3:
-		var center := Vector2((i - 1) * 7.0, -9.0 - (3.0 if i == 1 else 0.0) + sin(time + i * 2.0) * 1.5).round()
-		var half := 5.0 if i == 1 else 3.0
-		canvas.draw_colored_polygon(PackedVector2Array([center + Vector2(0, -half - 2),
-			center + Vector2(half * 0.6, 0), center + Vector2(0, half + 1), center + Vector2(-half * 0.6, 0)]), color)
+	Glow.draw(canvas, Vector2(0, -11), 22.0 + 2.0 * sin(time), Color(glow, 0.45))
+	canvas.draw_texture(texture, Vector2(-11, -20 + roundf(sin(time) * 1.5)))

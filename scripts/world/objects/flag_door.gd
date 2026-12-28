@@ -3,6 +3,9 @@ extends StaticBody2D
 ## Люк или дверь: исчезает навсегда, когда в прогрессе появился флаг.
 ## Один и тот же флаг может открывать двери в разных комнатах.
 
+const PLANKS := preload("res://assets/objects/door_planks.png")
+const SEAL := preload("res://assets/objects/door_seal.png")
+
 @export var flag: StringName
 @export var size: Vector2 = Vector2(64.0, 8.0)
 
@@ -27,10 +30,11 @@ func _update() -> void:
 
 ## Точка узла — середина верхней кромки.
 func _draw() -> void:
-	draw_rect(Rect2(-size.x * 0.5, 0.0, size.x, size.y), Color(0.29, 0.2, 0.22))
-	draw_rect(Rect2(-size.x * 0.5, 0.0, size.x, 1.0), Color(0.55, 0.4, 0.34))
-	var x := -size.x * 0.5 + 8.0
-	while x < size.x * 0.5:
-		draw_rect(Rect2(x, 1.0, 1.0, size.y - 1.0), Color(0.16, 0.11, 0.14))
-		x += 8.0
-	draw_rect(Rect2(-5.0, 2.0, 10.0, 4.0), Color(0.75, 0.25, 0.3))
+	var rect := Rect2(-size.x * 0.5, 0.0, size.x, size.y)
+	draw_texture_rect(PLANKS, rect, true)
+	draw_rect(rect, Color(0.09, 0.06, 0.1), false, 1.0)
+	# Железные полосы и печать, по которой видно, что путь заперт.
+	for y: float in [3.0, size.y - 5.0]:
+		if size.y > 12.0:
+			draw_rect(Rect2(rect.position.x, y, size.x, 2.0), Color(0.3, 0.32, 0.46))
+	draw_texture(SEAL, Vector2(-7.0, size.y * 0.5 - 7.0))

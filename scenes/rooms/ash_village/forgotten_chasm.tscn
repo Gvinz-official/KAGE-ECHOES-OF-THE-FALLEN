@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_rigav"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="2_ajp76"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/prop_lantern.png" id="3_73kkj"]
-[ext_resource type="TileSet" path="res://resources/tilesets/placeholder.tres" id="4_yybmb"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="3_73kkj"]
+[ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="4_yybmb"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="5_lsfcm"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_stone.tscn" id="6_bmye7"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/shard_cluster.tscn" id="7_lnp5r"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/duelist.tscn" id="8_ajp76"]
+
+[ext_resource type="Texture2D" path="res://assets/props/grave.png" id="d_grave"]
+[ext_resource type="Texture2D" path="res://assets/props/stone_lantern.png" id="d_stone_lantern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_03sv0"]
 size = Vector2(24, 96)
@@ -98,3 +101,11 @@ text = "«Мы записали имена всех, чьи души взяли.
 [node name="Duelist1" parent="Enemies" unique_id=263006139 instance=ExtResource("8_ajp76")]
 position = Vector2(448, 224)
 facing = 1
+
+[node name="Grave_1" type="Sprite2D" parent="Decor"]
+position = Vector2(960, 208)
+texture = ExtResource("d_grave")
+
+[node name="StoneLantern_2" type="Sprite2D" parent="Decor"]
+position = Vector2(200, 200)
+texture = ExtResource("d_stone_lantern")

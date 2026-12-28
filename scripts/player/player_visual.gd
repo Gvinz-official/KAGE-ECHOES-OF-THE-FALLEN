@@ -29,7 +29,7 @@ func _physics_process(_delta: float) -> void:
 		# Кадр зависит от фазы удара, поэтому картинка всегда совпадает с уроном.
 		_landing = false
 		animation = combat.runner.attack.animation
-		frame = combat.runner.phase - 1
+		frame = combat.runner.get_frame(sprite_frames.get_frame_count(animation))
 		return
 
 	var next := _pick_animation(on_floor)

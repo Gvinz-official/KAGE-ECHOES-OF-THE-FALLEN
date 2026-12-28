@@ -1,0 +1,146 @@
+extends TestSuite
+## Блок 7: графика и звук. Проверяет то, что глазами легко пропустить:
+## все ли кадры и звуки на месте и не меняет ли красота саму игру.
+
+const FRAMES: Dictionary[String, Array] = {
+	"res://resources/player/rei_frames.tres": [&"idle", &"run", &"jump", &"fall", &"land", &"dodge", &"guard", &"hurt", &"death"],
+	"res://resources/enemies/fallen_warrior_frames.tres": [&"idle", &"walk", &"stagger", &"death"],
+	"res://resources/enemies/duelist_frames.tres": [&"idle", &"walk", &"stagger", &"death"],
+	"res://resources/enemies/echo_hunter_frames.tres": [&"idle", &"walk", &"stagger", &"death"],
+	"res://resources/enemies/fallen_guardian_frames.tres": [&"idle", &"idle_2", &"walk", &"walk_2", &"stagger", &"stagger_2", &"roar", &"death"],
+}
+const FIGHTER_SCENES: Array[String] = [
+	"res://scenes/player/fighter.tscn", "res://scenes/enemies/fallen_warrior.tscn",
+	"res://scenes/enemies/duelist.tscn", "res://scenes/enemies/echo_hunter.tscn",
+	"res://scenes/enemies/fallen_guardian.tscn",
+]
+
+
+func test_every_character_has_its_animations() -> void:
+	for path in FRAMES:
+		var frames := load(path) as SpriteFrames
+		for animation: StringName in FRAMES[path]:
+			_check(frames.has_animation(animation) and frames.get_frame_count(animation) > 0, "%s: нет %s" % [path, animation])
+
+
+func test_every_katana_attack_is_drawn() -> void:
+	var frames := load("res://resources/player/rei_frames.tres") as SpriteFrames
+	for file in ResourceLoader.list_directory("res://resources/attacks/katana"):
+		var attack := load("res://resources/attacks/katana/" + file) as AttackData
+		if attack == null:
+			continue
+		_check(frames.has_animation(attack.animation), "нет анимации удара %s" % attack.animation)
+		if frames.has_animation(attack.animation):
+			_check(frames.get_frame_count(attack.animation) >= 3, "мало кадров: %s" % attack.animation)
+
+
+## Ступни на картинке должны стоять на полу, а не висеть или тонуть.
+func test_feet_touch_the_ground() -> void:
+	for path in FIGHTER_SCENES:
+		var fighter := (load(path) as PackedScene).instantiate()
+		var visual := fighter.get_node("Visual") as AnimatedSprite2D
+		var image := visual.sprite_frames.get_frame_texture(&"idle", 0).get_image()
+		var feet := image.get_used_rect().end.y - image.get_height() * 0.5 + visual.position.y
+		_check(absf(feet) <= 2.0, "%s: ступни на высоте %.0f" % [path, -feet])
+		fighter.free()
+
+
+func test_attack_frame_follows_the_phase() -> void:
+	await _setup_game()
+	var runner := _player.combat.runner
+	var frames := load("res://resources/player/rei_frames.tres") as SpriteFrames
+	_input.play(func(tick: int, frame: InputFrame) -> void:
+		if tick == 1:
+			frame.pressed = InputFrame.Btn.HEAVY)
+	var seen: Dictionary[int, bool] = {}
+	for i in 60:
+		await get_tree().physics_frame
+		if runner.phase == AttackRunner.Phase.NONE:
+			continue
+		var total := frames.get_frame_count(runner.attack.animation)
+		var index := runner.get_frame(total)
+		_check(index >= 0 and index < total, "кадр %d из %d" % [index, total])
+		seen[runner.phase] = true
+	_check(seen.size() == 3, "видны не все фазы удара: %d" % seen.size())
+
+
+func test_all_sounds_exist() -> void:
+	for sound in SoundBank.VOLUMES:
+		_check(ResourceLoader.exists(SoundBank.FOLDER + sound + ".wav"), "нет звука %s" % sound)
+
+
+## Каждый звук, который просит код, должен быть в списке, иначе игра упадёт.
+func test_requested_sounds_are_listed() -> void:
+	var pattern := RegEx.create_from_string("sound_requested\\.emit\\(&\"(\\w+)\"")
+	var found := 0
+	for folder: String in ["world/objects", "enemies", "combat", "ui"]:
+		var path := "res://scripts/%s/" % folder
+		for file in DirAccess.get_files_at(path):
+			if file.ends_with(".gd"):
+				for result in pattern.search_all(FileAccess.get_file_as_string(path + file)):
+					found += 1
+					_check(SoundBank.VOLUMES.has(StringName(result.get_string(1))), "%s: %s" % [file, result.get_string(1)])
+	_check(found >= 8, "найдено всего %d звуков" % found)
+
+
+func test_music_loops_and_every_region_has_it() -> void:
+	var world := load("res://resources/world/world_graph.tres") as WorldGraph
+	for region in world.regions:
+		_check(region.music != null, "нет музыки: %s" % region.id)
+	for file in ["title", "village", "dojo", "cave", "boss"]:
+		var music := load("res://assets/audio/music/%s.ogg" % file) as AudioStreamOggVorbis
+		_check(music.loop, "%s не повторяется" % file)
+
+
+func test_music_follows_rooms_and_boss() -> void:
+	var manager := await _setup_game(true)
+	var music := manager.get_node("../MusicPlayer") as MusicPlayer
+	_check(_song(music) == "dojo", "в додзё играет %s" % _song(music))
+	await manager.change_room(&"village_gate", &"west")
+	_check(_song(music) == "village", "в деревне играет %s" % _song(music))
+	await manager.change_room(&"old_well", _any_exit(manager, &"old_well"))
+	_check(_song(music) == "cave", "в колодце играет %s" % _song(music))
+	await manager.change_room(&"guardian_arena", &"east")
+	CombatEvents.boss_woke.emit(null)
+	_check(_song(music) == "boss", "в бою играет %s" % _song(music))
+	await manager.change_room(&"shrine_path", _any_exit(manager, &"shrine_path"))
+	_check(_song(music) == "village", "после арены играет %s" % _song(music))
+
+
+func test_music_volume_is_saved() -> void:
+	var settings := GameSettings.get_current()
+	settings.music_volume = 0.0
+	settings.save()
+	GameSettings._current = null
+	var bus := AudioServer.get_bus_index(&"Music")
+	_check(bus > 0, "нет шины Music")
+	_check(is_zero_approx(GameSettings.get_current().music_volume), "громкость не сохранилась")
+	_check(AudioServer.is_bus_mute(bus), "музыка не выключилась")
+	GameSettings.get_current().music_volume = 0.8
+	GameSettings.get_current().save()
+	_check(not AudioServer.is_bus_mute(bus), "музыка не включилась")
+
+
+## Украшения не должны ни добавлять стены, ни менять рисунок комнаты.
+func test_decor_never_collides() -> void:
+	var world := load("res://resources/world/world_graph.tres") as WorldGraph
+	for data in world.rooms:
+		var room := (load(data.scene_path) as PackedScene).instantiate()
+		var tiles := room.get_node("Tiles") as TileMapLayer
+		var before := tiles.get_used_cells().size()
+		RoomDresser._dress_tiles(tiles)
+		_check(tiles.get_used_cells().size() == before, "%s: изменились стены" % data.id)
+		_check(tiles.get_child_count() == 2, "%s: нет украшений" % data.id)
+		for layer: TileMapLayer in tiles.get_children():
+			_check(not layer.collision_enabled, "%s: украшение с коллизией" % data.id)
+			_check(layer.get_used_cells().size() > 0, "%s: пустой слой" % data.id)
+		room.free()
+
+
+func _song(music: MusicPlayer) -> String:
+	return music.current.resource_path.get_file().get_basename() if music.current != null else "тишина"
+
+
+func _any_exit(manager: RoomManager, room_id: StringName) -> StringName:
+	var link := manager.world.get_links(room_id)[0]
+	return link.exit_a if link.room_a == room_id else link.exit_b

@@ -95,15 +95,15 @@ func _draw_room(data: RoomData) -> void:
 
 	var middle := rect.get_center()
 	if data.has_checkpoint:
-		_draw_shrine(middle + Vector2(0.0, -4.0))
+		_draw_shrine(middle + Vector2(0.0, 8.0))
 	if state.get_room_status(data.id) != WorldState.RoomStatus.COMPLETED:
 		# В комнате осталась находка.
 		_draw_diamond_at(rect.end - Vector2(7.0, 8.0), 4.0, Color(1.0, 0.82, 0.45, 0.85))
 	if not data.boss_flag.is_empty():
 		_draw_boss(middle, state.has_flag(data.boss_flag))
 	if zoom >= 0.9:
-		draw_string(get_theme_default_font(), rect.position + Vector2(4.0, 11.0), data.display_name,
-			HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 6.0, 9, Color(INK, 0.9))
+		draw_multiline_string(get_theme_default_font(), rect.position + Vector2(4.0, 11.0), data.display_name,
+			HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 6.0, 8, 3, Color(INK, 0.9))
 
 
 ## Проход между двумя посещёнными комнатами — линия. Если посещена одна,
@@ -124,7 +124,7 @@ func _draw_link(link: ConnectionData) -> void:
 		to = from + (to - from).normalized() * 12.0
 		if is_open:
 			draw_string(get_theme_default_font(), to + Vector2(-3.0, 4.0) + (to - from).normalized() * 7.0,
-				"?", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(INK, 0.8))
+				"?", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(INK, 0.8))
 	draw_line(from, to, color, 3.0)
 	if not is_open:
 		var lock := to if not (sees_a and sees_b) else (from + to) * 0.5

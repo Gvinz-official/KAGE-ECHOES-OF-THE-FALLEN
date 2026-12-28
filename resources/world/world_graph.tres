@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/world/world_graph.gd" id="3_asij6"]
 [ext_resource type="Resource" path="res://resources/regions/dojo.tres" id="3_yp705"]
 [ext_resource type="Resource" path="res://resources/regions/ash_village.tres" id="4_fayv2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/cave.ogg" id="cave"]
 
 [sub_resource type="Resource" id="Resource_ovog3"]
 script = ExtResource("1_p7ug6")
@@ -117,6 +118,7 @@ secret_count = 1
 [sub_resource type="Resource" id="Resource_wg7y5"]
 script = ExtResource("2_hkou2")
 id = &"old_well"
+music = ExtResource("cave")
 region_id = &"ash_village"
 display_name = "Старый колодец"
 scene_path = "res://scenes/rooms/ash_village/old_well.tscn"
@@ -125,6 +127,7 @@ map_rect = Rect2i(25, 5, 7, 8)
 [sub_resource type="Resource" id="Resource_2kt4d"]
 script = ExtResource("2_hkou2")
 id = &"buried_passage"
+music = ExtResource("cave")
 region_id = &"ash_village"
 display_name = "Погребённый ход"
 scene_path = "res://scenes/rooms/ash_village/buried_passage.tscn"
@@ -133,6 +136,7 @@ map_rect = Rect2i(0, 10, 11, 4)
 [sub_resource type="Resource" id="Resource_hkou2"]
 script = ExtResource("2_hkou2")
 id = &"echo_chamber"
+music = ExtResource("cave")
 region_id = &"ash_village"
 display_name = "Зал отголосков"
 scene_path = "res://scenes/rooms/ash_village/echo_chamber.tscn"
@@ -142,6 +146,7 @@ secret_count = 1
 [sub_resource type="Resource" id="Resource_scld2"]
 script = ExtResource("2_hkou2")
 id = &"forgotten_chasm"
+music = ExtResource("cave")
 region_id = &"ash_village"
 display_name = "Забытый провал"
 scene_path = "res://scenes/rooms/ash_village/forgotten_chasm.tscn"
@@ -171,6 +176,7 @@ boss_flag = &"guardian_arena/FallenGuardian"
 [sub_resource type="Resource" id="Resource_mfiof"]
 script = ExtResource("2_hkou2")
 id = &"silent_archive"
+music = ExtResource("cave")
 region_id = &"ash_village"
 display_name = "Безмолвный архив"
 scene_path = "res://scenes/rooms/ash_village/silent_archive.tscn"

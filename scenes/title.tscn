@@ -4,6 +4,12 @@
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1_p6dhs"]
 [ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="2_pyl7j"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="3_b3w7a"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/title_ground.png" id="ground"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+[ext_resource type="Material" path="res://resources/echo/spirit_material.tres" id="spirit"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="mus"]
+[ext_resource type="Script" path="res://scripts/audio/ui_sounds.gd" id="uis"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/title.ogg" id="song"]
 
 [node name="Title" type="Control" unique_id=2022630165]
 layout_mode = 3
@@ -14,6 +20,44 @@ theme = ExtResource("1_p6dhs")
 script = ExtResource("2_pyl7j")
 
 [node name="Background" parent="." unique_id=254618441 instance=ExtResource("3_b3w7a")]
+
+[node name="Ground" type="TextureRect" parent="."]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+texture = ExtResource("ground")
+stretch_mode = 1
+
+[node name="ReiPlace" type="Control" parent="."]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+
+[node name="Rei" type="AnimatedSprite2D" parent="ReiPlace"]
+position = Vector2(110, -90)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="EchoPlace" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Echo" type="AnimatedSprite2D" parent="EchoPlace"]
+modulate = Color(1, 1, 1, 0.75)
+material = ExtResource("spirit")
+position = Vector2(-110, -90)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
 
 [node name="Name" type="Label" parent="." unique_id=346900242]
 layout_mode = 0
@@ -30,7 +74,7 @@ layout_mode = 0
 anchor_right = 1.0
 offset_top = 142.0
 offset_bottom = 164.0
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.6, 0.68, 0.95, 1)
 text = "ECHOES OF THE FALLEN"
 horizontal_alignment = 1
@@ -62,3 +106,10 @@ text = "Настройки"
 
 [node name="SettingsScreen" parent="." instance=ExtResource("set")]
 layout_mode = 1
+
+[node name="MusicPlayer" type="Node" parent="."]
+script = ExtResource("mus")
+opening = ExtResource("song")
+
+[node name="UiSounds" type="Node" parent="."]
+script = ExtResource("uis")

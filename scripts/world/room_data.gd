@@ -6,6 +6,8 @@ extends Resource
 @export var region_id: StringName
 @export var display_name: String
 @export_file("*.tscn") var scene_path: String
+## Своя музыка комнаты. Пусто — играет музыка региона.
+@export var music: AudioStream
 
 @export_group("Карта")
 ## Место и размер на карте. 1 клетка — примерно 8 тайлов комнаты.

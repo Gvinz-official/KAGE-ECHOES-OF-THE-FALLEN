@@ -402,7 +402,7 @@ func _summon_waiting_echo() -> void:
 
 func _record_swings() -> Array[StringName]:
 	var used: Array[StringName] = []
-	var on_swing := func(attack: AttackData) -> void: used.append(attack.id)
+	var on_swing := func(attack: AttackData, _attacker: Node2D) -> void: used.append(attack.id)
 	CombatEvents.attack_swung.connect(on_swing)
 	_stage.tree_exiting.connect(func() -> void: CombatEvents.attack_swung.disconnect(on_swing))
 	return used

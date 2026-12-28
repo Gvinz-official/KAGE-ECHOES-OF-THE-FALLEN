@@ -11,6 +11,7 @@ var _close_requested: bool = false
 @onready var _opacity: Slider = $Panel/List/Grid/Opacity
 @onready var _sensitivity: Slider = $Panel/List/Grid/Sensitivity
 @onready var _volume: Slider = $Panel/List/Grid/Volume
+@onready var _music: Slider = $Panel/List/Grid/Music
 @onready var _vibration: CheckButton = $Panel/List/Checks/Vibration
 @onready var _fps: CheckButton = $Panel/List/Checks/Fps
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 	_opacity.value_changed.connect(func(value: float) -> void: settings.button_opacity = value)
 	_sensitivity.value_changed.connect(func(value: float) -> void: settings.stick_sensitivity = value)
 	_volume.value_changed.connect(func(value: float) -> void: settings.volume = value)
+	_music.value_changed.connect(func(value: float) -> void: settings.music_volume = value)
 	_vibration.toggled.connect(func(on: bool) -> void: settings.vibration = on)
 	_fps.toggled.connect(func(on: bool) -> void: settings.show_fps = on)
 	($Panel/List/Buttons/Layout as Button).pressed.connect(_show_editor.bind(true))
@@ -36,6 +38,7 @@ func open() -> void:
 	_opacity.set_value_no_signal(settings.button_opacity)
 	_sensitivity.set_value_no_signal(settings.stick_sensitivity)
 	_volume.set_value_no_signal(settings.volume)
+	_music.set_value_no_signal(settings.music_volume)
 	_vibration.set_pressed_no_signal(settings.vibration)
 	_fps.set_pressed_no_signal(settings.show_fps)
 	_show_editor(false)

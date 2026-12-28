@@ -189,4 +189,5 @@ func _check_phase() -> void:
 	_charge_cooldown_left = CHARGE_COOLDOWN
 	velocity = Vector2.ZERO
 	CombatEvents.impact.emit(global_position + Vector2(0.0, -30.0), 7.0)
+	CombatEvents.sound_requested.emit(&"boss_roar", global_position)
 	phase_changed.emit()

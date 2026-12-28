@@ -28,7 +28,7 @@ func _draw() -> void:
 		return
 	var health := _boss.health
 	draw_string(get_theme_default_font(), Vector2(0.0, 10.0), _boss.data.display_name,
-		HORIZONTAL_ALIGNMENT_CENTER, size.x, 12, Color(0.92, 0.88, 0.9))
+		HORIZONTAL_ALIGNMENT_CENTER, size.x, 8, Color(0.92, 0.88, 0.9))
 	var bar := Rect2(0.0, 17.0, size.x, HEIGHT)
 	draw_rect(bar.grow(1.0), Color(0.05, 0.04, 0.09, 0.9))
 	draw_rect(Rect2(bar.position, Vector2(size.x * _shown / health.maximum, HEIGHT)), Color(0.85, 0.75, 0.75))

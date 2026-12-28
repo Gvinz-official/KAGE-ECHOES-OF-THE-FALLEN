@@ -216,4 +216,4 @@ func _draw() -> void:
 		draw_circle(point, radius, Color(INK, 0.55 if down else 0.17))
 		draw_arc(point, radius, 0.0, TAU, 40, Color(INK, 0.65), 1.0)
 		draw_string(font, point + Vector2(-radius, 3.0), LABELS[action],
-			HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, 9, Color(INK, 1.0))
+			HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, 8, Color(INK, 1.0))

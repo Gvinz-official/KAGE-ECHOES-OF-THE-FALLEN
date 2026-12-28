@@ -2,13 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_8ci3p"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/dojo.tscn" id="2_y6noa"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/prop_lantern.png" id="3_7r1o4"]
-[ext_resource type="TileSet" path="res://resources/tilesets/placeholder.tres" id="4_kxv5x"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="3_7r1o4"]
+[ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="4_kxv5x"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="5_0l8b6"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/checkpoint.tscn" id="7_kxv5x"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="8_0l8b6"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/upgrade_altar.tscn" id="9_0l8b6"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="enemy"]
+
+[ext_resource type="Texture2D" path="res://assets/props/banner.png" id="d_banner"]
+[ext_resource type="Texture2D" path="res://assets/props/pots.png" id="d_pots"]
+[ext_resource type="Texture2D" path="res://assets/props/sword_rack.png" id="d_sword_rack"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7syg"]
 size = Vector2(24, 96)
@@ -119,3 +123,15 @@ position = Vector2(560, 272)
 position = Vector2(26, 224)
 flag = &"archive_door"
 size = Vector2(8, 64)
+
+[node name="SwordRack_1" type="Sprite2D" parent="Decor"]
+position = Vector2(680, 270)
+texture = ExtResource("d_sword_rack")
+
+[node name="Pots_2" type="Sprite2D" parent="Decor"]
+position = Vector2(820, 276.5)
+texture = ExtResource("d_pots")
+
+[node name="Banner_3" type="Sprite2D" parent="Decor"]
+position = Vector2(500, 252)
+texture = ExtResource("d_banner")

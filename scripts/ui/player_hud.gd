@@ -10,6 +10,8 @@ const ECHO_BAR := Rect2(28, 38, 96, 4)
 const ECHO_ICON := Vector2(18, 40)
 
 const SHARD_ICON := Vector2(33, 53)
+const EMBLEM := preload("res://assets/ui/emblem.png")
+const FRAME_COLOR := Color(0.42, 0.44, 0.66)
 
 @export var player: Player
 @export var save_manager: SaveManager
@@ -28,26 +30,27 @@ func _draw() -> void:
 	var health := player.health
 	var focus := player.concentration
 	var health_bar := _stretch(HEALTH_BAR, health.maximum)
-	_draw_bar(health_bar, 1.0, Color(0.06, 0.05, 0.1, 0.85))
+	_draw_frame(health_bar)
 	_draw_bar(health_bar, _shown_health / health.maximum, Color(0.85, 0.75, 0.75))
 	_draw_bar(health_bar, float(health.current) / health.maximum, Color(0.68, 0.12, 0.2))
-	_draw_bar(FOCUS_BAR, 1.0, Color(0.06, 0.05, 0.1, 0.85))
+	_draw_frame(FOCUS_BAR)
 	var weapon := player.combat.combo.weapon
 	var cost := weapon.get_attack(weapon.technique).concentration_cost
 	var ready_color := Color(0.62, 0.86, 1.0) if focus.has(cost) else Color(0.28, 0.42, 0.68)
 	_draw_bar(FOCUS_BAR, float(focus.current) / Concentration.MAXIMUM, ready_color)
 	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
 	_draw_echo(player.echo)
+	draw_texture(EMBLEM, Vector2(3, 9))
 	draw_colored_polygon(PackedVector2Array([SHARD_ICON + Vector2(0, -6), SHARD_ICON + Vector2(3, 0),
 		SHARD_ICON + Vector2(0, 5), SHARD_ICON + Vector2(-3, 0)]), Color(1.0, 0.82, 0.45))
 	draw_string(get_theme_default_font(), SHARD_ICON + Vector2(8, 4), str(save_manager.state.shards),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.95, 0.92, 0.85))
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.95, 0.92, 0.85))
 
 
 func _draw_echo(echo: EchoController) -> void:
 	var stats := echo.stats
 	var bar := _stretch(ECHO_BAR, echo.max_energy)
-	_draw_bar(bar, 1.0, Color(0.06, 0.05, 0.1, 0.85))
+	_draw_frame(bar)
 	if echo.is_recording():
 		# Во время записи полоса показывает, сколько места осталось.
 		_draw_bar(bar, 1.0 - echo.get_record_progress(), Color(0.95, 0.3, 0.32))
@@ -72,5 +75,12 @@ func _draw_mark(bar: Rect2, part: float) -> void:
 		Color(0.8, 0.85, 1.0, 0.8))
 
 
+func _draw_frame(rect: Rect2) -> void:
+	draw_rect(rect.grow(2.0), Color(0.04, 0.03, 0.08, 0.9))
+	draw_rect(rect.grow(1.5), Color(FRAME_COLOR, 0.8), false, 1.0)
+
+
 func _draw_bar(rect: Rect2, part: float, color: Color) -> void:
 	draw_rect(Rect2(rect.position, Vector2(rect.size.x * clampf(part, 0.0, 1.0), rect.size.y)), color)
+	# Светлая верхняя кромка — полоса выглядит объёмной.
+	draw_rect(Rect2(rect.position, Vector2(rect.size.x * clampf(part, 0.0, 1.0), 1.0)), color.lightened(0.35))

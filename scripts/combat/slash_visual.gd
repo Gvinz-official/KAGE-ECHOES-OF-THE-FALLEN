@@ -1,7 +1,7 @@
 class_name SlashVisual
 extends Node2D
 ## Рисует след клинка по данным удара: чем тяжелее удар, тем шире и дольше след.
-## Временная замена нарисованным эффектам.
+## Край следа светлый и плотный, внутрь он растворяется.
 
 const STEPS := 14
 
@@ -47,23 +47,35 @@ func _draw_arc(attack: AttackData, sweep: float, thickness: float, color: Color)
 			to = 1.5
 	var center := Vector2(0.0, attack.hitbox.get_center().y)
 	var radius := Vector2(attack.hitbox.end.x, attack.hitbox.size.y * 0.62)
-	var outer := PackedVector2Array()
-	var inner := PackedVector2Array()
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	var edge := PackedVector2Array()
+	var edge_colors := PackedColorArray()
 	# Почти полная дуга с первого тика: именно на нём игра замирает при попадании.
 	var reach := lerpf(0.82, 1.0, sweep)
 	for i in STEPS + 1:
 		var part := float(i) / STEPS
+		var outer := center + Vector2.from_angle(lerpf(from, to, part * reach)) * radius
+		# Хвост дуги прозрачный, у клинка она яркая и самая широкая.
+		var strength := pow(part, 0.8)
+		edge.append(outer)
+		edge_colors.append(Color(color.lerp(Color.WHITE, 0.75), color.a * strength))
+		points.append(outer)
+		colors.append(Color(color, color.a * strength * 0.8))
+	for i in range(STEPS, -1, -1):
+		var part := float(i) / STEPS
 		var direction := Vector2.from_angle(lerpf(from, to, part * reach))
-		outer.append(center + direction * radius)
-		# Серп: в середине толще, к концам сходит на нет.
-		inner.append(center + direction * (radius - Vector2.ONE * (thickness * sin(part * PI) + 0.5)))
-	inner.reverse()
-	draw_colored_polygon(outer + inner, color)
+		points.append(center + direction * (radius - Vector2.ONE * (thickness * 1.7 * sin(pow(part, 1.4) * PI) + 0.5)))
+		colors.append(Color(color, 0.0))
+	draw_polygon(points, colors)
+	draw_polyline_colors(edge, edge_colors, 1.0 if thickness < 8.0 else 2.0)
 
 
 func _draw_thrust(box: Rect2, sweep: float, color: Color) -> void:
 	var y := box.get_center().y
 	var tip := lerpf(box.end.x - 8.0, box.end.x + 6.0, sweep)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(box.position.x, y - 1.0), Vector2(tip - 14.0, y - 4.0), Vector2(tip, y),
-		Vector2(tip - 14.0, y + 4.0), Vector2(box.position.x, y + 1.0)]), color)
+	var clear := Color(color, 0.0)
+	draw_polygon(PackedVector2Array([Vector2(box.position.x, y), Vector2(tip - 14.0, y - 5.0),
+		Vector2(tip, y), Vector2(tip - 14.0, y + 5.0)]), PackedColorArray([clear, color, color, color]))
+	draw_polyline_colors(PackedVector2Array([Vector2(box.position.x + 6.0, y), Vector2(tip, y)]),
+		PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, color.a)]), 2.0)

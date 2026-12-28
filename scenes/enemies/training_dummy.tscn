@@ -43,7 +43,7 @@ script = ExtResource("5_h444b")
 target_mask = 16
 
 [node name="Visual" type="AnimatedSprite2D" parent="." unique_id=461014074 node_paths=PackedStringArray("enemy")]
-position = Vector2(0, -24)
+position = Vector2(0, -31)
 sprite_frames = ExtResource("6_hirbh")
 animation = &"idle"
 script = ExtResource("7_ppdau")

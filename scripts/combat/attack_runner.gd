@@ -40,6 +40,21 @@ func get_phase_progress() -> float:
 	return clampf(float(phase_tick) / maxf(length, 1.0), 0.0, 1.0)
 
 
+## Кадр анимации удара. Зависит от фазы, поэтому картинка совпадает с уроном.
+func get_frame(total: int) -> int:
+	var edge := 3 if total >= 9 else 1
+	var middle := total - edge * 2
+	match phase:
+		Phase.ACTIVE:
+			if middle > edge: # разбег: шаги повторяются
+				@warning_ignore("integer_division")
+				return edge + (phase_tick / 5) % middle
+			return edge + mini(int(get_phase_progress() * middle), middle - 1)
+		Phase.RECOVERY:
+			return total - edge + mini(int(get_phase_progress() * edge), edge - 1)
+	return mini(int(get_phase_progress() * edge), edge - 1)
+
+
 func start(new_attack: AttackData, new_facing: int) -> void:
 	attack = new_attack
 	facing = new_facing
@@ -61,7 +76,7 @@ func tick(body: CharacterBody2D) -> void:
 				_enter(Phase.ACTIVE)
 				if attack.self_velocity_y != 0.0:
 					body.velocity.y = attack.self_velocity_y
-				CombatEvents.attack_swung.emit(attack)
+				CombatEvents.attack_swung.emit(attack, body)
 		Phase.ACTIVE:
 			_find_targets(body)
 			# Во время поиска удар могли парировать — тогда он уже остановлен.

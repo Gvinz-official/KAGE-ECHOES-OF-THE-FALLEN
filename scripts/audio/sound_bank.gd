@@ -1,0 +1,24 @@
+class_name SoundBank
+extends RefCounted
+## Список звуков и их громкость в децибелах. Имя — файл из assets/audio/sfx.
+## Чтобы заменить звук, положите новый файл .wav под тем же именем.
+
+const FOLDER := "res://assets/audio/sfx/"
+const VOLUMES: Dictionary[StringName, float] = {
+	&"swing_light": -13.0, &"swing_heavy": -10.0, &"swing_enemy": -13.0,
+	&"hit_light": -7.0, &"hit_heavy": -4.0, &"block": -8.0, &"parry": -5.0,
+	&"hurt": -6.0, &"death": -4.0, &"enemy_death": -8.0,
+	&"step_stone_0": -20.0, &"step_stone_1": -20.0, &"step_stone_2": -20.0,
+	&"step_wood_0": -18.0, &"step_wood_1": -18.0, &"step_wood_2": -18.0,
+	&"jump": -15.0, &"land": -14.0, &"dodge": -11.0,
+	&"echo_record": -11.0, &"echo_appear": -8.0, &"echo_vanish": -12.0, &"echo_swap": -7.0,
+	&"pickup": -9.0, &"ability": -5.0, &"checkpoint": -7.0, &"upgrade": -7.0,
+	&"lever": -7.0, &"gate": -9.0, &"plate": -10.0, &"warning": -12.0,
+	&"boss_roar": -3.0, &"boss_slam": -4.0, &"wave": -14.0,
+	&"ui_move": -14.0, &"ui_confirm": -10.0,
+}
+
+
+static func get_stream(sound: StringName) -> AudioStream:
+	assert(VOLUMES.has(sound), "Звука нет в списке: %s" % sound)
+	return load(FOLDER + sound + ".wav")

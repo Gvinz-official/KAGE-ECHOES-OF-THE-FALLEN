@@ -50,7 +50,9 @@ border_width_bottom = 1
 border_color = Color(0.7, 0.85, 1, 1)
 
 [resource]
-default_font_size = 12
+default_font_size = 8
+Button/constants/line_spacing = 6
+Label/constants/line_spacing = 5
 Button/colors/font_color = Color(0.82, 0.87, 1, 1)
 Button/styles/focus = SubResource("StyleBoxFlat_77ydo")
 Button/styles/hover = SubResource("StyleBoxFlat_qfwp4")

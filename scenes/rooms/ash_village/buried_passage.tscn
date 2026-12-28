@@ -2,13 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_le3jp"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="2_0a2kb"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/prop_lantern.png" id="3_ui1cb"]
-[ext_resource type="TileSet" path="res://resources/tilesets/placeholder.tres" id="4_blxvo"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="3_ui1cb"]
+[ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="4_blxvo"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="5_80qsc"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="7_80qsc"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_lever.tscn" id="8_u51gp"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_stone.tscn" id="9_7dtwx"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/fallen_warrior.tscn" id="enemy"]
+
+[ext_resource type="Texture2D" path="res://assets/props/grave.png" id="d_grave"]
+[ext_resource type="Texture2D" path="res://assets/props/pots.png" id="d_pots"]
+[ext_resource type="Texture2D" path="res://assets/props/stone_lantern.png" id="d_stone_lantern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u51gp"]
 size = Vector2(24, 96)
@@ -94,3 +98,20 @@ flag = &"dojo_hatch"
 position = Vector2(320, 352)
 text = "Люк в додзё заперт снизу.
 Старый рычаг ещё помнит удар клинка."
+
+[node name="Pots_1" type="Sprite2D" parent="Decor"]
+position = Vector2(600, 340.5)
+texture = ExtResource("d_pots")
+
+[node name="Grave_2" type="Sprite2D" parent="Decor"]
+position = Vector2(900, 336)
+texture = ExtResource("d_grave")
+
+[node name="Grave_3" type="Sprite2D" parent="Decor"]
+position = Vector2(926, 336)
+texture = ExtResource("d_grave")
+flip_h = true
+
+[node name="StoneLantern_4" type="Sprite2D" parent="Decor"]
+position = Vector2(1100, 328)
+texture = ExtResource("d_stone_lantern")

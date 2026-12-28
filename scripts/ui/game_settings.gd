@@ -21,6 +21,8 @@ var stick_sensitivity: float = 0.6:
 	set(value): stick_sensitivity = clampf(value, 0.0, 1.0); changed.emit()
 var volume: float = 0.8: ## 0–1
 	set(value): volume = clampf(value, 0.0, 1.0); _apply_volume(); changed.emit()
+var music_volume: float = 0.8: ## 0–1, поверх общей громкости
+	set(value): music_volume = clampf(value, 0.0, 1.0); _apply_volume(); changed.emit()
 var vibration: bool = true:
 	set(value): vibration = value; changed.emit()
 var show_fps: bool = false:
@@ -52,6 +54,7 @@ func save() -> void:
 	file.set_value("touch", "opacity", button_opacity)
 	file.set_value("touch", "sensitivity", stick_sensitivity)
 	file.set_value("game", "volume", volume)
+	file.set_value("game", "music_volume", music_volume)
 	file.set_value("game", "vibration", vibration)
 	file.set_value("game", "show_fps", show_fps)
 	for action in button_shifts:
@@ -68,6 +71,7 @@ func _load() -> void:
 		button_opacity = _read(file, "touch", "opacity", button_opacity)
 		stick_sensitivity = _read(file, "touch", "sensitivity", stick_sensitivity)
 		volume = _read(file, "game", "volume", volume)
+		music_volume = _read(file, "game", "music_volume", music_volume)
 		vibration = _read(file, "game", "vibration", vibration)
 		show_fps = _read(file, "game", "show_fps", show_fps)
 		if file.has_section("buttons"):
@@ -85,3 +89,6 @@ func _read(file: ConfigFile, section: String, key: String, default: Variant) -> 
 func _apply_volume() -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 	AudioServer.set_bus_mute(0, is_zero_approx(volume))
+	var music_bus := AudioServer.get_bus_index(&"Music")
+	AudioServer.set_bus_volume_db(music_bus, linear_to_db(music_volume))
+	AudioServer.set_bus_mute(music_bus, is_zero_approx(music_volume))

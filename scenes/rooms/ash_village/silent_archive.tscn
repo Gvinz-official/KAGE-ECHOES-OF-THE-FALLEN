@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_5ek3a"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="2_8vv5r"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/prop_lantern.png" id="3_gkk00"]
-[ext_resource type="TileSet" path="res://resources/tilesets/placeholder.tres" id="4_si2vi"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="3_gkk00"]
+[ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="4_si2vi"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="5_u3sku"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/shard_cluster.tscn" id="6_freia"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_stone.tscn" id="7_e61es"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_lever.tscn" id="8_1p02q"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="9_k6ca7"]
+
+[ext_resource type="Texture2D" path="res://assets/props/shelf.png" id="d_shelf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qrvmm"]
 size = Vector2(24, 80)
@@ -102,3 +104,16 @@ flag = &"archive_door"
 position = Vector2(760, 160)
 flag = &"archive_door"
 size = Vector2(8, 64)
+
+[node name="Shelf_1" type="Sprite2D" parent="Decor"]
+position = Vector2(330, 607.5)
+texture = ExtResource("d_shelf")
+
+[node name="Shelf_2" type="Sprite2D" parent="Decor"]
+position = Vector2(560, 607.5)
+texture = ExtResource("d_shelf")
+flip_h = true
+
+[node name="Shelf_3" type="Sprite2D" parent="Decor"]
+position = Vector2(612, 607.5)
+texture = ExtResource("d_shelf")

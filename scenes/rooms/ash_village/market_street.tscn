@@ -2,13 +2,19 @@
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_r1ec8"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="2_113i2"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/prop_house.png" id="3_p3hb0"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/prop_torii.png" id="4_tubmd"]
-[ext_resource type="TileSet" path="res://resources/tilesets/placeholder.tres" id="5_2namv"]
+[ext_resource type="Texture2D" path="res://assets/props/house.png" id="3_p3hb0"]
+[ext_resource type="Texture2D" path="res://assets/props/torii.png" id="4_tubmd"]
+[ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="5_2namv"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="6_gqxm3"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/checkpoint.tscn" id="8_tubmd"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/shard_cluster.tscn" id="9_2namv"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/fallen_warrior.tscn" id="enemy"]
+
+[ext_resource type="Texture2D" path="res://assets/props/banner.png" id="d_banner"]
+[ext_resource type="Texture2D" path="res://assets/props/cart.png" id="d_cart"]
+[ext_resource type="Texture2D" path="res://assets/props/dead_tree.png" id="d_dead_tree"]
+[ext_resource type="Texture2D" path="res://assets/props/pots.png" id="d_pots"]
+[ext_resource type="Texture2D" path="res://assets/props/stone_lantern.png" id="d_stone_lantern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn30t"]
 size = Vector2(24, 96)
@@ -102,3 +108,28 @@ position = Vector2(1480, 416)
 [node name="HighShards" parent="Objects" unique_id=469403527 instance=ExtResource("9_2namv")]
 position = Vector2(736, 224)
 amount = 15
+
+[node name="Cart_1" type="Sprite2D" parent="Decor"]
+position = Vector2(560, 400)
+texture = ExtResource("d_cart")
+
+[node name="Pots_2" type="Sprite2D" parent="Decor"]
+position = Vector2(330, 404.5)
+texture = ExtResource("d_pots")
+
+[node name="StoneLantern_3" type="Sprite2D" parent="Decor"]
+position = Vector2(1200, 392)
+texture = ExtResource("d_stone_lantern")
+
+[node name="DeadTree_4" type="Sprite2D" parent="Decor"]
+position = Vector2(1262, 360)
+texture = ExtResource("d_dead_tree")
+flip_h = true
+
+[node name="Banner_5" type="Sprite2D" parent="Decor"]
+position = Vector2(588, 380)
+texture = ExtResource("d_banner")
+
+[node name="Pots_6" type="Sprite2D" parent="Decor"]
+position = Vector2(860, 404.5)
+texture = ExtResource("d_pots")

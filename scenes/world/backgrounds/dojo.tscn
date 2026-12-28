@@ -1,15 +1,36 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/placeholder/bg_dojo.png" id="1_jqrpp"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dojo.png" id="dojo"]
 
 [node name="DojoBackground" type="Node2D" unique_id=607000720]
 z_index = -100
 
-[node name="Wall" type="Parallax2D" parent="." unique_id=313159635]
+[node name="Wall" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.8, 0.8)
-repeat_size = Vector2(128, 128)
-repeat_times = 11
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(256, 128)
+repeat_times = 7
 
-[node name="Sprite" type="Sprite2D" parent="Wall" unique_id=904839350]
-texture = ExtResource("1_jqrpp")
+[node name="Sprite" type="Sprite2D" parent="Wall"]
+texture = ExtResource("dojo")
 centered = false
+
+[node name="Dust" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Dust"]
+position = Vector2(450, 180)
+amount = 12
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 160)
+direction = Vector2(1, -0.3)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2
+initial_velocity_max = 6
+scale_amount_max = 2.0
+color = Color(1, 0.8, 0.6, 0.35)

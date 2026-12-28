@@ -289,7 +289,7 @@ func _press(button: InputFrame.Btn) -> void:
 ## Список id ударов, которые начал игрок (пополняется по ходу боя).
 func _record_attacks() -> Array[StringName]:
 	var used: Array[StringName] = []
-	var on_swing := func(attack: AttackData) -> void:
+	var on_swing := func(attack: AttackData, _attacker: Node2D) -> void:
 		if attack in KATANA.attacks:
 			used.append(attack.id)
 	CombatEvents.attack_swung.connect(on_swing)

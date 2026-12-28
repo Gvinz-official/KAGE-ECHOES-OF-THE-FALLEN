@@ -3,7 +3,7 @@ extends StaticBody2D
 ## Решётка: открыта, пока нажата хотя бы одна из плит.
 ## Не закроется, пока кто-то стоит в проёме, поэтому никого не раздавит.
 
-const WIDTH := 10.0
+const BARS := preload("res://assets/objects/gate.png") ## 64 px, как обычный проём
 const SPEED := 5.0 ## долей проёма в секунду
 
 @export var plates: Array[PressurePlate]
@@ -21,6 +21,8 @@ func _physics_process(delta: float) -> void:
 	var target := 1.0 if open else 0.0
 	if openness == target:
 		return
+	if openness == 0.0 or openness == 1.0:
+		CombatEvents.sound_requested.emit(&"gate", global_position)
 	openness = move_toward(openness, target, SPEED * delta)
 	# Проход свободен сразу, как решётка пошла вверх.
 	_shape.disabled = openness > 0.0
@@ -39,11 +41,7 @@ func is_open() -> bool:
 
 
 func _draw() -> void:
-	var bottom := -height * openness * 0.92
-	for i in 3:
-		var x := (i - 1) * 4.0
-		draw_line(Vector2(x, -height), Vector2(x, bottom), Color(0.36, 0.38, 0.56), 2.0)
-	var y := -height + 6.0
-	while y < bottom:
-		draw_rect(Rect2(-WIDTH * 0.5 - 1.0, y, WIDTH + 2.0, 2.0), Color(0.24, 0.25, 0.4))
-		y += 14.0
+	# Решётка уходит вверх: видна только та её часть, что осталась в проёме.
+	var shown := roundf(height * (1.0 - openness * 0.92))
+	draw_texture_rect_region(BARS, Rect2(-8.0, -height, 16.0, shown),
+		Rect2(0.0, BARS.get_height() - shown, 16.0, shown))

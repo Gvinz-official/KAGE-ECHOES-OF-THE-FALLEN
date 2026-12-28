@@ -20,6 +20,10 @@
 - Улучшения: `UpgradeData` + уровень в `WorldState`, применяет `PlayerProgression`. Общие ресурсы (`EchoStats`) при этом не менять.
 - Настройки устройства — `GameSettings.get_current()`, в сохранение прогресса не класть. Кнопки на экране рисует и нажимает `TouchControls`, он же в режиме `editing` — расстановка.
 - `CombatEvents` — единственный AutoLoad, только для эффектов и звука.
+- Звук: `CombatEvents.sound_requested(имя, место)` → `GameSounds`, имена и громкость — в `SoundBank`. Музыка — `MusicPlayer`: поле `music` у региона или комнаты.
+- Внешний вид никогда не влияет на логику: `FighterFeedback`, `RoomDresser`, `CombatEffects` только читают. Кадр удара берётся из `AttackRunner.get_frame()`.
+- Графика и звук создаются в `tools/art/*.py` (`characters`, `world`, `interface`, `audio`). Перед запуском проверить, что разработчик не заменил файлы своими.
+- Размер текста кратен 8, иначе пиксельный шрифт мылится.
 - `Fighter` и `Player` только связывают компоненты. Новая логика — отдельным узлом.
 - `RoomManager` держит одну комнату; куда ведут выходы, решает `WorldGraph`.
 - Прогресс: `SaveManager` держит `WorldState` и пишет его через `SaveStorage`. Новое поле прогресса — в `to_dict()` и `from_dict()` со значением по умолчанию; смена смысла старого поля — `VERSION` и `_migrate()`.
@@ -41,4 +45,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`).

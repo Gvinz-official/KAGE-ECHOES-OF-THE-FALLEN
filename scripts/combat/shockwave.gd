@@ -11,6 +11,7 @@ var direction: int = 1
 
 func _ready() -> void:
 	_runner.start(attack, direction)
+	CombatEvents.sound_requested.emit(&"wave", global_position)
 
 
 func _physics_process(_delta: float) -> void:
@@ -23,8 +24,16 @@ func _physics_process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	var flicker := sin(Time.get_ticks_msec() * 0.03) * 2.0
-	draw_colored_polygon(PackedVector2Array([Vector2(-direction * 14, 0), Vector2(-direction * 4, -9 + flicker),
-		Vector2(direction * 5, -17 - flicker), Vector2(direction * 9, 0)]), Color(0.9, 0.3, 0.3, 0.85))
-	draw_colored_polygon(PackedVector2Array([Vector2(-direction * 6, 0), Vector2(direction * 3, -10 + flicker),
-		Vector2(direction * 7, 0)]), Color(1.0, 0.75, 0.6))
+	var time := Time.get_ticks_msec() * 0.02
+	Glow.draw(self, Vector2(0, -8), 24.0, Color(1.0, 0.2, 0.2, 0.5))
+	# Языки пламени: впереди выше, сзади ниже.
+	for i in 5:
+		var x := direction * (8.0 - i * 6.0)
+		var height := 20.0 - i * 3.0 + sin(time + i * 1.9) * 3.0
+		_draw_flame(x, height, 5.0, Color(0.75, 0.12, 0.2, 0.9 - i * 0.12))
+		_draw_flame(x + direction, height * 0.55, 3.0, Color(1.0, 0.7, 0.5, 0.9 - i * 0.15))
+
+
+func _draw_flame(x: float, height: float, half: float, color: Color) -> void:
+	draw_colored_polygon(PackedVector2Array([Vector2(x - half, 0), Vector2(x - direction * half * 0.6, -height),
+		Vector2(x + half, 0)]), color)

@@ -122,6 +122,23 @@ Project Settings → Editor → Run → Main Run Args.
    Если проход закрыт дверью, у связи указать `required_flag` — тот же флаг, что у двери.
 4. Запустить тесты: они найдут выход без связи, недостижимую комнату и плохую точку появления.
 
+## Графика и звук
+
+Всё нарисовано и синтезировано скриптами из `tools/art/`, чужих работ нет. Кроме шрифта
+Press Start 2P: лицензия OFL, текст в `assets/fonts/OFL.txt`, удалять его нельзя.
+
+- **Заменить картинку или звук** — положите свой файл под тем же именем и размером:
+  бойцы в `assets/characters/`, мир в `assets/tilesets/`, `props/`, `objects/`, `backgrounds/`,
+  звуки в `assets/audio/sfx/`, музыка в `assets/audio/music/` (для музыки включите **Loop** во вкладке Import).
+- **Скорость анимаций** — `resources/player/rei_frames.tres` и `resources/enemies/*_frames.tres`.
+  Кадры ударов идут по фазам удара, их скорость задают файлы в `resources/attacks/`.
+- **Громкость отдельных звуков** — `scripts/audio/sound_bank.gd`.
+- **Музыка** — поле `Music` у региона (`resources/regions/`) или у комнаты в `world_graph.tres`.
+- **Украшения комнаты** — картинки из `assets/props/` в узле `Decor`. Трава, камни и тени на плитках
+  появляются сами при запуске, в редакторе видны простые плитки.
+- **Перерисовать всё заново** — `python3 tools/art/world.py` (нужны Python, numpy и Pillow).
+  Это перезапишет файлы в `assets/`, в том числе ваши замены.
+
 ## Android
 
 ### Поставить на телефон

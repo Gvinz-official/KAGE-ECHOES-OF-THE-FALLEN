@@ -58,6 +58,7 @@ func _watch_room() -> void:
 
 
 func _buy(data: UpgradeData) -> void:
+	CombatEvents.sound_requested.emit(&"upgrade", room_manager.player.global_position)
 	room_manager.state.buy_upgrade(data)
 	_refresh()
 

@@ -45,7 +45,7 @@ offset_left = 20.0
 offset_top = 10.0
 offset_right = 320.0
 offset_bottom = 36.0
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.86, 0.9, 1, 1)
 
 [node name="Progress" type="Label" parent="." unique_id=1583821760]
@@ -54,7 +54,7 @@ offset_left = 20.0
 offset_top = 34.0
 offset_right = 320.0
 offset_bottom = 57.0
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.62, 0.68, 0.9, 1)
 
 [node name="Buttons" type="HBoxContainer" parent="." unique_id=1635271369]

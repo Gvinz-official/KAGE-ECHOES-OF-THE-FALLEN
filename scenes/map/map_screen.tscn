@@ -83,6 +83,21 @@ layout_mode = 2
 focus_mode = 0
 text = "Где я"
 
+[node name="Previous" type="Button" parent="Buttons"]
+layout_mode = 2
+focus_mode = 0
+text = " < "
+
+[node name="Next" type="Button" parent="Buttons"]
+layout_mode = 2
+focus_mode = 0
+text = " > "
+
+[node name="Go" type="Button" parent="Buttons"]
+layout_mode = 2
+focus_mode = 0
+text = "Перейти"
+
 [node name="Close" type="Button" parent="Buttons" unique_id=2082963646]
 layout_mode = 2
 focus_mode = 0

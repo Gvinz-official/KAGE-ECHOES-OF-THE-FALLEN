@@ -8,7 +8,7 @@
 script = ExtResource("s")
 id = &"shadow_emperor"
 display_name = "Император теней"
-max_health = 860
+max_health = 1050
 poise = 110
 shards = 420
 attack = ExtResource("a")

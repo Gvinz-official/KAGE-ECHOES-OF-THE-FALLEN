@@ -22,6 +22,10 @@ const CHARGE_DISTANCE := 130.0
 const CHARGE_COOLDOWN := 260
 const SLAM_DISTANCE := 150.0
 const FURY_COOLDOWN := 26
+## Волны рождаются чуть впереди и уже после удара: сначала парировать, потом прыгнуть.
+const WAVE_START := 62.0
+## Ближе этого Рэй стоит прямо в страже, поворачиваться не к кому.
+const TOUCH_DISTANCE := 6.0
 
 @export_group("Фаза 1")
 @export var sweep: AttackData
@@ -74,7 +78,7 @@ func _face(direction: int) -> void:
 
 func _choose_attack(to_target: Vector2) -> AttackData:
 	var distance := absf(to_target.x)
-	if to_target.x * facing < 0.0:
+	if to_target.x * facing < 0.0 and distance > TOUCH_DISTANCE:
 		return null # сначала повернуться
 	if distance > CHARGE_DISTANCE and _charge_cooldown_left == 0:
 		_charge_cooldown_left = CHARGE_COOLDOWN
@@ -105,8 +109,11 @@ func _tick_attack() -> float:
 	if state != State.ATTACK or not runner.is_running():
 		return speed
 	var is_active := runner.phase == AttackRunner.Phase.ACTIVE
-	if is_active and runner.attack == slam and phase_before == AttackRunner.Phase.STARTUP:
-		_spawn_waves()
+	if runner.attack == slam:
+		if is_active and phase_before == AttackRunner.Phase.STARTUP:
+			CombatEvents.impact.emit(global_position + Vector2(facing * 40.0, -2.0), 6.0)
+		elif runner.phase == AttackRunner.Phase.RECOVERY and phase_before == AttackRunner.Phase.ACTIVE:
+			_spawn_waves() # отбитый удар волн не рождает
 	if is_active and runner.attack in [charge, charge_fury] and not _can_walk(facing):
 		_crash()
 		return 0.0
@@ -124,11 +131,10 @@ func _crash() -> void:
 
 
 func _spawn_waves() -> void:
-	CombatEvents.impact.emit(global_position + Vector2(facing * 40.0, -2.0), 6.0)
 	for direction: int in [-1, 1]:
 		var wave: Shockwave = wave_scene.instantiate()
 		wave.direction = direction
-		wave.position = position + Vector2(direction * 26.0, 0.0)
+		wave.position = position + Vector2(direction * WAVE_START, 0.0)
 		add_sibling(wave)
 
 

@@ -1,12 +1,17 @@
 class_name MapScreen
 extends Control
 ## Экран карты: пауза, перетаскивание, масштаб двумя пальцами или колесом.
+## У святилища он же показывает, куда можно перейти (is_travelling).
 
 const KEY_PAN_SPEED := 260.0
 const WHEEL_STEP := 1.15
+## Полосы сверху и снизу заняты надписями и кнопками.
+const EDGE := 58.0
 
 @export var room_manager: RoomManager
 @export var touch_controls: TouchControls
+
+var is_travelling: bool = false
 
 var _fingers: Dictionary[int, Vector2] = {}
 
@@ -24,6 +29,12 @@ func _ready() -> void:
 	($Buttons/ZoomOut as Button).pressed.connect(func() -> void: view.zoom_at(1.0 / 1.3, view.size * 0.5))
 	($Buttons/Settings as Button).pressed.connect(_settings.open)
 	($Buttons/Exit as Button).pressed.connect(_exit_to_title)
+	($Buttons/Previous as Button).pressed.connect(_step_destination.bind(-1))
+	($Buttons/Next as Button).pressed.connect(_step_destination.bind(1))
+	($Buttons/Go as Button).pressed.connect(_travel)
+	_set_travelling(false)
+	room_manager.room_entered.connect(func(_data: RoomData) -> void: _watch_room())
+	_watch_room.call_deferred() # первая комната появится чуть позже
 
 
 func open() -> void:
@@ -43,9 +54,75 @@ func open() -> void:
 	get_tree().paused = true
 
 
+## Открыть карту у святилища, чтобы выбрать другое.
+func open_travel() -> void:
+	open()
+	if not visible:
+		return
+	_set_travelling(true)
+	_step_destination(1)
+
+
+func _watch_room() -> void:
+	var room := room_manager.current_room
+	if room != null and not room.travel_requested.is_connected(open_travel):
+		room.travel_requested.connect(open_travel)
+
+
+func _set_travelling(value: bool) -> void:
+	is_travelling = value
+	for id: String in ["Previous", "Next", "Go"]:
+		($Buttons.get_node(id) as Button).visible = value
+	for id: String in ["Center", "Settings", "Exit"]:
+		($Buttons.get_node(id) as Button).visible = not value
+	if not value:
+		view.destination = &""
+
+
+## Святилища в порядке мира, кроме того, у которого Рэй стоит.
+func get_destinations() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for data in room_manager.world.rooms:
+		if data.has_checkpoint and data.id in room_manager.state.shrines and data.id != room_manager.current_data.id:
+			result.append(data.id)
+	return result
+
+
+func _step_destination(step: int) -> void:
+	var list := get_destinations()
+	if list.is_empty():
+		return
+	var index := list.find(view.destination)
+	_choose(list[0] if index < 0 else list[posmod(index + step, list.size())])
+	view.center_on_room(view.destination)
+
+
+func _choose(room_id: StringName) -> void:
+	view.destination = room_id
+	var data := room_manager.world.get_room(room_id)
+	_region_label.text = data.display_name
+	_progress_label.text = "Куда идти? %s" % room_manager.world.get_region(data.region_id).display_name
+
+
+func _pick_room_at(point: Vector2) -> void:
+	if not is_travelling or point.y < EDGE or point.y > size.y - EDGE:
+		return
+	var room_id := view.find_room_at(point)
+	if room_id in get_destinations():
+		_choose(room_id)
+
+
+func _travel() -> void:
+	var room_id := view.destination
+	close()
+	CombatEvents.sound_requested.emit(&"checkpoint", room_manager.player.global_position)
+	room_manager.travel(room_id)
+
+
 func close() -> void:
 	if not visible:
 		return
+	_set_travelling(false)
 	_fingers.clear()
 	hide()
 	get_tree().paused = false
@@ -65,7 +142,14 @@ func _process(delta: float) -> void:
 			close()
 		else:
 			open()
-	if visible:
+	if visible and is_travelling:
+		if Input.is_action_just_pressed(&"move_right"):
+			_step_destination(1)
+		elif Input.is_action_just_pressed(&"move_left"):
+			_step_destination(-1)
+		elif Input.is_action_just_pressed(&"jump") or Input.is_action_just_pressed(&"light_attack"):
+			_travel()
+	elif visible:
 		var direction := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 		if direction != Vector2.ZERO:
 			view.pan(-direction * KEY_PAN_SPEED * delta)
@@ -89,6 +173,7 @@ func _input(event: InputEvent) -> void:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
 			_fingers[touch.index] = touch.position
+			_pick_room_at(touch.position)
 		else:
 			_fingers.erase(touch.index)
 	elif event is InputEventScreenDrag:
@@ -118,7 +203,9 @@ func _handle_mouse(event: InputEventMouse) -> void:
 	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		view.pan((event as InputEventMouseMotion).relative)
 	elif event is InputEventMouseButton and event.pressed:
-		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP:
+		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			_pick_room_at(event.position)
+		elif (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP:
 			view.zoom_at(WHEEL_STEP, event.position)
 		elif (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			view.zoom_at(1.0 / WHEEL_STEP, event.position)

@@ -8,7 +8,7 @@
 script = ExtResource("s")
 id = &"blind_master"
 display_name = "Слепой мастер"
-max_health = 430
+max_health = 400
 poise = 85
 poise_recovery_ticks = 150
 stagger_ticks = 60

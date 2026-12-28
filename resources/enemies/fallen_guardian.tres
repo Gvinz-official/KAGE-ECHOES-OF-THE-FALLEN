@@ -7,11 +7,11 @@
 script = ExtResource("2_0s3po")
 id = &"fallen_guardian"
 display_name = "Падший страж"
-max_health = 460
+max_health = 390
 poise = 95
 poise_recovery_ticks = 160
 stagger_ticks = 75
-parried_ticks = 50
+parried_ticks = 58
 knockback_scale = 0.12
 unique = true
 shards = 120

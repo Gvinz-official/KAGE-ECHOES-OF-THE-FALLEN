@@ -13,6 +13,8 @@ var state: WorldState
 var current_room: StringName
 ## Положение Рэя внутри комнаты, доли от 0 до 1.
 var player_part: Vector2
+## Выбор пути между святилищами: куда идём. Пусто — обычная карта.
+var destination: StringName
 
 var zoom: float = 1.1
 ## Точка карты (в клетках), которая сейчас в центре экрана.
@@ -43,6 +45,19 @@ func zoom_at(factor: float, point: Vector2) -> void:
 	zoom = clampf(zoom * factor, MIN_ZOOM, MAX_ZOOM)
 	center += before - _to_map(point)
 	pan(Vector2.ZERO)
+
+
+func center_on_room(room_id: StringName) -> void:
+	center = _get_center(room_id)
+	queue_redraw()
+
+
+## Комната под точкой экрана или пусто.
+func find_room_at(point: Vector2) -> StringName:
+	for data in world.rooms:
+		if is_room_visible(data.id) and Rect2(data.map_rect).has_point(_to_map(point)):
+			return data.id
+	return &""
 
 
 func is_room_visible(room_id: StringName) -> bool:
@@ -95,7 +110,9 @@ func _draw_room(data: RoomData) -> void:
 
 	var middle := rect.get_center()
 	if data.has_checkpoint:
-		_draw_shrine(middle + Vector2(0.0, 8.0))
+		_draw_shrine(middle + Vector2(0.0, 8.0), data.id in state.shrines)
+	if data.id == destination:
+		draw_rect(rect.grow(3.0), Color(0.6, 0.9, 1.0), false, 2.0)
 	if state.get_room_status(data.id) < WorldState.RoomStatus.VISITED \
 			or state.count_room_flags(data.id) < data.secret_count:
 		# В комнате осталась находка. Считаем по флагам: в старом сохранении комната
@@ -171,8 +188,8 @@ func _draw_boss(point: Vector2, is_defeated: bool) -> void:
 		draw_rect(Rect2(point + Vector2(side * 2.5 - 1.0, 0), Vector2(2, 2)), Color(0.05, 0.04, 0.09))
 
 
-func _draw_shrine(point: Vector2) -> void:
-	var color := Color(0.6, 0.9, 1.0)
+func _draw_shrine(point: Vector2, is_lit: bool) -> void:
+	var color := Color(0.6, 0.9, 1.0) if is_lit else Color(0.45, 0.48, 0.6)
 	draw_colored_polygon(PackedVector2Array([point + Vector2(-7, 1), point + Vector2(-4, -3),
 		point + Vector2(4, -3), point + Vector2(7, 1)]), color)
 	draw_rect(Rect2(point + Vector2(-3, 1), Vector2(6, 6)), color)

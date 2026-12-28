@@ -1,17 +1,17 @@
 class_name Checkpoint
-extends Area2D
+extends UpPrompt
 ## Святилище: запоминает место, лечит и восстанавливает энергию Эхо.
 ## Сюда Рэй возвращается после смерти и при загрузке игры.
+## «Вверх» открывает путь к другим святилищам, которых Рэй уже касался.
 
 const LIT := preload("res://assets/objects/checkpoint_on.png")
 const UNLIT := preload("res://assets/objects/checkpoint_off.png")
 
 var _is_active: bool = false
 
-@onready var _room := owner as Room
-
 
 func _ready() -> void:
+	super()
 	_is_active = _room.state.checkpoint_room == _room.room_id
 	body_entered.connect(_on_body_entered)
 
@@ -28,6 +28,12 @@ func _on_body_entered(body: Node2D) -> void:
 		CombatEvents.sound_requested.emit(&"checkpoint", global_position)
 		queue_redraw()
 	_room.state.set_checkpoint(_room.room_id)
+	_hint.visible = _room.state.shrines.size() > 1
+
+
+func _use() -> void:
+	if _room.state.shrines.size() > 1:
+		_room.travel_requested.emit()
 
 
 func _draw() -> void:

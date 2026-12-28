@@ -32,6 +32,7 @@ var _last_ground: Vector2
 
 func _ready() -> void:
 	state = save_manager.state
+	_light_old_shrines()
 	player.died.connect(_on_player_died)
 	_load_room(_get_respawn_room())
 	_respawn()
@@ -56,6 +57,25 @@ func change_room(room_id: StringName, exit_id: StringName) -> void:
 		return
 	_is_changing = true
 	await _switch_room(room_id, exit_id)
+
+
+## Перейти от святилища к святилищу. Новое становится местом возрождения.
+func travel(room_id: StringName) -> void:
+	if _is_changing or room_id == current_data.id or not room_id in state.shrines:
+		return
+	_update_discovery()
+	state.set_checkpoint(room_id)
+	await change_room(room_id, &"")
+
+
+## В сохранениях до версии 0.13 святилища не отмечались: считаем зажжёнными
+## все, в чьих комнатах Рэй уже был.
+func _light_old_shrines() -> void:
+	if not state.shrines.is_empty() or state.checkpoint_room.is_empty():
+		return
+	for data in world.rooms:
+		if data.has_checkpoint and state.get_room_status(data.id) >= WorldState.RoomStatus.VISITED:
+			state.light_shrine(data.id)
 
 
 func _switch_room(room_id: StringName, exit_id: StringName) -> void:

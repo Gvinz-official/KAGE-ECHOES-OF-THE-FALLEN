@@ -441,3 +441,106 @@ func _until(condition: Callable, limit: int) -> void:
 		if condition.call():
 			return
 		await get_tree().physics_frame
+
+
+# --- Путь между святилищами -------------------------------------------------
+
+func test_travel_between_shrines() -> void:
+	var manager := await _setup_game()
+	var screen := _stage.find_child("MapScreen", true, false) as MapScreen
+	var shrine := manager.current_room.find_checkpoint()
+	var up := func(t: int, f: InputFrame) -> void: f.move_y = -1 if t in range(10, 14) else 0
+	_player.place_at(shrine.global_position, 1)
+	_input.play(up)
+	await _ticks(20)
+	_check(not screen.visible, "путь открылся, хотя святилище одно")
+	manager.state.raise_room_status(&"monastery", WorldState.RoomStatus.VISITED)
+	manager.state.raise_room_status(&"bell_temple", WorldState.RoomStatus.VISITED)
+	manager.state.light_shrine(&"monastery")
+	_input.play(up)
+	await _until(func() -> bool: return screen.visible, 30)
+	_check(screen.visible and screen.is_travelling and get_tree().paused, "«вверх» у святилища не открыл путь")
+	_check(str(screen.get_destinations()) == str([&"monastery"]), "куда можно: %s" % [screen.get_destinations()])
+	screen._pick_room_at(screen.view._to_screen(screen.view._get_center(&"monastery")))
+	_check(screen.view.destination == &"monastery", "цель не выбрана")
+	(screen.get_node("Buttons/Go") as Button).pressed.emit()
+	await _until(func() -> bool: return manager.current_data.id == &"monastery" and not manager.is_changing(), 120)
+	_check(manager.current_data.id == &"monastery", "Рэй никуда не перешёл")
+	_check(_player.global_position.distance_to(manager.current_room.find_checkpoint().global_position) < 6.0, "Рэй не у святилища")
+	_check(manager.state.checkpoint_room == &"monastery" and not get_tree().paused, "место возрождения прежнее")
+	screen.open()
+	_check(not screen.is_travelling and screen.view.destination.is_empty(), "обычная карта осталась в режиме пути")
+	screen.close()
+	manager.travel(&"bell_temple")
+	await _ticks(30)
+	_check(manager.current_data.id == &"monastery", "можно уйти к незажжённому святилищу")
+
+
+func test_old_save_lights_visited_shrines() -> void:
+	SaveStorage.write(get_test_save(), {"checkpoint_room": "market_street",
+		"rooms": {"dojo_hall": 2, "market_street": 2, "village_gate": 2, "shrine_path": 1}})
+	var manager := await _setup_game(false, true)
+	_check(manager.state.shrines.size() == 2 and &"dojo_hall" in manager.state.shrines and &"market_street" in manager.state.shrines, "зажжены: %s" % [manager.state.shrines])
+	var copy := WorldState.from_dict(JSON.parse_string(JSON.stringify(manager.state.to_dict())))
+	_check(copy.shrines == manager.state.shrines, "святилища не сохранились")
+
+
+# --- Преграды ---------------------------------------------------------------
+
+## Закрытая дверь, стена или решётка должна целиком перекрывать проход:
+## между её сторонами не остаётся пустого пути ни сверху, ни снизу.
+func test_barriers_leave_no_way_around() -> void:
+	var world := load("res://resources/world/world_graph.tres") as WorldGraph
+	var count := 0
+	for data in world.rooms:
+		var room := (load(data.scene_path) as PackedScene).instantiate() as Room
+		var tiles := room.get_node("Tiles") as TileMapLayer
+		var barriers: Array[Rect2] = []
+		var names: Array[String] = []
+		for node in room.get_node("Objects").get_children() if room.has_node("Objects") else []:
+			if node is FlagDoor or node is CrackedWall or node is LightWall:
+				var box: Vector2 = node.size
+				barriers.append(Rect2(node.position - Vector2(box.x * 0.5, 0.0), box))
+				names.append(node.name)
+			elif node is Gate or node is SpiritVeil:
+				barriers.append(Rect2(node.position - Vector2(8.0, node.height), Vector2(16.0, node.height)))
+				names.append(node.name)
+		for i in barriers.size():
+			count += 1
+			var gap := _find_way_around(room, tiles, barriers[i])
+			_check(gap.is_empty(), "%s/%s можно обойти" % [data.id, names[i]])
+		room.free()
+	_check(count > 20, "проверено преград: %d" % count)
+
+
+## Заливка по клеткам от одной стороны преграды. Дошла до другой — есть обход.
+func _find_way_around(room: Room, tiles: TileMapLayer, barrier: Rect2) -> Array[Vector2i]:
+	var bounds := Rect2i(Vector2i.ZERO, room.size / 16)
+	var middle := Vector2i((barrier.get_center() / 16.0).floor())
+	var is_door := barrier.size.y >= barrier.size.x
+	var side := Vector2i(1, 0) if is_door else Vector2i(0, 1)
+	var blocked := func(cell: Vector2i) -> bool:
+		if not bounds.has_point(cell):
+			return true
+		var atlas := tiles.get_cell_atlas_coords(cell)
+		# Тонкие платформы (столбцы 16–18) пропускают снизу.
+		return (atlas.x >= 0 and atlas.x < 16) or barrier.intersects(Rect2(Vector2(cell) * 16.0 + Vector2.ONE, Vector2(14, 14)))
+	var start := middle - side
+	var goal := middle + side
+	while bounds.has_point(start) and barrier.intersects(Rect2(Vector2(start) * 16.0 + Vector2.ONE, Vector2(14, 14))):
+		start -= side
+	while bounds.has_point(goal) and barrier.intersects(Rect2(Vector2(goal) * 16.0 + Vector2.ONE, Vector2(14, 14))):
+		goal += side
+	if blocked.call(start) or blocked.call(goal):
+		return []
+	var queue: Array[Vector2i] = [start]
+	var seen := {start: true}
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_back()
+		if cell == goal:
+			return [start, goal]
+		for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if not seen.has(cell + step) and not blocked.call(cell + step):
+				seen[cell + step] = true
+				queue.append(cell + step)
+	return []

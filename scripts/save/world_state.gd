@@ -16,6 +16,8 @@ const DEATH_LOSS := 0.5
 
 var shards: int = 0
 var checkpoint_room: StringName
+## Комнаты святилищ, которых Рэй касался: между ними можно перемещаться.
+var shrines: Array[StringName] = []
 var abilities: Array[StringName] = []
 ## id улучшения -> купленный уровень.
 var upgrades: Dictionary[StringName, int] = {}
@@ -88,7 +90,14 @@ func buy_upgrade(data: UpgradeData) -> bool:
 
 func set_checkpoint(room_id: StringName) -> void:
 	checkpoint_room = room_id
+	light_shrine(room_id)
 	changed.emit()
+
+
+func light_shrine(room_id: StringName) -> void:
+	if not room_id in shrines:
+		shrines.append(room_id)
+		changed.emit()
 
 
 func add_shards(amount: int) -> void:
@@ -123,6 +132,7 @@ func to_dict() -> Dictionary:
 	return {
 		"shards": shards,
 		"checkpoint_room": String(checkpoint_room),
+		"shrines": shrines.map(func(id: StringName) -> String: return String(id)),
 		"abilities": abilities.map(func(id: StringName) -> String: return String(id)),
 		"upgrades": levels,
 		"rooms": rooms,
@@ -137,6 +147,9 @@ static func from_dict(data: Dictionary) -> WorldState:
 	var state := WorldState.new()
 	state.shards = maxi(_int(data.get("shards")), 0)
 	state.checkpoint_room = _text(data.get("checkpoint_room"))
+	for id: Variant in _list(data.get("shrines")):
+		if id is String and not StringName(id) in state.shrines:
+			state.shrines.append(StringName(id))
 	for id: Variant in _list(data.get("abilities")):
 		if id is String and not StringName(id) in state.abilities:
 			state.abilities.append(StringName(id))

@@ -21,6 +21,7 @@ const SUITES: Dictionary[String, GDScript] = {
 	"story": preload("res://tests/test_story.gd"),
 	"weapons": preload("res://tests/test_weapons.gd"),
 	"relics": preload("res://tests/test_relics.gd"),
+	"guide": preload("res://tests/test_guide.gd"),
 }
 
 

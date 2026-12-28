@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_screen.tscn" id="set"]
+[ext_resource type="PackedScene" path="res://scenes/ui/moves_screen.tscn" id="moves"]
 [ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="safe"]
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1_w7oqk"]
 [ext_resource type="Script" path="res://scripts/map/map_screen.gd" id="2_4gwf6"]
@@ -103,6 +104,11 @@ layout_mode = 2
 focus_mode = 0
 text = "Закрыть"
 
+[node name="Moves" type="Button" parent="Buttons"]
+layout_mode = 2
+focus_mode = 0
+text = "Приёмы"
+
 [node name="Settings" type="Button" parent="Buttons"]
 layout_mode = 2
 focus_mode = 0
@@ -114,6 +120,9 @@ focus_mode = 0
 text = "В меню"
 
 [node name="SettingsScreen" parent="." instance=ExtResource("set")]
+layout_mode = 1
+
+[node name="MovesScreen" parent="." instance=ExtResource("moves")]
 layout_mode = 1
 
 [node name="SafeArea" type="Node" parent="." node_paths=PackedStringArray("controls")]

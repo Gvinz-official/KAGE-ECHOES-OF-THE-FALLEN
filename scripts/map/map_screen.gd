@@ -17,6 +17,7 @@ var _fingers: Dictionary[int, Vector2] = {}
 
 @onready var view: MapView = $View
 @onready var _settings: SettingsScreen = $SettingsScreen
+@onready var _moves: MovesScreen = $MovesScreen
 @onready var _region_label: Label = $Region
 @onready var _progress_label: Label = $Progress
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	($Buttons/ZoomIn as Button).pressed.connect(func() -> void: view.zoom_at(1.3, view.size * 0.5))
 	($Buttons/ZoomOut as Button).pressed.connect(func() -> void: view.zoom_at(1.0 / 1.3, view.size * 0.5))
 	($Buttons/Settings as Button).pressed.connect(_settings.open)
+	($Buttons/Moves as Button).pressed.connect(func() -> void: _moves.open(room_manager.state))
 	($Buttons/Exit as Button).pressed.connect(_exit_to_title)
 	($Buttons/Previous as Button).pressed.connect(_step_destination.bind(-1))
 	($Buttons/Next as Button).pressed.connect(_step_destination.bind(1))
@@ -73,7 +75,7 @@ func _set_travelling(value: bool) -> void:
 	is_travelling = value
 	for id: String in ["Previous", "Next", "Go"]:
 		($Buttons.get_node(id) as Button).visible = value
-	for id: String in ["Center", "Settings", "Exit"]:
+	for id: String in ["Center", "Moves", "Settings", "Exit"]:
 		($Buttons.get_node(id) as Button).visible = not value
 	if not value:
 		view.destination = &""
@@ -134,9 +136,13 @@ func _exit_to_title() -> void:
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 
 
+func _is_covered() -> bool:
+	return _settings.visible or _moves.visible
+
+
 func _process(delta: float) -> void:
-	if _settings.visible:
-		return # клавиши сейчас у настроек
+	if _is_covered():
+		return # клавиши сейчас у открытого экрана
 	if Input.is_action_just_pressed(&"map"):
 		if visible:
 			close()
@@ -159,7 +165,7 @@ func _notification(what: int) -> void:
 	# «Назад» на Android закрывает карту, а не игру.
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		open() # игру свернули — после возвращения Рэй не стоит под ударами
-	elif what == NOTIFICATION_WM_GO_BACK_REQUEST and not _settings.visible:
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST and not _is_covered():
 		if visible:
 			close()
 		else:
@@ -167,7 +173,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not visible or _settings.visible:
+	if not visible or _is_covered():
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch

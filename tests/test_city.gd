@@ -397,6 +397,11 @@ func _widow_bot(manager: RoomManager, widow: RedWidow) -> Callable:
 					f.held |= B
 					f.pressed |= B if gap.length() < 30.0 and t % 14 == 0 else 0
 					return
+			elif node is ThreadStrike and (node as ThreadStrike)._runner.phase != AttackRunner.Phase.RECOVERY:
+				var gap := _player.global_position.x - (node as Node2D).global_position.x
+				if absf(gap) < 25.0:
+					f.move_x = 1 if gap >= 0.0 else -1
+					return
 		if target.is_aloft:
 			_bot_cuts_spools(target, t, f)
 			return
@@ -412,6 +417,8 @@ func _widow_bot(manager: RoomManager, widow: RedWidow) -> Callable:
 			Enemy.State.STAGGER:
 				if target.is_roaring:
 					return
+				if target._stun_left < 26:
+					return # замах не успеет до того, как она встанет
 				if absf(offset) > 34.0:
 					f.move_x = toward
 				else:

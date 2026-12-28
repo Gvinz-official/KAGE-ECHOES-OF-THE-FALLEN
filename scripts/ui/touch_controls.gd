@@ -35,6 +35,8 @@ const LABELS: Dictionary[StringName, String] = {
 ## Режим расстановки в настройках: палец двигает кнопку, а не нажимает.
 @export var editing: bool = false
 
+## Кнопка, о которой говорит подсказка; &"move" — джойстик.
+var _highlighted: StringName = &""
 var _stick_finger: int = -1
 var _stick_center: Vector2
 var _stick_offset: Vector2
@@ -77,6 +79,12 @@ func _input(event: InputEvent) -> void:
 		var drag := event as InputEventScreenDrag
 		if drag.index == _stick_finger:
 			_move_stick(drag.position)
+
+
+func highlight(action: StringName) -> void:
+	if action != _highlighted or not action.is_empty():
+		_highlighted = action
+		queue_redraw()
 
 
 func release_all() -> void:
@@ -207,6 +215,8 @@ func _draw() -> void:
 	draw_circle(center, stick, Color(INK, 0.12))
 	draw_arc(center, stick, 0.0, TAU, 40, Color(INK, 0.5), 1.0)
 	draw_circle(center + _stick_offset, stick * 0.38, Color(INK, 0.4))
+	if _highlighted == &"move":
+		_draw_pulse(center, stick)
 
 	var font := get_theme_default_font()
 	for action in BUTTONS:
@@ -215,5 +225,15 @@ func _draw() -> void:
 		var down := action in _button_fingers.values()
 		draw_circle(point, radius, Color(INK, 0.55 if down else 0.17))
 		draw_arc(point, radius, 0.0, TAU, 40, Color(INK, 0.65), 1.0)
-		draw_string(font, point + Vector2(-radius, 3.0), LABELS[action],
-			HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, 8, Color(INK, 1.0))
+		if action == _highlighted:
+			_draw_pulse(point, radius)
+		# Ширину не ограничиваем: длинная надпись на маленькой кнопке обрезалась.
+		var width := font.get_string_size(LABELS[action], HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		draw_string(font, (point + Vector2(-width * 0.5, 3.0)).round(), LABELS[action],
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(INK, 1.0))
+
+
+func _draw_pulse(point: Vector2, radius: float) -> void:
+	var part := fmod(Time.get_ticks_msec() * 0.001, 1.0)
+	draw_circle(point, radius, Color(1.0, 0.85, 0.5, 0.3))
+	draw_arc(point, radius + 12.0 * part, 0.0, TAU, 40, Color(1.0, 0.85, 0.5, 1.0 - part), 2.0)

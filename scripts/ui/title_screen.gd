@@ -25,7 +25,7 @@ func _ready() -> void:
 func _on_new_game_pressed() -> void:
 	if _continue.visible and not _is_confirming:
 		_is_confirming = true
-		_new_game.text = "Стереть прогресс? Нажми ещё раз"
+		_new_game.text = "Стереть прогресс? Нажмите ещё раз"
 		return
 	SaveStorage.delete(save_path)
 	_start()

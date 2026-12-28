@@ -13,6 +13,7 @@
 - Бой: `PlayerCombat` (состояния) → `ComboController` (какой удар), `AttackRunner` (фазы и попадания, общий с врагами), `GuardController` (блок). Числа ударов — в `resources/attacks/`.
 - Оружие: `WeaponData` в `resources/weapons/`, порядок — `WeaponArsenal.ORDER`. Выдаёт и считает владение `WeaponArsenal`, находка — `WeaponStand`, смена — `WeaponRack` → `Room.weapons_requested` → `WeaponScreen`. Прогресс: `WorldState.weapons`, `weapon`, `mastery`.
 - `EchoRecording` помнит оружие и владение: Эхо бьёт ими. Удар в воздухе у нового оружия не длиннее, чем у катаны, иначе он удлинит прыжок. Приём из нескольких ударов — `AttackData.follow_up`.
+- Подсказки — `LessonGuide` (флаги `lesson/…`), список приёмов — `MovesScreen`. Кнопку в тексте писать `{jump}`: имя подставит `InputNames` по устройству. Новый приём добавить в `MovesScreen.MOVES`.
 - Реликвии: `RelicData` в `resources/relics/`, порядок — `RelicKeeper.ORDER`, надетые — `PlayerCombat.relics`. Действие спрашивают по id через `get_relic()`: бой в `PlayerCombat`, вызов и обмен в `EchoController`, чётки в `RelicKeeper`. Запись Эхо помнит реликвии. Находка — `RelicStand`, выбор — `RelicShelf` → `Room.relics_requested` → `RelicScreen`.
 - Комнату загружать только после того, как Рэй убран в `RoomManager.LIMBO`: иначе он возьмёт находку на старом месте.
 - Серия обязана утяжеляться от удара к удару — это решение разработчика, его проверяет тест.
@@ -68,4 +69,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`). Общие помощники новых регионов — `tests/region_suite.gd`.

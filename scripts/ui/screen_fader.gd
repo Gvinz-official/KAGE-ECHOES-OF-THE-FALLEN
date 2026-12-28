@@ -4,6 +4,8 @@ extends ColorRect
 
 
 func _ready() -> void:
+	# Карта ставит игру на паузу, а затемнение должно закончиться.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	color.a = 0.0
 
 

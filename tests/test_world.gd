@@ -327,6 +327,17 @@ func test_map_screen_pauses_and_navigates() -> void:
 	_check(not screen.visible and not get_tree().paused, "пауза осталась")
 
 
+## Карта, открытая сразу после перехода, не должна остаться под чёрным экраном.
+func test_map_opens_during_fade() -> void:
+	var manager := await _setup_game()
+	await manager.change_room(&"village_gate", &"west")
+	var screen := _stage.find_child("MapScreen", true, false) as MapScreen
+	screen.open()
+	await _frames(30)
+	_check(manager.fader.color.a * manager.fader.modulate.a < 0.05, "экран остался чёрным")
+	screen.close()
+
+
 func test_map_button_reaches_action() -> void:
 	await _setup_game()
 	var screen := _stage.find_child("MapScreen", true, false) as MapScreen

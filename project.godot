@@ -33,6 +33,10 @@ window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
+[editor]
+
+import/use_multiple_threads=false
+
 [gui]
 
 theme/custom_font="res://resources/ui/font.tres"

@@ -150,9 +150,9 @@ func test_objects_stand_on_floor() -> void:
 		var space := manager.current_room.get_world_2d().direct_space_state
 		var found := 0
 		for node in manager.current_room.find_children("*", "Area2D", true, true):
-			if not (node is Checkpoint or node is ShardCluster or node is AbilityShrine or node is FlagLever):
+			if not (node is Checkpoint or node is ShardCluster or node is AbilityShrine or node is FlagLever or node is MemoryShard):
 				continue
-			found += 1 if node is ShardCluster or node is AbilityShrine else 0
+			found += 1 if node is ShardCluster or node is AbilityShrine or node is MemoryShard else 0
 			var point := (node as Node2D).global_position
 			var query := PhysicsRayQueryParameters2D.create(point + Vector2(0, -6), point + Vector2(0, 3), 3)
 			var hit := space.intersect_ray(query)
@@ -281,6 +281,9 @@ func test_discovery_grows_with_visits() -> void:
 	await manager.change_room(&"village_gate", &"west")
 	_check(state.get_room_status(&"village_gate") == Status.VISITED, "комната с находкой уже пройдена")
 	state.set_flag(&"village_gate/RoofShards")
+	manager._update_discovery()
+	_check(state.get_room_status(&"village_gate") == Status.VISITED, "воспоминание ещё не найдено")
+	state.set_flag(&"village_gate/MemoryGate")
 	manager._update_discovery()
 	_check(state.get_room_status(&"village_gate") == Status.COMPLETED, "комната не стала пройденной")
 	state.raise_room_status(&"village_gate", Status.DISCOVERED)

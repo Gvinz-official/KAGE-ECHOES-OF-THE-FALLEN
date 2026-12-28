@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
+[ext_resource type="Resource" path="res://resources/memories/voices.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/forest.tscn" id="bg_forest"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -76,3 +78,7 @@ amount = 60
 [node name="StoneNest" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(176, 288)
 text = "Здесь голоса спят. Не буди их."
+
+[node name="MemoryVoices" parent="Objects" instance=ExtResource("mem")]
+position = Vector2(80, 288)
+memory = ExtResource("mem_data")

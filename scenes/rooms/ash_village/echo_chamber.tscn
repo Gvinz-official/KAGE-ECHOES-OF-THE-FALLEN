@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
+[ext_resource type="Resource" path="res://resources/memories/blade.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_ybgqp"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="2_kvxp5"]
 [ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="3_xittt"]
@@ -136,3 +138,7 @@ size = Vector2(8, 64)
 [node name="WallShards" parent="Objects" instance=ExtResource("f_shard_cluster")]
 position = Vector2(800, 128)
 amount = 25
+
+[node name="MemoryBlade" parent="Objects" instance=ExtResource("mem")]
+position = Vector2(832, 128)
+memory = ExtResource("mem_data")

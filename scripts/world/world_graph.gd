@@ -6,6 +6,8 @@ extends Resource
 @export var regions: Array[RegionData]
 @export var rooms: Array[RoomData]
 @export var connections: Array[ConnectionData]
+## В порядке истории.
+@export var memories: Array[MemoryData]
 
 
 func get_room(id: StringName) -> RoomData:
@@ -37,6 +39,10 @@ func get_exploration(state: WorldState) -> float:
 			found += 1
 		found += mini(state.count_room_flags(room.id), room.secret_count)
 	return float(found) / total
+
+
+func count_memories(state: WorldState) -> int:
+	return memories.filter(func(memory: MemoryData) -> bool: return state.has_flag(memory.flag)).size()
 
 
 ## Куда ведёт выход: [id комнаты, id выхода] или пустой массив, если никуда.

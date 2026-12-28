@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/voice_spirit_frames.tres" id="spirit"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/blind_master_frames.tres" id="master"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = 170.0
+lift = 60.0
+looks_left = true
+action = &"voice"
+action_time = 11.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("master")
+x = 95.0
+looks_left = true
+
+[sub_resource type="Resource" id="actor_2"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -5.0
+
+[sub_resource type="Resource" id="actor_3"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = -50.0
+lift = 70.0
+action = &"voice"
+action_time = 11.4
+
+[sub_resource type="Resource" id="actor_4"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = 60.0
+lift = 105.0
+looks_left = true
+action = &"voice"
+action_time = 11.8
+
+[resource]
+script = ExtResource("data")
+title = "Голоса"
+place = "Лес тысячи голосов"
+flag = &"voice_nest/MemoryVoices"
+lines = Array[String](["— Лес повторяет последнее, что слышал.", "— И что он повторяет?", "— Тебя."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1"), SubResource("actor_2"), SubResource("actor_3"), SubResource("actor_4")])

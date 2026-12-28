@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/master_before_frames.tres" id="master"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("master")
+x = 50.0
+looks_left = true
+action = &"rest"
+action_time = 11.0
+holds_action = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -40.0
+looks_left = true
+walk = &"run"
+walk_to = -260.0
+walk_from_time = 12.8
+walk_to_time = 15.6
+
+[resource]
+script = ExtResource("data")
+title = "Повязка"
+place = "Лес тысячи голосов"
+flag = &"silence_court/MemoryBlindfold"
+lines = Array[String](["— Сколько их было, Рэй?", "— Я не считал.", "— Тогда и я не стану смотреть."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

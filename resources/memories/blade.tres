@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/voice_spirit_frames.tres" id="spirit"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = 0.0
+action = &"guard"
+action_time = 6.0
+holds_action = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = -150.0
+lift = 34.0
+looks_left = false
+walk_to = -14.0
+walk_from_time = 3.0
+walk_to_time = 7.0
+fade_time = 5.4
+
+[sub_resource type="Resource" id="actor_2"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = 150.0
+lift = 12.0
+looks_left = true
+walk_to = 14.0
+walk_from_time = 5.5
+walk_to_time = 9.5
+fade_time = 7.9
+
+[sub_resource type="Resource" id="actor_3"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = -120.0
+lift = 26.0
+looks_left = false
+walk_to = -8.0
+walk_from_time = 8.5
+walk_to_time = 12.5
+fade_time = 10.9
+
+[sub_resource type="Resource" id="actor_4"]
+script = ExtResource("actor")
+frames = ExtResource("spirit")
+x = 130.0
+lift = 6.0
+looks_left = true
+walk_to = 16.0
+walk_from_time = 10.5
+walk_to_time = 14.5
+fade_time = 12.9
+
+[resource]
+script = ExtResource("data")
+title = "Сытый клинок"
+place = "Пепельная деревня"
+flag = &"echo_chamber/MemoryBlade"
+lines = Array[String](["— Деревня пуста, повелитель.", "— Клинок сыт?", "— Он никогда не бывает сыт."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1"), SubResource("actor_2"), SubResource("actor_3"), SubResource("actor_4")])

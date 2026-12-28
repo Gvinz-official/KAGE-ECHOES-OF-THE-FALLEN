@@ -271,6 +271,12 @@ def forest_sounds():
 
 
 # --- Звуки ---------------------------------------------------------------------
+def memory_sound():
+    """Воспоминание: звук, пущенный назад, и далёкий колокольчик."""
+    rev = pad_to(*[(k * .05, bell(hz(n), 1.5, .5) * .4) for k, n in enumerate(('D4', 'A4', 'E5'))])[::-1]
+    save('memory', pad_to((0, rev), (1.35, bell(hz('A5'), 3.2, 1.0) * .8), (1.7, bell(hz('E6'), 2.6, .8) * .4)), .7, 1.6)
+
+
 def save(name, x, peak=.85, room=0.0):
     if room:
         m = int(room * R); x = np.concatenate([x, np.zeros(m)]); ir = band(m, 300, 4200) * np.exp(-np.arange(m) / R * 7 / room); ir /= math.sqrt((ir ** 2).sum())
@@ -336,5 +342,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'report']
     for n in todo: globals()[n]()

@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
+[ext_resource type="Resource" path="res://resources/memories/gate.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_juggm"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="2_040yl"]
 [ext_resource type="Texture2D" path="res://assets/props/torii.png" id="3_j1pj1"]
@@ -117,3 +119,7 @@ texture = ExtResource("d_cart")
 [node name="Banner_7" type="Sprite2D" parent="Decor"]
 position = Vector2(938, 252)
 texture = ExtResource("d_banner")
+
+[node name="MemoryGate" parent="Objects" instance=ExtResource("mem")]
+position = Vector2(944, 288)
+memory = ExtResource("mem_data")

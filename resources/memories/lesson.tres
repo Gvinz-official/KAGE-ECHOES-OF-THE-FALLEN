@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/master_before_frames.tres" id="master"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("master")
+x = 46.0
+looks_left = true
+action = &"slash"
+action_time = 4.2
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -46.0
+action = &"slash"
+action_time = 9.0
+
+[resource]
+script = ExtResource("data")
+title = "Ученик"
+place = "Лес тысячи голосов"
+flag = &"bamboo_court/MemoryLesson"
+lines = Array[String](["— Не смотри на меч. Слушай его.", "— Я слышу только лес, учитель.", "— Значит, уже слушаешь."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

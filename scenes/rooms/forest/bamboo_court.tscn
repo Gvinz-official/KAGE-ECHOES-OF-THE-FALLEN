@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
+[ext_resource type="Resource" path="res://resources/memories/lesson.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/forest.tscn" id="bg_forest"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -188,3 +190,7 @@ amount = 30
 [node name="StoneMaster" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(320, 416)
 text = "«Учитель велел молчать. Мы замолчали навсегда — и он всё ещё слушает.»"
+
+[node name="MemoryLesson" parent="Objects" instance=ExtResource("mem")]
+position = Vector2(768, 416)
+memory = ExtResource("mem_data")

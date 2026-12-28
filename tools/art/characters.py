@@ -182,13 +182,13 @@ def spear(front, back):
     return fn
 
 
-def blind_face(k):  # седые волосы, борода и повязка на глазах
+def blind_face(k, sighted=False):  # седые волосы, борода и повязка на глазах
     c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
     pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
     ribbon(c, pt(-2.6, 2.6), 13 * s, 5, 150 - k['P']['wind'] * 8, 16, k['P']['phase'] + 1, 1.7 * s, .6 * s, m['hair'], droop=50)
     c.ellipse(pt(-.6, 1.6), 4.0 * s, 3.2 * s, m['hair']); c.ellipse(pt(-2.2, 5.0), 1.5 * s, 1.4 * s, m['hair'])
-    c.line(pt(-3.6, 1.0), pt(4.0, .7), (150, 34, 50), width=max(2, round(1.9 * s)))
-    ribbon(c, pt(-3.4, .9), 10 * s, 4, 165 - k['P']['wind'] * 9, 22, k['P']['phase'], 1.0 * s, .5 * s, RED, droop=25)
+    if not sighted: c.line(pt(-3.6, 1.0), pt(4.0, .7), (150, 34, 50), width=max(2, round(1.9 * s)))
+    if not sighted: ribbon(c, pt(-3.4, .9), 10 * s, 4, 165 - k['P']['wind'] * 9, 22, k['P']['phase'], 1.0 * s, .5 * s, RED, droop=25)
     ribbon(c, pt(2.6, -3.0), 8 * s, 4, 98 - k['P']['wind'] * 6, 10, k['P']['phase'] + 2, 1.7 * s, .4 * s, m['hair'])
 
 
@@ -295,13 +295,18 @@ def spearman():
       ('stagger', STAGGER()), ('death', fall_down(P(lean=-20, arm=(120, 90), blade=110, bob=3, **STEP)))], size, foot)
 
 
-def master():
+def teacher():  # учитель, пока он ещё видел
+    keep = {**MASTER, 'face': [lambda k: blind_face(k, True)], 'front': []}
+    return [row for row in master(keep) if row[0] in ('idle', 'walk', 'rest', 'slash')]
+
+
+def master(style=MASTER):
     size, foot = (144, 80), (72, 79)
     rest = P(lean=22, head=16, arm=(80, 84), off=(70, 80), blade=90, bob=7.5, back=(-8, 0), front=(6, 0))
     idle = P(lean=3, head=6, arm=(96, 40), off=(110, 60), blade=100, bob=.8, wind=.6, back=(-5, 0), front=(5, 0))
     coil = P(lean=30, arm=(120, 160), off=(130, 170), blade=-178, bob=6, wind=1, head=-12, back=(-14, 0), front=(9, 0))
     dash = P(lean=46, arm=(2, -4), off=(170, 190), blade=-2, bob=6.6, wind=7, head=-30, back=(-20, 0), front=(13, 0))
-    return rows_for(MASTER, [('idle', breathe(idle)), ('walk', walk_of(P(lean=9, head=2, arm=(92, 44), off=(100, 50), blade=110, bob=1.2, wind=1.6), 8, 6.5, 3, 10)), ('rest', breathe(rest, 6, .5, 0)),
+    return rows_for(style, [('idle', breathe(idle)), ('walk', walk_of(P(lean=9, head=2, arm=(92, 44), off=(100, 50), blade=110, bob=1.2, wind=1.6), 8, 6.5, 3, 10)), ('rest', breathe(rest, 6, .5, 0)),
       ('slash', strike(idle, P(lean=-8, arm=(-130, -160), blade=-176, two=True, bob=3, wind=1, **WIDE), P(lean=28, arm=(8, 4), blade=8, two=True, bob=4, wind=4.5, head=-14, back=(-13, 0), front=(11, 0)), P(lean=24, arm=(56, 70), blade=80, two=True, bob=4, wind=2, **WIDE))),
       ('slash_up', strike(P(lean=24, arm=(60, 74), blade=84, two=True, bob=4, **WIDE), P(lean=20, arm=(104, 112), blade=146, two=True, bob=5, wind=1, **WIDE), P(lean=4, arm=(-26, -38), blade=-42, two=True, bob=0, wind=4, **WIDE), P(lean=0, arm=(-70, -84), blade=-100, two=True, bob=0, wind=2, **STEP))),
       ('iai', strike(idle, coil, dash, P(lean=30, arm=(30, 20), off=(150, 170), blade=24, bob=5, wind=3, back=(-14, 0), front=(10, 0)))),
@@ -380,6 +385,6 @@ def dummy():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for name, make, w, h in (('rei', rei, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H),
-            ('faceless_spearman', spearman, 176, 64), ('voice_spirit', spirit, 64, 64), ('blind_master', master, 144, 80)):
+            ('faceless_spearman', spearman, 176, 64), ('voice_spirit', spirit, 64, 64), ('blind_master', master, 144, 80), ('master_before', teacher, 144, 80)):
         META[name] = dict(w=w, h=h, rows=save_sheet(OUT + name + '.png', make(), w, h))
     json.dump(META, open('tools/art/frames.json', 'w'), indent=1)

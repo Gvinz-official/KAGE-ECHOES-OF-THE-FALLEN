@@ -9,6 +9,8 @@ const LID := 64.0
 signal exit_triggered(exit_id: StringName)
 ## Рэй у алтаря в додзё попросил улучшения.
 signal upgrades_requested
+## Рэй коснулся осколка памяти или открыл свиток: point — место на полу.
+signal memory_requested(memory: MemoryData, point: Vector2)
 
 ## Размер комнаты в пикселях — границы камеры.
 @export var size: Vector2i = Vector2i(896, 384)

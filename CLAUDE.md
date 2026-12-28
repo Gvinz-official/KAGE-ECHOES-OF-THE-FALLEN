@@ -2,7 +2,7 @@
 
 - Отвечать по-русски, объяснять просто: разработчик начинает работать с Godot.
 - План, решения и открытые вопросы: `docs/ROADMAP.md`. Обновлять после каждого блока.
-- Сюжет: `docs/STORY.md`. Раздел «Черновик» не утверждён: не переносить в игру без согласия разработчика.
+- Сюжет: `docs/STORY.md`. «Открытые вопросы» решает разработчик. Тексты деревни и леса только намекают, что Рэй был палачом.
 - После блока давать отчёт: COMPLETED, FILES CHANGED, TESTS, KNOWN ISSUES, GIT, NEXT STEP.
 - Godot 4.7.2, типизированный GDScript. Комментарии в коде на русском.
 - Сцены комнат разработчик правит в редакторе: не пересоздавать их скриптами.
@@ -20,6 +20,7 @@
 - У атаки врага замах не короче 20 тиков (кроме продолжения серии), это проверяет тест. Босс должен проходиться без Эхо и улучшений.
 - `BlindMaster` слышит, а не видит: решает по `_listen()`. Новое шумное действие бойца добавить в `_get_noise()`.
 - Хватка стены — в `MovementController._update_wall()`, работает и у Эхо. Потолок комнаты ставит `Room._add_lid()`.
+- Воспоминания: `MemoryData` в `resources/memories/` и список в `WorldGraph`. Осколок (`MemoryShard`) и свиток (`MemoryScroll`) просят показ через `Room.memory_requested`, показывает `MemoryScene` (игра на паузе). Осколок — находка: увеличить `secret_count` комнаты.
 - Улучшения: `UpgradeData` + уровень в `WorldState`, применяет `PlayerProgression`. Общие ресурсы (`EchoStats`) при этом не менять.
 - Настройки устройства — `GameSettings.get_current()`, в сохранение прогресса не класть. Кнопки на экране рисует и нажимает `TouchControls`, он же в режиме `editing` — расстановка.
 - `CombatEvents` — единственный AutoLoad, только для эффектов и звука.
@@ -49,4 +50,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `story`).

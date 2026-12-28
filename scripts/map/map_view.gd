@@ -96,8 +96,10 @@ func _draw_room(data: RoomData) -> void:
 	var middle := rect.get_center()
 	if data.has_checkpoint:
 		_draw_shrine(middle + Vector2(0.0, 8.0))
-	if state.get_room_status(data.id) != WorldState.RoomStatus.COMPLETED:
-		# В комнате осталась находка.
+	if state.get_room_status(data.id) < WorldState.RoomStatus.VISITED \
+			or state.count_room_flags(data.id) < data.secret_count:
+		# В комнате осталась находка. Считаем по флагам: в старом сохранении комната
+		# могла быть пройдена раньше, чем в ней появилась новая находка.
 		_draw_diamond_at(rect.end - Vector2(7.0, 8.0), 4.0, Color(1.0, 0.82, 0.45, 0.85))
 	if not data.boss_flag.is_empty():
 		_draw_boss(middle, state.has_flag(data.boss_flag))

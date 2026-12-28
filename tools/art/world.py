@@ -577,6 +577,22 @@ def objects():
     part('door_seal', 14, 14, lambda c: (c.ellipse((7, 7), 5.4, 5.4, REDW), c.ellipse((7, 7), 2.4, 2.4, ramp((150, 110, 60), (236, 196, 120)))), rim=(230, 150, 130))
 
 
+def memory_objects():
+    ICE = ramp((56, 66, 170), (140, 170, 255), (236, 246, 255))
+    part('memory_shard', 20, 26, lambda c: c.poly([(9, 0), (17, 9), (13, 25), (4, 20), (2, 8)], ICE, base=2, folds=[((9, 1), (8, 22), 3), ((2, 8), (16, 10), 1)]), rim=(236, 246, 255))
+    def scroll(found):
+        def fn(d, im):
+            wood, dark = (112, 72, 62), (54, 34, 42)
+            paper, edge = ((206, 200, 196), (150, 140, 150)) if found else ((58, 54, 74), (42, 38, 56))
+            d.line([18, 0, 8, 5], fill=dark); d.line([18, 0, 28, 5], fill=dark)
+            d.rectangle([4, 6, 31, 53], fill=(74, 38, 54) if found else (36, 28, 42)); d.rectangle([5, 9, 30, 48], fill=edge); d.rectangle([6, 9, 29, 47], fill=paper)
+            for y in (5, 53): d.rectangle([1, y, 34, y + 2], fill=wood); d.line([1, y + 2, 34, y + 2], fill=dark); d.point([(1, y), (34, y)], fill=(214, 176, 100))
+            if not found:
+                for x, y in ((12, 20), (22, 30), (15, 38)): d.line([x, y, x + 4, y + 3], fill=edge)
+        return fn
+    prop('memory_scroll', 36, 58, scroll(True), 'objects'); prop('memory_scroll_empty', 36, 58, scroll(False), 'objects')
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -609,4 +625,4 @@ if __name__ == '__main__':
     village('village_far.png', 14, (48, 38, 74), (78, 62, 106), None, 236, .8, 9, (3,))
     village('village_near.png', 19, (24, 20, 41), (54, 46, 78), (206, 112, 62), 236, 1.15, 6, (1, 4))
     fog(); cave(); dojo(); props(); objects(); effects()
-    forest(); forest_props()
+    forest(); forest_props(); memory_objects()

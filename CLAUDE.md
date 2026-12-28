@@ -23,6 +23,9 @@
 - «Призрачная стража» — `Echo.is_shielding()` + `EchoController.try_shield()`; `LightWall` гаснет от купола и ставит флаг.
 - «Шаг тени» — `MovementController.can_air_jump`. Снос ветром — `drift`, его каждый тик ставит `WindZone`; `MoonGlare` жжёт под открытым небом.
 - `MirrorRonin` учит вид удара по ранам, а не по кнопкам. Невидимые враги (`vanish`) обязаны показать замах после появления.
+- Путь между святилищами: `Checkpoint` → `Room.travel_requested` → `MapScreen.open_travel()` → `RoomManager.travel()`. Зажжённые святилища — `WorldState.shrines`.
+- Волна от удара босса рождается после удара и не ближе 62 px; парированный удар волны не даёт.
+- Преграда должна перекрывать проход целиком (`test_barriers_leave_no_way_around`). Обходы прыжками и ловушки ищет `tools/qa/reach.gd`.
 - Концовки: `EndingAltar` → `Room.ending_requested` → `EndingScreen`, тексты в `resources/endings/`.
 - Сначала все локации, потом исправления: замечания копить в `docs/ROADMAP.md`, раздел «Что исправлять после локаций».
 - `Lift` и `FallingCrystal` считают время тиками. Подъёмник — тонкая платформа (слой 2).

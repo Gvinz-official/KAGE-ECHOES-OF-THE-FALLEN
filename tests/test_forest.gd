@@ -495,3 +495,22 @@ func _master_bot(manager: RoomManager, boss: BlindMaster) -> Callable:
 			_:
 				if absf(offset) > 52.0 or _player.movement.facing != toward:
 					f.move_x = toward
+
+
+## В подвал храма можно упасть без хватки, когда обе его двери ещё заперты.
+func test_temple_cellar_is_not_a_trap() -> void:
+	var manager := await _setup_game()
+	manager.state.unlock_ability(&"shadow_dash")
+	await manager.change_room(&"bell_temple", &"west")
+	for step: Array in [[21, 41, 18, 38], [18, 38, 18, 34]]:
+		_player.place_at(Vector2(step[0] * 16 + 8, step[1] * 16), -1)
+		await _ticks(3)
+		var goal := Vector2(step[2] * 16 + 8, step[3] * 16)
+		_input.play(func(t: int, f: InputFrame) -> void:
+			var offset := goal.x - _player.global_position.x
+			f.move_x = signi(int(offset)) if absf(offset) > 6.0 else 0
+			_button(f, J, t % 80, 4, 20))
+		var is_there := func() -> bool: return _player.is_on_floor() and _player.global_position.y < goal.y + 2.0 \
+			and absf(_player.global_position.x - goal.x) < 40.0
+		await _until(is_there, 240)
+		_check(is_there.call(), "из подвала не выбраться: %s, Рэй в %s" % [step, _player.global_position / 16.0])

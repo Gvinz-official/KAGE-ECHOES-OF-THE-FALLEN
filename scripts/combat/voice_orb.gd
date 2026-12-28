@@ -2,13 +2,15 @@ class_name VoiceOrb
 extends CharacterBody2D
 ## Крик духа: летит прямо. Удар клинка его гасит, парирование отправляет назад.
 
-const SPEED := 125.0
-const RETURN_SPEED := 300.0
 const RADIUS := 7.0
 
 @export var attack: AttackData
 ## Чем бьёт отражённый крик.
 @export var returned_attack: AttackData
+@export var speed: float = 125.0
+@export var return_speed: float = 300.0
+@export var cast_sound: StringName = &"voice"
+@export var burst_sound: StringName = &"voice_burst"
 
 var is_returned: bool = false
 var _source: Node2D
@@ -31,13 +33,13 @@ func _ready() -> void:
 	_runner.connected.connect(_on_connected)
 	_hurtbox.handler = _on_cut
 	_runner.start(attack, 1 if _heading.x >= 0.0 else -1)
-	CombatEvents.sound_requested.emit(&"voice", global_position)
+	CombatEvents.sound_requested.emit(cast_sound, global_position)
 
 
 func _physics_process(_delta: float) -> void:
 	if is_returned and is_instance_valid(_source):
 		_heading = global_position.direction_to(_source.global_position + Vector2(0.0, -22.0))
-	velocity = _heading * (RETURN_SPEED if is_returned else SPEED)
+	velocity = _heading * (return_speed if is_returned else speed)
 	move_and_slide()
 	_runner.tick(self)
 	if get_slide_collision_count() > 0 or not _runner.is_running():
@@ -66,7 +68,7 @@ func _on_cut(_hit: HitInfo) -> HitInfo.Result:
 func _burst() -> void:
 	if is_queued_for_deletion():
 		return
-	CombatEvents.sound_requested.emit(&"voice_burst", global_position)
+	CombatEvents.sound_requested.emit(burst_sound, global_position)
 	queue_free()
 
 

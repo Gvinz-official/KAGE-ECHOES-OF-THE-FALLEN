@@ -33,7 +33,8 @@ func test_every_enemy_attack_has_telegraph() -> void:
 	for file in DirAccess.get_files_at("res://resources/attacks/enemies"):
 		var attack := load("res://resources/attacks/enemies/" + file.trim_suffix(".remap")) as AttackData
 		# Волна и крик видны издалека; продолжение серии предупреждает первый удар.
-		if attack.id in [&"guardian_wave", &"duelist_rise", &"master_cut_back", &"voice_orb", &"voice_orb_returned"]:
+		if attack.id in [&"guardian_wave", &"duelist_rise", &"master_cut_back", &"voice_orb", &"voice_orb_returned",
+				&"widow_fan_back", &"widow_needle", &"widow_needle_returned", &"lantern_hit", &"lantern_fire"]:
 			continue
 		_check(attack.startup >= 20, "%s: замах слишком короткий" % attack.id)
 
@@ -203,13 +204,13 @@ func test_upgrades_cost_and_apply() -> void:
 			var before := state.shards
 			_check(state.buy_upgrade(data) and before - state.shards == data.costs[level], "%s: неверная цена" % data.id)
 		_check(not state.buy_upgrade(data), "%s: куплен лишний уровень" % data.id)
-	_check(is_equal_approx(_player.combat.runner.damage_scale, 1.4), "клинок не усилен")
-	_check(_player.health.maximum == 180 and _player.health.current == 180, "здоровье не выросло")
-	_check(is_equal_approx(_player.echo.max_energy, 180.0), "энергия не выросла")
+	_check(is_equal_approx(_player.combat.runner.damage_scale, 1.5), "клинок не усилен")
+	_check(_player.health.maximum == 200 and _player.health.current == 200, "здоровье не выросло")
+	_check(is_equal_approx(_player.echo.max_energy, 200.0), "энергия не выросла")
 	await _ticks(5)
 	_stage.free()
 	await _setup_game(false, true)
-	_check(_player.health.maximum == 180, "улучшение не сохранилось")
+	_check(_player.health.maximum == 200, "улучшение не сохранилось")
 
 
 func test_health_upgrade_does_not_revive() -> void:

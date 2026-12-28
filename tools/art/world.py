@@ -99,6 +99,7 @@ THEMES = [
     dict(tex=lambda: planks(64, [(28, 19, 27), (40, 27, 34), (52, 35, 40), (66, 45, 47)], (18, 12, 20)), top=[(50, 32, 36), (98, 64, 56), (146, 98, 74), (194, 142, 102)], side=[(28, 19, 27), (78, 52, 50)], plat=[(46, 28, 34), (92, 60, 54), (140, 94, 72), (190, 140, 102)]),
     dict(tex=lambda: voronoi(17, 64, [(20, 20, 38), (28, 29, 52), (37, 39, 66), (52, 56, 88)], (12, 11, 24)), top=[(34, 38, 64), (62, 74, 112), (92, 112, 158), (134, 162, 208)], side=[(20, 20, 38), (56, 64, 100)], plat=[(30, 30, 52), (56, 60, 92), (84, 92, 132), (126, 142, 186)]),
     dict(tex=lambda: voronoi(20, 64, [(18, 23, 31), (25, 32, 39), (33, 42, 47), (46, 57, 58)], (11, 13, 21)), top=[(24, 46, 48), (44, 86, 76), (74, 126, 98), (126, 176, 130)], side=[(18, 23, 31), (48, 64, 64)], plat=[(30, 44, 42), (64, 92, 68), (108, 140, 86), (164, 190, 124)]),
+    dict(tex=lambda: blocks(64, [(26, 18, 32), (37, 26, 43), (49, 35, 54), (66, 48, 68)], (15, 11, 22)), top=[(36, 24, 40), (78, 44, 60), (116, 66, 76), (168, 100, 98)], side=[(26, 18, 32), (74, 48, 64)], plat=[(44, 16, 30), (104, 32, 44), (158, 52, 54), (216, 98, 78)]),
 ]
 
 
@@ -124,6 +125,12 @@ def edge_tile(mask, th, theme, base):
         for x in range(T):
             if theme == 1:
                 put(x, 0, t[3]); put(x, 1, t[2]); put(x, 2, t[2] if x % 8 else t[0]); put(x, 3, t[1]); put(x, 4, t[0])
+                continue
+            if theme == 4:  # черепица: круглые торцы под ровным коньком
+                k = x % 8; put(x, 0, t[3]); put(x, 1, t[2]); put(x, 2, t[0])
+                for y in range(3, 8):
+                    if math.hypot(k - 3.5, y - 4.5) < 3.4: put(x, y, t[3] if (k, y) == (2, 4) else t[2] if y < 5 else t[1])
+                    elif y < 6: put(x, y, t[0])
                 continue
             if random.random() < .45: depth = max(3, min(6, depth + random.choice([-1, 1])))
             put(x, 0, t[3] if random.random() < .8 else t[2]); put(x, 1, t[2])
@@ -196,10 +203,25 @@ def tuft(theme, kind):
                 d.line([x, 15, x, 15 - h], fill=(46, 88, 72)); d.line([x - 3, 13 - h, x + 3, 13 - h], fill=(206, 40, 58)); d.line([x - 2, 15 - h, x + 2, 15 - h], fill=(150, 24, 48)); d.point([(x - 3, 12 - h), (x + 3, 12 - h), (x, 12 - h)], fill=(255, 110, 100))
         else:  # маленький дзидзо
             d.rounded_rectangle([4, 7, 11, 15], 3, fill=(82, 92, 104)); d.ellipse([5, 2, 10, 8], fill=(112, 122, 134)); d.line([4, 9, 11, 9], fill=(168, 40, 52)); d.line([5, 10, 10, 10], fill=(168, 40, 52)); d.point([(7, 5), (9, 5)], fill=(30, 30, 44))
+    elif theme == 4 and not hang:
+        if kind < 3:  # черепки
+            for _ in range(2 + kind):
+                x = r.randint(1, 12); w = r.randint(2, 4); d.polygon([(x, 15), (x + 1, 15 - w), (x + w, 14 - w // 2), (x + w + 1, 15)], fill=r.choice([(74, 44, 58), (98, 58, 68), (54, 36, 52)]))
+        elif kind == 3:  # свечи
+            for x, h in ((4, 5), (8, 8), (12, 4)):
+                d.rectangle([x - 1, 15 - h, x + 1, 15], fill=(170, 150, 148)); d.line([x, 12 - h, x, 14 - h], fill=(255, 196, 110)); d.point([(x, 11 - h)], fill=(255, 120, 60))
+        elif kind == 4:  # алые нити
+            for _ in range(5):
+                x = r.randint(1, 13); d.arc([x - 4, 10, x + 5, 19], 180, 340, fill=r.choice([(190, 34, 54), (130, 22, 44)]))
+        elif kind == 5:  # разбитый фонарь
+            d.ellipse([3, 9, 11, 16], fill=(120, 28, 36)); d.line([3, 11, 11, 11], fill=(70, 18, 30)); d.line([3, 14, 11, 14], fill=(70, 18, 30)); d.polygon([(8, 9), (12, 8), (10, 13)], fill=(18, 12, 24))
+        else:  # маска
+            d.ellipse([4, 7, 11, 15], fill=(206, 194, 200)); d.line([5, 10, 6, 10], fill=(30, 20, 34)); d.line([9, 10, 10, 10], fill=(30, 20, 34)); d.line([7, 13, 8, 13], fill=(180, 30, 46))
     elif hang and theme != 1:
         for _ in range(kind - 5):
             x, h = r.randint(2, 13), r.randint(4, 13 if kind > 7 else 8)
-            if theme == 0: d.line([x, 0, x + r.choice([-1, 0, 1]), h // 2, x + r.choice([-2, 0, 2]), h], fill=(48, 40, 54))
+            if theme == 4: d.line([x, 0, x, h], fill=(130, 24, 44)); d.point([(x, h)], fill=(220, 60, 70))
+            elif theme == 0: d.line([x, 0, x + r.choice([-1, 0, 1]), h // 2, x + r.choice([-2, 0, 2]), h], fill=(48, 40, 54))
             elif theme == 3:
                 d.line([x, 0, x, h], fill=(40, 72, 62)); [d.point([(x - 1, k), (x + 1, k + 1)], fill=(74, 122, 90)) for k in range(2, h, 3)]
             else: d.polygon([(x - 2, 0), (x, h), (x + 2, 0)], fill=(30, 32, 56)); d.line([x + 1, 0, x, h - 1], fill=(62, 74, 112))
@@ -208,7 +230,7 @@ def tuft(theme, kind):
 
 def tiles():
     seed(11)
-    base = np.zeros((T * 4, T * 20, 4), np.uint8); det = np.zeros((T * 16, T * 20, 4), np.uint8)
+    base = np.zeros((T * len(THEMES), T * 20, 4), np.uint8); det = np.zeros((T * 4 * len(THEMES), T * 20, 4), np.uint8)
     for r, th in enumerate(THEMES):
         tex = th['tex'](); o = r * 64
         det[o:o + 64, :64] = rgba(tex, np.ones((64, 64), bool))
@@ -388,6 +410,105 @@ def dojo():
     d.rectangle([176, 30, 200, 84], fill=(168, 156, 146)); d.rectangle([174, 28, 202, 30], fill=wl); d.rectangle([174, 84, 202, 86], fill=wl); d.arc([180, 44, 196, 60], 20, 330, fill=(40, 26, 40), width=2); d.line([188, 64, 188, 76], fill=(140, 36, 48), width=2)
     d.polygon([(66, 46), (74, 44), (72, 60), (65, 62)], fill=(22, 20, 42)); d.polygon([(100, 66), (108, 70), (103, 82), (99, 76)], fill=(22, 20, 42))
     im.save('assets/backgrounds/dojo.png')
+
+
+def city_layer(name, sd, body, rim, lit, base, step, floors, scale, strings):
+    """Дома в несколько этажей вплотную друг к другу, между ними гирлянды фонарей."""
+    seed(sd); w, h = 960, 420; im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); tops = []
+    d.rectangle([0, base, w, h], fill=body); n = w // step
+    for i in range(n):
+        cx = i * step + step / 2 + random.uniform(-.08, .08) * step; ww = step * random.uniform(.8, .98); y = base; count = random.randint(*floors)
+        cx = min(max(cx, ww / 2 + 12), w - ww / 2 - 12)
+        for k in range(count):
+            fh = random.uniform(30, 38) * scale; d.rectangle([cx - ww * .42, y - fh, cx + ww * .42, y], fill=body)
+            for q in range(-2, 3):
+                wx, wy = cx + q * ww * .16, y - fh * .62; a, b = 5 * scale, 11 * scale
+                if random.random() < .44:
+                    d.rectangle([wx - a, wy, wx + a, wy + b], fill=random.choice(lit)); d.line([wx, wy, wx, wy + b], fill=body); d.line([wx - a, wy + b / 2, wx + a, wy + b / 2], fill=body)
+            for q in range(-3, 4): d.line([cx + q * ww * .14, y - fh, cx + q * ww * .14, y], fill=body)
+            d.line([cx - ww * .42, y - fh * .1, cx + ww * .42, y - fh * .1], fill=rim); roof(d, cx, y - fh, ww * 1.04, 12 * scale, body, rim); y -= fh + 5 * scale; ww *= random.uniform(.78, .94)
+        tops.append((cx, y))
+        if random.random() < .4: d.line([cx, y + 8, cx, y - 22 * scale], fill=rim)
+    for i in range(0, n - 1):
+        if random.random() > strings: continue
+        (x0, y0), (x1, y1) = tops[i], tops[i + 1]; y0, y1 = y0 + 34 * scale, y1 + 34 * scale
+        for t in range(41):
+            u = t / 40; x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + math.sin(u * math.pi) * 20 * scale; d.point([(x, y)], fill=rim)
+            if t % 8 == 4: d.ellipse([x - 3 * scale, y + 1, x + 3 * scale, y + 9 * scale], fill=(168, 40, 40)); d.ellipse([x - 1, y + 3, x + 1, y + 6 * scale], fill=(255, 176, 96))
+    im.save('assets/backgrounds/' + name)
+
+
+def city():
+    """Город без солнца: багровое небо, под которым не гаснут окна."""
+    seed(71); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]
+    im = tones((y / h) ** .8, [(13, 8, 22), (19, 11, 30), (29, 15, 40), (43, 20, 48), (62, 27, 54), (86, 36, 58), (116, 50, 60)])
+    n = noise(h, w, 11, 6) * np.clip(1 - np.abs(y - 130) / 150, 0, 1); b = np.tile(BAYER, (h // 4, w // 4))
+    im[(n > .5) & ((n - .5) * 5 > b)] = (36, 18, 42); im[(n > .62) & ((n - .62) * 6 > b)] = (56, 26, 50)
+    d = np.hypot(x - 660, y - 104)  # затмение: чёрный круг в тусклом кольце
+    for rad, col in ((104, (44, 20, 46)), (74, (66, 28, 52)), (52, (104, 40, 54))): im[(d < rad) & ((rad - d) / 24 > b)] = col
+    im[d < 36] = (208, 92, 72); im[d < 33] = (9, 6, 16)
+    Image.fromarray(im).save('assets/backgrounds/city_sky.png')
+    city_layer('city_far.png', 72, (38, 21, 46), (62, 32, 58), [(136, 62, 58), (104, 46, 56)], 330, 80, (3, 6), .72, .3)
+    city_layer('city_near.png', 73, (21, 13, 32), (48, 26, 48), [(214, 106, 60), (176, 72, 52), (120, 48, 50)], 330, 160, (2, 5), 1.25, .7)
+
+
+def city_props():
+    seed(75)
+    def townhouse(d, im):
+        w, h = 160, 128; W1, W2, F, L = (44, 30, 46), (36, 24, 40), (24, 16, 28), (82, 52, 62)
+        d.rectangle([8, 14, w - 9, h], fill=W1)
+        for x in range(8, w - 8, 5): d.line([x, 14, x, h], fill=W2)
+        def window(x0, y0, x1, y1, lit):
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    g = abs(x - (x0 + x1) / 2) / (x1 - x0) + (y - y0) / (y1 - y0) * .5 + BAYER[y % 4, x % 4] * .3
+                    im.putpixel((x, y), ([(236, 150, 84), (206, 108, 66), (160, 72, 58)] if lit else [(44, 34, 52), (36, 28, 44), (28, 22, 36)])[min(2, int(g * 2.4))])
+            for x in range(x0, x1 + 1, 6): d.line([x, y0, x, y1], fill=F)
+            for y in range(y0, y1 + 1, 8): d.line([x0, y, x1, y], fill=F)
+            d.rectangle([x0 - 1, y0 - 1, x1 + 1, y1 + 1], outline=L)
+        window(20, 28, 56, 50, True); window(66, 28, 94, 50, False); window(104, 28, 140, 50, True)
+        window(18, 84, 60, 112, False); window(108, 84, 142, 112, True)
+        for y0 in (0, 60):  # черепичные навесы
+            d.polygon([(0, y0 + 16), (12, y0 + 4), (w - 13, y0 + 4), (w - 1, y0 + 16)], fill=(62, 34, 50)); d.line([12, y0 + 4, w - 13, y0 + 4], fill=(126, 74, 80)); d.line([0, y0 + 16, w - 1, y0 + 16], fill=(116, 64, 74)); d.line([1, y0 + 17, w - 2, y0 + 17], fill=F)
+            for x in range(4, w - 4, 8): d.line([x + (4 if x < w / 2 else -4), y0 + 5, x, y0 + 15], fill=(42, 24, 38))
+        d.rectangle([70, 82, 100, h], fill=(15, 10, 20)); d.rectangle([69, 81, 101, 83], fill=L)
+        for x, c in ((70, (134, 30, 44)), (81, (150, 36, 48)), (91, (134, 30, 44))): d.polygon([(x, 84), (x + 9, 84), (x + 9, 100 + x % 3), (x, 101)], fill=c)
+        d.ellipse([80, 88, 90, 97], outline=(222, 176, 120)); d.rectangle([8, h - 6, w - 9, h], fill=F)
+        for x in (8, 62, 104, w - 12): d.rectangle([x, 18, x + 3, h], fill=F); d.line([x, 18, x, h], fill=L)
+    prop('townhouse', 160, 128, townhouse)
+    im = Image.open('assets/props/townhouse.png'); a = np.array(im); a[..., :3] = (a[..., :3] * np.array([.68, .62, .72])).astype('uint8'); Image.fromarray(a).save('assets/props/townhouse.png')
+    def lamp(c):
+        c.capsule((12, 6), (12, 70), 1.8, 2.4, WOOD); c.capsule((7, 71), (17, 71), 2, 2, DARKST); c.poly([(2, 8), (12, 1), (22, 8)], REDW); c.poly([(5, 9), (19, 9), (17, 25), (7, 25)], ramp((126, 32, 30), (238, 112, 58), (255, 206, 130)), base=2)
+        for y in (13, 18, 22): c.line((6, y), (18, y), (112, 34, 34))
+        c.poly([(5, 25), (19, 25), (18, 28), (6, 28)], WOOD)
+    part('street_lamp', 24, 72, lamp, 'props', rim=(255, 180, 120))
+    def umbrella(c):  # забытый бумажный зонт
+        rim = [ang((26, 30), a, 24) for a in range(180, 361, 18)]; c.line((26, 30), (34, 31), (92, 62, 54), width=2)
+        c.poly(rim + [(26, 28)], REDW, base=1, folds=[((26, 28), r, 0 if i % 2 else 3) for i, r in enumerate(rim[1:-1])]); c.dot((26, 6), (232, 180, 110), glow=False)
+    part('umbrella', 52, 32, umbrella, 'props')
+    def stage(d, im):  # кукольный театр
+        d.rectangle([2, 10, 93, 71], fill=(42, 24, 38)); d.rectangle([10, 18, 85, 56], fill=(18, 12, 26)); d.ellipse([34, 22, 62, 50], fill=(206, 120, 72)); d.ellipse([38, 26, 58, 46], fill=(238, 166, 96))
+        for x in range(4): d.polygon([(10 + x * 5, 18), (15 + x * 5, 18), (12 + x * 3, 56), (10 + x * 2, 56)], fill=((142, 30, 44), (104, 22, 38))[x % 2]); d.polygon([(85 - x * 5, 18), (80 - x * 5, 18), (83 - x * 3, 56), (85 - x * 2, 56)], fill=((142, 30, 44), (104, 22, 38))[x % 2])
+        for x, f in ((41, 1), (55, -1)):  # две одинаковые куклы кланяются друг другу
+            d.line([x, 18, x, 36], fill=(190, 40, 54)); d.ellipse([x - 2 + f, 36, x + 2 + f, 40], fill=(22, 14, 26)); d.polygon([(x - 3, 41), (x + 3, 41), (x + 4, 53), (x - 4, 53)], fill=(22, 14, 26)); d.line([x, 44, x + 6 * f, 47], fill=(22, 14, 26))
+        d.polygon([(0, 10), (8, 1), (87, 1), (95, 10)], fill=(112, 36, 46)); d.line([8, 1, 87, 1], fill=(206, 104, 82)); d.line([0, 10, 95, 10], fill=(232, 180, 110)); d.rectangle([2, 57, 93, 60], fill=(150, 96, 66)); d.line([2, 57, 93, 57], fill=(206, 146, 96))
+        for x in (6, 88): d.rectangle([x, 11, x + 2, 71], fill=(84, 48, 52))
+    prop('puppet_stage', 96, 72, stage)
+    def loom(c):
+        for x in (6, 54): c.capsule((x, 4), (x, 60), 2.2, 2.6, WOOD)
+        for y in (8, 34, 54): c.capsule((3, y), (57, y), 1.6, 1.6, WOOD)
+        for x in range(11, 51, 3): c.line((x, 9), (x, 33), (196, 36, 56) if x % 2 else (142, 24, 46))
+        c.poly([(10, 34), (51, 34), (51, 53), (10, 53)], REDW, folds=[((12, 40), (50, 40), 2), ((12, 47), (50, 47), 2)])
+    part('loom', 60, 64, loom, 'props')
+
+
+def city_objects():
+    def spool(c):
+        c.poly([(3, 34), (21, 34), (23, 38), (1, 38)], WOOD); c.capsule((12, 6), (12, 34), 1.8, 1.8, WOOD); c.poly([(6, 11), (18, 11), (20, 21), (18, 31), (6, 31), (4, 21)], REDW, base=2, folds=[((5, y), (19, y - 2), 0) for y in (15, 19, 23, 27)]); c.capsule((5, 9), (19, 9), 1.6, 1.6, WOOD); c.capsule((5, 33), (19, 33), 1.6, 1.6, WOOD)
+    part('spool', 24, 40, spool, rim=(255, 150, 140)); part('spool_cut', 24, 40, lambda c: (c.poly([(3, 34), (21, 34), (23, 38), (1, 38)], WOOD), c.capsule((12, 22), (12, 34), 1.8, 1.8, WOOD), c.capsule((12, 22), (17, 17), 1.6, 1.2, WOOD), c.capsule((5, 33), (19, 33), 1.6, 1.6, WOOD), c.line((3, 37), (22, 34), (196, 36, 56)), c.line((6, 30), (15, 36), (142, 24, 46))))
+    def cracked(d, im):  # кладка 16×32 стыкуется по высоте; трещины светятся в игре
+        seed(77); tex = blocks(64, [(40, 32, 52), (58, 46, 70), (78, 62, 88), (104, 84, 112)], (16, 12, 24)); im.paste(Image.fromarray(tex[:32, :16]).convert('RGBA'), (0, 0))
+    prop('cracked_wall', 16, 32, cracked, 'objects')
 
 
 # --- Предметы -----------------------------------------------------------------
@@ -626,3 +747,4 @@ if __name__ == '__main__':
     village('village_near.png', 19, (24, 20, 41), (54, 46, 78), (206, 112, 62), 236, 1.15, 6, (1, 4))
     fog(); cave(); dojo(); props(); objects(); effects()
     forest(); forest_props(); memory_objects()
+    city(); city_props(); city_objects()

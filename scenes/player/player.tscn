@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/echo/echo_controller.gd" id="4"]
 [ext_resource type="Resource" path="res://resources/echo/echo_stats.tres" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/echo/echo.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/combat/soul_burst.tscn" id="7"]
 
 [node name="Player" node_paths=PackedStringArray("input_source") groups=["player"] instance=ExtResource("1")]
 collision_layer = 4
@@ -21,3 +22,4 @@ script = ExtResource("4")
 player = NodePath("..")
 stats = ExtResource("5")
 echo_scene = ExtResource("6")
+burst_scene = ExtResource("7")

@@ -17,6 +17,8 @@ const VOLUMES: Dictionary[StringName, float] = {
 	&"boss_roar": -3.0, &"boss_slam": -4.0, &"wave": -14.0,
 	&"voice": -12.0, &"voice_burst": -11.0, &"master_tap": -5.0,
 	&"memory": -6.0,
+	&"fire": -12.0, &"thread": -10.0, &"thread_snap": -7.0,
+	&"wall_crack": -8.0, &"soul_break": -4.0,
 	&"ui_move": -14.0, &"ui_confirm": -10.0,
 }
 

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/red_widow.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/red_widow.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/red_widow_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/red_widow_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_fan.tres" id="widow_fan"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_fan_back.tres" id="widow_fan_back"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_needles.tres" id="widow_needles"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_threads.tres" id="widow_threads"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_cast.tres" id="widow_cast"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_wave.tres" id="widow_wave"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/widow_dive.tres" id="widow_dive"]
+[ext_resource type="PackedScene" path="res://scenes/combat/widow_needle.tscn" id="needle"]
+[ext_resource type="PackedScene" path="res://scenes/combat/thread_strike.tscn" id="strike"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/widow_spool.tscn" id="spool"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(16, 44)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(22, 52)
+
+[node name="RedWidow" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+fan = ExtResource("widow_fan")
+fan_back = ExtResource("widow_fan_back")
+needles = ExtResource("widow_needles")
+threads = ExtResource("widow_threads")
+cast = ExtResource("widow_cast")
+wave = ExtResource("widow_wave")
+dive = ExtResource("widow_dive")
+needle_scene = ExtResource("needle")
+strike_scene = ExtResource("strike")
+spool_scene = ExtResource("spool")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -26)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -56)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.6, 0.6, 1)
+color_heavy = Color(1, 0.25, 0.3, 1)

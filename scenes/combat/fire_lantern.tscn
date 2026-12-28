@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/fire_lantern.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="r"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="h"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/lantern_hit.tres" id="lantern_hit"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/lantern_fire.tres" id="lantern_fire"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="hurt"]
+radius = 12.0
+
+[node name="FireLantern" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("s")
+hit_attack = ExtResource("lantern_hit")
+fire_attack = ExtResource("lantern_fire")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("body")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("r")
+target_mask = 16
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("h")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -4)
+shape = SubResource("hurt")

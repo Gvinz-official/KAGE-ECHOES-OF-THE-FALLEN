@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/lamplighter_frames.tres" id="lamp"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("lamp")
+x = 50.0
+looks_left = true
+fade_time = 14.6
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -50.0
+walk = &"run"
+walk_to = 210.0
+walk_from_time = 12.6
+walk_to_time = 15.4
+
+[resource]
+script = ExtResource("data")
+title = "Свадьба"
+place = "Город без солнца"
+flag = &"lantern_street/MemoryWedding"
+lines = Array[String](["— Какой дом, господин?", "— Тот, где ещё горит свет.", "— Там свадьба."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

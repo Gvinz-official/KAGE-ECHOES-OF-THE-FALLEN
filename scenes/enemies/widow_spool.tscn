@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/widow_spool.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="a"]
+size = Vector2(22, 38)
+
+[node name="WidowSpool" type="Area2D"]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -19)
+shape = SubResource("a")

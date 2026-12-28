@@ -6,13 +6,14 @@ extends RefCounted
 ## В редакторе комнаты рисуются простыми плитками из tiles.tres, а красота
 ## добавляется здесь сама. На столкновения это не влияет.
 ##
-## Картинка tiles_detail.png — четыре темы (пепел, додзё, пещера, лес) одна под другой, по 4 ряда:
+## Картинка tiles_detail.png — пять тем (пепел, додзё, пещера, лес, город) одна под другой, по 4 ряда:
 ##   столбцы 0–3   сплошная фактура 4×4;
 ##   столбцы 4–19  кромки: номер = какие стороны открыты, 3 варианта по рядам;
 ##   ряд 3         столбцы 4–6 тень, 8–14 мелочи на земле, 15–17 под потолком.
 
 const DETAIL := preload("res://resources/tilesets/tiles_detail.tres")
 const LANTERN := preload("res://assets/props/lantern.png")
+const STREET_LAMP := preload("res://assets/props/street_lamp.png")
 const TOP := 1
 const BOTTOM := 4
 const SOLID_COLUMNS := 16 ## дальше в tiles.png идут тонкие платформы
@@ -29,6 +30,10 @@ static func dress(room: Room) -> void:
 		for child in decor.get_children():
 			if child is Sprite2D and (child as Sprite2D).texture == LANTERN:
 				child.add_child(Glow.create(52.0, Color(1.0, 0.45, 0.22, 0.34)))
+			elif child is Sprite2D and (child as Sprite2D).texture == STREET_LAMP:
+				var glow := Glow.create(64.0, Color(1.0, 0.42, 0.2, 0.4))
+				glow.position = Vector2(0.0, -19.0) # фонарь на верхушке столба
+				child.add_child(glow)
 
 
 static func _dress_tiles(tiles: TileMapLayer) -> void:

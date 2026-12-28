@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lamp_sweep"
+animation = &"sweep"
+startup = 26
+active = 5
+recovery = 26
+chain_delay = 26
+damage = 12
+poise_damage = 0
+knockback = Vector2(170, -40)
+hitstop = 4
+shake = 2.0
+concentration_gain = 0
+lunge_speed = 40.0
+hitbox = Rect2(-6, -34, 58, 32)

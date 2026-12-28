@@ -251,6 +251,12 @@ func test_enemies_stand_on_floor_in_rooms() -> void:
 		if enemies == null:
 			continue
 		for enemy: Enemy in enemies.get_children():
+			if enemy is RoofShade and (enemy as RoofShade).is_perched:
+				# Над головой должен быть карниз, а под ним — свободное место.
+				var ray := PhysicsRayQueryParameters2D.create(enemy.global_position, enemy.global_position + Vector2(0, -46), 3)
+				ray.hit_from_inside = false
+				_check(not enemy.get_world_2d().direct_space_state.intersect_ray(ray).is_empty(), "%s/%s висит в воздухе" % [data.id, enemy.name])
+				continue
 			_check(enemy.is_on_floor() or enemy is VoiceSpirit, "%s/%s не на полу" % [data.id, enemy.name])
 			_check(not enemy.test_move(enemy.global_transform.translated(Vector2(0, -1)), Vector2.ZERO),
 				"%s/%s застрял в стене" % [data.id, enemy.name])

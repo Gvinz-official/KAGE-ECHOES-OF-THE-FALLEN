@@ -270,6 +270,49 @@ def forest_sounds():
     save('master_tap', pad_to((0, rim(.14, 520) * 1.2), (0, thud(70, .4, 1.4, .6)), (.02, bell(660, 2.4, .8) * .8)), .8, 1.4)
 
 
+def city():
+    """Город: праздник, который никто не остановил. Шаг барабана ровный, а мелодия спотыкается."""
+    tr = Track(84, 96)
+    for i, ch in enumerate((('D2', 'A2', 'D3'), ('Eb2', 'Bb2', 'G3'), ('D2', 'A2', 'F3'), ('C2', 'G2', 'Eb3'), ('Bb1', 'F2', 'D3'), ('A1', 'E2', 'Bb2'))):
+        for r in (0, 48): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.4 * tr.spb, 1.2, 1.8), 1.3, send=.5)
+    riff = ('D3:.5 A3:.5 D4:.25 Eb4:.25 D4:.5 A3:.5 G3:.5 -:1 D3:.5 A3:.5 Bb3:.5 A3:.5 -:2', 'Eb3:.5 Bb3:.5 D4:.25 Eb4:.25 D4:.5 Bb3:.5 G3:.5 -:1 Eb3:.5 G3:.5 Bb3:.5 G3:.5 -:2', 'D3:.5 A3:.5 F4:.25 Eb4:.25 D4:.5 A3:.5 F3:.5 -:1 D3:.5 F3:.5 A3:.5 D4:.5 -:2',
+            'C3:.5 G3:.5 Eb4:.25 D4:.25 C4:.5 G3:.5 Eb3:.5 -:1 C3:.5 G3:.5 Bb3:.5 C4:.5 -:2', 'Bb2:.5 F3:.5 D4:.25 C4:.25 Bb3:.5 F3:.5 D3:.5 -:1 Bb2:.5 D3:.5 F3:.5 Bb3:.5 -:2', 'A2:.5 E3:.5 Bb3:.25 A3:.25 G3:.5 E3:.5 -:1.5 A2:.5 Bb2:.5 E3:.5 A3:.5 -:2')
+    for r in (0, 48):
+        for i, x in enumerate(riff): line(tr, sham, r + i * 8, x, .42 + (r > 0) * .06, -.35, .35)
+    for b in range(0, 96, 4):  # далёкая процессия
+        tr.add(b, taiko(56, .9, .5), .34, .3, .8); tr.add(b + 2, taiko(70, .6, .5), .2, .3, .8); tr.add(b + 2.5, taiko(70, .6, .4), .13, .3, .8); tr.add(b + 3, metal((1900, 2870, 4100), .5, 9, .2), .05, -.5, .9)
+    for b, th, p in ((8, THEME_A, .2), (24, THEME_C, -.2), (56, THEME_B, .2), (72, THEME_D, -.2), (88, THEME_D, .2)): line(tr, shaku, b, th, .46, p, .75)
+    for b, th in ((40, THEME_D), (64, THEME_A), (80, THEME_C)): line(tr, soft, b, th, .3, .5, .9)
+    for b, n in ((6, 'D6'), (22, 'A5'), (38, 'Eb6'), (54, 'D6'), (70, 'Bb5'), (86, 'A5')): tr.add(b, bell(hz(n), 4, .8), .1, rng.uniform(-.8, .8), 1.2)
+    wind(tr, .09, 160, 620); return tr.finish('city', 2.6, -21, 4000)
+
+
+def widow():
+    """Бой с Красной вдовой: свадебный вальс, в котором барабаны бьют не в такт."""
+    tr = Track(152, 144)  # такт из трёх долей
+    roots = ['D2', 'D2', 'Bb1', 'A1', 'G1', 'G1', 'Eb2', 'A1']
+    for i in range(48):
+        b = i * 3; r = hz(roots[(i // 2) % 8]); heavy = i // 8 % 3 == 2
+        tr.add(b, taiko(50), .72, 0, .2); tr.add(b + 1, taiko(74, .5, .8), .3, .3, .25); tr.add(b + 2, taiko(74, .5, .8), .34, -.3, .25)
+        if heavy or i % 4 == 3: [tr.add(b + k, taiko(64, .5, 1.1), .3, k - 1, .2) for k in (.5, 1.5, 2.5)]
+        for k in np.arange(0, 3, .5): tr.add(b + k, rim(.07, 1050 if k % 1 else 820), .1, .55, .25)
+        for k, m in enumerate((1, 1.5, 2, 1.5, 2.12, 2) if i % 2 else (1, 1.5, 2, 2.4, 2, 1.5)): tr.add(b + k * .5, shamisen(r * 2 * m, .4), .36, -.4, .25)
+    for i in range(24): tr.add(i * 6, pad([hz(roots[i % 8]) * k for k in (2, 3, 4.76)], 6.6 * tr.spb, .5, .6), .85, send=.45)
+    mel = 'D5:2 Eb5:1 D5:1 Bb4:1 A4:1 A4:3 -:3 G4:2 A4:1 Bb4:1 A4:1 G4:1 F4:3 -:3 D5:2 F5:1 Eb5:1 D5:1 C5:1 Bb4:3 A4:3 G4:1 A4:1 Bb4:1 A4:2 Eb4:1 D4:3 -:3'
+    line(tr, lambda f, d: bell(f * 2, 2.2, .45) * .9, 0, mel, .34, .25, .8)  # музыкальная шкатулка
+    line(tr, shaku, 48, mel, .6, -.15, .5); line(tr, koto, 48, mel, .34, .5, .5); line(tr, shaku, 96, mel, .56, -.15, .5); line(tr, lambda f, d: bell(f * 2, 2.2, .45) * .9, 97, mel, .2, .5, .9)
+    for b in (0, 48, 96): tr.add(b, gong(4.0), .5, 0, .5)
+    return tr.finish('widow', 1.8, -18, 5000)
+
+
+def city_sounds():
+    t = tm(.6); save('fire', pad_to((0, whoosh(.34, 240, 1900) * 1.2), (.05, band(len(t), 500, 5200) * np.exp(-t * 7) * (.5 + .5 * (rng.random(len(t)) > .6)))), .6, .3)
+    save('thread', pad_to((0, pluck(hz('A5'), .5, 1.8, .25, .1, .05)), (.03, metal((2600, 3900, 5300), .4, 12, .3) * .5)), .5, .5)
+    save('thread_snap', pad_to((0, rim(.08, 1500)), (.01, pluck(hz('D4'), .8, 1.8, .4, .1, .12)), (.02, whoosh(.2, 900, 5200) * .5)), .7, .4)
+    save('wall_crack', pad_to((0, rim(.1, 300)), (.02, thud(120, .2, .6, 1.2, 400, 3200, 20)), (.05, bell(hz('D5'), .9, .3) * .35)), .6, .3)
+    save('soul_break', np.tanh(pad_to((0, whoosh(.14, 500, 4200)), (.06, thud(52, 1.0, 2.4, 1.0, 90, 1400, 5)), (.07, metal((740, 1110, 1660, 2490), 1.2, 4, .9)), (.1, band(int(.7 * R), 300, 4200) * np.exp(-tm(.7) * 6) * .5)) * 1.5), .9, .9)
+
+
 # --- Звуки ---------------------------------------------------------------------
 def memory_sound():
     """Воспоминание: звук, пущенный назад, и далёкий колокольчик."""
@@ -342,5 +385,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'report']
     for n in todo: globals()[n]()

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shade_leap"
+animation = &"leap"
+startup = 28
+active = 5
+recovery = 22
+chain_delay = 22
+damage = 14
+poise_damage = 0
+knockback = Vector2(130, -40)
+hitstop = 4
+shake = 2.0
+concentration_gain = 0
+lunge_speed = 170.0
+hitbox = Rect2(-6, -32, 36, 34)
+active_until_land = true
+self_velocity_y = -310.0

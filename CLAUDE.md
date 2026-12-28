@@ -16,9 +16,11 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`), арену держит `BossArena`.
 - У атаки врага замах не короче 20 тиков (кроме продолжения серии), это проверяет тест. Босс должен проходиться без Эхо и улучшений.
 - `BlindMaster` слышит, а не видит: решает по `_listen()`. Новое шумное действие бойца добавить в `_get_noise()`.
+- «Разлом души» — `EchoController._try_soul_break()` → `SoulBurst`; `CrackedWall` ломается только ударами Рэя и Эхо подряд.
+- Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
 - Хватка стены — в `MovementController._update_wall()`, работает и у Эхо. Потолок комнаты ставит `Room._add_lid()`.
 - Воспоминания: `MemoryData` в `resources/memories/` и список в `WorldGraph`. Осколок (`MemoryShard`) и свиток (`MemoryScroll`) просят показ через `Room.memory_requested`, показывает `MemoryScene` (игра на паузе). Осколок — находка: увеличить `secret_count` комнаты.
 - Улучшения: `UpgradeData` + уровень в `WorldState`, применяет `PlayerProgression`. Общие ресурсы (`EchoStats`) при этом не менять.
@@ -27,7 +29,7 @@
 - Звук: `CombatEvents.sound_requested(имя, место)` → `GameSounds`, имена и громкость — в `SoundBank`. Музыка — `MusicPlayer`: поле `music` у региона или комнаты.
 - Внешний вид никогда не влияет на логику: `FighterFeedback`, `RoomDresser`, `CombatEffects` только читают. Кадр удара берётся из `AttackRunner.get_frame()`.
 - Графика и звук создаются в `tools/art/*.py` (`characters`, `world`, `interface`, `audio`). Перед запуском проверить, что разработчик не заменил файлы своими.
-- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес.
+- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город.
 - Размер текста кратен 8, иначе пиксельный шрифт мылится.
 - `Fighter` и `Player` только связывают компоненты. Новая логика — отдельным узлом.
 - `RoomManager` держит одну комнату; куда ведут выходы, решает `WorldGraph`.
@@ -50,4 +52,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `story`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `story`).

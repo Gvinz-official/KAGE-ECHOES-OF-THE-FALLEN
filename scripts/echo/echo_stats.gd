@@ -29,3 +29,8 @@ extends Resource
 ## Рэй и Эхо попали почти одновременно — награда концентрацией.
 @export var sync_window_ticks: int = 10
 @export var sync_concentration: int = 8
+
+@export_group("Разлом души")
+## Синхронный удар с этой способностью раскалывает всё вокруг.
+@export var soul_break_cost: float = 25.0
+@export var soul_break_cooldown_ticks: int = 45

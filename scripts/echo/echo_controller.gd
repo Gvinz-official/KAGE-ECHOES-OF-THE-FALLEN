@@ -10,15 +10,19 @@ signal energy_changed(current: float, maximum: float)
 @export var player: Player
 @export var stats: EchoStats
 @export var echo_scene: PackedScene
+@export var burst_scene: PackedScene
 
 var energy: float = 0.0
 ## Растёт с улучшениями, поэтому отдельно от неизменных EchoStats.
 var max_energy: float = 0.0
+## «Разлом души»: открывается у алтаря в городе.
+var can_soul_break: bool = false
 var echo: Echo
 var recording: EchoRecording ## последняя готовая запись
 
 var _current: EchoRecording ## запись, которая идёт сейчас
 var _cooldown_left: int = 0
+var _burst_cooldown: int = 0
 var _player_hit_at: int = -1000
 var _echo_hit_at: int = -1000
 
@@ -69,6 +73,7 @@ func interrupt() -> void:
 
 func tick(frame: InputFrame) -> void:
 	_cooldown_left = maxi(_cooldown_left - 1, 0)
+	_burst_cooldown = maxi(_burst_cooldown - 1, 0)
 	_set_energy(energy + stats.energy_per_second / Engine.physics_ticks_per_second)
 
 	if frame.is_pressed(InputFrame.Btn.RECORD):
@@ -198,6 +203,20 @@ func _check_sync() -> void:
 	if absi(_player_hit_at - _echo_hit_at) > stats.sync_window_ticks:
 		return
 	player.concentration.add(stats.sync_concentration)
+	_try_soul_break()
 	# Одна пара ударов — одна награда.
 	_player_hit_at = -1000
 	_echo_hit_at = -2000
+
+
+## Разлом души: Рэй и Эхо попали вместе — удар расходится волной.
+func _try_soul_break() -> void:
+	if not can_soul_break or _burst_cooldown > 0 or energy < stats.soul_break_cost:
+		return
+	_burst_cooldown = stats.soul_break_cooldown_ticks
+	_set_energy(energy - stats.soul_break_cost)
+	# Эхо может попасть, когда клинок Рэя уже вернулся: тогда волна идёт перед ним.
+	var point := player.global_position + Vector2(player.movement.facing * 24.0, -20.0)
+	if player.combat.runner.is_running():
+		point = player.combat.runner.get_world_hitbox(player).get_center()
+	SoulBurst.launch.call_deferred(burst_scene, player, point)

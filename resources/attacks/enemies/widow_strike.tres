@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"widow_strike"
+animation = &"threads"
+startup = 46
+active = 6
+recovery = 16
+chain_delay = 16
+damage = 14
+poise_damage = 0
+knockback = Vector2(90, -60)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-7, -260, 14, 260)

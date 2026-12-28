@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shade_drop"
+animation = &"drop"
+startup = 26
+active = 5
+recovery = 26
+chain_delay = 26
+damage = 16
+poise_damage = 0
+knockback = Vector2(120, -40)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-16, -20, 38, 30)
+active_until_land = true

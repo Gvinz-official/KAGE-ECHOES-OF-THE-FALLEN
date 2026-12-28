@@ -7,6 +7,7 @@ const BODY := &"body"
 const ECHO := &"echo"
 const SHADOW_DASH := &"shadow_dash"
 const WALL_CLING := &"wall_cling"
+const SOUL_BREAK := &"soul_break"
 
 @export var save_manager: SaveManager
 @export var player: Player
@@ -25,6 +26,7 @@ func _ready() -> void:
 func _apply() -> void:
 	player.movement.can_air_dodge = save_manager.state.has_ability(SHADOW_DASH)
 	player.movement.can_wall_cling = save_manager.state.has_ability(WALL_CLING)
+	player.echo.can_soul_break = save_manager.state.has_ability(SOUL_BREAK)
 	player.combat.runner.damage_scale = 1.0 + _get_bonus(BLADE)
 	player.health.set_maximum(_base_health + roundi(_get_bonus(BODY)))
 	player.echo.max_energy = player.echo.stats.max_energy + _get_bonus(ECHO)

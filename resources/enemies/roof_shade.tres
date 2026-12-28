@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/shade_slash.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"roof_shade"
+display_name = "Тень с крыши"
+max_health = 46
+poise = 26
+shards = 11
+attack = ExtResource("a")
+patrol_speed = 40.0
+chase_speed = 116.0
+sight = Vector2(200, 70)
+lose_distance = 320.0
+attack_range = 40.0
+attack_cooldown_ticks = 46

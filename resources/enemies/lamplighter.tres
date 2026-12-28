@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/lamp_throw.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"lamplighter"
+display_name = "Фонарщик"
+max_health = 58
+poise = 34
+shards = 11
+attack = ExtResource("a")
+patrol_speed = 24.0
+chase_speed = 58.0
+sight = Vector2(230, 70)
+lose_distance = 330.0
+attack_range = 176.0
+attack_cooldown_ticks = 80

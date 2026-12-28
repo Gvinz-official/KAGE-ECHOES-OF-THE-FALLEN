@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"widow_fan_back"
+animation = &"slash_up"
+startup = 15
+active = 4
+recovery = 26
+chain_delay = 26
+damage = 15
+poise_damage = 0
+knockback = Vector2(140, -70)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 130.0
+hitbox = Rect2(-4, -56, 62, 52)

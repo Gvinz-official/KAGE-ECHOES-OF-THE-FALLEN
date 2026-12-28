@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/monk_swing.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/monk.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"iron_monk"
+display_name = "Железный монах"
+max_health = 600
+poise = 100
+shards = 220
+attack = ExtResource("a")
+stagger_ticks = 60
+parried_ticks = 58
+knockback_scale = 0.15
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+chase_speed = 66.0
+sight = Vector2(900, 400)
+lose_distance = 2000.0
+attack_range = 58.0
+attack_cooldown_ticks = 46

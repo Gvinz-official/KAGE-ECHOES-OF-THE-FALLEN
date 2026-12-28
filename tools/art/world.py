@@ -100,6 +100,7 @@ THEMES = [
     dict(tex=lambda: voronoi(17, 64, [(20, 20, 38), (28, 29, 52), (37, 39, 66), (52, 56, 88)], (12, 11, 24)), top=[(34, 38, 64), (62, 74, 112), (92, 112, 158), (134, 162, 208)], side=[(20, 20, 38), (56, 64, 100)], plat=[(30, 30, 52), (56, 60, 92), (84, 92, 132), (126, 142, 186)]),
     dict(tex=lambda: voronoi(20, 64, [(18, 23, 31), (25, 32, 39), (33, 42, 47), (46, 57, 58)], (11, 13, 21)), top=[(24, 46, 48), (44, 86, 76), (74, 126, 98), (126, 176, 130)], side=[(18, 23, 31), (48, 64, 64)], plat=[(30, 44, 42), (64, 92, 68), (108, 140, 86), (164, 190, 124)]),
     dict(tex=lambda: blocks(64, [(26, 18, 32), (37, 26, 43), (49, 35, 54), (66, 48, 68)], (15, 11, 22)), top=[(36, 24, 40), (78, 44, 60), (116, 66, 76), (168, 100, 98)], side=[(26, 18, 32), (74, 48, 64)], plat=[(44, 16, 30), (104, 32, 44), (158, 52, 54), (216, 98, 78)]),
+    dict(tex=lambda: voronoi(15, 64, [(23, 19, 35), (33, 28, 49), (44, 38, 63), (61, 54, 86)], (13, 11, 23)), top=[(42, 36, 64), (78, 68, 114), (116, 102, 164), (172, 156, 224)], side=[(23, 19, 35), (62, 54, 94)], plat=[(38, 28, 36), (82, 60, 58), (128, 96, 78), (178, 140, 104)]),
 ]
 
 
@@ -217,10 +218,24 @@ def tuft(theme, kind):
             d.ellipse([3, 9, 11, 16], fill=(120, 28, 36)); d.line([3, 11, 11, 11], fill=(70, 18, 30)); d.line([3, 14, 11, 14], fill=(70, 18, 30)); d.polygon([(8, 9), (12, 8), (10, 13)], fill=(18, 12, 24))
         else:  # маска
             d.ellipse([4, 7, 11, 15], fill=(206, 194, 200)); d.line([5, 10, 6, 10], fill=(30, 20, 34)); d.line([9, 10, 10, 10], fill=(30, 20, 34)); d.line([7, 13, 8, 13], fill=(180, 30, 46))
+    elif theme == 5 and not hang:
+        if kind < 3:  # друзы
+            for _ in range(2 + kind):
+                x, h, b = r.randint(3, 12), r.randint(4, 7 + kind * 2), r.choice([-3, -1, 1, 3])
+                d.polygon([(x - 2, 15), (x + b - 1, 15 - h), (x + b + 1, 16 - h), (x + 2, 15)], fill=r.choice([(84, 66, 176), (66, 54, 142)])); d.line([x, 15, x + b, 16 - h], fill=(178, 164, 250))
+        elif kind == 3:  # куски руды
+            for x, y, w in ((2, 11, 6), (8, 12, 5), (5, 8, 5)): d.polygon([(x, 15 if y > 9 else 12), (x + 1, y), (x + w - 1, y), (x + w, 15 if y > 9 else 12)], fill=(58, 50, 74)); d.line([x + 1, y, x + w - 1, y], fill=(110, 98, 142)); d.point([(x + 3, y + 1)], fill=(232, 160, 84))
+        elif kind == 4:  # забытая лампа
+            d.arc([5, 4, 11, 10], 180, 360, fill=(120, 100, 88)); d.rectangle([5, 8, 11, 15], fill=(66, 52, 56)); d.rectangle([6, 9, 10, 13], fill=(240, 164, 84)); d.rectangle([7, 10, 9, 12], fill=(255, 226, 160))
+        elif kind == 5:  # сломанная кирка
+            d.line([3, 15, 11, 5], fill=(116, 84, 64)); d.line([4, 15, 12, 5], fill=(74, 52, 46)); d.line([7, 3, 14, 9], fill=(160, 166, 194)); d.line([7, 4, 13, 9], fill=(98, 102, 130))
+        else:  # каска
+            d.pieslice([3, 8, 13, 20], 180, 360, fill=(108, 86, 74)); d.line([2, 14, 14, 14], fill=(158, 130, 104)); d.rectangle([9, 10, 11, 12], fill=(188, 178, 250))
     elif hang and theme != 1:
         for _ in range(kind - 5):
             x, h = r.randint(2, 13), r.randint(4, 13 if kind > 7 else 8)
-            if theme == 4: d.line([x, 0, x, h], fill=(130, 24, 44)); d.point([(x, h)], fill=(220, 60, 70))
+            if theme == 5: d.polygon([(x - 2, 0), (x, h), (x + 2, 0)], fill=(76, 60, 158)); d.line([x, 0, x, h - 1], fill=(176, 162, 250))
+            elif theme == 4: d.line([x, 0, x, h], fill=(130, 24, 44)); d.point([(x, h)], fill=(220, 60, 70))
             elif theme == 0: d.line([x, 0, x + r.choice([-1, 0, 1]), h // 2, x + r.choice([-2, 0, 2]), h], fill=(48, 40, 54))
             elif theme == 3:
                 d.line([x, 0, x, h], fill=(40, 72, 62)); [d.point([(x - 1, k), (x + 1, k + 1)], fill=(74, 122, 90)) for k in range(2, h, 3)]
@@ -714,6 +729,84 @@ def memory_objects():
     prop('memory_scroll', 36, 58, scroll(True), 'objects'); prop('memory_scroll_empty', 36, 58, scroll(False), 'objects')
 
 
+def crystal(d, x, y, h, w, lean, cols):
+    """Призма, растущая вверх (h < 0 — вниз). cols: тень, тело, грань, кромка."""
+    s = 1 if h > 0 else -1; t = (x + lean, y - h); n = y - h + s * w * 1.6
+    d.polygon([(x - w, y), (x - w + lean * .8, n), t, (x + w + lean * .8, n), (x + w, y)], fill=cols[1])
+    d.polygon([(x - w, y), (x - w + lean * .8, n), t, (x - w * .2 + lean * .8, n), (x - w * .2, y)], fill=cols[0])
+    d.line([x - w * .2, y, x - w * .2 + lean * .8, n, t[0], t[1]], fill=cols[2]); d.line([x + w, y, x + w + lean * .8, n, t[0], t[1]], fill=cols[3])
+
+
+VIOLET = [(58, 42, 128), (104, 82, 206), (164, 144, 250), (206, 196, 255)]
+
+
+def mines():
+    """Шахты: жилы света в темноте, крепь, цепи и канаты."""
+    seed(81); s = 512
+    n = noise(s, s, 20, 1.3) * .6 + noise(s, s, 7, 1.4) * .4; gy = np.roll(n, 1, 0) - n
+    im = tones(np.clip((n - .14) * 1.02 + gy * 3.2, 0, 1), [(12, 9, 23), (17, 13, 31), (23, 18, 41), (31, 25, 54), (42, 34, 70), (56, 47, 94)], .8)
+    v = np.abs(noise(s, s, 26, 1.2) - .5); b = np.tile(BAYER, (128, 128))  # жилы
+    m = np.clip((noise(s, s, 14) - .56) * 5, 0, 1)  # свет пробивается местами
+    im[(v < .03) & (v * 16 < b * m)] = (46, 36, 88); im[(v < .011) & (v * 40 < b * m)] = (78, 62, 146)
+    Image.fromarray(im).save('assets/backgrounds/mines_far.png')
+    seed(83); w, h = 720, 512; img = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(img); col, rim, dk = (22, 16, 32), (50, 38, 62), (13, 10, 22)
+    for x in (60, 236, 470, 652):  # крепь
+        d.rectangle([x, 0, x + 15, h], fill=col); d.line([x + 15, 0, x + 15, h], fill=rim); d.line([x, 0, x, h], fill=dk)
+        for y in range(random.randint(0, 40), h, 57): d.line([x + 2, y, x + 12, y + 3], fill=dk)
+    for y in (112, 368):
+        d.rectangle([60, y, 251, y + 13], fill=col); d.line([60, y, 251, y], fill=rim); d.line([60, y + 13, 251, y + 13], fill=dk)
+        for x, t in ((75, 1), (236, -1)): d.polygon([(x, y + 13), (x + t * 34, y + 13), (x, y + 50)], fill=col); d.line([x + t * 34, y + 13, x, y + 50], fill=rim)
+    d.rectangle([470, 240, 667, 253], fill=col); d.line([470, 240, 667, 240], fill=rim)
+    for x in (330, 392, 566):
+        for y in range(0, h, 8): d.ellipse([x - 1, y, x + 2, y + 6], outline=(40, 32, 58))
+    dim = [(24, 18, 52), (38, 29, 80), (62, 50, 122), (84, 70, 152)]
+    for x, y, k in ((160, 512, 150), (190, 512, 100), (128, 512, 84), (560, 512, 170), (600, 512, 110), (528, 512, 90), (420, 0, -130), (446, 0, -84), (300, 0, -70), (700, 0, -110)): crystal(d, x, y, k, abs(k) * .13, random.randint(-20, 20), dim)
+    img.save('assets/backgrounds/mines_near.png')
+
+
+def mines_props():
+    seed(85); IRON = ramp((34, 34, 50), (92, 94, 122), (150, 154, 188)); CR = ramp((58, 42, 128), (124, 102, 226), (210, 200, 255))
+    def cart(c):
+        for x in (14, 38): c.ellipse((x, 32), 5, 5, IRON); c.ellipse((x, 32), 2, 2, DARKST, sep=False)
+        for x, y, r in ((14, 9, 5), (24, 7, 6), (35, 9, 5)): c.poly([(x - r, y + 4), (x - r * .4, y - r), (x + r * .6, y - r * .8), (x + r, y + 4)], CR, base=2)
+        c.poly([(3, 10), (49, 10), (44, 29), (8, 29)], WOOD, folds=[((5, 16), (47, 16), 0), ((7, 23), (45, 23), 0)])
+        for a, b in (((3, 10), (49, 10)), ((8, 29), (44, 29))): c.capsule(a, b, 1.5, 1.5, IRON)
+    part('mine_cart', 52, 38, cart, 'props')
+    def timber(d, im):
+        W, L, D = (58, 42, 48), (112, 82, 72), (34, 24, 34)
+        for x in (6, 78): d.rectangle([x, 12, x + 11, 95], fill=W); d.line([x + 11, 12, x + 11, 95], fill=L); d.line([x, 12, x, 95], fill=D); [d.line([x + 3, y, x + 8, y + 2], fill=D) for y in range(24, 92, 13)]
+        d.rectangle([0, 2, 95, 13], fill=W); d.line([0, 2, 95, 2], fill=L); d.line([0, 13, 95, 13], fill=D)
+        for x, t in ((18, 1), (77, -1)): d.polygon([(x, 14), (x + t * 16, 14), (x, 32)], fill=W); d.line([x + t * 16, 14, x, 32], fill=L)
+    prop('timber', 96, 96, timber)
+    prop('crystal_cluster', 64, 56, lambda d, im: [crystal(d, x, 55, k, w, l, [(38, 29, 86), (68, 54, 140), (110, 94, 184), (146, 132, 214)]) for x, k, w, l in ((14, 24, 5, -8), (50, 28, 5, 9), (24, 40, 7, -5), (41, 38, 6, 6), (32, 52, 8, 1), (20, 14, 4, -7), (46, 15, 4, 6))])
+    def anvil(c):
+        c.poly([(12, 30), (28, 30), (32, 39), (8, 39)], WOOD); c.poly([(15, 20), (25, 20), (28, 30), (12, 30)], IRON, base=1); c.poly([(1, 10), (10, 8), (39, 8), (39, 15), (27, 21), (13, 21), (9, 15)], IRON, base=1); c.line((10, 9), (38, 9), (196, 200, 226))
+        c.line((12, 6), (33, 6), (255, 150, 70), width=2, glow=True)
+    part('anvil', 40, 40, anvil, 'props')
+    def furnace(d, im):
+        for r in range(14):
+            for k in range(6):
+                x0, y0 = 4 + k * 15 - (r % 2) * 7, 12 + r * 6; x1 = min(x0 + 13, 91 - (13 - r) // 3); x0 = max(x0, 4 + (13 - r) // 3)
+                if x1 > x0: d.rectangle([x0, y0, x1, y0 + 4], fill=random.choice([(56, 44, 58), (68, 52, 64), (48, 38, 54)])); d.line([x0, y0, x1, y0], fill=(98, 76, 84))
+        d.rectangle([0, 6, 95, 12], fill=(74, 56, 66)); d.line([0, 6, 95, 6], fill=(140, 106, 104)); d.pieslice([24, 36, 72, 96], 180, 360, fill=(20, 12, 20)); d.rectangle([24, 66, 72, 95], fill=(20, 12, 20))
+        for y in range(44, 96):
+            for x in range(28, 69):
+                g = (y - 44) / 52 - abs(x - 48) / 34 + BAYER[y % 4, x % 4] * .4 + math.sin(x * .8) * .12
+                if g > .12: im.putpixel((x, y), [(120, 30, 34), (206, 74, 40), (250, 144, 62), (255, 220, 140)][min(3, int(g * 3.6))])
+        for x in range(26, 72, 8): d.line([x, 60, x, 95], fill=(30, 24, 36), width=2)
+    prop('furnace', 96, 96, furnace)
+    def lift(d, im):
+        d.rectangle([0, 0, 63, 9], fill=(82, 60, 58)); d.line([0, 0, 63, 0], fill=(190, 150, 112)); d.line([0, 1, 63, 1], fill=(134, 100, 82)); d.rectangle([0, 8, 63, 10], fill=(44, 42, 60)); d.line([0, 8, 63, 8], fill=(104, 106, 136))
+        for x in range(9, 64, 11): d.line([x, 1, x, 7], fill=(46, 32, 40))
+        for x in (0, 58): d.rectangle([x, 0, x + 5, 10], fill=(70, 72, 98)); d.line([x, 0, x + 5, 0], fill=(168, 172, 204)); d.point([(x + 2, 5)], fill=(210, 214, 236))
+    prop('lift', 64, 11, lift, 'objects')
+    def emitter(d, im):
+        d.rectangle([4, 0, 27, 4], fill=(56, 54, 76)); d.line([4, 4, 27, 4], fill=(116, 118, 150))
+        for x, k, w, l in ((9, -10, 3, -3), (23, -11, 3, 3), (16, -18, 5, 0)): crystal(d, x, 4, k, w, l, [(130, 116, 210), (196, 186, 255), (240, 236, 255), (255, 255, 255)])
+    prop('light_crystal', 32, 24, emitter, 'objects')
+    prop('falling_crystal', 20, 40, lambda d, im: [crystal(d, x, 0, k, w, l, VIOLET) for x, k, w, l in ((5, -18, 3, -1), (15, -20, 3, 1), (10, -39, 6, 0))], 'objects')
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -748,3 +841,4 @@ if __name__ == '__main__':
     fog(); cave(); dojo(); props(); objects(); effects()
     forest(); forest_props(); memory_objects()
     city(); city_props(); city_objects()
+    mines(); mines_props()

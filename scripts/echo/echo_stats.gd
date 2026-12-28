@@ -34,3 +34,8 @@ extends Resource
 ## Синхронный удар с этой способностью раскалывает всё вокруг.
 @export var soul_break_cost: float = 25.0
 @export var soul_break_cooldown_ticks: int = 45
+
+@export_group("Призрачная стража")
+## Купол вокруг блокирующего Эхо: радиус и цена каждого принятого удара.
+@export var shield_radius: float = 48.0
+@export var shield_cost: float = 8.0

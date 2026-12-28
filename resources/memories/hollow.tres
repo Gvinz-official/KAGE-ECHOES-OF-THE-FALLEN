@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/iron_monk_frames.tres" id="monk"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("monk")
+x = 62.0
+looks_left = true
+action = &"slam"
+action_time = 2.4
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -54.0
+
+[resource]
+script = ExtResource("data")
+title = "Пустой клинок"
+place = "Проклятые шахты"
+flag = &"soul_forge/MemoryHollow"
+lines = Array[String](["— Клинок пуст. Принеси ему душу.", "— Чью?", "— Он примет любую. Даже твою."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

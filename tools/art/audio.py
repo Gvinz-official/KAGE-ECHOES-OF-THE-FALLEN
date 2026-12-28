@@ -313,6 +313,50 @@ def city_sounds():
     save('soul_break', np.tanh(pad_to((0, whoosh(.14, 500, 4200)), (.06, thud(52, 1.0, 2.4, 1.0, 90, 1400, 5)), (.07, metal((740, 1110, 1660, 2490), 1.2, 4, .9)), (.1, band(int(.7 * R), 300, 4200) * np.exp(-tm(.7) * 6) * .5)) * 1.5), .9, .9)
 
 
+def mines():
+    """Шахты: далёкие кирки держат ритм, в породе поёт стекло."""
+    tr = Track(72, 96)
+    for i, ch in enumerate((('D1', 'A1', 'F2'), ('Bb0', 'F1', 'D2'), ('C1', 'G1', 'Eb2'), ('D1', 'A1', 'E2'))):
+        for r in (0, 48): tr.add(r + i * 12, pad([hz(x) * 2 for x in ch], 14 * tr.spb, .8, 2.6), 1.5, send=.6)
+    for b in range(0, 96, 4):  # кирки: одна уверенная, вторая отстаёт
+        tr.add(b, metal((1240, 1960, 2870), .35, 16, .4), .1, -.55, 1.1); tr.add(b + 1.5, metal((980, 1610, 2350), .35, 16, .4), .07, .6, 1.2)
+        if b % 8 == 4: tr.add(b + 2.75, metal((1240, 1960, 2870), .3, 18, .4), .05, -.2, 1.3)
+        tr.add(b, taiko(46, 1.2, .3), .34, 0, .6); tr.add(b + 2.5, taiko(58, .8, .3), .16, .2, .7)
+    glass = lambda f, d: bell(f * 2, 3.4, .9)
+    for b, th, p in ((6, 'D5:2 F5:2 A5:4', -.5), (18, 'Bb4:2 D5:2 F5:4', .5), (30, 'C5:2 Eb5:2 G5:4', -.4), (42, 'A4:2 E5:2 D5:4', .4), (54, 'D5:1 E5:1 F5:2 A5:4', -.5), (66, 'F5:2 D5:2 Bb4:4', .5), (78, 'G5:2 Eb5:2 C5:4', -.4), (90, 'E5:2 D5:4', .3)): line(tr, glass, b, th, .2, p, 1.0)
+    for b, th in ((12, THEME_C), (36, THEME_A), (60, THEME_B), (84, THEME_D)): line(tr, shaku, b, th, .4, .1, .9)
+    line(tr, soft, 48, 'D3:4 F3:4 G3:4 A3:8', .4, .3, .8)
+    wind(tr, .07, 80, 420); return tr.finish('mines', 3.2, -21, 3600)
+
+
+def monk():
+    """Бой с Железным монахом: наковальня вместо барабана, под ней молитва."""
+    tr = Track(132, 128)
+    roots = ['D2', 'D2', 'F2', 'E2', 'D2', 'Bb1', 'C2', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); full = i // 8 % 2 == 1
+        for k, g in ((0, 1.0), (2, .8), (2.75, .5)): tr.add(b + k, taiko(48 if k == 0 else 58), .72 * g, 0, .2)
+        for k in ((1, 3) if not full else (1, 1.75, 3, 3.5)): tr.add(b + k, metal((620, 1270, 2140, 3380), .5, 9, .8), .26, .35 if k > 2 else -.35, .5)
+        for k in np.arange(0, 4, .5): tr.add(b + k, rim(.07, 700 if k % 1 else 900), .1, .5, .2)
+        t = tm(4 * tr.spb); chant = sum(np.sin(2 * np.pi * r * n * t * (1 + .002 * np.sin(2 * np.pi * 5 * t))) * a for n, a in ((1, 1), (2, .8), (3, .7), (4, .3), (5, .5), (7, .2)))
+        tr.add(b, np.tanh(chant * .6) * np.minimum(t / .08, 1) * np.minimum((t[-1] - t) / .2, 1), .2, 0, .5)
+        for k, m in enumerate((1, 1, 1.5, 1, 2, 1.5, 1.2, 1)): tr.add(b + k * .5, shamisen(r * 2 * m, .4), .3, -.45, .2)
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (2, 3, 4)], 8.6 * tr.spb, .5, .6), .9, send=.4)
+    mel = 'D4:3 F4:1 E4:2 D4:2 A3:4 C4:2 D4:2 F4:3 G4:1 A4:2 G4:2 F4:4 E4:4'
+    line(tr, shaku, 32, mel, .62, .1, .5); line(tr, shaku, 96, mel, .62, .1, .5); line(tr, lambda f, d: metal((f * 2, f * 4.1, f * 6.3), 1.0, 4, .3), 64, mel, .26, -.3, .8); line(tr, koto, 96, mel, .36, .5, .4)
+    for b in (0, 32, 64, 96): tr.add(b, gong(4.8, 74), .6, 0, .6)
+    return tr.finish('monk', 1.7, -18, 5000)
+
+
+def mines_sounds():
+    t = tm(.5); save('shield', pad_to((0, bell(hz('A5'), .9, .35) * .7), (0, np.sin(2 * np.pi * np.cumsum(420 + 260 * t) / R) * np.sin(np.pi * t / .5) * .5)), .5, .5)
+    t = tm(.45); save('beam', np.tanh((np.sin(2 * np.pi * np.cumsum(1500 * np.exp(-t * 2.4)) / R) + band(len(t), 1800, 7000) * .6) * np.exp(-t * 7) * 1.4), .6, .4)
+    save('light_off', pad_to((0, metal((1760, 2640, 3960, 5280), .9, 6, .6)), (.05, band(int(.5 * R), 2400, 8000) * np.exp(-tm(.5) * 9) * .7), (.1, thud(90, .4, 1.2, .6))), .75, .7)
+    save('crystal_fall', pad_to((0, thud(110, .25, .9, .8, 300, 2600, 16)), (.01, metal((2350, 3520, 4700), .6, 10, .7) * .8), (.04, band(int(.3 * R), 3000, 9000) * np.exp(-tm(.3) * 14) * .6)), .7, .4)
+    save('iron_crack', np.tanh(pad_to((0, metal((410, 870, 1390, 2230, 3170), 1.4, 4.5, 1.0)), (0, thud(58, .8, 2, 1.0, 90, 1800, 6)), (.06, metal((1190, 1840), .5, 11, 1.0) * .6)) * 1.5), .9, .7)
+    save('toll', pad_to((0, gong(3.2, 92)), (0, thud(60, .5, 1.6, .7)), (.01, metal((520, 1090, 1650), 1.6, 3, .4) * .6)), .85, 1.0)
+
+
 # --- Звуки ---------------------------------------------------------------------
 def memory_sound():
     """Воспоминание: звук, пущенный назад, и далёкий колокольчик."""
@@ -385,5 +429,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'mines', 'monk', 'mines_sounds', 'report']
     for n in todo: globals()[n]()

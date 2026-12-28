@@ -6,6 +6,8 @@
 
 [ext_resource type="Material" path="res://resources/echo/spirit_material.tres" id="4"]
 
+[ext_resource type="Script" path="res://scripts/echo/echo_shield_visual.gd" id="shield"]
+
 [node name="Echo" node_paths=PackedStringArray("input_source") instance=ExtResource("1")]
 collision_layer = 128
 script = ExtResource("2")
@@ -18,3 +20,8 @@ material = ExtResource("4")
 [node name="EchoInputSource" type="Node" parent="." node_paths=PackedStringArray("fighter")]
 script = ExtResource("3")
 fighter = NodePath("..")
+
+[node name="ShieldVisual" type="Node2D" parent="." node_paths=PackedStringArray("echo")]
+z_index = 1
+script = ExtResource("shield")
+echo = NodePath("..")

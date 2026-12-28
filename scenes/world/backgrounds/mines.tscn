@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/mines_far.png" id="mines_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/mines_near.png" id="mines_near"]
+
+[node name="MinesBackground" type="Node2D"]
+z_index = -100
+
+[node name="Wall" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.35, 0.35)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(512, 512)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Wall"]
+texture = ExtResource("mines_far")
+centered = false
+
+[node name="Pillars" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.6)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(720, 512)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Pillars"]
+texture = ExtResource("mines_near")
+centered = false
+
+[node name="Motes" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Motes"]
+position = Vector2(450, 180)
+amount = 14
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 400)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3
+initial_velocity_max = 9
+scale_amount_max = 2.0
+color = Color(0.75, 0.62, 1, 0.6)

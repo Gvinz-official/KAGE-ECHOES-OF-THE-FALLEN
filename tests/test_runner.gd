@@ -14,6 +14,7 @@ const SUITES: Dictionary[String, GDScript] = {
 	"look": preload("res://tests/test_look.gd"),
 	"forest": preload("res://tests/test_forest.gd"),
 	"city": preload("res://tests/test_city.gd"),
+	"mines": preload("res://tests/test_mines.gd"),
 	"story": preload("res://tests/test_story.gd"),
 }
 

@@ -8,6 +8,10 @@ signal dissolved
 ## Если Эхо улетело в пропасть ниже этой глубины от точки вызова.
 const MAX_FALL := 700.0
 
+## «Призрачная стража»: пока Эхо блокирует, вокруг него стоит купол.
+var can_shield: bool = false
+var shield_radius: float = 0.0
+
 var _linger_left: int = 0
 var _start_y: float = 0.0
 
@@ -21,6 +25,14 @@ func _ready() -> void:
 
 func is_present() -> bool:
 	return visible
+
+
+func is_shielding() -> bool:
+	return is_present() and can_shield and combat.state == PlayerCombat.State.GUARD
+
+
+func get_shield_center() -> Vector2:
+	return global_position + Vector2(0.0, -18.0)
 
 
 func start(recording: EchoRecording, point: Vector2, facing: int, stats: EchoStats) -> void:

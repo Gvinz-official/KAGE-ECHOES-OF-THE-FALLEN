@@ -7,5 +7,5 @@ script = ExtResource("1_kjb73")
 id = &"echo"
 display_name = "Глубина Эхо"
 description = "На 20 больше энергии Эхо"
-costs = Array[int]([20, 45, 80, 170, 260])
+costs = Array[int]([20, 45, 80, 170, 260, 400])
 step = 20.0

@@ -17,6 +17,8 @@ var energy: float = 0.0
 var max_energy: float = 0.0
 ## «Разлом души»: открывается у алтаря в городе.
 var can_soul_break: bool = false
+## «Призрачная стража»: открывается у алтаря в шахтах.
+var can_shield: bool = false
 var echo: Echo
 var recording: EchoRecording ## последняя готовая запись
 
@@ -119,6 +121,19 @@ func swap() -> bool:
 	return true
 
 
+## Призрачная стража: купол принимает удар, который пришёлся по Рэю.
+## Возвращает false, если купола нет, Рэй не под ним или не хватает энергии.
+func try_shield(hit: HitInfo) -> bool:
+	if not echo.is_shielding() or energy < stats.shield_cost:
+		return false
+	if echo.get_shield_center().distance_to(player.global_position + Vector2(0.0, -18.0)) > stats.shield_radius:
+		return false
+	_set_energy(energy - stats.shield_cost)
+	if hit.attack.breaks_echo:
+		echo.dissolve.call_deferred()
+	return true
+
+
 func _start_recording() -> void:
 	# Начало только с земли и в покое боя: так повтор совпадёт с записью.
 	if player.combat.state != PlayerCombat.State.FREE or not player.is_on_floor() \
@@ -150,6 +165,8 @@ func _summon() -> void:
 	_set_energy(energy - stats.replay_cost)
 	echo.movement.can_air_dodge = player.movement.can_air_dodge
 	echo.movement.can_wall_cling = player.movement.can_wall_cling
+	echo.can_shield = can_shield
+	echo.shield_radius = stats.shield_radius
 	echo.start(recording, player.global_position, player.movement.facing, stats)
 	echo.combat.runner.damage_scale *= player.combat.runner.damage_scale
 	CombatEvents.echo_appeared.emit(player.global_position)

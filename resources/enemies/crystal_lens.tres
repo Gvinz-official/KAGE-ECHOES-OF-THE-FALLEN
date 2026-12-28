@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/lens_beam.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"crystal_lens"
+display_name = "Осколок-линза"
+max_health = 38
+poise = 18
+shards = 12
+attack = ExtResource("a")
+stagger_ticks = 44
+patrol_speed = 22.0
+chase_speed = 78.0
+sight = Vector2(250, 150)
+lose_distance = 380.0
+attack_range = 230.0
+attack_cooldown_ticks = 80

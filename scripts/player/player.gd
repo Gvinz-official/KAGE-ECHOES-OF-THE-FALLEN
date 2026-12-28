@@ -9,6 +9,7 @@ signal died
 
 func _ready() -> void:
 	health.died.connect(died.emit)
+	combat.hurtbox.handler = _receive_hit
 
 
 func _before_actions(frame: InputFrame) -> void:
@@ -18,6 +19,15 @@ func _before_actions(frame: InputFrame) -> void:
 func place_at(point: Vector2, new_facing: int) -> void:
 	echo.interrupt()
 	super(point, new_facing)
+
+
+## Удар сначала встречает купол Эхо, если Рэй под ним.
+func _receive_hit(hit: HitInfo) -> HitInfo.Result:
+	var can_be_hit := combat.state != PlayerCombat.State.DEAD and combat.state != PlayerCombat.State.GUARD \
+		and not combat.is_invulnerable() and not movement.is_dodge_invulnerable() and is_physics_processing()
+	if can_be_hit and echo.try_shield(hit):
+		return HitInfo.Result.BLOCKED
+	return combat.receive_hit(hit)
 
 
 func revive() -> void:

@@ -43,4 +43,6 @@ func _prepare_portrait() -> void:
 	var actor := memory.actors[0]
 	_portrait = actor.frames.get_frame_texture(actor.idle, 0)
 	var used := _portrait.get_image().get_used_rect()
-	_portrait_part = Rect2(Vector2(used.get_center().x - PORTRAIT.x * 0.5, used.position.y).round(), PORTRAIT)
+	# У кого оружие длинное, лицо ищем не в середине рисунка, а над ногами.
+	var middle := _portrait.get_width() / 2 if used.size.x > 60 else used.get_center().x
+	_portrait_part = Rect2(Vector2(middle - PORTRAIT.x * 0.5, used.position.y).round(), PORTRAIT)

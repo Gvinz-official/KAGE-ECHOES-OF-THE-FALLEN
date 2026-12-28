@@ -6,7 +6,7 @@ extends RefCounted
 ## В редакторе комнаты рисуются простыми плитками из tiles.tres, а красота
 ## добавляется здесь сама. На столкновения это не влияет.
 ##
-## Картинка tiles_detail.png — пять тем (пепел, додзё, пещера, лес, город) одна под другой, по 4 ряда:
+## Картинка tiles_detail.png — шесть тем (пепел, додзё, пещера, лес, город, шахты) одна под другой, по 4 ряда:
 ##   столбцы 0–3   сплошная фактура 4×4;
 ##   столбцы 4–19  кромки: номер = какие стороны открыты, 3 варианта по рядам;
 ##   ряд 3         столбцы 4–6 тень, 8–14 мелочи на земле, 15–17 под потолком.
@@ -14,6 +14,8 @@ extends RefCounted
 const DETAIL := preload("res://resources/tilesets/tiles_detail.tres")
 const LANTERN := preload("res://assets/props/lantern.png")
 const STREET_LAMP := preload("res://assets/props/street_lamp.png")
+const CRYSTALS := preload("res://assets/props/crystal_cluster.png")
+const FURNACE := preload("res://assets/props/furnace.png")
 const TOP := 1
 const BOTTOM := 4
 const SOLID_COLUMNS := 16 ## дальше в tiles.png идут тонкие платформы
@@ -34,6 +36,12 @@ static func dress(room: Room) -> void:
 				var glow := Glow.create(64.0, Color(1.0, 0.42, 0.2, 0.4))
 				glow.position = Vector2(0.0, -19.0) # фонарь на верхушке столба
 				child.add_child(glow)
+			elif child is Sprite2D and (child as Sprite2D).texture == CRYSTALS:
+				child.add_child(Glow.create(60.0, Color(0.56, 0.44, 1.0, 0.36)))
+			elif child is Sprite2D and (child as Sprite2D).texture == FURNACE:
+				var heat := Glow.create(92.0, Color(1.0, 0.45, 0.2, 0.42))
+				heat.position = Vector2(0.0, 22.0)
+				child.add_child(heat)
 
 
 static func _dress_tiles(tiles: TileMapLayer) -> void:

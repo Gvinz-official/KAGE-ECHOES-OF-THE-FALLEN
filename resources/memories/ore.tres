@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/cursed_miner_bare_frames.tres" id="miner"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("miner")
+x = 46.0
+looks_left = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("miner")
+x = 104.0
+action = &"hack"
+action_time = 3.0
+
+[sub_resource type="Resource" id="actor_2"]
+script = ExtResource("actor")
+frames = ExtResource("miner")
+x = 156.0
+action = &"hack"
+action_time = 6.0
+
+[sub_resource type="Resource" id="actor_3"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -56.0
+looks_left = false
+
+[resource]
+script = ExtResource("data")
+title = "Руда"
+place = "Проклятые шахты"
+flag = &"ore_tunnels/MemoryOre"
+lines = Array[String](["— Что мы здесь добываем, господин?", "— Свет.", "— Он кричит, когда его бьют."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1"), SubResource("actor_2"), SubResource("actor_3")])

@@ -455,6 +455,148 @@ def widow():
 
 
 
+# --- Проклятые шахты -----------------------------------------------------------
+CRYSTAL = ramp((58, 40, 130), (134, 112, 236), (214, 206, 255)); EMBER = (255, 150, 60)
+
+
+def pickaxe(k):
+    c, s, h, a = k['c'], k['s'], k['hand_f'], k['P']['blade']
+    if not k['P'].get('weapon', True): return
+    tip = ang(h, a, 15 * s); c.line(ang(h, a + 180, 6 * s), tip, (118, 82, 62), width=2, sep=True)
+    for d, l in ((78, 8.5), (-78, 8.5)): c.capsule(tip, ang(tip, a + d + (14 if d < 0 else -14), l * s), 1.5 * s, .5 * s, ramp((44, 46, 66), (134, 140, 168), (206, 212, 232)), sep=d > 0)
+
+
+def miner_cap(k):  # соломенная повязка, фонарь на лбу
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.ellipse(pt(-.4, 1.8), 4.4 * s, 3.2 * s, m['hat']); c.line(pt(-4.4, .4), pt(4.4, .4), m['sash'][2], width=max(1, round(1.3 * s)))
+    c.ellipse(pt(4.0, 2.2), 1.7 * s, 1.7 * s, ramp((90, 80, 160), (190, 180, 255), (250, 248, 255))); c.dot(pt(4.2, 2.2), (255, 255, 255))
+    c.line(pt(1.8, -1.0), pt(3.4, -1.0), k['P'].get('eye', (190, 170, 255)), glow=True)
+
+
+def growth(k):  # кристаллы, проросшие сквозь спину и плечи
+    c, s, u, f = k['c'], k['s'], k['up'], k['side']
+    for t, d, a, l, w in ((.15, -.5, 205, 11, 2.6), (.45, -.55, 180, 12, 2.9), (.8, -.5, 160, 8, 2.2), (.0, -.2, 238, 9, 2.0)):
+        p = ang(mix(k['chest'], k['hip'], t), f, k['w'] * d); a += k['P']['lean'] * .6; e = ang(p, a, l * s)
+        c.poly([ang(p, a + 90, w * s), ang(mix(p, e, .7), a + 90, w * .8 * s), e, ang(mix(p, e, .7), a - 90, w * .8 * s), ang(p, a - 90, w * s)], CRYSTAL, base=1, folds=[(p, e, 3)])
+
+
+def chest_crust(k):
+    c, s = k['c'], k['s']
+    for t, d, r in ((.1, .3, 2.6), (.45, .1, 3.0), (.8, .35, 2.2)):
+        p = ang(mix(k['chest'], k['hip'], t), k['side'], k['w'] * d); c.poly([ang(p, a, r * s * q) for a, q in ((-90, 1.3), (-20, .9), (60, 1.1), (130, .9), (200, 1.1))], CRYSTAL, base=2)
+
+
+MINER = dict(scale=1.12, leg=7.4, torso=9.4, width=10.4, arm=6.0, arm_w=2.6, thigh=2.9, shin=2.3, skirt=4.0,
+    mat=dict(torso=ramp((40, 34, 48), (98, 82, 88), (146, 124, 118)), skirt=ramp((32, 28, 42), (74, 64, 78)), leg=ramp((28, 26, 40), (64, 60, 80)), shin=ramp((52, 46, 54), (120, 106, 104)), boot=ramp((24, 20, 28), (76, 60, 58)),
+             sleeve=ramp((44, 38, 52), (106, 92, 98), (156, 136, 130)), skin=ramp((56, 52, 72), (136, 128, 150)), sash=ramp((80, 62, 48), (178, 142, 96)), hat=ramp((58, 48, 50), (128, 104, 88), (176, 146, 116))),
+    behind=[growth], body=[patches, chest_crust], face=[miner_cap], front=[], weapon=pickaxe, rim=(190, 180, 255), rim_power=.36)
+MINER_BARE = {**MINER, 'behind': [], 'body': [patches]}
+
+
+def miner(style=MINER):
+    size, foot = (144, 80), (72, 79)
+    idle = P(lean=14, head=8, arm=(74, -10), off=(96, 50), blade=-58, bob=1.0, **STEP)
+    return rows_for(style, [('idle', breathe(idle)), ('walk', walk_of(P(lean=18, head=6, arm=(76, -8), off=(100, 50), blade=-54, bob=1.2, wind=.8), 8, 5.5, 2.6, 9)),
+      ('hack', strike(idle, P(lean=-10, arm=(-140, -170), off=(20, -10), blade=-170, bob=2.6, **WIDE), P(lean=28, arm=(14, 10), off=(150, 170), blade=12, bob=4, wind=4, head=-10, back=(-12, 0), front=(10, 0)), P(lean=24, arm=(66, 80), off=(140, 160), blade=80, bob=4, wind=2, **WIDE))),
+      ('slam', strike(idle, P(lean=-18, arm=(-100, -96), blade=-120, two=True, bob=-.4, head=12, **STEP), P(lean=42, arm=(44, 42), blade=40, two=True, bob=6, wind=4, head=-18, back=(-12, 0), front=(9, 0)), P(lean=40, arm=(50, 48), blade=44, two=True, bob=6.4, wind=1, head=-10, back=(-12, 0), front=(9, 0)))),
+      ('stagger', STAGGER()), ('death', fall_down(P(lean=-20, arm=(120, 90), blade=110, bob=3, **STEP)))], size, foot)
+
+
+def lens():
+    """Осколок-линза: кристалл в обломке оправы. Внутри чей-то глаз."""
+    ring = ramp((40, 40, 58), (112, 114, 146), (176, 180, 214))
+    def one(t, open_=.4, tilt=0.0, spread=0.0, glow=0.0, k=1.0):
+        c = Canvas(64, 64); x, y = 32, 30 + math.sin(t) * 1.2; q = lambda a, r: ang((x, y), a + tilt, r * k)
+        for i in range(4):  # мелкие осколки кружат вокруг
+            a = t * 57.3 * .5 + i * 90; p = (x + math.cos(math.radians(a)) * (16 + spread) * k, y + math.sin(math.radians(a)) * (8 + spread * .5) * k); c.poly([ang(p, a, 3.4), ang(p, a + 100, 1.6), ang(p, a + 180, 2.6), ang(p, a - 100, 1.6)], CRYSTAL, base=2)
+        c.poly([q(-90, 16), q(-35, 9.5), q(35, 9.5), q(90, 17), q(145, 9.5), q(215, 9.5)], CRYSTAL, base=1, folds=[(q(-90, 16), q(35, 9.5), 3), (q(-90, 16), q(145, 9.5), 2), (q(90, 17), q(215, 9.5), 0)])
+        for a in range(100, 261, 20): c.capsule(q(a, 12.4), q(a + 20, 12.4), 1.5, 1.5, ring, sep=False)
+        c.ellipse(q(0, 2.4), 4.6 * k, max(.7, 3.6 * open_ + .4) * k, ramp((230, 226, 250), (255, 255, 255)))
+        c.ellipse(q(0, 3.6), 1.9 * k, max(.6, 2.6 * open_) * k, ramp((90, 20, 60), (226, 60, 110)) if glow < .5 else ramp((255, 120, 170), (255, 236, 246)), sep=False)
+        return c.finish((226, 220, 255), .4)
+    tau = 2 * math.pi
+    def fade(im, a):
+        v = np.array(im); v[..., 3] = (v[..., 3] * a).astype('uint8'); return Image.fromarray(v)
+    calm = [one(i / 6 * tau, .9 if i != 4 else .1) for i in range(6)]
+    beam = [one(i * .6, o, spread=sp, glow=g) for i, (o, sp, g) in enumerate(((.6, -2, 0), (.35, -5, 0), (.2, -7, 1), (1.4, 5, 1), (1.5, 7, 1), (1.4, 6, 1), (.9, 3, 0), (.7, 1, 0), (.8, 0, 0)))]
+    hurt = [one(i * 1.4, 1.5, tilt=30 - i * 14, spread=4) for i in range(3)]
+    dead = [fade(one(i * .8, .1, tilt=20 + i * 16, spread=i * 3.2, k=1 - i * .08), 1 - i / 8) for i in range(8)]
+    return [('idle', calm), ('walk', calm), ('beam', beam), ('stagger', hurt), ('death', dead)]
+
+
+MW, MH, MF = 208, 128, (104, 127)
+
+
+def tetsubo(length):
+    """Железная палица с шипами."""
+    def fn(k):
+        c, s, h, a = k['c'], k['s'], k['hand_f'], k['P']['blade']; iron = k['m']['club']
+        c.line(ang(h, a + 180, 7 * s), ang(h, a, 4 * s), (58, 38, 44), width=round(1.8 * s), sep=True); c.capsule(ang(h, a, 4 * s), ang(h, a, length * s), 1.3 * s, 2.7 * s, iron)
+        for i in range(5):
+            p = ang(h, a, (8 + i * (length - 9) / 4.4) * s)
+            for d in (-90, 90): c.line(ang(p, a + d, 1.9 * s), ang(p, a + d, 3.7 * s), iron[3], width=2)
+        c.ellipse(ang(h, a + 180, 7 * s), 1.5 * s, 1.5 * s, k['m']['gold'])
+        if k['P'].get('hot'): c.line(ang(h, a, 9 * s), ang(h, a, (length - 1) * s), EMBER, width=2, glow=True)
+    return fn
+
+
+def monk_face(k):  # железная маска будды с закрытыми глазами
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.ellipse(pt(-.3, 1.0), 4.7 * s, 4.7 * s, m['helm'])
+    for a, b in ((-3, 4.2), (-.6, 5.2), (1.8, 4.8), (-1.8, 2.8), (.8, 3.4), (3.2, 3.0)): c.ellipse(pt(a, b), 1.0 * s, .9 * s, m['helm'], shade=.1)
+    c.poly([pt(-.4, 1.6), pt(4.6, 1.6), pt(4.8, -1.6), pt(3.2, -4.4), pt(.6, -4.0)], m['mask'], base=2); c.capsule(pt(-2.6, .4), pt(-2.8, -3.6), 1.1 * s, 1.3 * s, m['helm'])
+    e = k['P'].get('eye', (255, 170, 80)); c.line(pt(1.0, -.4), pt(2.2, -.7), e, width=2, glow=True); c.line(pt(3.2, -.7), pt(4.2, -.4), e, width=2, glow=True); c.line(pt(1.8, -3.0), pt(3.6, -3.0), m['mask'][0]); c.dot(pt(2.7, 1.2), (255, 214, 130))
+
+
+def beads(k):  # чётки из черепов-рукоятей
+    c, s = k['c'], k['s']; a, b = ang(k['chest'], k['side'], -k['w'] * .5), ang(k['chest'], k['side'], k['w'] * .5); low = ang(mix(k['chest'], k['hip'], .62), k['side'], k['w'] * .15)
+    for i in range(11):
+        t = i / 10; p = mix(mix(a, low, t), mix(low, b, t), t); c.ellipse(p, 1.45 * s, 1.45 * s, k['m']['gold'] if i % 5 == 0 else k['m']['bead'])
+
+
+def kesa(k):  # монашеская накидка через плечо и длинные полы
+    c, s, P = k['c'], k['s'], k['P']; h, f, w = k['hip'], k['side'], k['w']; lo = min(h[1] + 11.5 * s, k['gy'] - 2)
+    sway = math.sin(P['phase']) * 1.2 * s; b = (h[0] - (6 + P['wind'] * 1.6) * s + sway, lo); e = (h[0] + (6.4 + abs(P['front'][0]) * .16) * s, lo)
+    c.poly([ang(h, f, -w * .58), ang(h, f, w * .58), e, ((b[0] + e[0]) / 2, lo - 2 * s), b], k['m']['robe'], folds=[(h, ((b[0] + e[0]) / 2, lo), 0), (ang(h, f, w * .3), (e[0] - 3 * s, lo), 2), (ang(h, f, -w * .3), (b[0] + 3 * s, lo), 0)])
+    c.poly([ang(k['chest'], f, -w * .6), ang(k['chest'], f, -w * .1), ang(h, f, w * .56), ang(h, f, -w * .1)], k['m']['robe'], folds=[(ang(k['chest'], f, -w * .3), ang(h, f, w * .3), 2)])
+
+
+def cracks(k):  # раскалённые трещины в расколотом железе
+    c, s, f = k['c'], k['s'], k['side']; w = k['w']
+    for pts in (((.0, .1), (.25, .3), (.45, .1), (.75, .35)), ((.25, .3), (.4, .46)), ((.45, .1), (.62, -.2), (.9, -.1)), ((.08, -.35), (.3, -.2), (.4, -.4))):
+        q = [ang(mix(k['chest'], k['hip'], t), f, w * d) for t, d in pts]
+        for a, b in zip(q, q[1:]): c.line(a, b, EMBER, width=2, glow=True)
+    h = k['head']; c.line(ang(h, k['up'], 4 * s), ang(ang(h, k['up'], .5 * s), f, 2 * s), EMBER, width=2, glow=True)
+    for a, b in ((k['shoulder_f'], k['hand_f']),): c.line(mix(a, b, .1), mix(a, b, .5), EMBER, width=2, glow=True)
+
+
+IRON = ramp((34, 38, 56), (98, 108, 136), (168, 182, 210))
+MONK = dict(scale=1.95, leg=7.6, torso=10.2, width=13.4, arm=6.2, arm_w=3.1, thigh=3.3, shin=2.8, skirt=0, head=3.6,
+    mat=dict(torso=IRON, skirt=IRON, leg=ramp((30, 30, 46), (76, 80, 106)), shin=IRON, boot=ramp((24, 22, 34), (72, 66, 80)), sleeve=IRON, skin=IRON, sash=ramp((92, 48, 30), (206, 122, 58), (248, 184, 104)), helm=IRON, mask=ramp((60, 62, 82), (150, 158, 184), (214, 224, 242)),
+             club=ramp((30, 30, 44), (88, 90, 112), (150, 156, 182)), gold=ramp((100, 66, 36), (214, 160, 80), (252, 220, 140)), bead=ramp((50, 26, 30), (128, 70, 60), (184, 118, 90)), robe=ramp((84, 34, 26), (184, 86, 44), (232, 140, 76))),
+    behind=[], body=[kesa, beads], face=[monk_face], front=[], weapon=tetsubo(21), rim=(255, 190, 130), rim_power=.34)
+MONK_CRACKED = {**MONK, 'body': [kesa, beads, cracks]}
+
+
+def monk(style=MONK):
+    w = dict(back=(-8, 0), front=(8, 0)); st = dict(back=(-5, 0), front=(6, 0)); air = lambda **k: P(**{**dict(back=(-5, 7), front=(5, 9), bob=-1), **k})
+    idle = P(lean=5, arm=(80, 40), off=(96, 20), blade=-64, bob=.6, **st)
+    rest = P(lean=8, head=12, arm=(60, 10), off=(70, 0), blade=-88, bob=6.2, back=(-8, 0), front=(6, 0), eye=(120, 80, 60))
+    up = P(lean=-14, arm=(-104, -98), blade=-116, two=True, bob=-.6, head=10, **st); down = P(lean=40, arm=(46, 44), blade=34, two=True, bob=6, wind=3, head=-16, back=(-11, 0), front=(9, 0), hot=True)
+    fallen = keys([P(lean=-22, head=18, arm=(130, 100), off=(150, 120), blade=100, bob=2, back=(-8, 0), front=(4, 2)), P(lean=26, head=24, arm=(76, 84), off=(66, 80), blade=12, bob=7, back=(-9, 0), front=(4, 0), eye=(120, 60, 40)), P(lean=28, head=26, arm=(76, 84), off=(66, 80), blade=10, bob=7.4, back=(-9, 0), front=(4, 0), eye=(120, 60, 40))], 5)
+    return rows_for(style, [('idle', breathe(idle, 6, .8)), ('walk', cycle(8, 6.5, 3.4, P(lean=9, arm=(80, 36), off=(98, 30), blade=-58, bob=1, wind=1), 1, 1, 8)), ('rest', breathe(rest, 6, .4, 0)),
+      ('swing', strike(idle, P(lean=-12, arm=(-140, -168), off=(-120, 178), blade=-172, bob=2.4, **w), P(lean=26, arm=(10, 6), off=(150, 170), blade=8, bob=3.4, wind=4, head=-10, back=(-11, 0), front=(10, 0)), P(lean=24, arm=(60, 70), off=(140, 160), blade=74, bob=3.4, wind=2, **w))),
+      ('swing_back', strike(P(lean=26, arm=(60, 64), blade=70, two=True, bob=4, **w), P(lean=22, arm=(110, 118), blade=150, two=True, bob=4.4, wind=1, **w), P(lean=2, arm=(-24, -34), blade=-34, two=True, bob=.6, wind=4, **w), P(lean=-4, arm=(-70, -84), blade=-94, two=True, bob=.4, wind=2, **st))),
+      ('slam', strike(idle, up, down, P(lean=38, arm=(50, 48), blade=38, two=True, bob=6.2, wind=1, head=-10, back=(-11, 0), front=(9, 0)))),
+      ('leap', strike(idle, P(lean=22, arm=(110, 130), off=(120, 140), blade=150, bob=6, **w), air(lean=6, arm=(-90, -88), blade=-100, two=True, wind=3), P(**{**down, 'blade': 36}))),
+      ('toll', strike(idle, P(lean=-8, head=14, arm=(-60, -80), off=(-50, -70), blade=94, two=True, bob=-.8, **st), P(lean=6, head=10, arm=(50, 40), blade=90, two=True, bob=3, wind=4, hot=True, **w), P(lean=6, head=14, arm=(54, 44), blade=90, two=True, bob=3.2, wind=2, hot=True, **w))),
+      ('stagger', keys([P(lean=-24, head=18, arm=(130, 100), off=(150, 120), blade=100, bob=2, wind=-2, back=(-8, 0), front=(4, 2)), P(lean=-14, head=20, arm=(110, 90), off=(140, 110), blade=90, bob=4, **w), P(lean=-10, head=22, arm=(104, 88), off=(130, 100), blade=88, bob=4.4, **w)], 4)),
+      ('fallen', fallen), ('roar', [P(lean=-12 - i % 2 * 3, head=18, arm=(-40, -70 - i % 2 * 6), off=(-140, -110 + i % 2 * 6), blade=-76, bob=1.6, wind=3 + i % 2, phase=i * 1.6, hot=True, **w) for i in range(4)]),
+      ('death', keys([fallen[0], fallen[-1], P(lean=60, head=10, arm=(100, 80), off=(60, 40), blade=20, bob=8.2, hip=-2, weapon=False, back=(-13, 0), front=(-5, 0), eye=(80, 40, 40)), P(lean=86, arm=(30, 8), off=(60, 20), blade=4, hip=-4, bob=8.0, weapon=False, back=(-16, 0), front=(-12, 0), eye=(44, 26, 34))], 9))], (MW, MH), MF)
+
+
 def guardian():
     S = lambda **k: P(**{**dict(has_shield=True, shield=(10, -12.5, 3)), **k}); N = lambda **k: P(**{**dict(has_shield=False, eye=(255, 190, 90)), **k})
     wide = dict(back=(-8, 0), front=(8, 0)); st = dict(back=(-6, 0), front=(6, 0))
@@ -497,7 +639,9 @@ def dummy():
 
 SHEETS = (('rei', rei, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H),
     ('faceless_spearman', spearman, 176, 64), ('voice_spirit', spirit, 64, 64), ('blind_master', master, 144, 80), ('master_before', teacher, 144, 80),
-    ('lamplighter', lamplighter, 144, 80), ('roof_shade', shade, W, H), ('red_widow', widow, 176, 112))
+    ('lamplighter', lamplighter, 144, 80), ('roof_shade', shade, W, H), ('red_widow', widow, 176, 112),
+    ('cursed_miner', miner, 144, 80), ('cursed_miner_bare', lambda: miner(MINER_BARE), 144, 80), ('crystal_lens', lens, 64, 64),
+    ('iron_monk', monk, MW, MH), ('iron_monk_cracked', lambda: monk(MONK_CRACKED), MW, MH))
 
 if __name__ == '__main__':  # python3 tools/art/characters.py [имя ...] — только эти бойцы
     os.makedirs(OUT, exist_ok=True); META.update(json.load(open('tools/art/frames.json')))

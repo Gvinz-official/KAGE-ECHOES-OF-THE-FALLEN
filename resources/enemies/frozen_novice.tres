@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/novice_palm.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"frozen_novice"
+display_name = "Ледяной послушник"
+max_health = 82
+poise = 42
+shards = 16
+attack = ExtResource("a")
+patrol_speed = 24.0
+chase_speed = 66.0
+sight = Vector2(200, 60)
+lose_distance = 320.0
+attack_range = 40.0
+attack_cooldown_ticks = 48

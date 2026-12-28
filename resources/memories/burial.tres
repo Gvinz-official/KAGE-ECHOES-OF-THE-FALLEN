@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/frozen_novice_frames.tres" id="novice"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("novice")
+x = -60.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("novice")
+x = 60.0
+looks_left = true
+
+[sub_resource type="Resource" id="actor_2"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = 0.0
+idle = &"death"
+lift = 1.0
+fade_time = 9.0
+
+[resource]
+script = ExtResource("data")
+title = "Без могилы"
+place = "Гора мёртвых"
+flag = &"avalanche_shrine/MemoryBurial"
+lines = Array[String](["— Здесь лежит тот, кто отказался.", "— Под чьим именем?", "— Имя осталось в клинке."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1"), SubResource("actor_2")])

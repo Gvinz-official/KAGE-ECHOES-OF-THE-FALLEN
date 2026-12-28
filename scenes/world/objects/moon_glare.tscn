@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/objects/moon_glare.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/moon_burn.tres" id="2"]
+
+[node name="MoonGlare" type="Node2D"]
+script = ExtResource("1")
+attack = ExtResource("2")
+
+[node name="Ray" type="Node2D" parent="."]

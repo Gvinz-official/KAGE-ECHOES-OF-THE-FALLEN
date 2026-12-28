@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/empire.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"empire"
+display_name = "Империя теней"
+map_color = Color(0.86, 0.24, 0.3, 1)
+music = ExtResource("2")

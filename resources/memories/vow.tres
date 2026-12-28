@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/shadow_emperor_frames.tres" id="emperor"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("emperor")
+x = 70.0
+looks_left = true
+action = &"command"
+action_time = 2.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -54.0
+
+[resource]
+script = ExtResource("data")
+title = "Клятва"
+place = "Империя теней"
+flag = &"sealed_archive/MemoryVow"
+lines = Array[String](["— Тысяча душ — и смерти не станет.", "— А тысяча первая?", "— До неё не дойдёт."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

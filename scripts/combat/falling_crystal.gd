@@ -8,6 +8,8 @@ const WARN_TICKS := 42
 const GRAVITY := 900.0
 const MAX_SPEED := 460.0
 const SENSE_X := 26.0
+## Насколько выше босса появляется сбитый им кристалл.
+const DROP_HEIGHT := 210.0
 const SENSE_Y := 340.0
 
 @export var attack: AttackData
@@ -26,6 +28,20 @@ static func drop(scene: PackedScene, source: Node2D, point: Vector2) -> void:
 	crystal.is_waiting = false
 	source.add_sibling(crystal)
 	crystal.global_position = point
+
+
+## Кристалл появляется под потолком, а если потолок низкий — сразу под ним.
+static func drop_from_ceiling(scene: PackedScene, source: Node2D, x: float) -> void:
+	var from := Vector2(x, source.global_position.y - 40.0)
+	var ray := PhysicsRayQueryParameters2D.create(from, from - Vector2(0.0, DROP_HEIGHT), 1)
+	ray.hit_from_inside = true
+	var found := source.get_world_2d().direct_space_state.intersect_ray(ray)
+	var y := from.y - DROP_HEIGHT
+	if not found.is_empty():
+		y = (found.position as Vector2).y + 40.0
+		if y > from.y - 60.0:
+			return # точка в стене
+	drop(scene, source, Vector2(x, y))
 
 
 func _physics_process(delta: float) -> void:

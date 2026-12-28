@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/shadow_guard_frames.tres" id="sguard"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/shadow_emperor_frames.tres" id="emperor"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -30.0
+idle = &"idle"
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("sguard")
+x = -104.0
+
+[sub_resource type="Resource" id="actor_2"]
+script = ExtResource("actor")
+frames = ExtResource("sguard")
+x = 40.0
+looks_left = true
+
+[sub_resource type="Resource" id="actor_3"]
+script = ExtResource("actor")
+frames = ExtResource("emperor")
+x = 116.0
+looks_left = true
+
+[resource]
+script = ExtResource("data")
+title = "Приговор"
+place = "Империя теней"
+flag = &"execution_yard/MemorySentence"
+lines = Array[String](["— Я больше не подниму клинок.", "— Тогда ты — последний.", "— Заприте меня со всеми, кого я привёл."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1"), SubResource("actor_2"), SubResource("actor_3")])

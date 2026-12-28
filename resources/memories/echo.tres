@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -44.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = 44.0
+looks_left = true
+walk = &"run"
+walk_to = 170.0
+walk_from_time = 11.5
+walk_to_time = 14.5
+fade_time = 13.0
+
+[resource]
+script = ExtResource("data")
+title = "Эхо"
+place = "Империя теней"
+flag = &"executioner_room/MemoryEcho"
+lines = Array[String](["— Кто ты?", "— Тот, кем ты был.", "— Тогда иди первым. Я повторю."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

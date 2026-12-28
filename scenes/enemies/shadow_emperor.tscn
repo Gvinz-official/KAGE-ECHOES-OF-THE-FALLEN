@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/shadow_emperor.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/shadow_emperor.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/shadow_emperor_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/shadow_emperor_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/emperor_sweep.tres" id="emperor_sweep"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/emperor_sweep_back.tres" id="emperor_sweep_back"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/emperor_slam.tres" id="emperor_slam"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/emperor_vanish.tres" id="emperor_vanish"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/emperor_strike.tres" id="emperor_strike"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/emperor_command.tres" id="emperor_command"]
+[ext_resource type="PackedScene" path="res://scenes/combat/thread_strike.tscn" id="thread"]
+[ext_resource type="PackedScene" path="res://scenes/combat/falling_crystal.tscn" id="crystal"]
+[ext_resource type="PackedScene" path="res://scenes/combat/shockwave.tscn" id="wave"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(20, 60)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(30, 68)
+
+[node name="ShadowEmperor" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+sweep = ExtResource("emperor_sweep")
+sweep_back = ExtResource("emperor_sweep_back")
+slam = ExtResource("emperor_slam")
+vanish = ExtResource("emperor_vanish")
+strike = ExtResource("emperor_strike")
+command = ExtResource("emperor_command")
+thread_scene = ExtResource("thread")
+crystal_scene = ExtResource("crystal")
+wave_scene = ExtResource("wave")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -34)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -64)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.5, 0.55, 1)
+color_heavy = Color(1, 0.2, 0.3, 1)

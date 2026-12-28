@@ -16,11 +16,15 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`), арену держит `BossArena`.
 - У атаки врага замах не короче 20 тиков (кроме продолжения серии), это проверяет тест. Босс должен проходиться без Эхо и улучшений.
 - `BlindMaster` слышит, а не видит: решает по `_listen()`. Новое шумное действие бойца добавить в `_get_noise()`.
 - «Разлом души» — `EchoController._try_soul_break()` → `SoulBurst`; `CrackedWall` ломается только ударами Рэя и Эхо подряд.
 - «Призрачная стража» — `Echo.is_shielding()` + `EchoController.try_shield()`; `LightWall` гаснет от купола и ставит флаг.
+- «Шаг тени» — `MovementController.can_air_jump`. Снос ветром — `drift`, его каждый тик ставит `WindZone`; `MoonGlare` жжёт под открытым небом.
+- `MirrorRonin` учит вид удара по ранам, а не по кнопкам. Невидимые враги (`vanish`) обязаны показать замах после появления.
+- Концовки: `EndingAltar` → `Room.ending_requested` → `EndingScreen`, тексты в `resources/endings/`.
+- Сначала все локации, потом исправления: замечания копить в `docs/ROADMAP.md`, раздел «Что исправлять после локаций».
 - `Lift` и `FallingCrystal` считают время тиками. Подъёмник — тонкая платформа (слой 2).
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
 - Хватка стены — в `MovementController._update_wall()`, работает и у Эхо. Потолок комнаты ставит `Room._add_lid()`.
@@ -31,7 +35,7 @@
 - Звук: `CombatEvents.sound_requested(имя, место)` → `GameSounds`, имена и громкость — в `SoundBank`. Музыка — `MusicPlayer`: поле `music` у региона или комнаты.
 - Внешний вид никогда не влияет на логику: `FighterFeedback`, `RoomDresser`, `CombatEffects` только читают. Кадр удара берётся из `AttackRunner.get_frame()`.
 - Графика и звук создаются в `tools/art/*.py` (`characters`, `world`, `interface`, `audio`). Перед запуском проверить, что разработчик не заменил файлы своими.
-- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты.
+- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты, снег, дворец.
 - Импорт в одном потоке (`editor/import/use_multiple_threads`): в фоновом первый импорт изредка падал на шрифте проекта.
 - Размер текста кратен 8, иначе пиксельный шрифт мылится.
 - `Fighter` и `Player` только связывают компоненты. Новая логика — отдельным узлом.
@@ -55,4 +59,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `story`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `story`). Общие помощники новых регионов — `tests/region_suite.gd`.

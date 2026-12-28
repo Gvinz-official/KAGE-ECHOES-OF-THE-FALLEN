@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/palace_arrow.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="r"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="h"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/palace_arrow.tres" id="palace_arrow"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/palace_arrow_returned.tres" id="palace_arrow_returned"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="hurt"]
+radius = 9.0
+
+[node name="PalaceArrow" type="CharacterBody2D"]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("s")
+attack = ExtResource("palace_arrow")
+returned_attack = ExtResource("palace_arrow_returned")
+speed = 270.0
+return_speed = 400.0
+cast_sound = &"arrow"
+burst_sound = &"block"
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("r")
+target_mask = 16
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("h")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt")

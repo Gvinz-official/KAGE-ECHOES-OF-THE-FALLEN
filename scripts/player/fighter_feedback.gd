@@ -24,6 +24,9 @@ func _ready() -> void:
 	# Узел готов раньше самого бойца, поэтому ждём его.
 	fighter.ready.connect(func() -> void:
 		fighter.movement.jumped.connect(_report.bind(&"jump"))
+		fighter.movement.air_jumped.connect(func() -> void:
+			_leave_trail()
+			_report(&"air_jump"))
 		fighter.movement.dodge_started.connect(_report.bind(&"dodge")), CONNECT_ONE_SHOT)
 	visual.frame_changed.connect(_on_frame_changed)
 	for i in TRAIL_POOL:

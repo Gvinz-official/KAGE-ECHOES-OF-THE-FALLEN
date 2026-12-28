@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"novice_riposte"
+animation = &"riposte"
+startup = 14
+active = 5
+recovery = 30
+chain_delay = 30
+damage = 20
+poise_damage = 0
+knockback = Vector2(150, -120)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 120.0
+hitbox = Rect2(-6, -50, 46, 46)

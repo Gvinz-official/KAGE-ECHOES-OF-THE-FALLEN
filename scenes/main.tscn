@@ -22,6 +22,7 @@
 [ext_resource type="Resource" path="res://resources/upgrades/body.tres" id="25_5q0nq"]
 [ext_resource type="Resource" path="res://resources/upgrades/echo.tres" id="26_dgi5k"]
 [ext_resource type="PackedScene" path="res://scenes/ui/memory_scene.tscn" id="memory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ending_screen.tscn" id="ending"]
 [ext_resource type="Script" path="res://scripts/audio/game_sounds.gd" id="snd"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="mus"]
 [ext_resource type="Script" path="res://scripts/audio/ui_sounds.gd" id="uis"]
@@ -121,6 +122,13 @@ touch_controls = NodePath("../TouchControls")
 anchors_preset = 15
 room_manager = NodePath("../../RoomManager")
 touch_controls = NodePath("../TouchControls")
+
+[node name="EndingScreen" parent="UI" node_paths=PackedStringArray("room_manager", "memory_scene", "touch_controls", "music_player") instance=ExtResource("ending")]
+anchors_preset = 15
+room_manager = NodePath("../../RoomManager")
+memory_scene = NodePath("../MemoryScene")
+touch_controls = NodePath("../TouchControls")
+music_player = NodePath("../../MusicPlayer")
 
 [node name="FadeLayer" type="CanvasLayer" parent="." unique_id=494399128]
 layer = 20

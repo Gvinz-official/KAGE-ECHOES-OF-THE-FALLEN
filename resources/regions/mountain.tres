@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/snow.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mountain"
+display_name = "Гора мёртвых"
+map_color = Color(0.6, 0.78, 0.94, 1)
+music = ExtResource("2")

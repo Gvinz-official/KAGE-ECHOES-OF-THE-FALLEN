@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/mirror_ronin_frames.tres" id="ronin"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/frozen_novice_frames.tres" id="novice"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("ronin")
+x = 10.0
+idle = &"rest"
+looks_left = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("novice")
+x = -66.0
+
+[sub_resource type="Resource" id="actor_2"]
+script = ExtResource("actor")
+frames = ExtResource("novice")
+x = 84.0
+looks_left = true
+
+[resource]
+script = ExtResource("data")
+title = "Пустое тело"
+place = "Гора мёртвых"
+flag = &"monk_cells/MemoryBody"
+lines = Array[String](["— Тело готово. Лица у него нет.", "— Оно пойдёт без вопросов?", "— Оно пойдёт, куда пошлют."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1"), SubResource("actor_2")])

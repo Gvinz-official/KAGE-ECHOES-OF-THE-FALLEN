@@ -3,6 +3,8 @@ extends Control
 ## Показывает воспоминание поверх комнаты. Игра в это время на паузе.
 ## Первое нажатие показывает подсказку, второе — пропускает: случайно не пропустишь.
 
+signal finished(memory: MemoryData)
+
 const GHOST := preload("res://resources/memories/ghost.gdshader")
 const FADE := 0.7
 ## Кнопки, зажатые в бою, не должны закрыть сцену сразу.
@@ -83,6 +85,7 @@ func _start() -> void:
 	_title.text = data.title
 	_count.text = "Воспоминания: %d из %d" % [
 		room_manager.world.count_memories(room_manager.state), room_manager.world.memories.size()]
+	_count.visible = not data.flag.is_empty() # сцена концовки — не воспоминание
 	_hint.hide()
 	show()
 	_update()
@@ -93,9 +96,11 @@ func _finish() -> void:
 	for ghost in _ghosts:
 		ghost.queue_free()
 	_ghosts.clear()
+	var memory := data
 	data = null
 	hide()
 	get_tree().paused = false
+	finished.emit(memory)
 
 
 func _update() -> void:

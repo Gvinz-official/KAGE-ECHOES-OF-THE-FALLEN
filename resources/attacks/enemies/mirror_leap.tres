@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mirror_leap"
+animation = &"leap"
+startup = 28
+active = 5
+recovery = 32
+chain_delay = 32
+damage = 20
+poise_damage = 0
+knockback = Vector2(150, -80)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-14, -42, 46, 44)
+active_until_land = true
+self_velocity_y = -330.0

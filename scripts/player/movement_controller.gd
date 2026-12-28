@@ -6,6 +6,7 @@ extends Node
 ## времени). Одинаковые команды дают одинаковый путь — на этом держится Эхо.
 
 signal jumped
+signal air_jumped ## «Шаг тени»: второй прыжок
 signal dodge_started
 
 const PLATFORM_LAYER := 2 ## номер физического слоя «platforms»
@@ -28,8 +29,13 @@ var gravity_scale: float = 1.0
 var can_air_dodge: bool = false
 ## Wall Cling: держаться за стену и отталкиваться от неё.
 var can_wall_cling: bool = false
+## Shadow Step: ещё один прыжок в воздухе до касания земли или стены.
+var can_air_jump: bool = false
+## Ветер: на сколько сносит в этом тике, пикселей в секунду. Ставит WindZone.
+var drift: float = 0.0
 
 var _air_dodge_ready: bool = true
+var _air_jump_ready: bool = true
 var _input_x: int = 0
 var _dodge_buffer: int = 0
 var _coyote: int = 0
@@ -60,7 +66,7 @@ func is_dodge_invulnerable() -> bool:
 
 ## Игрок просит прыжок или уклонение, и оно сейчас возможно.
 func has_buffered_action(body: CharacterBody2D) -> bool:
-	return (_jump_buffer > 0 and (_coyote > 0 or _wall_coyote > 0)) \
+	return (_jump_buffer > 0 and (_coyote > 0 or _wall_coyote > 0 or _is_air_jump_allowed())) \
 		or (_dodge_buffer > 0 and _dodge_cooldown == 0 and _is_dodge_allowed(body.is_on_floor()))
 
 
@@ -92,6 +98,8 @@ func reset(body: CharacterBody2D) -> void:
 	_jump_buffer = 0
 	_dodge_left = 0
 	_air_dodge_ready = true
+	_air_jump_ready = true
+	drift = 0.0
 	_dodge_buffer = 0
 	_dodge_cooldown = 0
 	_drop_left = 0
@@ -106,8 +114,9 @@ func reset(body: CharacterBody2D) -> void:
 
 func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	var on_floor := body.is_on_floor()
+	var wind := drift
+	drift = 0.0
 	_update_timers(body, frame, on_floor)
-
 	_wall_side = 0
 	if locked:
 		_apply_locked(body, on_floor, delta)
@@ -127,6 +136,9 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	_apply_gravity(body, on_floor, delta)
 	_try_jump(body, frame, on_floor)
 	body.move_and_slide()
+	# В блоке, на стене и в рывке Рэй ветру не поддаётся.
+	if wind != 0.0 and not is_clinging() and not is_dodging():
+		body.move_and_collide(Vector2(wind * delta, 0.0))
 
 	# Без Shadow Dash рывок обрывается у края: пропасти им не пересечь.
 	if is_dodging() and not body.is_on_floor():
@@ -148,6 +160,7 @@ func _update_wall(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> v
 	_last_wall = frame.move_x
 	_wall_coyote = stats.wall_coyote_ticks
 	_air_dodge_ready = true
+	_air_jump_ready = true
 	if body.velocity.y >= 0.0: # на взлёте стена не тормозит
 		_wall_side = frame.move_x
 
@@ -172,6 +185,7 @@ func _update_timers(body: CharacterBody2D, frame: InputFrame, on_floor: bool) ->
 	_coyote = stats.coyote_ticks if on_floor else maxi(_coyote - 1, 0)
 	if on_floor:
 		_air_dodge_ready = true
+		_air_jump_ready = true
 	_wall_coyote = 0 if on_floor else maxi(_wall_coyote - 1, 0)
 	_wall_lock = 0 if on_floor else maxi(_wall_lock - 1, 0)
 	_jump_buffer = maxi(_jump_buffer - 1, 0)
@@ -240,7 +254,8 @@ func _try_jump(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void
 		jumped.emit()
 	elif _jump_buffer > 0 and _wall_coyote > 0 and not is_dodging():
 		_jump_wall(body)
-
+	elif _jump_buffer > 0 and _is_air_jump_allowed():
+		_jump_in_air(body)
 	if body.velocity.y >= 0.0:
 		_can_cut_jump = false
 	elif _can_cut_jump and not frame.is_held(InputFrame.Btn.JUMP):
@@ -257,6 +272,20 @@ func _jump_wall(body: CharacterBody2D) -> void:
 	body.velocity = Vector2(facing * stats.wall_jump_push, stats.get_jump_velocity() * stats.wall_jump_scale)
 	_can_cut_jump = true
 	jumped.emit()
+
+
+func _is_air_jump_allowed() -> bool:
+	return can_air_jump and _air_jump_ready
+
+
+func _jump_in_air(body: CharacterBody2D) -> void:
+	_jump_buffer = 0
+	_air_jump_ready = false
+	if is_dodging():
+		end_dodge(body)
+	body.velocity.y = stats.get_jump_velocity() * stats.air_jump_scale
+	_can_cut_jump = true
+	air_jumped.emit()
 
 
 ## Возвращает false, если под ногами сплошной пол — тогда будет обычный прыжок.

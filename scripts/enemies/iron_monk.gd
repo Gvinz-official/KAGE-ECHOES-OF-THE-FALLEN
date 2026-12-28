@@ -26,7 +26,6 @@ const FURY_COOLDOWN := 34
 const WAVE_START := 62.0
 ## Передышка после того, как монах поднялся.
 const RISE_COOLDOWN := 30
-const CRYSTAL_HEIGHT := 210.0
 const CRYSTAL_STEP := 74.0
 
 @export var swing: AttackData
@@ -112,7 +111,7 @@ func _tick_attack() -> float:
 		CombatEvents.sound_requested.emit(&"toll", global_position)
 		_shake(0.0)
 		for i in 3:
-			_drop_crystal(_player.global_position.x + (i - 1) * CRYSTAL_STEP)
+			FallingCrystal.drop_from_ceiling(crystal_scene, self, _player.global_position.x + (i - 1) * CRYSTAL_STEP)
 	elif has_begun and attack == reforge:
 		CombatEvents.sound_requested.emit(&"toll", global_position)
 		_shake(0.0)
@@ -138,20 +137,6 @@ func _spawn_waves(directions: Array) -> void:
 		wave.direction = direction
 		wave.position = position + Vector2(direction * WAVE_START, 0.0)
 		add_sibling(wave)
-
-
-## Кристалл появляется под потолком, а если потолок низкий — сразу под ним.
-func _drop_crystal(x: float) -> void:
-	var from := Vector2(x, global_position.y - 40.0)
-	var ray := PhysicsRayQueryParameters2D.create(from, from - Vector2(0.0, CRYSTAL_HEIGHT), 1)
-	ray.hit_from_inside = true
-	var found := get_world_2d().direct_space_state.intersect_ray(ray)
-	var y := from.y - CRYSTAL_HEIGHT
-	if not found.is_empty():
-		y = (found.position as Vector2).y + 40.0
-		if y > from.y - 60.0:
-			return # точка в стене
-	FallingCrystal.drop(crystal_scene, self, Vector2(x, y))
 
 
 func _receive_hit(hit: HitInfo) -> HitInfo.Result:

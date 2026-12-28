@@ -101,6 +101,8 @@ THEMES = [
     dict(tex=lambda: voronoi(20, 64, [(18, 23, 31), (25, 32, 39), (33, 42, 47), (46, 57, 58)], (11, 13, 21)), top=[(24, 46, 48), (44, 86, 76), (74, 126, 98), (126, 176, 130)], side=[(18, 23, 31), (48, 64, 64)], plat=[(30, 44, 42), (64, 92, 68), (108, 140, 86), (164, 190, 124)]),
     dict(tex=lambda: blocks(64, [(26, 18, 32), (37, 26, 43), (49, 35, 54), (66, 48, 68)], (15, 11, 22)), top=[(36, 24, 40), (78, 44, 60), (116, 66, 76), (168, 100, 98)], side=[(26, 18, 32), (74, 48, 64)], plat=[(44, 16, 30), (104, 32, 44), (158, 52, 54), (216, 98, 78)]),
     dict(tex=lambda: voronoi(15, 64, [(23, 19, 35), (33, 28, 49), (44, 38, 63), (61, 54, 86)], (13, 11, 23)), top=[(42, 36, 64), (78, 68, 114), (116, 102, 164), (172, 156, 224)], side=[(23, 19, 35), (62, 54, 94)], plat=[(38, 28, 36), (82, 60, 58), (128, 96, 78), (178, 140, 104)]),
+    dict(tex=lambda: voronoi(16, 64, [(26, 34, 56), (36, 48, 74), (48, 64, 94), (68, 90, 124)], (15, 20, 36)), top=[(96, 122, 164), (164, 192, 222), (212, 230, 246), (246, 252, 255)], side=[(26, 34, 56), (82, 110, 150)], plat=[(56, 82, 128), (110, 152, 196), (170, 210, 236), (232, 248, 255)]),
+    dict(tex=lambda: blocks(64, [(20, 15, 28), (29, 21, 37), (39, 28, 47), (56, 38, 58)], (11, 8, 17)), top=[(62, 34, 38), (122, 72, 50), (182, 122, 66), (236, 186, 104)], side=[(20, 15, 28), (72, 40, 56)], plat=[(40, 14, 28), (98, 28, 42), (150, 46, 52), (226, 164, 92)]),
 ]
 
 
@@ -231,10 +233,36 @@ def tuft(theme, kind):
             d.line([3, 15, 11, 5], fill=(116, 84, 64)); d.line([4, 15, 12, 5], fill=(74, 52, 46)); d.line([7, 3, 14, 9], fill=(160, 166, 194)); d.line([7, 4, 13, 9], fill=(98, 102, 130))
         else:  # каска
             d.pieslice([3, 8, 13, 20], 180, 360, fill=(108, 86, 74)); d.line([2, 14, 14, 14], fill=(158, 130, 104)); d.rectangle([9, 10, 11, 12], fill=(188, 178, 250))
+    elif theme == 6 and not hang:
+        if kind < 3:  # сугробы и трава из-под снега
+            for _ in range(2 + kind):
+                x = r.randint(2, 13); h = r.randint(3, 6 + kind); b = r.choice([-2, -1, 1, 2]); d.line([x, 15, x + b, 15 - h], fill=(108, 124, 150)); d.point([(x + b, 15 - h)], fill=(236, 246, 255))
+            d.ellipse([1, 13, 9 + kind * 2, 19], fill=(206, 224, 242)); d.line([3, 13, 7 + kind, 13], fill=(246, 252, 255))
+        elif kind == 3:  # каменная пирамидка
+            for x, y, w in ((3, 12, 9), (4, 9, 7), (6, 6, 4)): d.rounded_rectangle([x, y, x + w, y + 3], 1, fill=(84, 98, 128)); d.line([x + 1, y, x + w - 1, y], fill=(226, 238, 250))
+        elif kind == 4:  # сосульки снизу
+            for x, h in ((4, 7), (8, 11), (12, 6)): d.polygon([(x - 2, 15), (x, 15 - h), (x + 2, 15)], fill=(118, 166, 214)); d.line([x, 15 - h, x + 1, 14], fill=(228, 246, 255))
+        elif kind == 5:  # посох паломника
+            d.line([4, 15, 10, 1], fill=(120, 92, 78)); d.ellipse([8, 0, 13, 5], outline=(190, 168, 110)); d.ellipse([1, 13, 9, 18], fill=(214, 230, 246))
+        else:  # шапка и снег
+            d.pieslice([3, 7, 13, 19], 180, 360, fill=(130, 104, 78)); d.arc([3, 7, 13, 19], 200, 330, fill=(240, 248, 255), width=2); d.line([1, 14, 15, 14], fill=(196, 214, 236))
+    elif theme == 7 and not hang:
+        if kind < 3:  # дым и осколки лака
+            for _ in range(2 + kind): x = r.randint(1, 11); w = r.randint(2, 4); d.polygon([(x, 15), (x + 1, 15 - w), (x + w, 14)], fill=r.choice([(88, 28, 42), (52, 36, 60), (134, 88, 58)]))
+        elif kind == 3:  # ликорис
+            for x, h in ((4, 8), (10, 11)): d.line([x, 15, x, 15 - h], fill=(50, 34, 54)); d.line([x - 3, 13 - h, x + 3, 13 - h], fill=(214, 40, 60)); d.line([x - 2, 15 - h, x + 2, 15 - h], fill=(150, 24, 48)); d.point([(x - 3, 12 - h), (x + 3, 12 - h), (x, 12 - h)], fill=(255, 120, 110))
+        elif kind == 4:  # свеча в подставке
+            d.line([5, 15, 11, 15], fill=(196, 146, 80)); d.line([8, 10, 8, 14], fill=(140, 96, 60)); d.rectangle([7, 6, 9, 10], fill=(196, 176, 176)); d.line([8, 3, 8, 5], fill=(255, 190, 110)); d.point([(8, 2)], fill=(255, 110, 70))
+        elif kind == 5:  # расколотая корона
+            d.arc([3, 9, 13, 19], 180, 340, fill=(214, 162, 84), width=2); [d.line([x, 10, x + b, 5], fill=(240, 196, 110)) for x, b in ((4, -1), (8, 0))]
+        else:  # маска придворного
+            d.ellipse([4, 6, 11, 15], fill=(214, 200, 206)); d.line([5, 10, 6, 10], fill=(30, 20, 34)); d.line([9, 10, 10, 10], fill=(30, 20, 34)); d.line([7, 13, 8, 13], fill=(180, 30, 46)); d.line([8, 6, 6, 12], fill=(60, 30, 50))
     elif hang and theme != 1:
         for _ in range(kind - 5):
             x, h = r.randint(2, 13), r.randint(4, 13 if kind > 7 else 8)
             if theme == 5: d.polygon([(x - 2, 0), (x, h), (x + 2, 0)], fill=(76, 60, 158)); d.line([x, 0, x, h - 1], fill=(176, 162, 250))
+            elif theme == 6: d.polygon([(x - 2, 0), (x, h), (x + 2, 0)], fill=(96, 144, 200)); d.line([x, 0, x, h - 1], fill=(226, 246, 255))
+            elif theme == 7: d.line([x, 0, x, h], fill=(170, 120, 66)); d.rectangle([x - 1, h - 2, x + 1, h], fill=(200, 40, 56))
             elif theme == 4: d.line([x, 0, x, h], fill=(130, 24, 44)); d.point([(x, h)], fill=(220, 60, 70))
             elif theme == 0: d.line([x, 0, x + r.choice([-1, 0, 1]), h // 2, x + r.choice([-2, 0, 2]), h], fill=(48, 40, 54))
             elif theme == 3:
@@ -807,6 +835,142 @@ def mines_props():
     prop('falling_crystal', 20, 40, lambda d, im: [crystal(d, x, 0, k, w, l, VIOLET) for x, k, w, l in ((5, -18, 3, -1), (15, -20, 3, 1), (10, -39, 6, 0))], 'objects')
 
 
+def snow():
+    """Гора: холодное небо, пики и монастырь на уступах."""
+    seed(91); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]; b = np.tile(BAYER, (h // 4, w // 4))
+    im = tones((y / h) ** .85, [(12, 16, 36), (17, 24, 50), (25, 36, 68), (38, 54, 90), (58, 80, 116), (88, 114, 146), (126, 152, 178)])
+    d = np.hypot(x - 250, y - 90)
+    for rad, col in ((130, (24, 34, 66)), (92, (36, 50, 86)), (60, (58, 78, 118))): im[(d < rad) & ((rad - d) / 28 > b)] = col
+    n = noise(h, w, 14, 5) * np.clip(1 - np.abs(y - 210) / 170, 0, 1); im[(n > .5) & ((n - .5) * 4 > b)] = (76, 98, 132); im[(n > .64) & ((n - .64) * 5 > b)] = (104, 130, 162)
+    im[d < 30] = (222, 236, 246); im[(d < 30) & (np.hypot(x - 257, y - 95) > 29)] = (250, 254, 255)
+    for _ in range(120):
+        sx, sy = random.randrange(w), random.randrange(180)
+        if d[sy, sx] > 70: im[sy, sx] = random.choice([(110, 130, 170), (200, 220, 244)])
+    Image.fromarray(im).save('assets/backgrounds/snow_sky.png')
+    for name, sd, base, amp, top, bot, cap, lit in (('snow_far.png', 92, 130, 74, (50, 68, 108), (96, 122, 156), (176, 200, 226), 0), ('snow_near.png', 95, 170, 96, (24, 32, 58), (44, 60, 92), (120, 148, 184), 1)):
+        seed(sd); H = 420; xs = np.arange(w); ridge = np.full(w, float(base))
+        for k, a in ((3, .5), (5, .34), (9, .16), (17, .07), (41, .03)): p = random.random(); u = (xs / w * k + p) % 1; ridge += (np.abs(u - .5) * 4 - 1) * amp * a
+        yy = np.arange(H)[:, None]; mask = yy > ridge; out = shade_layer(mask, top, bot, base, 400)
+        slope = np.roll(ridge, -3) - ridge; cut = ridge + 18 + 15 * noise(1, w, 6)[0] + 10 * np.abs((xs / 13.0) % 2 - 1); lit_side = slope > 0
+        s1 = mask & (yy < cut); out[s1, :3] = cap; out[s1 & ~np.broadcast_to(lit_side, s1.shape), :3] = tuple(int(c * .72) for c in cap)
+        for _ in range(26):  # расщелины
+            cx = random.randrange(w); cy = int(ridge[cx]) + random.randint(20, 90); l = random.randint(14, 50); s2 = random.choice([-1, 1])
+            for q in range(l):
+                xx = (cx + int(q * .5) * s2) % w
+                if cy + q < H and mask[cy + q, xx]: out[cy + q, xx, :3] = tuple(int(c * .74) for c in top)
+        img = Image.fromarray(out)
+        if lit:
+            dr = ImageDraw.Draw(img)
+            for cx, sc in ((180, 1.1), (520, .8), (800, 1.25)):
+                gy = int(max(ridge[cx - 30:cx + 30])) + 8; ww = 78 * sc; yt = gy
+                for q in range(3):
+                    ht = 22 * sc; dr.rectangle([cx - ww * .36, yt - ht, cx + ww * .36, yt + (40 if q == 0 else 0)], fill=(20, 24, 46))
+                    for wx in (-.2, 0, .2):
+                        if (q + int(wx * 10)) % 2 == 0: dr.rectangle([cx + wx * ww - 2, yt - ht * .6, cx + wx * ww + 2, yt - ht * .6 + 6], fill=(226, 158, 92))
+                    roof(dr, cx, yt - ht, ww, 12 * sc, (26, 32, 58), (190, 212, 234)); yt -= ht + 6 * sc; ww *= .74
+                dr.line([cx, yt + 4, cx, yt - 16 * sc], fill=(190, 212, 234))
+        img.save('assets/backgrounds/' + name)
+
+
+def snow_props():
+    seed(97); ICE = ramp((60, 90, 142), (146, 194, 232), (232, 250, 255)); ST = ramp((40, 50, 78), (104, 122, 156), (176, 196, 222)); SN = ramp((150, 176, 210), (224, 238, 250), (255, 255, 255))
+    def pine(d, im):
+        d.rectangle([37, 96, 42, 127], fill=(46, 40, 58)); d.line([42, 96, 42, 127], fill=(84, 78, 104))
+        for i in range(6):
+            y = 18 + i * 15; w = 12 + i * 5
+            d.polygon([(40, y - 16), (40 - w, y + 9), (40 - w * .5, y + 6), (40, y + 11), (40 + w * .5, y + 6), (40 + w, y + 9)], fill=(24, 44, 62)); d.line([40 - w, y + 9, 40, y - 16, 40 + w, y + 9], fill=(38, 66, 84))
+            d.polygon([(40, y - 16), (40 - w * .8, y + 4), (40 - w * .34, y + 1), (40, y + 3), (40 + w * .3, y - 1), (40 + w * .62, y + 1)], fill=(196, 216, 236)); d.line([40, y - 16, 40 - w * .8, y + 4], fill=(248, 252, 255))
+    prop('snow_pine', 80, 128, pine)
+    def jizo(c):
+        c.poly([(5, 44), (27, 44), (25, 22), (7, 22)], ST, base=1, folds=[((16, 24), (16, 43), 0)]); c.ellipse((16, 14), 7.4, 8, ST); c.poly([(7, 23), (25, 23), (23, 33), (9, 33)], RED_)
+        for x in (13, 19): c.line((x - 1.5, 14), (x + 1.5, 14), (36, 40, 62))
+        c.ellipse((16, 6), 7.6, 3.6, SN); c.capsule((4, 45), (28, 45), 2.6, 2.6, SN)
+    RED_ = ramp((74, 14, 34), (166, 40, 54), (220, 84, 80)); part('snow_jizo', 32, 48, jizo, 'props', rim=(200, 226, 255))
+    def frozen(d, im):  # монах, вмёрзший в глыбу
+        d.polygon([(6, 71), (2, 40), (10, 14), (24, 2), (38, 8), (46, 30), (44, 71)], fill=(84, 128, 184)); d.polygon([(10, 71), (8, 42), (14, 18), (24, 8), (30, 71)], fill=(104, 154, 206))
+        d.ellipse([18, 16, 29, 28], fill=(48, 62, 100)); d.polygon([(12, 70), (15, 32), (24, 27), (33, 32), (36, 70)], fill=(52, 62, 98)); d.polygon([(18, 40), (30, 40), (24, 48)], fill=(74, 90, 130))
+        d.line([(2, 40), (10, 14), (24, 2), (38, 8), (46, 30)], fill=(236, 250, 255)); d.line([(10, 14), (14, 44), (8, 70)], fill=(170, 214, 244)); d.line([(38, 8), (34, 34), (42, 60)], fill=(150, 198, 236)); d.line([(24, 2), (26, 14)], fill=(214, 240, 255)); d.rectangle([4, 69, 45, 71], fill=(226, 240, 250))
+    prop('frozen_monk', 48, 72, frozen)
+    def flags(d, im):  # молитвенные флажки
+        d.line([3, 6, 3, 63], fill=(92, 76, 84), width=2); d.line([92, 6, 92, 63], fill=(92, 76, 84), width=2)
+        for i in range(90): y = 8 + math.sin(i / 89 * math.pi) * 16; d.point([(3 + i, y)], fill=(170, 176, 200))
+        for i, c in enumerate(((62, 92, 160), (210, 220, 236), (172, 52, 60), (70, 124, 104), (206, 164, 84), (62, 92, 160), (210, 220, 236))): x = 8 + i * 12; y = 9 + math.sin((x - 3) / 89 * math.pi) * 16; d.polygon([(x, y), (x + 8, y + 1), (x + 10, y + 12), (x + 5, y + 10), (x + 2, y + 13)], fill=c); d.line([x, y, x + 2, y + 12], fill=tuple(int(v * .7) for v in c))
+    prop('prayer_flags', 96, 64, flags)
+    def ledge(d, im):
+        d.rectangle([0, 0, 47, 6], fill=(124, 176, 222)); d.line([0, 0, 47, 0], fill=(248, 254, 255)); d.line([0, 1, 47, 1], fill=(200, 232, 250))
+        for x in range(2, 47, 5): h = 3 + (x * 7) % 6; d.polygon([(x - 2, 6), (x, 6 + h), (x + 2, 6)], fill=(108, 160, 212)); d.point([(x, 5 + h)], fill=(232, 248, 255))
+        for x in (11, 29, 38): d.line([x, 1, x + 3, 6], fill=(82, 126, 184))
+    prop('ice_ledge', 48, 16, ledge, 'objects')
+
+
+def empire():
+    """Империя: красная луна и чёрный дворец, который уходит выше кадра."""
+    seed(101); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]; b = np.tile(BAYER, (h // 4, w // 4))
+    im = tones((y / h) ** .9, [(9, 6, 16), (14, 8, 24), (24, 11, 34), (40, 15, 42), (64, 22, 48), (94, 32, 50), (128, 46, 52)])
+    d = np.hypot(x - 520, y - 128)
+    for rad, col in ((210, (30, 11, 34)), (164, (50, 16, 40)), (126, (78, 22, 44)), (98, (112, 32, 48))): im[(d < rad) & ((rad - d) / 34 > b)] = col
+    n = noise(h, w, 9); moon = d < 72; im[moon] = (206, 58, 58); im[moon & (n > .55)] = (176, 42, 52); im[moon & (n > .76)] = (140, 30, 46); im[moon & (np.hypot(x - 510, y - 119) > 70)] = (120, 26, 44); im[moon & (np.hypot(x - 531, y - 138) > 72)] = (240, 112, 88)
+    c = noise(h, w, 10, 7) * np.clip(1 - np.abs(y - 170) / 130, 0, 1); im[(c > .54) & ((c - .54) * 6 > b)] = (26, 10, 30)
+    Image.fromarray(im).save('assets/backgrounds/empire_sky.png')
+    for name, sd, body, rim, lit, base, count, sc in (('empire_far.png', 102, (34, 14, 38), (78, 30, 52), None, 330, 6, 1.0), ('empire_near.png', 104, (15, 9, 24), (70, 28, 44), (232, 132, 72), 380, 4, 1.7)):
+        seed(sd); H = 420; img = Image.new('RGBA', (w, H)); dr = ImageDraw.Draw(img); dr.rectangle([0, base, w, H], fill=body); st = w / count
+        for i in range(count):
+            cx = i * st + st / 2; lv = random.randint(3, 5) if i % 2 == 0 else 2; ww = st * (.72 if i % 2 == 0 else .92); yy = base; ww = min(ww, st - 16)
+            for q in range(lv):
+                ht = random.uniform(30, 36) * sc; dr.rectangle([cx - ww * .4, yy - ht, cx + ww * .4, yy], fill=body)
+                for t in range(-3, 4): px = cx + t * ww * .12; dr.line([px, yy - ht, px, yy], fill=rim if t in (-3, 3) else body)
+                if lit:
+                    for t in range(-2, 3):
+                        if random.random() < .4: px = cx + t * ww * .14; dr.rectangle([px - 5, yy - ht * .66, px + 5, yy - ht * .3], fill=lit if random.random() < .6 else (170, 70, 56)); dr.line([px, yy - ht * .66, px, yy - ht * .3], fill=body)
+                roof(dr, cx, yy - ht, ww, 14 * sc, body, rim); yy -= ht + 6 * sc; ww *= .78
+            dr.line([cx, yy + 6, cx, yy - 26 * sc], fill=rim, width=max(1, int(sc))); [dr.line([cx - 4 * sc, yy - (6 + z * 5) * sc, cx + 4 * sc, yy - (6 + z * 5) * sc], fill=rim) for z in range(3)]
+        img.save('assets/backgrounds/' + name)
+    seed(107); W2, H2 = 384, 256; img = Image.new('RGB', (W2, H2), (17, 11, 24)); dr = ImageDraw.Draw(img)  # стена внутри дворца
+    for px in (0, 128, 256):
+        for yy in range(20, 236):
+            for xx in range(px + 18, px + 124):
+                g = (yy - 20) / 216 * 1.2 + BAYER[yy % 4, xx % 4] * .35 + abs(xx - px - 71) / 200; img.putpixel((xx, yy), [(52, 30, 46), (42, 24, 40), (33, 19, 34), (25, 15, 29)][min(3, int(g * 2.2))])
+        for yy in range(20, 236, 36): dr.line([px + 18, yy, px + 123, yy], fill=(20, 12, 26)); dr.line([px + 18, yy + 1, px + 123, yy + 1], fill=(66, 38, 52))
+        for xx in range(px + 18, px + 124, 26): dr.line([xx, 20, xx, 235], fill=(20, 12, 26))
+        dr.rectangle([px, 0, px + 14, 255], fill=(78, 22, 36)); dr.line([px + 2, 0, px + 2, 255], fill=(128, 42, 50)); dr.line([px + 13, 0, px + 13, 255], fill=(38, 12, 24)); dr.line([px + 15, 0, px + 15, 255], fill=(10, 6, 16))
+        for yy in (30, 220): dr.rectangle([px, yy, px + 14, yy + 7], fill=(170, 118, 62)); dr.line([px, yy, px + 14, yy], fill=(232, 182, 100))
+    for px in (64, 320):  # печать императора: солнце, закрытое тенью
+        for k in range(12): a = k * math.pi / 6; dr.line([px + math.cos(a) * 17, 120 + math.sin(a) * 17, px + math.cos(a) * 24, 120 + math.sin(a) * 24], fill=(150, 100, 58), width=2)
+        dr.ellipse([px - 14, 106, px + 14, 134], outline=(176, 122, 66), width=2); dr.ellipse([px - 9, 109, px + 13, 131], fill=(12, 7, 18))
+    dr.rectangle([0, 8, 383, 18], fill=(64, 20, 34)); dr.line([0, 8, 383, 8], fill=(190, 134, 74)); dr.rectangle([0, 238, 383, 246], fill=(56, 18, 32)); dr.line([0, 238, 383, 238], fill=(150, 100, 60))
+    img.save('assets/backgrounds/palace.png')
+
+
+def empire_props():
+    seed(109); GOLD = ramp((104, 68, 36), (216, 166, 84), (255, 228, 146)); LAC = ramp((44, 10, 24), (128, 28, 44), (190, 62, 62)); DK = ramp((18, 12, 28), (54, 40, 68), (104, 84, 124))
+    def throne(c):
+        c.poly([(16, 95), (80, 95), (74, 78), (22, 78)], LAC); c.poly([(8, 95), (88, 95), (88, 90), (8, 90)], GOLD); c.poly([(24, 78), (72, 78), (70, 20), (48, 6), (26, 20)], DK, base=1); c.poly([(30, 74), (66, 74), (64, 26), (48, 15), (32, 26)], LAC, base=1)
+        for a in range(-80, 81, 20): p = ang((48, 26), a - 90, 14); c.line(p, ang(p, a - 90, 10), GOLD[2], width=2, sep=True)
+        c.ellipse((48, 34), 9, 9, GOLD); c.ellipse((50, 33), 7, 7, [(12, 8, 18)] * 4)
+        for x in (20, 76): c.capsule((x, 78), (x, 56), 3, 3, GOLD); c.ellipse((x, 54), 4.4, 4, GOLD)
+        c.capsule((22, 68), (74, 68), 3, 3, DK)
+    part('throne', 96, 96, throne, 'props', rim=(255, 150, 140))
+    def screen(d, im):
+        for i in range(4):
+            x = i * 24; d.rectangle([x, 4, x + 22, 63], fill=(150, 104, 58) if i % 2 else (174, 124, 70)); d.rectangle([x, 4, x + 22, 63], outline=(50, 18, 32))
+        d.ellipse([54, 10, 80, 36], fill=(176, 36, 48)); d.line([4, 62, 30, 26, 52, 40, 92, 60], fill=(44, 26, 44), width=3)
+        for x, y in ((28, 28), (40, 36), (18, 44)): d.ellipse([x - 7, y - 4, x + 7, y + 3], fill=(52, 34, 54)); d.line([x - 5, y - 4, x + 4, y - 4], fill=(96, 70, 84))
+        for x in (23, 47, 71): d.line([x, 4, x, 63], fill=(30, 12, 26), width=2)
+    prop('gold_screen', 96, 64, screen)
+    def brazier(c):
+        for a in (7, 25): c.line((16, 30), (a, 47), DK[2], width=2, sep=True)
+        c.poly([(3, 20), (29, 20), (24, 33), (8, 33)], GOLD, base=1); c.capsule((3, 20), (29, 20), 2, 2, GOLD)
+        for x, h, col in ((9, 10, (206, 44, 52)), (16, 17, (240, 84, 58)), (23, 11, (206, 44, 52)), (16, 9, (255, 196, 120))): c.poly([(x - 4, 20), (x, 20 - h), (x + 4, 20)], [col] * 4, sep=False)
+    part('brazier', 32, 48, brazier, 'props', rim=(255, 160, 110))
+    def pillar(d, im):
+        d.rectangle([8, 8, 23, 127], fill=(104, 28, 42)); d.line([11, 8, 11, 127], fill=(164, 56, 60), width=2); d.line([22, 8, 22, 127], fill=(48, 14, 28), width=2); d.polygon([(8, 8), (23, 8), (23, 20), (18, 15), (13, 22), (8, 14)], fill=(0, 0, 0, 0))
+        for y in (30, 116): d.rectangle([6, y, 25, y + 7], fill=(188, 136, 72)); d.line([6, y, 25, y], fill=(250, 210, 128)); d.line([6, y + 7, 25, y + 7], fill=(96, 62, 40))
+    prop('broken_pillar', 32, 128, pillar)
+    def seal(c):  # алтарь выбора: клинок в круге
+        c.poly([(6, 63), (42, 63), (36, 50), (12, 50)], DK); c.capsule((10, 50), (38, 50), 2, 2, GOLD); c.line((24, 50), (24, 8), (240, 246, 255), width=2, glow=True); c.line((26, 48), (26, 12), (120, 170, 226), glow=True); c.capsule((18, 44), (30, 44), 1.4, 1.4, GOLD)
+    part('choice_blade', 48, 64, seal, 'objects', rim=(160, 200, 255))
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -842,3 +1006,4 @@ if __name__ == '__main__':
     forest(); forest_props(); memory_objects()
     city(); city_props(); city_objects()
     mines(); mines_props()
+    snow(); snow_props(); empire(); empire_props()

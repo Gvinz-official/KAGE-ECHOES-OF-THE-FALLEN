@@ -21,6 +21,8 @@ const VOLUMES: Dictionary[StringName, float] = {
 	&"wall_crack": -8.0, &"soul_break": -4.0,
 	&"shield": -9.0, &"beam": -10.0, &"light_off": -6.0, &"crystal_fall": -9.0,
 	&"iron_crack": -4.0, &"toll": -6.0,
+	&"air_jump": -11.0, &"gust": -14.0, &"ice_break": -9.0, &"raven": -11.0, &"mirror_learn": -7.0,
+	&"vanish": -9.0, &"arrow": -10.0, &"moon_burn": -9.0, &"choice": -5.0,
 	&"ui_move": -14.0, &"ui_confirm": -10.0,
 }
 

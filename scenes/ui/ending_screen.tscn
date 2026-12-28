@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/story/ending_screen.gd" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ending.ogg" id="3"]
+
+[node name="EndingScreen" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1")
+script = ExtResource("2")
+music = ExtResource("3")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.01, 0.03, 1)
+
+[node name="Line" type="Label" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Final" type="Control" parent="."]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Game" type="Label" parent="Final"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 96.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
+text = "KAGE"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Final"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 146.0
+offset_bottom = 166.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.62, 0.8, 1, 1)
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="Final"]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 190.0
+offset_bottom = 226.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.62, 0.7, 0.88, 1)
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Final"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -26.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.45, 0.55, 0.78, 1)
+text = "Нажмите, чтобы вернуться в меню"
+horizontal_alignment = 1

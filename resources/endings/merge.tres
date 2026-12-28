@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="ending"]
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -40.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = 40.0
+looks_left = true
+walk = &"run"
+walk_to = -38.0
+walk_from_time = 11.5
+walk_to_time = 14.0
+fade_time = 13.4
+
+[sub_resource type="Resource" id="scene"]
+script = ExtResource("data")
+title = "Слиться"
+lines = Array[String](["— Это будет больно.", "— Я знаю. Это уже было.", "— Тогда вспоминай."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])
+
+[resource]
+script = ExtResource("ending")
+flag = &"ending_merge"
+title = "Слиться"
+question = "Стать собой и всё вспомнить?"
+scene = SubResource("scene")
+words = Array[String](["Рэй вспомнил каждое имя.", "Клинки молчат, но они по-прежнему полны.", "Он жив. Он помнит. Он один.", "И где-то рядом кто-то повторяет его шаги."])

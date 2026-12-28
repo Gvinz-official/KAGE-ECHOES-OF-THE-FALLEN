@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="ending"]
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = -26.0
+walk = &"run"
+walk_to = 150.0
+walk_from_time = 11.5
+walk_to_time = 15.5
+fade_time = 13.5
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("rei")
+x = 26.0
+looks_left = true
+fade_time = 12.0
+
+[sub_resource type="Resource" id="scene"]
+script = ExtResource("data")
+title = "Отпустить"
+lines = Array[String](["— Ты помнишь дорогу?", "— Нет. Но они помнят.", "— Тогда пойдём за ними."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])
+
+[resource]
+script = ExtResource("ending")
+flag = &"ending_release"
+title = "Отпустить"
+question = "Отпустить всех, и Эхо тоже?"
+scene = SubResource("scene")
+words = Array[String](["Клинки гасли один за другим.", "Тысяча голосов стала тишиной.", "Тот, кто их запер, ушёл последним.", "Наутро над деревней впервые не было пепла."])

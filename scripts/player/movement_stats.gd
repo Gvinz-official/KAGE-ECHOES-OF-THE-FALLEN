@@ -25,6 +25,9 @@ extends Resource
 ## Сколько тиков игнорируем тонкие платформы после «вниз + прыжок».
 @export var drop_through_ticks: int = 10
 
+## «Шаг тени»: доля обычной силы прыжка у второго прыжка.
+@export_range(0.0, 1.2) var air_jump_scale: float = 0.94
+
 @export_group("Уклонение")
 @export var dodge_speed: float = 330.0
 @export var dodge_ticks: int = 16

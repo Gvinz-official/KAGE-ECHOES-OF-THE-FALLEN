@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/raven_dive.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"snow_raven"
+display_name = "Снежный ворон"
+max_health = 40
+poise = 20
+shards = 14
+attack = ExtResource("a")
+patrol_speed = 36.0
+chase_speed = 120.0
+sight = Vector2(250, 190)
+lose_distance = 420.0
+attack_range = 200.0
+attack_cooldown_ticks = 84

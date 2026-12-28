@@ -11,6 +11,8 @@ signal exit_triggered(exit_id: StringName)
 signal upgrades_requested
 ## Рэй коснулся осколка памяти или открыл свиток: point — место на полу.
 signal memory_requested(memory: MemoryData, point: Vector2)
+## Рэй выбрал концовку в Сердце клинков.
+signal ending_requested(ending: EndingData, point: Vector2)
 
 ## Размер комнаты в пикселях — границы камеры.
 @export var size: Vector2i = Vector2i(896, 384)

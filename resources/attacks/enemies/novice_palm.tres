@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"novice_palm"
+animation = &"palm"
+startup = 26
+active = 4
+recovery = 26
+chain_delay = 26
+damage = 16
+poise_damage = 0
+knockback = Vector2(180, -30)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 130.0
+hitbox = Rect2(-2, -36, 42, 26)

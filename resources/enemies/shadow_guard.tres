@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guard_slash.tres" id="a"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guard_slash_up.tres" id="f"]
+
+[resource]
+script = ExtResource("s")
+id = &"shadow_guard"
+display_name = "Страж тени"
+max_health = 90
+poise = 44
+shards = 18
+attack = ExtResource("a")
+patrol_speed = 28.0
+chase_speed = 78.0
+sight = Vector2(230, 60)
+lose_distance = 380.0
+attack_range = 50.0
+attack_cooldown_ticks = 50
+follow_up = ExtResource("f")

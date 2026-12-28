@@ -86,6 +86,10 @@ func _on_fighter_acted(action: StringName, point: Vector2, _is_echo: bool) -> vo
 	match action:
 		&"jump":
 			_dust(point + Vector2(0.0, -4.0), 0.8)
+		&"air_jump": # след тени, от которого Рэй оттолкнулся
+			_flash(point + Vector2(0.0, -2.0), 0.7, ECHO_COLOR)
+			for side: int in [-1, 1]:
+				_burst(point, side, 8, 80.0, ECHO_COLOR)
 		&"land":
 			_dust(point + Vector2(-8.0, -4.0), 0.8)
 			_dust(point + Vector2(8.0, -4.0), 0.8)

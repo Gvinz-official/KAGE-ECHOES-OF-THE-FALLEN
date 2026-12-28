@@ -75,6 +75,7 @@ static func _add_layer(tiles: TileMapLayer, layer_name: String) -> TileMapLayer:
 	layer.name = layer_name
 	layer.tile_set = DETAIL
 	layer.collision_enabled = false
+	layer.use_parent_material = true # например, серый зал Палача
 	tiles.add_child(layer)
 	return layer
 

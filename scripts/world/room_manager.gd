@@ -101,6 +101,7 @@ func _load_room(room_id: StringName) -> void:
 	current_room = (load(data.scene_path) as PackedScene).instantiate() as Room
 	current_room.room_id = data.id
 	current_room.state = state
+	current_room.world = world
 	current_room.exit_triggered.connect(_on_exit_triggered)
 	room_container.add_child(current_room)
 	_prepare_enemies()

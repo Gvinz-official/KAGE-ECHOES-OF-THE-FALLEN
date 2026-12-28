@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_slash.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/executioner.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"executioner"
+display_name = "Палач"
+max_health = 1000
+poise = 110
+shards = 500
+attack = ExtResource("a")
+stagger_ticks = 58
+parried_ticks = 54
+knockback_scale = 0.4
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+chase_speed = 112.0
+sight = Vector2(900, 400)
+lose_distance = 2000.0
+attack_range = 48.0
+attack_cooldown_ticks = 36

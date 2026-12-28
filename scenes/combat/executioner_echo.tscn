@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/executioner_echo.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="r"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://resources/enemies/red_ghost.gdshader" id="ghost"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(14, 36)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(20, 40)
+
+[sub_resource type="ShaderMaterial" id="ghost_material"]
+shader = ExtResource("ghost")
+
+[node name="ExecutionerEcho" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("s")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -18)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -20)
+shape = SubResource("hurt")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("r")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+material = SubResource("ghost_material")
+position = Vector2(0, -40)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.5, 0.5, 1)
+color_heavy = Color(0.9, 0.25, 0.3, 1)

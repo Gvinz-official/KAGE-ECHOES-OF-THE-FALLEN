@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/broken_pillar.png" id="p_broken_pillar"]
 [ext_resource type="Resource" path="res://resources/endings/release.tres" id="end_release"]
 [ext_resource type="Resource" path="res://resources/endings/merge.tres" id="end_merge"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/nameless_blade.tscn" id="nameless_blade"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(24, 80)
@@ -32,10 +33,6 @@ texture = ExtResource("p_sword_rack")
 
 [node name="SwordRack_3" type="Sprite2D" parent="Decor"]
 position = Vector2(496, 286)
-texture = ExtResource("p_sword_rack")
-
-[node name="SwordRack_4" type="Sprite2D" parent="Decor"]
-position = Vector2(544, 286)
 texture = ExtResource("p_sword_rack")
 
 [node name="SwordRack_5" type="Sprite2D" parent="Decor"]
@@ -75,6 +72,17 @@ shape = SubResource("S0")
 [node name="Arrival" type="Marker2D" parent="Exits/West"]
 position = Vector2(48, 40)
 
+[node name="Nameless" type="Area2D" parent="Exits"]
+position = Vector2(544, 264)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("exit")
+exit_id = &"nameless"
+arrival_facing = -1
+
+[node name="Arrival" type="Marker2D" parent="Exits/Nameless"]
+position = Vector2(0, 40)
+
 [node name="Objects" type="Node2D" parent="."]
 
 [node name="AltarRelease" parent="Objects" instance=ExtResource("ending_altar")]
@@ -90,3 +98,6 @@ color = Color(1, 0.4, 0.45, 1)
 [node name="StoneHeart" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(192, 304)
 text = "Здесь все клинки. Слева их отпускают. Справа — помнят."
+
+[node name="NamelessBlade" parent="Objects" instance=ExtResource("nameless_blade")]
+position = Vector2(544, 304)

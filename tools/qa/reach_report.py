@@ -45,6 +45,7 @@ def explore(level):
             if (room, entry) in seen: continue
             seen.add((room, entry))
             if room in boss: goals.add(boss[room])
+            if room == 'heart_of_blades': stack.append(('last_heart', 'west'))  # третий клинок
             r = get(room, level)
             if r is None: continue
             found = r['from'].get(entry) if entry else sum(r['from'].values(), [])

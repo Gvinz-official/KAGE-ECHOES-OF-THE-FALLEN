@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/banner.png" id="d_banner"]
 [ext_resource type="Texture2D" path="res://assets/props/pots.png" id="d_pots"]
 [ext_resource type="Texture2D" path="res://assets/props/sword_rack.png" id="d_sword_rack"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/still_blade.tscn" id="still_blade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7syg"]
 size = Vector2(24, 96)
@@ -149,3 +150,8 @@ texture = ExtResource("d_pots")
 [node name="Banner_3" type="Sprite2D" parent="Decor"]
 position = Vector2(500, 252)
 texture = ExtResource("d_banner")
+
+[node name="StillBlade" parent="Objects" instance=ExtResource("still_blade")]
+position = Vector2(628, 272)
+text = "Катана больше не светится. В ней никого нет."
+flag = &"ending_free"

@@ -45,6 +45,10 @@ func count_memories(state: WorldState) -> int:
 	return memories.filter(func(memory: MemoryData) -> bool: return state.has_flag(memory.flag)).size()
 
 
+func has_all_memories(state: WorldState) -> bool:
+	return count_memories(state) == memories.size()
+
+
 ## Куда ведёт выход: [id комнаты, id выхода] или пустой массив, если никуда.
 func get_destination(room_id: StringName, exit_id: StringName) -> Array[StringName]:
 	for link in connections:

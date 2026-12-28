@@ -16,7 +16,7 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`), арену держит `BossArena`.
 - У атаки врага замах не короче 20 тиков (кроме продолжения серии), это проверяет тест. Босс должен проходиться без Эхо и улучшений.
 - `BlindMaster` слышит, а не видит: решает по `_listen()`. Новое шумное действие бойца добавить в `_get_noise()`.
 - «Разлом души» — `EchoController._try_soul_break()` → `SoulBurst`; `CrackedWall` ломается только ударами Рэя и Эхо подряд.
@@ -27,6 +27,8 @@
 - Волна от удара босса рождается после удара и не ближе 62 px; парированный удар волны не даёт.
 - Преграда должна перекрывать проход целиком (`test_barriers_leave_no_way_around`). Обходы прыжками и ловушки ищет `tools/qa/reach.gd`.
 - Концовки: `EndingAltar` → `Room.ending_requested` → `EndingScreen`, тексты в `resources/endings/`.
+- Настоящий финал: `NamelessBlade` (все воспоминания) → комната `last_heart` → `Executioner` + `ExecutionerEcho` → `LastWord` → `ending_free`. После него в додзё стоит `StillBlade`.
+- Без цвета зал делает материал `gray.gdshader` на узлах `Tiles` и `Decor`.
 - Сначала все локации, потом исправления: замечания копить в `docs/ROADMAP.md`, раздел «Что исправлять после локаций».
 - `Lift` и `FallingCrystal` считают время тиками. Подъёмник — тонкая платформа (слой 2).
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
@@ -62,4 +64,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `story`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`). Общие помощники новых регионов — `tests/region_suite.gd`.

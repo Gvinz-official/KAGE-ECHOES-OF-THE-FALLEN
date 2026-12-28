@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/executioner.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/executioner.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/executioner_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_slash.tres" id="a_slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_slash_up.tres" id="a_slash_up"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_slash_wide.tres" id="a_slash_wide"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_dash.tres" id="a_dash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_thrust.tres" id="a_thrust"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_hop.tres" id="a_hop"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_slam.tres" id="a_slam"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_guard.tres" id="a_guard"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/executioner_riposte.tres" id="a_riposte"]
+[ext_resource type="PackedScene" path="res://scenes/combat/executioner_echo.tscn" id="echo"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(14, 36)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(20, 40)
+
+[node name="Executioner" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+slash = ExtResource("a_slash")
+slash_up = ExtResource("a_slash_up")
+slash_wide = ExtResource("a_slash_wide")
+dash = ExtResource("a_dash")
+thrust = ExtResource("a_thrust")
+hop = ExtResource("a_hop")
+slam = ExtResource("a_slam")
+guard = ExtResource("a_guard")
+riposte = ExtResource("a_riposte")
+echo_scene = ExtResource("echo")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -18)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -20)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -40)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.86, 0.84, 1)
+color_heavy = Color(1, 0.36, 0.36, 1)

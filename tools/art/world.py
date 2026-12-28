@@ -971,6 +971,35 @@ def empire_props():
     part('choice_blade', 48, 64, seal, 'objects', rim=(160, 200, 255))
 
 
+def last_heart():
+    """Сердце клинков без луны и цвета: серая пустота и поле мечей."""
+    seed(131); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]; b = np.tile(BAYER, (h // 4, w // 4))
+    im = tones(np.clip(y / 250, 0, 1) ** 1.2, [(10, 10, 13), (17, 17, 21), (28, 28, 34), (44, 44, 51), (66, 66, 74), (94, 94, 102), (126, 126, 134)])
+    d = np.hypot(x - 520, y - 128); ring = np.abs(d - 73); im[(ring < 2.4) & (noise(h, w, 9) > .38)] = (104, 104, 112); im[d < 70] = (10, 10, 13)  # место, где была луна
+    c = noise(h, w, 10, 7) * np.clip(1 - np.abs(y - 150) / 100, 0, 1); im[(c > .54) & ((c - .54) * 6 > b)] = (24, 24, 29)
+    Image.fromarray(im).save('assets/backgrounds/last_heart_sky.png')
+    for name, sd, col, rim, base, count, size in (('last_heart_far.png', 132, (82, 82, 90), (138, 138, 148), 226, 90, 26), ('last_heart_near.png', 133, (56, 56, 63), (112, 112, 122), 262, 34, 50)):
+        seed(sd); H = 420; img = Image.new('RGBA', (w, H)); dr = ImageDraw.Draw(img)
+        ground = [base + math.sin(q / w * math.tau * 3) * 8 + math.sin(q / w * math.tau * 7) * 4 for q in range(w)]
+        for i in range(count):
+            q = int((i + random.uniform(.1, .9)) * w / count) % w; gy = ground[q] + 4; ln = size * random.uniform(.7, 1.25); lean = random.uniform(-.3, .3); t = size / 26
+            for off in (-w, 0, w):
+                p = lambda k, s=0: (q + off + lean * ln * k + s, gy - ln * k)
+                dr.line([p(0), p(.72)], fill=col, width=max(1, int(1.6 * t))); dr.line([p(.05, t), p(.7, t)], fill=rim)
+                dr.line([p(.72, -3 * t), p(.72, 3 * t)], fill=rim, width=max(1, int(t))); dr.line([p(.72), p(1)], fill=col, width=max(2, int(2 * t)))
+        for q in range(w): dr.line([q, ground[q], q, H], fill=col); dr.point((q, ground[q]), fill=rim)
+        img.save('assets/backgrounds/' + name)
+
+    seed(109); GOLD = ramp((104, 68, 36), (216, 166, 84), (255, 228, 146)); LAC = ramp((44, 10, 24), (128, 28, 44), (190, 62, 62)); DK = ramp((18, 12, 28), (54, 40, 68), (104, 84, 124))
+    base = lambda c: (c.poly([(6, 63), (42, 63), (36, 50), (12, 50)], DK), c.capsule((10, 50), (38, 50), 2, 2, GOLD))
+    def sheath(c): base(c); c.capsule((24, 48), (25, 14), 2.2, 1.8, ramp((14, 13, 20), (48, 46, 60), (92, 90, 108))); c.line((22, 16), (28, 16), (150, 110, 60)); c.line((22, 30), (28, 31), (120, 24, 36), width=2)
+    def nameless(c): base(c); c.line((24, 50), (24, 6), (255, 255, 255), width=2, glow=True); c.line((26, 48), (26, 10), (190, 40, 50), glow=True); c.capsule((18, 44), (30, 44), 1.4, 1.4, ramp((40, 38, 44), (110, 106, 116), (180, 176, 186)))
+    def still(c):  # катана на подставке, свет погас
+        for q in (12, 36): c.capsule((q, 31), (q, 19), 1.6, 1.4, WOOD); c.capsule((q - 2, 18), (q + 2, 18), 1, 1, WOOD)
+        c.capsule((6, 30), (42, 30), 1.4, 1.4, WOOD); c.capsule((14, 16), (44, 13), 1.3, 1.0, ramp((26, 24, 40), (62, 60, 86), (112, 112, 144))); c.capsule((4, 17), (12, 16), 1.5, 1.5, ramp((50, 18, 28), (124, 38, 50), (170, 72, 72))); c.line((13, 13), (13, 19), (150, 116, 70), width=2)
+    part('empty_sheath', 48, 64, sheath, rim=(150, 150, 170)); part('nameless_blade', 48, 64, nameless, rim=(230, 230, 240)); part('still_blade', 48, 32, still)
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -1006,4 +1035,4 @@ if __name__ == '__main__':
     forest(); forest_props(); memory_objects()
     city(); city_props(); city_objects()
     mines(); mines_props()
-    snow(); snow_props(); empire(); empire_props()
+    snow(); snow_props(); empire(); empire_props(); last_heart()

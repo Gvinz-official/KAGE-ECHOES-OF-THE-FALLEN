@@ -631,6 +631,30 @@ def ronin():
     return rows_for(MIRROR, rows, size, foot)
 
 
+def executioner_face(k):  # белая маска целиком и красные глаза
+    rei_head(k); c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.poly([pt(-.4, 3.0), pt(3.8, 2.8), pt(4.2, .2), pt(3.2, -3.4), pt(.8, -3.2)], m['mask'], base=2)
+    c.line(pt(1.0, .8), pt(4.0, .6), (26, 10, 18)); c.dot(pt(2.4, .7), (255, 70, 60)); c.dot(pt(3.6, .6), (255, 70, 60)); c.line(pt(2.6, -.2), pt(2.4, -2.6), (150, 24, 36))
+
+
+EXECUTIONER = {**REI, 'scale': 1.12,
+    'mat': dict(REI['mat'], torso=ramp((12, 11, 16), (38, 36, 46), (84, 82, 98)), skirt=ramp((10, 9, 14), (30, 28, 38), (68, 66, 80)), leg=ramp((10, 9, 14), (28, 26, 36)), shin=ramp((14, 13, 20), (44, 42, 54)), boot=ramp((8, 7, 12), (26, 24, 32)),
+        sleeve=ramp((14, 13, 18), (46, 44, 56), (98, 96, 112)), skin=ramp((60, 56, 64), (150, 144, 150)), sheath=(30, 12, 18), mask=ramp((130, 126, 132), (224, 222, 222), (252, 252, 250))),
+    'behind': [cape(ramp((8, 7, 12), (24, 22, 30), (54, 52, 66)), 17, 1.0), scarf(ramp((40, 8, 16), (118, 20, 32), (196, 52, 56)), 18)], 'face': [executioner_face, scarf_wrap(ramp((40, 8, 16), (118, 20, 32), (196, 52, 56)))], 'front': [],
+    'weapon': katana(21, (255, 226, 220), (206, 40, 48), guard=(70, 60, 66)), 'rim': (226, 222, 230), 'rim_power': .4}
+
+
+def executioner():
+    """Палач — Рэй при жизни: все его движения, только в чёрном."""
+    size, foot = (128, 80), (64, 79)
+    names = {'run': 'walk', 'hurt': 'stagger', 'guard': 'stance', 'launch': 'riposte'}
+    rows = [(names.get(n, n), poses) for n, poses in rei_poses() if n not in ('cling', 'land', 'air_slash')]
+    rest = P(lean=16, head=16, arm=(80, 84), off=(70, 80), blade=90, bob=7.2, back=(-8, 0), front=(6, 0))
+    rows += [('rest', breathe(rest, 6, .4, 0)), ('roar', [P(lean=-10 - i % 2 * 3, head=14, arm=(150, 175), off=(20, -30), blade=170, bob=1.6, wind=3 + i % 2, phase=i * 1.6, **WIDE) for i in range(4)])]
+    return rows_for(EXECUTIONER, rows, size, foot)
+
+
 def novice_face(k):  # бритая голова, чётки льда и закрытые глаза
     c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
     pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
@@ -855,7 +879,7 @@ SHEETS = (('rei', rei, W, H), ('fallen_warrior', warrior, W, H), ('duelist', due
     ('lamplighter', lamplighter, 144, 80), ('roof_shade', shade, W, H), ('red_widow', widow, 176, 112),
     ('cursed_miner', miner, 144, 80), ('cursed_miner_bare', lambda: miner(MINER_BARE), 144, 80), ('crystal_lens', lens, 64, 64),
     ('iron_monk', monk, MW, MH), ('iron_monk_cracked', lambda: monk(MONK_CRACKED), MW, MH),
-    ('mirror_ronin', ronin, 128, 80), ('frozen_novice', novice, 112, 80), ('snow_raven', raven, 80, 80),
+    ('mirror_ronin', ronin, 128, 80), ('executioner', executioner, 128, 80), ('frozen_novice', novice, 112, 80), ('snow_raven', raven, 80, 80),
     ('shadow_guard', shadow_guard, 160, 96), ('palace_archer', archer, 112, 80), ('shadow_emperor', emperor, 208, 128))
 
 if __name__ == '__main__':  # python3 tools/art/characters.py [имя ...] — только эти бойцы

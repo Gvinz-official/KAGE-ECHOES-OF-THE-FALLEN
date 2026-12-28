@@ -22,6 +22,7 @@ signal ending_requested(ending: EndingData, point: Vector2)
 ## Заполняет RoomManager до появления комнаты на сцене.
 var room_id: StringName
 var state: WorldState = WorldState.new()
+var world: WorldGraph
 
 
 func _ready() -> void:

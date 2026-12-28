@@ -414,6 +414,25 @@ def emperor():
     return tr.finish('emperor', 1.7, -17.5, 5200)
 
 
+def executioner():
+    """Бой с Палачом: тема Рэя с начального экрана, но на барабанах и вдвое быстрее. Между ударами — тишина."""
+    tr = Track(138, 128); roots = ['D2', 'D2', 'Bb1', 'A1', 'G1', 'D2', 'Eb2', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); part = i // 8
+        for k, g in ((0, 1.0), (.5, .45), (2.5, .8)) if part != 2 else ((0, .9),): tr.add(b + k, taiko(44 if k == 0 else 58), .74 * g, 0, .25)
+        if part in (1, 3):
+            for k in np.arange(0, 4, .5): tr.add(b + k, taiko(92, .25, 1.5), .15 if k % 1 else .22, (k % 2 - 1) * .5, .2)
+        if part != 2:
+            for k, m in enumerate((1, 1, 2, 1, 1.5, 1, 2, 1.5)): tr.add(b + k * .5, shamisen(r * 2 * m, .35), .3, -.4, .2)
+        if i % 8 == 7: [tr.add(b + 2 + k * .25, taiko(68 + k * 4, .4, 1.3), .2 + k * .05, .4 - k * .1, .25) for k in range(8)]
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (2, 3, 4)], 8.8 * tr.spb, .2, .8), 1.05, send=.5)
+    for r, voice, g in ((32, shaku, .62), (64, shaku, .7), (96, shaku, .7), (96, koto, .4)):
+        for i, th in enumerate((THEME_A, THEME_B, THEME_C, THEME_D)): line(tr, voice, r + i * 8, th, g, -.1 if voice is shaku else .5, .6)
+    for i in range(8): tr.add(64 + i * 4, bell(hz('D4' if i % 2 else 'A4'), 4, 1.2), .2, .3, .8)
+    for b in (0, 32, 64, 96): tr.add(b, gong(5, 66), .65, 0, .5)
+    return tr.finish('executioner', 1.8, -17.5, 5200)
+
+
 def ending():
     tr = Track(56, 64)
     for i, ch in enumerate((('D2', 'A2', 'F3', 'A3'), ('Bb1', 'F2', 'D3', 'A3'), ('F2', 'C3', 'A3', 'C4'), ('C2', 'G2', 'E3', 'G3'))):
@@ -509,5 +528,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'ending', 'finale_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'report']
     for n in todo: globals()[n]()

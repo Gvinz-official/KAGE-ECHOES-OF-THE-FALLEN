@@ -11,12 +11,13 @@ const FRAMES: Dictionary[String, Array] = {
 	"res://resources/enemies/faceless_spearman_frames.tres": [&"idle", &"walk", &"stagger", &"death", &"thrust", &"sweep"],
 	"res://resources/enemies/voice_spirit_frames.tres": [&"idle", &"walk", &"stagger", &"death", &"voice"],
 	"res://resources/enemies/blind_master_frames.tres": [&"idle", &"walk", &"rest", &"stagger", &"roar", &"death", &"slash", &"slash_up", &"iai", &"tap", &"voices"],
+	"res://resources/enemies/executioner_frames.tres": [&"idle", &"walk", &"rest", &"stagger", &"roar", &"slash", &"slash_up", &"slash_wide", &"dodge", &"thrust", &"jump", &"air_slam", &"stance", &"riposte"],
 }
 const FIGHTER_SCENES: Array[String] = [
 	"res://scenes/player/fighter.tscn", "res://scenes/enemies/fallen_warrior.tscn",
 	"res://scenes/enemies/duelist.tscn", "res://scenes/enemies/echo_hunter.tscn",
 	"res://scenes/enemies/fallen_guardian.tscn", "res://scenes/enemies/faceless_spearman.tscn",
-	"res://scenes/enemies/blind_master.tscn",
+	"res://scenes/enemies/blind_master.tscn", "res://scenes/enemies/executioner.tscn",
 ]
 
 

@@ -155,14 +155,37 @@ func test_wave_can_be_jumped() -> void:
 
 
 ## Бой обязан быть честным: одни кнопки, без Эхо и без улучшений.
+## Исход боя зависит от того, в какой момент бот вступил в него. Поэтому боёв три,
+## с разным началом, и выиграть нужно большинство.
 func test_bot_beats_guardian_without_echo() -> void:
+	var wins := 0
+	for delay: int in [0, 12, 25]:
+		var trial := await _enter_arena()
+		var boss := trial.current_room.get_node("Enemies/FallenGuardian") as FallenGuardian
+		await _ticks(delay)
+		_input.play(_boss_bot(trial, boss))
+		await _until(func() -> bool: return trial.state.has_flag(BOSS_FLAG) or _player.health.current == 0, 60 * 120)
+		print("      бот против стража: %.0f с, здоровье %d" % [_input_ticks() / 60.0, _player.health.current])
+		if trial.state.has_flag(BOSS_FLAG):
+			wins += 1
+		_stage.free()
+		_stage = null
+	_check(wins >= 2, "бот победил стража только %d раз из 3" % wins)
+
+
+func test_guardian_defeat_opens_the_arena() -> void:
 	var manager := await _enter_arena()
 	var boss := manager.current_room.get_node("Enemies/FallenGuardian") as FallenGuardian
-	_input.play(_boss_bot(manager, boss))
-	await _until(func() -> bool: return manager.state.has_flag(BOSS_FLAG) or _player.health.current == 0, 60 * 240)
-	print("      бот против стража: %.0f с, здоровье %d" % [_input_ticks() / 60.0, _player.health.current])
-	_check(manager.state.has_flag(BOSS_FLAG), "бот проиграл, у стража осталось %s" % (
-		str(boss.health.current) if is_instance_valid(boss) else "0"))
+	boss.health.damage(boss.health.current - 1)
+	var hit := HitInfo.new()
+	hit.attack = load("res://resources/attacks/katana/heavy.tres")
+	hit.damage = hit.attack.damage
+	hit.attacker = _player
+	hit.facing = boss.facing # в спину, мимо щита
+	_player.place_at(boss.global_position - Vector2(boss.facing * 40.0, 0.0), boss.facing)
+	boss.hurtbox.receive(hit)
+	await _until(func() -> bool: return manager.state.has_flag(BOSS_FLAG), 300)
+	_check(manager.state.has_flag(BOSS_FLAG), "страж не побеждён")
 	_check(manager.state.shards >= 120, "нет награды за стража")
 	await _ticks(40)
 	for id: String in ["GateEast", "GateWest"]:

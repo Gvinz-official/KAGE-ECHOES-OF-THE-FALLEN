@@ -11,6 +11,9 @@
 
 - `InputSource.next_frame()` → `InputFrame` → `MovementController.tick()`. Игровая логика не читает `Input` напрямую и считает время тиками: на этом держится Эхо.
 - Бой: `PlayerCombat` (состояния) → `ComboController` (какой удар), `AttackRunner` (фазы и попадания, общий с врагами), `GuardController` (блок). Числа ударов — в `resources/attacks/`.
+- Оружие: `WeaponData` в `resources/weapons/`, порядок — `WeaponArsenal.ORDER`. Выдаёт и считает владение `WeaponArsenal`, находка — `WeaponStand`, смена — `WeaponRack` → `Room.weapons_requested` → `WeaponScreen`. Прогресс: `WorldState.weapons`, `weapon`, `mastery`.
+- `EchoRecording` помнит оружие и владение: Эхо бьёт ими. Удар в воздухе у нового оружия не длиннее, чем у катаны, иначе он удлинит прыжок. Приём из нескольких ударов — `AttackData.follow_up`.
+- Комнату загружать только после того, как Рэй убран в `RoomManager.LIMBO`: иначе он возьмёт находку на старом месте.
 - Серия обязана утяжеляться от удара к удару — это решение разработчика, его проверяет тест.
 - Эхо: `EchoController` (у Рэя: запись, вызов, обмен) → `EchoRecording` (команды по тикам) → `EchoInputSource` → `Echo`. `Player` и `Echo` наследуют `Fighter`, сцены — `scenes/player/fighter.tscn`.
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
@@ -64,4 +67,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`). Общие помощники новых регионов — `tests/region_suite.gd`.

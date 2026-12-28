@@ -12,7 +12,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/props/banner.png" id="d_banner"]
 [ext_resource type="Texture2D" path="res://assets/props/pots.png" id="d_pots"]
-[ext_resource type="Texture2D" path="res://assets/props/sword_rack.png" id="d_sword_rack"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/weapon_rack.tscn" id="weapon_rack"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/still_blade.tscn" id="still_blade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7syg"]
@@ -139,10 +139,6 @@ position = Vector2(26, 224)
 flag = &"archive_door"
 size = Vector2(8, 64)
 
-[node name="SwordRack_1" type="Sprite2D" parent="Decor"]
-position = Vector2(680, 270)
-texture = ExtResource("d_sword_rack")
-
 [node name="Pots_2" type="Sprite2D" parent="Decor"]
 position = Vector2(820, 276.5)
 texture = ExtResource("d_pots")
@@ -155,3 +151,6 @@ texture = ExtResource("d_banner")
 position = Vector2(628, 272)
 text = "Катана больше не светится. В ней никого нет."
 flag = &"ending_free"
+
+[node name="WeaponRack" parent="Objects" instance=ExtResource("weapon_rack")]
+position = Vector2(704, 288)

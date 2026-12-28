@@ -6,6 +6,7 @@ extends RefCounted
 const FOLDER := "res://assets/audio/sfx/"
 const VOLUMES: Dictionary[StringName, float] = {
 	&"swing_light": -13.0, &"swing_heavy": -10.0, &"swing_enemy": -13.0,
+	&"swing_twin": -13.0, &"swing_nodachi": -9.0, &"swing_chain": -11.0,
 	&"hit_light": -7.0, &"hit_heavy": -4.0, &"block": -8.0, &"parry": -5.0,
 	&"hurt": -6.0, &"death": -4.0, &"enemy_death": -8.0,
 	&"step_stone_0": -20.0, &"step_stone_1": -20.0, &"step_stone_2": -20.0,

@@ -43,9 +43,10 @@ func start(recording: EchoRecording, point: Vector2, facing: int, stats: EchoSta
 	velocity = Vector2(recording.start_velocity.x * mirror, recording.start_velocity.y)
 	movement.set_dodge_cooldown(recording.start_dodge_cooldown)
 	health.restore()
+	combat.equip(recording.weapon, recording.mastery)
 	concentration.reset()
 	concentration.add(recording.start_concentration)
-	combat.runner.damage_scale = stats.damage_scale
+	combat.runner.damage_scale = stats.damage_scale * recording.weapon.echo_damage_scale
 	source.play(recording, mirror)
 	_linger_left = stats.linger_ticks
 	_start_y = point.y

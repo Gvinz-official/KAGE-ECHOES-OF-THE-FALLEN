@@ -58,7 +58,8 @@ func _on_attack_swung(attack: AttackData, attacker: Node2D) -> void:
 	if not attacker is Fighter:
 		_play_at(&"swing_enemy" if attack.damage < 24 else &"swing_heavy", attacker.global_position)
 		return
-	var sound := &"swing_heavy" if attack.damage >= CombatEffects.HEAVY_DAMAGE else &"swing_light"
+	var weapon := (attacker as Fighter).combat.combo.weapon
+	var sound := weapon.swing_heavy if attack.damage >= CombatEffects.HEAVY_DAMAGE else weapon.swing_light
 	play(sound, ECHO_QUIETER if attacker is Echo else 0.0)
 
 

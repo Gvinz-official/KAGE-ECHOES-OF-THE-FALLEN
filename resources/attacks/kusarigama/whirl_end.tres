@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"whirl_end"
+animation = &"slash_wide"
+startup = 4
+active = 7
+recovery = 28
+chain_delay = 12
+damage = 28
+poise_damage = 70
+knockback = Vector2(260, -100)
+hitstop = 11
+shake = 7.0
+concentration_gain = 0
+lunge_speed = 20.0
+hitbox = Rect2(-98, -48, 196, 48)
+stopped_by_walls = true
+trail = 2

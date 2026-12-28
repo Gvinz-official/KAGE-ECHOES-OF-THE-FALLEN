@@ -5,6 +5,7 @@ extends RefCounted
 enum Result { IGNORED, HIT, BLOCKED, PARRIED }
 
 var attacker: Node2D
+var target: Hurtbox
 var attack: AttackData
 var facing: int = 1
 var damage: int = 0 ## итоговый урон; у Эхо меньше, чем у Рэя

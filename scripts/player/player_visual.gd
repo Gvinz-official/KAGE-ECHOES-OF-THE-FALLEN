@@ -14,6 +14,10 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	flip_h = player.movement.facing < 0
+	var frames_now := player.combat.combo.weapon.frames
+	if sprite_frames != frames_now:
+		sprite_frames = frames_now
+		play(&"idle")
 	speed_scale = 0.0 if player.is_frozen() else 1.0
 	var combat := player.combat
 	# Мигание, пока Рэй неуязвим после удара.

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_slam"
+animation = &"air_slam"
+startup = 8
+active = 4
+recovery = 19
+chain_delay = 7
+active_until_land = true
+damage = 22
+poise_damage = 44
+knockback = Vector2(130, 0)
+hitstop = 8
+shake = 4.0
+concentration_gain = 10
+lunge_speed = 40.0
+self_velocity_y = 400.0
+hitbox = Rect2(-30, -34, 80, 44)

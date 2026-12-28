@@ -741,6 +741,29 @@ def objects():
     part('door_seal', 14, 14, lambda c: (c.ellipse((7, 7), 5.4, 5.4, REDW), c.ellipse((7, 7), 2.4, 2.4, ramp((150, 110, 60), (236, 196, 120)))), rim=(230, 150, 130))
 
 
+def weapon_objects():
+    HI, LO, GOLD, WRAP = (232, 248, 255), (110, 172, 226), (196, 154, 84), (96, 32, 46)
+    def blade(c, x0, x1, y, wide=1, grip=8):
+        c.line((x0, y), (x0 + grip, y), WRAP, width=2, sep=True); c.line((x0 + grip, y - 2), (x0 + grip, y + 2), GOLD)
+        for i in range(wide): c.line((x0 + grip + 1, y + 1 + i), (x1 - 1 - i, y - 1 + i), LO, glow=True)
+        c.line((x0 + grip + 1, y), (x1, y - 2), HI, glow=True)
+    part('weapon_katana', 42, 9, lambda c: blade(c, 2, 39, 5))
+    part('weapon_twin_blades', 40, 13, lambda c: (blade(c, 2, 26, 4, grip=6), blade(c, 13, 37, 10, grip=6)))
+    part('weapon_nodachi', 56, 11, lambda c: blade(c, 2, 53, 6, 2, 13))
+    def kusari(c):
+        c.line((3, 10), (19, 6), (112, 76, 60), width=2, sep=True)
+        for p, q in (((19, 6), (24, 7)), ((24, 7), (27, 10)), ((27, 10), (27, 14))): c.line(p, q, HI, width=2, glow=True)
+        for i in range(9): c.dot((5 + i * 2.6, 13 + (i % 3 == 1) + (2 if 2 < i < 7 else 0)), (170, 180, 210) if i % 2 else (100, 108, 140), glow=False)
+        c.ellipse((33, 12), 3, 3, ramp((54, 58, 84), (150, 160, 196))); c.line((27, 13), (31, 12), (130, 140, 170))
+    part('weapon_kusarigama', 38, 18, kusari)
+    def rack(c):
+        c.poly([(2, 39), (50, 39), (52, 44), (0, 44)], WOOD)
+        for x in (8, 44): c.capsule((x, 40), (x, 3), 2.0, 1.7, WOOD)
+        for y in (9, 18, 27, 36):
+            for x in (8, 44): c.line((x - 3, y + 2), (x + 3, y + 2), WOOD[3]); c.dot((x + 3, y + 1), WOOD[3], glow=False)
+    part('weapon_rack', 52, 44, rack)
+
+
 def memory_objects():
     ICE = ramp((56, 66, 170), (140, 170, 255), (236, 246, 255))
     part('memory_shard', 20, 26, lambda c: c.poly([(9, 0), (17, 9), (13, 25), (4, 20), (2, 8)], ICE, base=2, folds=[((9, 1), (8, 22), 3), ((2, 8), (16, 10), 1)]), rim=(236, 246, 255))
@@ -1035,4 +1058,4 @@ if __name__ == '__main__':
     forest(); forest_props(); memory_objects()
     city(); city_props(); city_objects()
     mines(); mines_props()
-    snow(); snow_props(); empire(); empire_props(); last_heart()
+    snow(); snow_props(); empire(); empire_props(); last_heart(); weapon_objects()

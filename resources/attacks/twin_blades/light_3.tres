@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"light_3"
+startup = 3
+active = 4
+recovery = 11
+chain_delay = 1
+knockback = Vector2(45, 0)
+hitstop = 3
+shake = 0.7
+lunge_speed = 80.0
+hitbox = Rect2(0, -36, 38, 30)
+next_light = &"light_4"
+next_heavy = &"finisher"

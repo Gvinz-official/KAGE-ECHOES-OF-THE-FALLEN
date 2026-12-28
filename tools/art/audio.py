@@ -519,6 +519,15 @@ def sounds():
     save('ui_move', rim(.05, 1250), .3); save('ui_confirm', pad_to((0, pluck(hz('A4'), .5, 1.0, .5)), (.05, pluck(hz('D5'), .6, 1.0, .5))), .45)
 
 
+def weapon_sounds():
+    save('swing_twin', pad_to((0, whoosh(.13, 1500, 6000) * .9), (.045, whoosh(.12, 1900, 7500) * .7)), .5)
+    save('swing_nodachi', pad_to((0, whoosh(.42, 150, 1500, 1.3)), (.05, whoosh(.32, 90, 520) * .8), (.12, metal((620, 930), .4, 9, 0) * .12)), .7, .2)
+    t = tm(.36); links = np.zeros(len(t))
+    for i in range(8):
+        ping = metal((3100 + 260 * (i % 3), 4700 + 190 * (i % 4)), .09, 42, .25); a = int(i * .032 * R); links[a:a + len(ping)] += ping[:len(t) - a] * (.5 + .5 * (i % 2))
+    save('swing_chain', pad_to((0, links * .55), (.02, whoosh(.3, 500, 3200) * .8)), .6, .2)
+
+
 def report():
     import glob
     for p in sorted(glob.glob(MUSIC + '*.ogg')):
@@ -528,5 +537,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
     for n in todo: globals()[n]()

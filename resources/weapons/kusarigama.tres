@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_kusarigama_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/objects/weapon_kusarigama.png" id="icon"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/light_1.tres" id="a0"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/light_2.tres" id="a1"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/light_3.tres" id="a2"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/finisher.tres" id="a3"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/hook.tres" id="a4"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/heavy.tres" id="a5"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/reap.tres" id="a6"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/air_light.tres" id="a7"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/air_slam.tres" id="a8"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/chain_ring.tres" id="a9"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/counter.tres" id="a10"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/launcher.tres" id="a11"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/whirl_1.tres" id="a12"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/whirl_2.tres" id="a13"]
+[ext_resource type="Resource" path="res://resources/attacks/kusarigama/whirl_end.tres" id="a14"]
+
+[resource]
+script = ExtResource("weapon")
+id = &"kusarigama"
+display_name = "Кусаригама"
+description = "Серп вблизи, цепь издалека: тяжёлый удар подтягивает врага. Блок чуть слабее.
+Эхо: обмен местами почти ничего не стоит."
+hint = "Город без солнца"
+summary = "Тяжёлый удар подтягивает врага"
+frames = ExtResource("frames")
+icon = ExtResource("icon")
+swing_light = &"swing_chain"
+swing_heavy = &"swing_chain"
+attacks = Array[ExtResource("attack")]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9"), ExtResource("a10"), ExtResource("a11"), ExtResource("a12"), ExtResource("a13"), ExtResource("a14")])
+ground_light = &"light_1"
+ground_heavy = &"heavy"
+air_light = &"air_light"
+air_heavy = &"air_slam"
+dodge_heavy = &"chain_ring"
+parry_heavy = &"counter"
+launcher = &"launcher"
+technique = &"whirl_1"
+block_damage = 0.35
+echo_swap_scale = 0.4

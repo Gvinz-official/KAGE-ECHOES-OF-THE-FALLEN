@@ -3,6 +3,8 @@ extends Resource
 ## Один удар. Время — в тиках (60 тиков = 1 секунда).
 ## Удар состоит из трёх фаз: замах -> активная (наносит урон) -> возврат.
 
+enum Trail { BLADE, CHAIN, CHAIN_RING }
+
 @export var id: StringName
 ## Анимация удара: 3 кадра замаха, затем удар, последние 3 кадра — возврат.
 ## Средних кадров может быть больше трёх, тогда они повторяются (разбег).
@@ -30,6 +32,8 @@ extends Resource
 @export var concentration_cost: int = 0
 ## Рассеивает Эхо при попадании (удары особых врагов).
 @export var breaks_echo: bool = false
+## Замах и удар нельзя сбить: урон проходит, но боец не вздрагивает.
+@export var armored: bool = false
 
 @export_group("Движение и зона")
 ## Скорость шага вперёд во время замаха и удара.
@@ -38,11 +42,17 @@ extends Resource
 @export var self_velocity_y: float = 0.0
 ## Зона удара относительно ступней бойца, который смотрит вправо.
 @export var hitbox: Rect2 = Rect2(2, -36, 40, 30)
+## Длинный удар не достаёт цель сквозь стену или закрытую дверь.
+@export var stopped_by_walls: bool = false
+## Как рисовать след: дуга клинка, цепь вперёд или цепь по кругу.
+@export var trail: Trail = Trail.BLADE
 
 @export_group("Комбо")
 ## id следующего удара. Пусто — серия закончена.
 @export var next_light: StringName
 @export var next_heavy: StringName
+## Удар, который начнётся сам, без нажатия: так устроены приёмы из многих ударов.
+@export var follow_up: StringName
 
 
 func get_total_ticks() -> int:

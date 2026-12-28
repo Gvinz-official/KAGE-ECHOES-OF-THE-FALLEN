@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="10_jscy8"]
 [ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="16_2f3dj"]
 [ext_resource type="PackedScene" path="res://scenes/map/map_screen.tscn" id="18_pm3ni"]
+[ext_resource type="PackedScene" path="res://scenes/ui/weapon_screen.tscn" id="weapon_screen"]
+[ext_resource type="Script" path="res://scripts/progression/weapon_arsenal.gd" id="weapon_arsenal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade_screen.tscn" id="20_yq6so"]
 [ext_resource type="Script" path="res://scripts/progression/player_progression.gd" id="22_fv21b"]
 [ext_resource type="Script" path="res://scripts/progression/upgrade_data.gd" id="23_tel4y"]
@@ -118,6 +120,11 @@ room_manager = NodePath("../../RoomManager")
 progression = NodePath("../../PlayerProgression")
 touch_controls = NodePath("../TouchControls")
 
+[node name="WeaponScreen" parent="UI" node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("weapon_screen")]
+anchors_preset = 15
+room_manager = NodePath("../../RoomManager")
+touch_controls = NodePath("../TouchControls")
+
 [node name="MemoryScene" parent="UI" node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("memory")]
 anchors_preset = 15
 room_manager = NodePath("../../RoomManager")
@@ -146,6 +153,11 @@ script = ExtResource("22_fv21b")
 save_manager = NodePath("../SaveManager")
 player = NodePath("../Player")
 upgrades = Array[ExtResource("23_tel4y")]([ExtResource("24_qkpxi"), ExtResource("25_5q0nq"), ExtResource("26_dgi5k")])
+
+[node name="WeaponArsenal" type="Node" parent="." node_paths=PackedStringArray("save_manager", "player")]
+script = ExtResource("weapon_arsenal")
+save_manager = NodePath("../SaveManager")
+player = NodePath("../Player")
 
 [node name="RoomManager" type="Node" parent="." unique_id=1562770740 node_paths=PackedStringArray("save_manager", "player", "camera", "room_container", "fader")]
 script = ExtResource("6_eb6dy")

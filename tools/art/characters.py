@@ -874,7 +874,70 @@ def dummy():
     return [('idle', frames[:1]), ('stagger', frames[1:])]
 
 
-SHEETS = (('rei', rei, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H),
+# --- Рэй с другим оружием: тело и ритм те же, меняются клинки и хват ---------------
+def twin(k):  # два коротких клинка, второй — в дальней руке
+    c, s, P = k['c'], k['s'], k['P']
+    for hand, a, hi, lo in ((k['hand_b'], P.get('blade2', P['blade'] + 24), (150, 196, 232), (64, 112, 168)), (k['hand_f'], P['blade'], (232, 248, 255), (110, 180, 236))):
+        c.line(ang(hand, a + 180, 3 * s), ang(hand, a, 1.5 * s), (84, 30, 44), width=2, sep=True)
+        root = ang(hand, a, 2 * s); tip = ang(root, a, 12 * s); o = ang((0, 0), a + 90 if math.cos(math.radians(a)) >= 0 else a - 90, 1)
+        c.line((root[0] + o[0], root[1] + o[1]), (tip[0] + o[0], tip[1] + o[1]), lo, glow=True); c.line(root, tip, hi, glow=True)
+        c.line(ang(root, a + 90, 1.6 * s), ang(root, a - 90, 1.6 * s), (190, 150, 84))
+
+
+def sickle(k):  # серп: рукоять и загнутое лезвие, у пояса свёрнута цепь
+    c, s, h, a = k['c'], k['s'], k['hand_f'], k['P']['blade']
+    top = ang(h, a, 9 * s); c.line(ang(h, a + 180, 4 * s), top, (98, 66, 54), width=2, sep=True)
+    turn = 1 if math.cos(math.radians(a)) >= 0 else -1
+    pts = [ang(top, a + turn * d, r * s) for d, r in ((20, 1), (48, 5), (78, 8), (108, 10))]
+    for p, q in zip(pts, pts[1:]): c.line(p, q, (228, 246, 255), width=2, glow=True)
+    c.line(pts[1], pts[3], (104, 176, 226), glow=True)
+
+
+def chain_coil(k):
+    c, s, hip = k['c'], k['s'], k['hip']
+    for i in range(6):
+        a = 200 + i * 28 - k['P']['wind'] * 3; c.dot(ang((hip[0] - 1, hip[1] + 1), a - 60, 4.4 * s), (150, 160, 190) if i % 2 else (84, 92, 124), glow=False)
+    ribbon(c, (hip[0] - 3 * s, hip[1] + 2 * s), 9 * s, 5, 100 - k['P']['wind'] * 9, 10, k['P']['phase'], .7, .7, ramp((70, 78, 106), (156, 168, 200)))
+    end = ang((hip[0] - 3 * s, hip[1] + 2 * s), 100 - k['P']['wind'] * 9, 10 * s); c.ellipse(end, 1.8, 1.8, ramp((54, 58, 84), (150, 160, 196)))
+
+
+def armed(change, size=(W, H), foot=FOOT, **look):
+    table = [(name, [change(name, i, dict(p)) for i, p in enumerate(poses)]) for name, poses in rei_poses()]
+    return rows_for({**REI, **look, 'mat': {k: v for k, v in REI['mat'].items() if k != 'sheath'}}, table, size, foot)
+
+
+def rei_twin():
+    def change(name, i, p):
+        swing = p.pop('two', False)
+        if name == 'guard': p.update(arm=(20, -40), off=(34, -70), blade=-60, blade2=-128)
+        elif swing:  # дальняя рука идёт следом за ближней
+            a, b = p['arm']; lag = -50 if name in ('slash', 'heavy', 'air_slash', 'air_slam') else 46
+            p.update(off=(a + lag * .7, b + lag * .7), blade2=p['blade'] + lag)
+        elif name in ('idle', 'land'): p.update(blade=30, off=(112, 48), blade2=150)
+        elif name in ('run', 'dodge'): p.update(blade2=p['blade'] + 14)
+        else: p.update(blade2=p['blade'] - 40)
+        return p
+    return armed(change, weapon=twin)
+
+
+def rei_nodachi():
+    def change(name, i, p):
+        if name == 'idle': p.update(arm=(64, -58), off=(112, 50), blade=-146 + math.sin(p['phase']) * 1.5)
+        if name == 'run': p.update(arm=(70, -40), blade=-158)
+        return p
+    return armed(change, (160, 112), (80, 87), weapon=katana(29, (232, 248, 255), (110, 172, 226), guard=(190, 150, 84), wrap=(96, 30, 44), width=2))
+
+
+def rei_kusarigama():
+    def change(name, i, p):
+        if p.pop('two', False) and name != 'guard': p.update(off=(p['arm'][0] * .4 + 60, 10))
+        if name == 'idle': p.update(blade=-50, arm=(66, 6))
+        if name == 'guard': p.update(two=False, off=(30, -20))
+        return p
+    return armed(change, weapon=sickle, front=[bandage, chain_coil])
+
+
+SHEETS = (('rei', rei, W, H), ('rei_twin', rei_twin, W, H), ('rei_nodachi', rei_nodachi, 160, 112), ('rei_kusarigama', rei_kusarigama, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H),
     ('faceless_spearman', spearman, 176, 64), ('voice_spirit', spirit, 64, 64), ('blind_master', master, 144, 80), ('master_before', teacher, 144, 80),
     ('lamplighter', lamplighter, 144, 80), ('roof_shade', shade, W, H), ('red_widow', widow, 176, 112),
     ('cursed_miner', miner, 144, 80), ('cursed_miner_bare', lambda: miner(MINER_BARE), 144, 80), ('crystal_lens', lens, 64, 64),

@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/crystal_cluster.png" id="p_crystal_cluster"]
 [ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="p_lantern"]
 [ext_resource type="Resource" path="res://resources/memories/nameless.tres" id="mem_nameless"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/weapon_stand.tscn" id="weapon_stand"]
+[ext_resource type="Resource" path="res://resources/weapons/nodachi.tres" id="weapon_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(112, 24)
@@ -88,3 +90,7 @@ memory = ExtResource("mem_nameless")
 [node name="VaultShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(672, 320)
 amount = 40
+
+[node name="Nodachi" parent="Objects" instance=ExtResource("weapon_stand")]
+position = Vector2(456, 320)
+weapon = ExtResource("weapon_data")

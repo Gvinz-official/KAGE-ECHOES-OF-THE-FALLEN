@@ -273,7 +273,7 @@ region_id = &"forest"
 display_name = "Гнездо голосов"
 scene_path = "res://scenes/rooms/forest/voice_nest.tscn"
 map_rect = Rect2i(38, 5, 7, 3)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="link_f0"]
 script = ExtResource("1_p7ug6")
@@ -411,7 +411,7 @@ region_id = &"city"
 display_name = "Театр теней"
 scene_path = "res://scenes/rooms/city/shadow_theatre.tscn"
 map_rect = Rect2i(94, 6, 7, 3)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="room_widow_hall"]
 script = ExtResource("2_hkou2")
@@ -544,7 +544,7 @@ region_id = &"mines"
 display_name = "Хранилище клинков"
 scene_path = "res://scenes/rooms/mines/blade_vault.tscn"
 map_rect = Rect2i(108, 14, 7, 3)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="room_soul_forge"]
 script = ExtResource("2_hkou2")

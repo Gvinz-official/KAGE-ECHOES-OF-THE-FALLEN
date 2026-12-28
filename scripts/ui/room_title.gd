@@ -15,11 +15,17 @@ func _ready() -> void:
 	room_manager.boss_defeated.connect(func(data: EnemyData) -> void:
 		show_text("%s повержен" % data.display_name, 3.5))
 	room_manager.save_manager.state.ability_unlocked.connect(_show_ability)
+	room_manager.save_manager.state.weapon_found.connect(_show_weapon)
 
 
 func _show_ability(id: StringName) -> void:
 	var ability := AbilityData.find(id)
 	show_text("%s\n%s" % [ability.display_name, ability.description], 5.0)
+
+
+func _show_weapon(id: StringName) -> void:
+	var weapon := WeaponData.find(id)
+	show_text("%s\n%s\nСменить: стойка в додзё" % [weapon.display_name, weapon.summary], 5.0)
 
 
 func show_text(message: String, seconds: float) -> void:

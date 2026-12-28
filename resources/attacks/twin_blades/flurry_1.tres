@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"flurry_1"
+startup = 6
+recovery = 8
+chain_delay = 0
+poise_damage = 16
+knockback = Vector2(20, 0)
+shake = 1.0
+concentration_gain = 0
+concentration_cost = 40
+lunge_speed = 70.0
+hitbox = Rect2(-4, -42, 50, 40)
+follow_up = &"flurry_2"

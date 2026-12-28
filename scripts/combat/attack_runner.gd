@@ -8,6 +8,7 @@ signal connected(hit: HitInfo, result: HitInfo.Result)
 enum Phase { NONE, STARTUP, ACTIVE, RECOVERY }
 
 const MAX_FALL_TICKS := 90
+const WALL_LAYER := 1
 
 ## По каким слоям искать цели (слои *_hurtbox).
 @export_flags_2d_physics var target_mask: int = 0
@@ -122,9 +123,12 @@ func _find_targets(body: CharacterBody2D) -> void:
 		var hurtbox := found.collider as Hurtbox
 		if hurtbox == null or hurtbox in _already_hit:
 			continue
+		if attack.stopped_by_walls and _is_behind_wall(body, hurtbox):
+			continue
 		_already_hit.append(hurtbox)
 		var hit := HitInfo.new()
 		hit.attacker = body
+		hit.target = hurtbox
 		hit.attack = attack
 		hit.facing = facing
 		hit.damage = roundi(attack.damage * damage_scale)
@@ -136,3 +140,17 @@ func _find_targets(body: CharacterBody2D) -> void:
 		connected.emit(hit, result)
 		if phase != Phase.ACTIVE:
 			return
+
+
+## Стена закрывает цель, только если перекрыты обе линии: у груди и у ног.
+## Преграда, по которой можно бить, сама себя не закрывает.
+func _is_behind_wall(body: CharacterBody2D, hurtbox: Hurtbox) -> bool:
+	var target := (hurtbox.get_child(0) as Node2D).global_position if hurtbox.get_child_count() > 0 \
+		else hurtbox.global_position
+	for height: float in [-26.0, -8.0]:
+		var ray := PhysicsRayQueryParameters2D.create(body.global_position + Vector2(0.0, height), target, WALL_LAYER)
+		ray.exclude = [body.get_rid()]
+		var found := body.get_world_2d().direct_space_state.intersect_ray(ray)
+		if found.is_empty() or found.collider == hurtbox.get_parent():
+			return false
+	return true

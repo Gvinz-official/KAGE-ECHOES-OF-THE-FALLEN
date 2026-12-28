@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/sakura.png" id="p_sakura"]
 [ext_resource type="Texture2D" path="res://assets/props/bamboo.png" id="p_bamboo"]
 [ext_resource type="Texture2D" path="res://assets/props/grave.png" id="p_grave"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/weapon_stand.tscn" id="weapon_stand"]
+[ext_resource type="Resource" path="res://resources/weapons/twin_blades.tres" id="weapon_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(24, 80)
@@ -82,3 +84,7 @@ text = "Здесь голоса спят. Не буди их."
 [node name="MemoryVoices" parent="Objects" instance=ExtResource("mem")]
 position = Vector2(80, 288)
 memory = ExtResource("mem_data")
+
+[node name="TwinBlades" parent="Objects" instance=ExtResource("weapon_stand")]
+position = Vector2(200, 288)
+weapon = ExtResource("weapon_data")

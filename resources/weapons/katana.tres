@@ -15,11 +15,18 @@
 [ext_resource type="Resource" path="res://resources/attacks/katana/launcher.tres" id="13_1u0gi"]
 [ext_resource type="Resource" path="res://resources/attacks/katana/moon_cut.tres" id="14_q2xds"]
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="15_xgpn7"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/objects/weapon_katana.png" id="icon"]
 
 [resource]
 script = ExtResource("15_xgpn7")
 id = &"katana"
 display_name = "Катана"
+description = "Ровное оружие без слабых мест: хорошо и бьёт, и защищает.
+Эхо: повторяет её точнее всего, без выгод и потерь."
+summary = "Ровное оружие без слабых мест"
+frames = ExtResource("frames")
+icon = ExtResource("icon")
 attacks = Array[ExtResource("1_61mt1")]([ExtResource("2_xqrj2"), ExtResource("3_j621b"), ExtResource("4_2unkc"), ExtResource("5_qrwwd"), ExtResource("6_vu3m0"), ExtResource("7_hy6fd"), ExtResource("8_yw37h"), ExtResource("9_2uws4"), ExtResource("10_d27xp"), ExtResource("11_4ek2u"), ExtResource("12_xnhtg"), ExtResource("13_1u0gi"), ExtResource("14_q2xds")])
 ground_light = &"light_1"
 ground_heavy = &"heavy"

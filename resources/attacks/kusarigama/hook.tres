@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hook"
+animation = &"thrust"
+startup = 12
+active = 5
+recovery = 20
+chain_delay = 3
+damage = 13
+poise_damage = 32
+knockback = Vector2(-230, 0)
+hitstop = 6
+shake = 2.4
+concentration_gain = 7
+lunge_speed = 0.0
+hitbox = Rect2(24, -34, 82, 24)
+stopped_by_walls = true
+trail = 1
+next_light = &"reap"
+next_heavy = &"finisher"

@@ -7,12 +7,17 @@ signal changed
 signal shards_changed(amount: int)
 signal ability_unlocked(id: StringName)
 signal upgrades_changed
+## Найдено новое оружие.
+signal weapon_found(id: StringName)
+## Сменилось оружие в руках или уровень владения.
+signal weapon_changed
 
 ## Порядок важен: состояние комнаты только растёт.
 enum RoomStatus { UNKNOWN, DISCOVERED, VISITED, COMPLETED }
 
 ## Какая доля осколков теряется при смерти.
 const DEATH_LOSS := 0.5
+const FIRST_WEAPON := &"katana"
 
 var shards: int = 0
 var checkpoint_room: StringName
@@ -22,6 +27,11 @@ var abilities: Array[StringName] = []
 ## id улучшения -> купленный уровень.
 var upgrades: Dictionary[StringName, int] = {}
 
+## Найденное оружие и то, что в руках.
+var weapons: Array[StringName] = [FIRST_WEAPON]
+var weapon: StringName = FIRST_WEAPON
+## id оружия -> нанесённый им урон.
+var mastery: Dictionary[StringName, int] = {}
 ## Осколки на месте гибели. Пустая комната — ничего не потеряно.
 var drop_room: StringName
 var drop_position: Vector2
@@ -88,6 +98,35 @@ func buy_upgrade(data: UpgradeData) -> bool:
 	return true
 
 
+## Новое оружие сразу оказывается в руках.
+func unlock_weapon(id: StringName) -> void:
+	if not id in weapons:
+		weapons.append(id)
+		weapon_found.emit(id)
+	equip_weapon(id)
+
+
+func equip_weapon(id: StringName) -> void:
+	if id in weapons and id != weapon:
+		weapon = id
+		weapon_changed.emit()
+		changed.emit()
+
+
+func get_mastery_level(id: StringName) -> int:
+	return WeaponData.get_mastery_level(mastery.get(id, 0))
+
+
+## Файл пишем только на новом уровне: удары слишком часты.
+## Остальное попадёт в сохранение вместе с ближайшим другим событием.
+func add_mastery(id: StringName, points: int) -> void:
+	var before := get_mastery_level(id)
+	mastery[id] = mini(mastery.get(id, 0) + points, WeaponData.MASTERY_STEPS[-1])
+	if get_mastery_level(id) > before:
+		weapon_changed.emit()
+		changed.emit()
+
+
 func set_checkpoint(room_id: StringName) -> void:
 	checkpoint_room = room_id
 	light_shrine(room_id)
@@ -129,12 +168,18 @@ func to_dict() -> Dictionary:
 	var levels := {}
 	for id in upgrades:
 		levels[String(id)] = upgrades[id]
+	var skills := {}
+	for id in mastery:
+		skills[String(id)] = mastery[id]
 	return {
 		"shards": shards,
 		"checkpoint_room": String(checkpoint_room),
 		"shrines": shrines.map(func(id: StringName) -> String: return String(id)),
 		"abilities": abilities.map(func(id: StringName) -> String: return String(id)),
 		"upgrades": levels,
+		"weapons": weapons.map(func(id: StringName) -> String: return String(id)),
+		"weapon": String(weapon),
+		"mastery": skills,
 		"rooms": rooms,
 		"flags": _flags.keys().map(func(id: StringName) -> String: return String(id)),
 		"drop": {"room": String(drop_room), "x": drop_position.x, "y": drop_position.y, "amount": drop_amount},
@@ -156,6 +201,14 @@ static func from_dict(data: Dictionary) -> WorldState:
 	var levels := _dict(data.get("upgrades"))
 	for id: Variant in levels:
 		state.upgrades[StringName(str(id))] = maxi(_int(levels[id]), 0)
+	for id: Variant in _list(data.get("weapons")):
+		if id is String and not StringName(id) in state.weapons and _is_weapon(id):
+			state.weapons.append(StringName(id))
+	var in_hand := _text(data.get("weapon"))
+	state.weapon = in_hand if in_hand in state.weapons else FIRST_WEAPON
+	var skills := _dict(data.get("mastery"))
+	for id: Variant in skills:
+		state.mastery[StringName(str(id))] = maxi(_int(skills[id]), 0)
 	var rooms := _dict(data.get("rooms"))
 	for id: Variant in rooms:
 		state._rooms[StringName(str(id))] = clampi(_int(rooms[id]), 0, RoomStatus.COMPLETED) as RoomStatus
@@ -172,6 +225,11 @@ static func from_dict(data: Dictionary) -> WorldState:
 # JSON не различает целые и дробные, а файл мог быть испорчен — проверяем типы.
 static func _int(value: Variant) -> int:
 	return int(value) if value is float or value is int else 0
+
+
+## Оружия из испорченного файла может не быть в игре.
+static func _is_weapon(id: String) -> bool:
+	return id.is_valid_identifier() and ResourceLoader.exists(WeaponData.FOLDER + id + ".tres")
 
 
 static func _text(value: Variant) -> StringName:

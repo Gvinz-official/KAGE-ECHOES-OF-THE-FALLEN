@@ -11,12 +11,11 @@ enum State { FREE, ATTACK, GUARD, HURT, DEAD }
 const HURT_TICKS := 16
 const HURT_INVULNERABLE_TICKS := 55
 const BLOCK_STUN_TICKS := 9
-## Сколько тиков после уклонения тяжёлый удар станет выпадом.
-const DODGE_LINK_TICKS := 9
 ## Сколько тиков после парирования тяжёлый удар станет контратакой.
 const COUNTER_TICKS := 32
 const PARRY_CONCENTRATION := 25
-const DODGE_CONCENTRATION := 15
+## Неуязвимость после раны, которая не сбила удар: иначе враг ранил бы каждый тик.
+const ARMORED_INVULNERABLE_TICKS := 30
 const PARRY_HITSTOP := 9
 
 @export var player: Fighter
@@ -57,6 +56,31 @@ func reset() -> void:
 	_update_movement_lock()
 
 
+## Взять оружие. Начатый удар прерывается: его нет в новом наборе.
+func equip(weapon: WeaponData, mastery: int) -> void:
+	combo.mastery = mastery
+	if combo.weapon == weapon:
+		return
+	combo.weapon = weapon
+	guard.parry_ticks = weapon.parry_ticks
+	guard.block_damage = weapon.block_damage
+	if state == State.ATTACK:
+		_stop_attack()
+	combo.reset()
+	_dodge_link_left = 0
+	_update_movement_lock()
+
+
+## Сколько концентрации стоит удар с учётом владения.
+func get_cost(attack: AttackData) -> int:
+	var discount := WeaponData.MASTERY_DISCOUNT if combo.mastery >= 1 else 0
+	return maxi(attack.concentration_cost - discount, 0)
+
+
+func get_technique_cost() -> int:
+	return get_cost(combo.weapon.get_attack(combo.weapon.technique))
+
+
 func is_invulnerable() -> bool:
 	return _invulnerable_left > 0
 
@@ -90,7 +114,7 @@ func _update_timers() -> void:
 	_counter_left = maxi(_counter_left - 1, 0)
 	_dodge_link_left = maxi(_dodge_link_left - 1, 0)
 	if movement.is_dodging():
-		_dodge_link_left = DODGE_LINK_TICKS
+		_dodge_link_left = combo.weapon.dodge_link_ticks
 	if player.is_on_floor():
 		_air_attack_used = false
 
@@ -103,6 +127,9 @@ func _tick_attack(frame: InputFrame) -> void:
 	# Лёгкий удар в воздухе не должен «приклеивать» к земле.
 	if runner.attack.id == combo.weapon.air_light and player.is_on_floor():
 		_stop_attack()
+		return
+	if runner.can_chain() and not runner.attack.follow_up.is_empty() and not movement.has_buffered_action(player):
+		runner.start(combo.weapon.get_attack(runner.attack.follow_up), runner.facing)
 		return
 	if not runner.can_chain() or _try_attack():
 		return
@@ -134,11 +161,11 @@ func _try_attack() -> bool:
 	if not combo.wants_attack():
 		return false
 	var attack := combo.weapon.get_attack(_pick_attack())
-	if attack == null or not concentration.has(attack.concentration_cost):
+	if attack == null or not concentration.has(get_cost(attack)):
 		return false
 	if movement.is_dodging():
 		movement.end_dodge(player)
-	concentration.spend(attack.concentration_cost)
+	concentration.spend(get_cost(attack))
 	movement.face_input()
 	combo.commit(attack)
 	runner.start(attack, movement.facing)
@@ -168,7 +195,7 @@ func _pick_attack() -> StringName:
 	if heavy and movement.input_y < 0:
 		return weapon.launcher
 	if heavy and movement.input_y > 0 \
-			and concentration.has(weapon.get_attack(weapon.technique).concentration_cost):
+			and concentration.has(get_technique_cost()):
 		return weapon.technique
 	var link := combo.get_link()
 	if not link.is_empty():
@@ -202,7 +229,7 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 	if movement.is_dodge_invulnerable():
 		if not _dodge_rewarded:
 			_dodge_rewarded = true
-			concentration.add(DODGE_CONCENTRATION)
+			concentration.add(combo.weapon.dodge_concentration)
 			dodged_perfectly.emit()
 		return HitInfo.Result.IGNORED
 
@@ -210,7 +237,7 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 	if state == State.GUARD and from_front:
 		if guard.is_parrying():
 			guard.parry_succeeded()
-			concentration.add(PARRY_CONCENTRATION)
+			concentration.add(PARRY_CONCENTRATION + (WeaponData.MASTERY_PARRY if combo.mastery >= 3 else 0))
 			_counter_left = COUNTER_TICKS
 			_stun_left = 0
 			player.freeze(PARRY_HITSTOP)
@@ -221,6 +248,12 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 		player.freeze(hit.attack.hitstop / 2)
 		_take_damage(roundi(hit.damage * guard.block_damage))
 		return HitInfo.Result.BLOCKED
+
+	if state == State.ATTACK and runner.attack.armored and runner.phase != AttackRunner.Phase.RECOVERY:
+		_invulnerable_left = ARMORED_INVULNERABLE_TICKS
+		player.freeze(hit.attack.hitstop / 2)
+		_take_damage(hit.damage)
+		return HitInfo.Result.HIT
 
 	runner.stop()
 	combo.reset()

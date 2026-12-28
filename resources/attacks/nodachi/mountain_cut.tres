@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mountain_cut"
+animation = &"heavy"
+startup = 20
+active = 6
+recovery = 36
+chain_delay = 14
+damage = 88
+poise_damage = 160
+knockback = Vector2(420, -120)
+hitstop = 17
+shake = 10.0
+concentration_gain = 0
+concentration_cost = 60
+armored = true
+lunge_speed = 200.0
+hitbox = Rect2(-16, -66, 112, 66)
+stopped_by_walls = true

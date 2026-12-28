@@ -9,6 +9,9 @@ const LINK_TICKS := 14
 
 @export var weapon: WeaponData
 
+## Уровень владения оружием. Меняется вместе с ним.
+var mastery: int = 0
+
 var _button: int = 0
 var _buffer_left: int = 0
 var _last: AttackData
@@ -52,7 +55,7 @@ func get_link() -> StringName:
 func commit(attack: AttackData) -> void:
 	_buffer_left = 0
 	_last = attack
-	_link_left = LINK_TICKS
+	_link_left = LINK_TICKS + (WeaponData.MASTERY_LINK_TICKS if mastery >= 2 else 0)
 
 
 func _remember(button: InputFrame.Btn) -> void:

@@ -59,7 +59,16 @@ func get_record_progress() -> float:
 
 func can_summon() -> bool:
 	return recording != null and not is_recording() and not echo.is_present() \
-		and _cooldown_left == 0 and energy >= stats.replay_cost and _is_able_to_act()
+		and _cooldown_left == 0 and energy >= get_call_cost() and _is_able_to_act()
+
+
+## Цена вызова и обмена зависит от оружия, с которым сделана запись.
+func get_call_cost() -> float:
+	return stats.replay_cost * (recording.weapon.echo_call_scale if recording != null else 1.0)
+
+
+func get_swap_cost() -> float:
+	return stats.swap_cost * (recording.weapon.echo_swap_scale if recording != null else 1.0)
 
 
 func restore_energy() -> void:
@@ -104,13 +113,13 @@ func tick(frame: InputFrame) -> void:
 
 ## Shadow Swap. Возвращает false, если обмен невозможен.
 func swap() -> bool:
-	if not echo.is_present() or energy < stats.swap_cost or not _is_able_to_act():
+	if not echo.is_present() or energy < get_swap_cost() or not _is_able_to_act():
 		return false
 	var player_point := player.global_position
 	var echo_point := echo.global_position
 	if not _is_free(player, echo_point) or not _is_free(echo, player_point):
 		return false
-	_set_energy(energy - stats.swap_cost)
+	_set_energy(energy - get_swap_cost())
 	_finish_recording()
 	player.combat.reset()
 	player.movement.reset(player)
@@ -147,6 +156,8 @@ func _start_recording() -> void:
 	_current.start_velocity = player.velocity
 	_current.start_dodge_cooldown = player.movement.get_dodge_cooldown()
 	_current.start_concentration = player.concentration.current
+	_current.weapon = player.combat.combo.weapon
+	_current.mastery = player.combat.combo.mastery
 	CombatEvents.echo_record_changed.emit(true)
 
 
@@ -162,7 +173,7 @@ func _finish_recording() -> void:
 func _summon() -> void:
 	if not can_summon():
 		return
-	_set_energy(energy - stats.replay_cost)
+	_set_energy(energy - get_call_cost())
 	echo.movement.can_air_dodge = player.movement.can_air_dodge
 	echo.movement.can_wall_cling = player.movement.can_wall_cling
 	echo.movement.can_air_jump = player.movement.can_air_jump

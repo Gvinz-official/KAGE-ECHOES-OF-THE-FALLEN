@@ -7,6 +7,7 @@ signal boss_defeated(data: EnemyData)
 
 const DROP_SCENE := preload("res://scenes/world/objects/shard_drop.tscn")
 const FADE_TIME := 0.16
+const LIMBO := Vector2(-4000.0, -4000.0) ## далеко от любой комнаты
 ## Насколько ниже комнаты нужно упасть, чтобы вернуться к последнему входу.
 const FALL_MARGIN := 96.0
 ## Сколько секунд видна смерть, прежде чем Рэй вернётся к святилищу.
@@ -81,7 +82,13 @@ func _light_old_shrines() -> void:
 func _switch_room(room_id: StringName, exit_id: StringName) -> void:
 	player.set_active(false)
 	await fader.fade_out(FADE_TIME)
-
+	# Физика узнаёт о переносе только на следующем тике. Без этой паузы Рэй на миг
+	# оказался бы в новой комнате на старом месте и взял бы находку, лежащую там.
+	player.place_at(LIMBO, 0)
+	for i in 2:
+		await get_tree().physics_frame
+	# А комнату загружаем в обычном кадре: до первого тика у неё должен появиться пол.
+	await get_tree().process_frame
 	_load_room(room_id)
 	_last_exit_id = exit_id
 	_respawn()

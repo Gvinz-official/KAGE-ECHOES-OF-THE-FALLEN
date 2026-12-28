@@ -150,9 +150,9 @@ func test_objects_stand_on_floor() -> void:
 		var space := manager.current_room.get_world_2d().direct_space_state
 		var found := 0
 		for node in manager.current_room.find_children("*", "Area2D", true, true):
-			if not (node is Checkpoint or node is ShardCluster or node is AbilityShrine or node is FlagLever or node is MemoryShard):
+			if not (node is Checkpoint or node is ShardCluster or node is AbilityShrine or node is FlagLever or node is MemoryShard or node is WeaponStand):
 				continue
-			found += 1 if node is ShardCluster or node is AbilityShrine or node is MemoryShard else 0
+			found += 1 if node is ShardCluster or node is AbilityShrine or node is MemoryShard or node is WeaponStand else 0
 			var point := (node as Node2D).global_position
 			var query := PhysicsRayQueryParameters2D.create(point + Vector2(0, -6), point + Vector2(0, 3), 3)
 			var hit := space.intersect_ray(query)

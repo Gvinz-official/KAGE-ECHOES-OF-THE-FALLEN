@@ -14,7 +14,7 @@ def old_values(path):
 
 
 def build(name, meta):
-    path = f'resources/{"player" if name == "rei" else "enemies"}/{name}_frames.tres'
+    path = f'resources/{"player" if name.startswith("rei") else "enemies"}/{name}_frames.tres'
     keep = old_values(path); w, h = meta['w'], meta['h']; subs, anims, k = [], [], 0
     for anim, (row, count) in sorted(meta['rows'].items()):
         frames = []

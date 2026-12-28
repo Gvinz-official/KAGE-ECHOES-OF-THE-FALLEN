@@ -13,6 +13,7 @@ const ECHO_COLOR := Color(0.5, 0.8, 1.0)
 @export var sound_hit_heavy: AudioStream
 @export var sound_block: AudioStream
 @export var sound_parry: AudioStream
+@export var sound_pickup: AudioStream
 @export var sound_echo_record: AudioStream
 @export var sound_echo_appear: AudioStream
 @export var sound_echo_swap: AudioStream
@@ -36,6 +37,7 @@ func _ready() -> void:
 		_sparks.append(_create_spark())
 	CombatEvents.attack_swung.connect(_on_attack_swung)
 	CombatEvents.attack_connected.connect(_on_attack_connected)
+	CombatEvents.pickup_collected.connect(_on_pickup_collected)
 	CombatEvents.echo_record_changed.connect(_on_echo_record_changed)
 	CombatEvents.echo_appeared.connect(_on_echo_appeared)
 	CombatEvents.echo_vanished.connect(_on_echo_vanished)
@@ -77,6 +79,12 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result, point: Vector2) 
 			_burst(point, hit.facing, amount, 110.0 + hit.attack.damage * 5.0, Color(0.85, 0.16, 0.22))
 			_play_hit(sound_hit_heavy if heavy else sound_hit_light)
 			camera.shake(hit.attack.shake)
+
+
+func _on_pickup_collected(point: Vector2) -> void:
+	for side: int in [-1, 1]:
+		_burst(point, side, 10, 110.0, Color(1.0, 0.86, 0.55))
+	_play_echo(sound_pickup, 1.0)
 
 
 func _on_echo_record_changed(is_recording: bool) -> void:

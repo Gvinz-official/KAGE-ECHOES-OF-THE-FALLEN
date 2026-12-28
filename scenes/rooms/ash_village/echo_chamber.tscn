@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objects/gate.tscn" id="7_jt8lp"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/spirit_veil.tscn" id="8_caoiy"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_stone.tscn" id="9_poeq0"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/ability_shrine.tscn" id="10_xittt"]
+[ext_resource type="Resource" path="res://resources/abilities/shadow_dash.tres" id="11_fsaf6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqhsm"]
 size = Vector2(24, 96)
@@ -87,6 +89,10 @@ text = "Завеса не пускает живых.
 Пусть Эхо пройдёт первым — и поменяйся с ним."
 
 [node name="StoneEnd" parent="Objects" unique_id=1833304791 instance=ExtResource("9_poeq0")]
-position = Vector2(960, 288)
+position = Vector2(864, 288)
 text = "«Клинок помнит руку, что его держала.
 Рука — не помнит ничего.»"
+
+[node name="DashShrine" parent="Objects" unique_id=1993152923 instance=ExtResource("10_xittt")]
+position = Vector2(1008, 288)
+ability = ExtResource("11_fsaf6")

@@ -8,5 +8,6 @@ script = ExtResource("2_8l7eh")
 id = &"fallen_warrior"
 display_name = "Падший воин"
 max_health = 75
+shards = 6
 poise = 32
 attack = ExtResource("1_o4crl")

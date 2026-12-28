@@ -197,6 +197,8 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
 func receive_hit(hit: HitInfo) -> HitInfo.Result:
 	if state == State.DEAD or is_invulnerable():
 		return HitInfo.Result.IGNORED
+	if not player.is_physics_processing():
+		return HitInfo.Result.IGNORED # идёт переход между комнатами
 	if movement.is_dodge_invulnerable():
 		if not _dodge_rewarded:
 			_dodge_rewarded = true

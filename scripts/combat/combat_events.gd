@@ -6,6 +6,7 @@ extends Node
 @warning_ignore_start("unused_signal")
 signal attack_swung(attack: AttackData)
 signal attack_connected(hit: HitInfo, result: HitInfo.Result, point: Vector2)
+signal pickup_collected(point: Vector2)
 signal echo_record_changed(is_recording: bool)
 signal echo_appeared(point: Vector2)
 signal echo_vanished(point: Vector2)

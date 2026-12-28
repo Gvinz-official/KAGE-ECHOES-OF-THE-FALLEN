@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1_on1lf"]
+
+[resource]
+script = ExtResource("1_on1lf")
+id = &"dojo"
+display_name = "Додзё"
+map_color = Color(0.62, 0.42, 0.36, 1)

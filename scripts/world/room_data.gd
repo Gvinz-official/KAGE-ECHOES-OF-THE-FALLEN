@@ -1,9 +1,15 @@
 class_name RoomData
 extends Resource
-## Неизменное описание комнаты. Прогресс игрока (посещена, зачищена) здесь
-## НЕ хранится — он будет жить в сохранении, иначе смешается с данными проекта.
+## Неизменное описание комнаты. Прогресс игрока хранит WorldState.
 
 @export var id: StringName
 @export var region_id: StringName
 @export var display_name: String
 @export_file("*.tscn") var scene_path: String
+
+@export_group("Карта")
+## Место и размер на карте. 1 клетка — примерно 8 тайлов комнаты.
+@export var map_rect: Rect2i
+@export var has_checkpoint: bool = false
+## Сколько в комнате находок (узлы, которые собираются один раз).
+@export var secret_count: int = 0

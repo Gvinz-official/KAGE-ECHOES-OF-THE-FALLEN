@@ -1,0 +1,38 @@
+class_name TitleScreen
+extends Control
+## Начальный экран: продолжить или начать заново.
+
+@export var save_path: String = SaveManager.DEFAULT_PATH
+
+var _is_confirming: bool = false
+
+@onready var _continue: Button = $Menu/Continue
+@onready var _new_game: Button = $Menu/NewGame
+
+
+func _ready() -> void:
+	_continue.visible = SaveStorage.exists(save_path)
+	_continue.pressed.connect(_start)
+	_new_game.pressed.connect(_on_new_game_pressed)
+	if _continue.visible:
+		_continue.grab_focus()
+	else:
+		_new_game.grab_focus()
+
+
+func _on_new_game_pressed() -> void:
+	if _continue.visible and not _is_confirming:
+		_is_confirming = true
+		_new_game.text = "Стереть прогресс? Нажми ещё раз"
+		return
+	SaveStorage.delete(save_path)
+	_start()
+
+
+func _start() -> void:
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		get_tree().quit()

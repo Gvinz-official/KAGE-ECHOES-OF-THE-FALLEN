@@ -140,6 +140,7 @@ func _summon() -> void:
 	if not can_summon():
 		return
 	_set_energy(energy - stats.replay_cost)
+	echo.movement.can_air_dodge = player.movement.can_air_dodge
 	echo.start(recording, player.global_position, player.movement.facing, stats)
 	CombatEvents.echo_appeared.emit(player.global_position)
 

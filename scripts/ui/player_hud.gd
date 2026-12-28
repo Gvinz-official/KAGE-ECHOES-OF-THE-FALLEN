@@ -8,7 +8,10 @@ const FOCUS_BAR := Rect2(28, 30, 96, 4)
 const ECHO_BAR := Rect2(28, 38, 96, 4)
 const ECHO_ICON := Vector2(18, 40)
 
+const SHARD_ICON := Vector2(33, 53)
+
 @export var player: Player
+@export var save_manager: SaveManager
 
 var _shown_health: float = 0.0
 
@@ -33,6 +36,10 @@ func _draw() -> void:
 	_draw_bar(FOCUS_BAR, float(focus.current) / Concentration.MAXIMUM, ready_color)
 	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
 	_draw_echo(player.echo)
+	draw_colored_polygon(PackedVector2Array([SHARD_ICON + Vector2(0, -6), SHARD_ICON + Vector2(3, 0),
+		SHARD_ICON + Vector2(0, 5), SHARD_ICON + Vector2(-3, 0)]), Color(1.0, 0.82, 0.45))
+	draw_string(get_theme_default_font(), SHARD_ICON + Vector2(8, 4), str(save_manager.state.shards),
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.95, 0.92, 0.85))
 
 
 func _draw_echo(echo: EchoController) -> void:

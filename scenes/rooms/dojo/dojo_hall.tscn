@@ -1,11 +1,13 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="enemy"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_8ci3p"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/dojo.tscn" id="2_y6noa"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/prop_lantern.png" id="3_7r1o4"]
 [ext_resource type="TileSet" path="res://resources/tilesets/placeholder.tres" id="4_kxv5x"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="5_0l8b6"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/checkpoint.tscn" id="7_kxv5x"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="8_0l8b6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="enemy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7syg"]
 size = Vector2(24, 96)
@@ -78,7 +80,16 @@ position = Vector2(64, -96)
 [node name="PlayerStart" type="Marker2D" parent="." unique_id=1518547678]
 position = Vector2(448, 272)
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=2023427850]
 
-[node name="TrainingDummy1" parent="Enemies" instance=ExtResource("enemy")]
+[node name="TrainingDummy1" parent="Enemies" unique_id=953763606 instance=ExtResource("enemy")]
 position = Vector2(736, 288)
+
+[node name="Objects" type="Node2D" parent="." unique_id=278049872]
+
+[node name="Checkpoint" parent="Objects" unique_id=75512774 instance=ExtResource("7_kxv5x")]
+position = Vector2(320, 272)
+
+[node name="Hatch" parent="Objects" unique_id=983959566 instance=ExtResource("8_0l8b6")]
+position = Vector2(160, 288)
+flag = &"dojo_hatch"

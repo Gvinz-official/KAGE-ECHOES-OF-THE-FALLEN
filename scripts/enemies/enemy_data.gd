@@ -14,6 +14,9 @@ extends Resource
 @export_range(0.0, 2.0) var knockback_scale: float = 1.0
 ## Не умирает (манекен).
 @export var immortal: bool = false
+## Побеждённый уникальный враг больше не возвращается.
+@export var unique: bool = false
+@export var shards: int = 0
 
 @export_group("Поведение")
 @export var patrol_speed: float = 28.0

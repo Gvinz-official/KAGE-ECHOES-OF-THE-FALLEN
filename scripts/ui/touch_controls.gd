@@ -11,6 +11,7 @@ const MOVE_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up"
 const INK := Color(0.72, 0.82, 1.0)
 
 ## Кнопка: отступ центра от правого нижнего угла и радиус.
+## Карта — исключение: она в правом верхнем углу.
 const BUTTONS: Dictionary[StringName, Vector3] = {
 	&"jump": Vector3(54.0, 58.0, 30.0),
 	&"light_attack": Vector3(126.0, 50.0, 29.0),
@@ -19,6 +20,7 @@ const BUTTONS: Dictionary[StringName, Vector3] = {
 	&"block": Vector3(44.0, 126.0, 24.0),
 	&"echo": Vector3(174.0, 104.0, 25.0),
 	&"echo_record": Vector3(232.0, 92.0, 21.0),
+	&"map": Vector3(34.0, 30.0, 19.0),
 }
 const LABELS: Dictionary[StringName, String] = {
 	&"jump": "Прыжок",
@@ -28,6 +30,7 @@ const LABELS: Dictionary[StringName, String] = {
 	&"block": "Блок",
 	&"echo": "Эхо",
 	&"echo_record": "Запись",
+	&"map": "Карта",
 }
 
 var _stick_finger: int = -1
@@ -68,6 +71,8 @@ func release_all() -> void:
 
 
 func get_button_center(action: StringName) -> Vector2:
+	if action == &"map":
+		return Vector2(size.x - BUTTONS[action].x, BUTTONS[action].y)
 	return size - Vector2(BUTTONS[action].x, BUTTONS[action].y)
 
 

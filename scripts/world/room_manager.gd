@@ -4,13 +4,15 @@ extends Node
 
 signal room_entered(data: RoomData)
 
+const DROP_SCENE := preload("res://scenes/world/objects/shard_drop.tscn")
 const FADE_TIME := 0.16
 ## Насколько ниже комнаты нужно упасть, чтобы вернуться к последнему входу.
 const FALL_MARGIN := 96.0
-## Сколько секунд видна смерть, прежде чем Рэй вернётся ко входу.
+## Сколько секунд видна смерть, прежде чем Рэй вернётся к святилищу.
 const DEATH_PAUSE := 1.1
 
 @export var world: WorldGraph
+@export var save_manager: SaveManager
 @export var player: Player
 @export var camera: RoomCamera
 @export var room_container: Node2D
@@ -18,20 +20,30 @@ const DEATH_PAUSE := 1.1
 
 var current_room: Room
 var current_data: RoomData
+var state: WorldState
 
+## Пусто — Рэй появился у святилища или в начальной точке.
 var _last_exit_id: StringName
 var _is_changing: bool = false
+## Где Рэй последний раз стоял на земле: сюда упадут осколки.
+var _last_ground: Vector2
 
 
 func _ready() -> void:
-	_load_room(world.start_room)
-	var start := current_room.get_node("PlayerStart") as Marker2D
-	_place_player(start.global_position, 1)
+	state = save_manager.state
+	state.ability_unlocked.connect(func(_id: StringName) -> void: _apply_abilities())
+	_apply_abilities()
 	player.died.connect(_on_player_died)
+	_load_room(_get_respawn_room())
+	_respawn()
 
 
 func _physics_process(_delta: float) -> void:
-	if not _is_changing and player.global_position.y > current_room.size.y + FALL_MARGIN:
+	if _is_changing:
+		return
+	if player.is_on_floor():
+		_last_ground = player.global_position
+	if player.global_position.y > current_room.size.y + FALL_MARGIN:
 		_respawn()
 
 
@@ -39,7 +51,7 @@ func is_changing() -> bool:
 	return _is_changing
 
 
-## Пустой exit_id — появиться в точке PlayerStart.
+## Пустой exit_id — появиться у святилища или в точке PlayerStart.
 func change_room(room_id: StringName, exit_id: StringName) -> void:
 	if _is_changing:
 		return
@@ -68,40 +80,90 @@ func _load_room(room_id: StringName) -> void:
 		current_room.queue_free()
 	current_data = data
 	current_room = (load(data.scene_path) as PackedScene).instantiate() as Room
+	current_room.room_id = data.id
+	current_room.state = state
 	current_room.exit_triggered.connect(_on_exit_triggered)
 	room_container.add_child(current_room)
+	_prepare_enemies()
+	_place_drop()
+	_update_discovery()
 	room_entered.emit(data)
 
 
-func _place_at_exit(exit_id: StringName) -> void:
-	_last_exit_id = exit_id
-	var room_exit := current_room.find_exit(exit_id)
-	assert(room_exit != null, "В комнате %s нет выхода %s" % [current_data.id, exit_id])
-	_place_player(room_exit.arrival.global_position, room_exit.arrival_facing)
+func _prepare_enemies() -> void:
+	for enemy in current_room.get_enemies():
+		var key := current_room.get_key(enemy)
+		if enemy.data.unique and state.has_flag(key):
+			enemy.free()
+			continue
+		enemy.defeated.connect(_on_enemy_defeated.bind(enemy, key))
+
+
+func _place_drop() -> void:
+	if state.drop_amount == 0 or state.drop_room != current_data.id:
+		return
+	var drop: ShardDrop = DROP_SCENE.instantiate()
+	drop.state = state
+	drop.position = state.drop_position
+	current_room.add_child(drop)
+
+
+## Отметить комнату посещённой, соседей за открытыми проходами — замеченными.
+func _update_discovery() -> void:
+	state.raise_room_status(current_data.id, WorldState.RoomStatus.VISITED)
+	for link in world.get_links(current_data.id):
+		if link.is_open(state):
+			state.raise_room_status(link.get_other(current_data.id), WorldState.RoomStatus.DISCOVERED)
+	if state.count_room_flags(current_data.id) >= current_data.secret_count:
+		state.raise_room_status(current_data.id, WorldState.RoomStatus.COMPLETED)
+
+
+func _apply_abilities() -> void:
+	player.movement.can_air_dodge = state.has_ability(&"shadow_dash")
+
+
+## Комната последнего святилища. Если в новой версии игры его убрали — начало.
+func _get_respawn_room() -> StringName:
+	var data := world.get_room(state.checkpoint_room)
+	return data.id if data != null and data.has_checkpoint else world.start_room
 
 
 func _place_player(point: Vector2, facing: int) -> void:
 	player.place_at(point, facing)
+	_last_ground = point
 	camera.set_room_bounds(Rect2(Vector2.ZERO, current_room.size))
 	camera.snap_to_target()
 
 
 func _respawn() -> void:
-	if _last_exit_id.is_empty():
-		_place_player((current_room.get_node("PlayerStart") as Marker2D).global_position, 1)
+	if not _last_exit_id.is_empty():
+		var room_exit := current_room.find_exit(_last_exit_id)
+		assert(room_exit != null, "В комнате %s нет выхода %s" % [current_data.id, _last_exit_id])
+		_place_player(room_exit.arrival.global_position, room_exit.arrival_facing)
+		return
+	var checkpoint := current_room.find_checkpoint()
+	if checkpoint != null and state.checkpoint_room == current_data.id:
+		_place_player(checkpoint.global_position, 1)
 	else:
-		_place_at_exit(_last_exit_id)
+		_place_player((current_room.get_node(^"PlayerStart") as Marker2D).global_position, 1)
 
 
-## Комната загружается заново, поэтому обычные враги возвращаются.
-## Полноценные контрольные точки появятся в блоке 4.
+func _on_enemy_defeated(enemy: Enemy, key: StringName) -> void:
+	state.add_shards(enemy.data.shards)
+	if enemy.data.unique:
+		state.set_flag(key)
+
+
+## Половина осколков остаётся на месте гибели, Рэй возвращается к святилищу.
+## Комната загружается заново, поэтому обычные враги тоже возвращаются.
 func _on_player_died() -> void:
 	if _is_changing:
 		return
 	_is_changing = true
-	await get_tree().create_timer(DEATH_PAUSE).timeout
+	state.lose_shards_at(current_data.id, _last_ground)
+	await get_tree().create_timer(DEATH_PAUSE, false).timeout
 	player.revive()
-	await _switch_room(current_data.id, _last_exit_id)
+	await _switch_room(_get_respawn_room(), &"")
 
 
 func _on_exit_triggered(exit_id: StringName) -> void:
@@ -109,5 +171,7 @@ func _on_exit_triggered(exit_id: StringName) -> void:
 	if destination.is_empty():
 		push_warning("Выход никуда не ведёт: %s/%s" % [current_data.id, exit_id])
 		return
+	# Находки комнаты могли измениться, пока Рэй был внутри.
+	_update_discovery()
 	# Сигнал приходит во время расчёта физики, менять сцену сразу нельзя.
 	change_room.call_deferred(destination[0], destination[1])

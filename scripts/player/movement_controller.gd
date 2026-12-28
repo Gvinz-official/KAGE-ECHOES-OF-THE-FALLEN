@@ -20,6 +20,10 @@ var locked: bool = false
 var drive_speed: float = 0.0 ## шаг вперёд во время удара
 var gravity_scale: float = 1.0
 
+## Shadow Dash: рывок работает и в воздухе, один раз до касания земли.
+var can_air_dodge: bool = false
+
+var _air_dodge_ready: bool = true
 var _input_x: int = 0
 var _dodge_buffer: int = 0
 var _coyote: int = 0
@@ -43,7 +47,7 @@ func is_dodge_invulnerable() -> bool:
 ## Игрок просит прыжок или уклонение, и оно сейчас возможно.
 func has_buffered_action(body: CharacterBody2D) -> bool:
 	return (_jump_buffer > 0 and _coyote > 0) \
-		or (_dodge_buffer > 0 and _dodge_cooldown == 0 and body.is_on_floor())
+		or (_dodge_buffer > 0 and _dodge_cooldown == 0 and _is_dodge_allowed(body.is_on_floor()))
 
 
 func get_dodge_cooldown() -> int:
@@ -73,6 +77,7 @@ func reset(body: CharacterBody2D) -> void:
 	_coyote = 0
 	_jump_buffer = 0
 	_dodge_left = 0
+	_air_dodge_ready = true
 	_dodge_buffer = 0
 	_dodge_cooldown = 0
 	_drop_left = 0
@@ -104,9 +109,16 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	_try_jump(body, frame, on_floor)
 	body.move_and_slide()
 
-	# Уклонение — только по земле: пропасти оставлены для будущего Shadow Dash.
+	# Без Shadow Dash рывок обрывается у края: пропасти им не пересечь.
 	if is_dodging() and not body.is_on_floor():
-		end_dodge(body)
+		if can_air_dodge:
+			_air_dodge_ready = false
+		else:
+			end_dodge(body)
+
+
+func _is_dodge_allowed(on_floor: bool) -> bool:
+	return on_floor or (can_air_dodge and _air_dodge_ready)
 
 
 ## Запомнить направление. Вызывается до боя, чтобы удар начался в нужную сторону.
@@ -123,6 +135,8 @@ func _apply_locked(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
 
 func _update_timers(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void:
 	_coyote = stats.coyote_ticks if on_floor else maxi(_coyote - 1, 0)
+	if on_floor:
+		_air_dodge_ready = true
 	_jump_buffer = maxi(_jump_buffer - 1, 0)
 	_dodge_cooldown = maxi(_dodge_cooldown - 1, 0)
 	if frame.is_pressed(InputFrame.Btn.JUMP):
@@ -139,7 +153,7 @@ func _update_timers(body: CharacterBody2D, frame: InputFrame, on_floor: bool) ->
 func _try_dodge(on_floor: bool) -> void:
 	if _dodge_buffer == 0:
 		return
-	if not on_floor or is_dodging() or _dodge_cooldown > 0:
+	if not _is_dodge_allowed(on_floor) or is_dodging() or _dodge_cooldown > 0:
 		return
 	_dodge_buffer = 0
 	_dodge_left = stats.dodge_ticks
@@ -161,6 +175,9 @@ func _apply_run(body: CharacterBody2D, frame: InputFrame, on_floor: bool, delta:
 
 func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
 	if on_floor and body.velocity.y >= 0.0:
+		return
+	if is_dodging() and can_air_dodge:
+		body.velocity.y = 0.0 # рывок в воздухе идёт ровно
 		return
 	var gravity := stats.get_gravity() * gravity_scale
 	if body.velocity.y > 0.0:

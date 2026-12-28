@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/ability_data.gd" id="1_dnglo"]
+
+[resource]
+script = ExtResource("1_dnglo")
+id = &"shadow_dash"
+display_name = "Теневой рывок"
+description = "Рывок теперь работает и в воздухе"

@@ -35,6 +35,12 @@ func run_all() -> int:
 # --- Помощники --------------------------------------------------------------
 
 ## Пол y=0 от -200 до 200 и тонкая платформа y=-60 от -130 до -70.
+## Отдельный файл: тесты никогда не трогают настоящее сохранение.
+## Номер процесса в имени позволяет запускать наборы одновременно.
+static func get_test_save() -> String:
+	return "user://test_save_%d.json" % OS.get_process_id()
+
+
 func _setup_stage() -> void:
 	_stage = Node2D.new()
 	add_child(_stage)
@@ -50,10 +56,13 @@ func _setup_stage() -> void:
 
 
 ## Игра целиком. Без врагов — для проверок геометрии комнат.
-func _setup_game(with_enemies: bool = false) -> RoomManager:
+func _setup_game(with_enemies: bool = false, keep_save: bool = false) -> RoomManager:
+	if not keep_save:
+		SaveStorage.delete(get_test_save())
 	_stage = Node2D.new()
 	add_child(_stage)
 	var main := MAIN_SCENE.instantiate()
+	(main.get_node("SaveManager") as SaveManager).save_path = get_test_save()
 	_stage.add_child(main)
 	_player = main.get_node("Player")
 	_input = ScriptedInputSource.new()

@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1_w7oqk"]
+[ext_resource type="Script" path="res://scripts/map/map_screen.gd" id="2_4gwf6"]
+[ext_resource type="Script" path="res://scripts/map/map_view.gd" id="3_skfsy"]
+
+[node name="MapScreen" type="Control" unique_id=768161865]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_w7oqk")
+script = ExtResource("2_4gwf6")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1660036202]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.07, 0.96)
+
+[node name="View" type="Control" parent="." unique_id=777730222]
+clip_contents = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_skfsy")
+
+[node name="Header" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.11, 0.94)
+
+[node name="Region" type="Label" parent="." unique_id=281110617]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.86, 0.9, 1, 1)
+
+[node name="Progress" type="Label" parent="." unique_id=1583821760]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 34.0
+offset_right = 320.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.62, 0.68, 0.9, 1)
+
+[node name="Buttons" type="HBoxContainer" parent="." unique_id=1635271369]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -46.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ZoomOut" type="Button" parent="Buttons" unique_id=725444959]
+layout_mode = 2
+focus_mode = 0
+text = " – "
+
+[node name="ZoomIn" type="Button" parent="Buttons" unique_id=1227900251]
+layout_mode = 2
+focus_mode = 0
+text = " + "
+
+[node name="Center" type="Button" parent="Buttons" unique_id=1619955159]
+layout_mode = 2
+focus_mode = 0
+text = "Где я"
+
+[node name="Close" type="Button" parent="Buttons" unique_id=2082963646]
+layout_mode = 2
+focus_mode = 0
+text = "Закрыть"
+
+[node name="Exit" type="Button" parent="Buttons" unique_id=1521130118]
+layout_mode = 2
+focus_mode = 0
+text = "В меню"

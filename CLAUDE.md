@@ -18,6 +18,10 @@
 - `CombatEvents` — единственный AutoLoad, только для эффектов и звука.
 - `Fighter` и `Player` только связывают компоненты. Новая логика — отдельным узлом.
 - `RoomManager` держит одну комнату; куда ведут выходы, решает `WorldGraph`.
+- Прогресс: `SaveManager` держит `WorldState` и пишет его через `SaveStorage`. Новое поле прогресса — в `to_dict()` и `from_dict()` со значением по умолчанию; смена смысла старого поля — `VERSION` и `_migrate()`.
+- Объекты комнаты берут прогресс из `(owner as Room).state`, ключ находки — `Room.get_key(node)`: имена таких узлов не менять.
+- Карта (`MapView`) рисуется из `WorldGraph` и `WorldState`, картинок карты нет.
+- При смерти теряется часть осколков, их можно вернуть на месте гибели, — решение разработчика.
 - Ресурсы (`RoomData` и др.) неизменны. Прогресс игрока — только в сохранении.
 
 ## Проверка
@@ -28,3 +32,5 @@
 godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
+
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`).

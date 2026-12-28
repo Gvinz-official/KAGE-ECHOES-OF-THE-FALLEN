@@ -1,21 +1,31 @@
 extends Node
 ## Автотесты. Запуск:
 ##   godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
+## Один набор:  ... res://tests/test_runner.tscn -- world
 ## Код выхода 0 — всё прошло.
 
-const SUITES: Array[GDScript] = [
-	preload("res://tests/test_foundation.gd"),
-	preload("res://tests/test_combat.gd"),
-	preload("res://tests/test_echo.gd"),
-]
+const SUITES: Dictionary[String, GDScript] = {
+	"foundation": preload("res://tests/test_foundation.gd"),
+	"combat": preload("res://tests/test_combat.gd"),
+	"echo": preload("res://tests/test_echo.gd"),
+	"world": preload("res://tests/test_world.gd"),
+}
 
 
 func _ready() -> void:
+	var names := OS.get_cmdline_user_args()
+	if names.is_empty():
+		names = PackedStringArray(SUITES.keys())
 	var failures := 0
-	for script in SUITES:
-		var suite := script.new() as TestSuite
+	for suite_name in names:
+		if not SUITES.has(suite_name):
+			print("Нет набора тестов: %s" % suite_name)
+			failures += 1
+			continue
+		var suite := SUITES[suite_name].new() as TestSuite
 		add_child(suite)
 		failures += await suite.run_all()
 		suite.free()
+	SaveStorage.delete(TestSuite.get_test_save())
 	print("Ошибок: %d" % failures)
 	get_tree().quit(1 if failures > 0 else 0)

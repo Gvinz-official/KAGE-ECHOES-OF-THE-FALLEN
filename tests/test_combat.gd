@@ -235,7 +235,8 @@ func test_death_returns_player() -> void:
 	await _ticks(30)
 	_check(_player.health.current == 100, "здоровье не восстановлено")
 	_check(_player.combat.state == PlayerCombat.State.FREE, "остался мёртвым")
-	_check(manager.current_data.id == &"village_gate", "не та комната")
+	_check(manager.current_data.id == manager.world.start_room, "без святилища нужно вернуться в начало")
+	await manager.change_room(&"village_gate", &"west")
 	_check(manager.current_room.get_node("Enemies").get_child_count() > 0, "враги не вернулись")
 
 

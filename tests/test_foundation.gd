@@ -202,7 +202,7 @@ func test_bot_walks_the_whole_loop() -> void:
 	var route: Array[StringName] = [&"village_gate", &"market_street", &"old_well", &"buried_passage", &"dojo_hall"]
 	for expected in route:
 		var from := manager.current_data.id
-		_input.play(_bot_for(from))
+		_input.play(_bot_for(from, manager.state))
 		var guard := 0
 		while manager.current_data.id == from and guard < 3000:
 			await get_tree().physics_frame
@@ -229,7 +229,7 @@ func test_bot_climbs_the_well() -> void:
 
 # --- Боты ------------------------------------------------------------------
 
-func _bot_for(room: StringName) -> Callable:
+func _bot_for(room: StringName, state: WorldState) -> Callable:
 	match room:
 		&"old_well":
 			# Вниз сквозь платформы, а на дне — налево.
@@ -240,7 +240,18 @@ func _bot_for(room: StringName) -> Callable:
 					f.move_y = 1
 					_button(f, J, t % 20, 0, 2)
 		&"buried_passage":
-			return _climb_bot(14 * 16)
+			# Ударить рычаг, который открывает люк, и подняться в додзё.
+			var climb := _climb_bot(14 * 16)
+			return func(t: int, f: InputFrame) -> void:
+				if state.has_flag(&"dojo_hatch"):
+					climb.call(t, f)
+				elif _player.global_position.x > 218.0:
+					f.move_x = -1
+					_button(f, J, t % 45, 0, 30)
+				elif _player.global_position.x < 180.0:
+					f.move_x = 1
+				else:
+					_button(f, InputFrame.Btn.LIGHT, t % 40, 0, 2)
 	# Бежать вправо, перепрыгивая препятствия, но в колодец упасть, а не перелететь.
 	return func(t: int, f: InputFrame) -> void:
 		f.move_x = 1

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1_ekl1d"]
+
+[resource]
+script = ExtResource("1_ekl1d")
+id = &"ash_village"
+display_name = "Пепельная деревня"
+map_color = Color(0.42, 0.38, 0.82, 1)

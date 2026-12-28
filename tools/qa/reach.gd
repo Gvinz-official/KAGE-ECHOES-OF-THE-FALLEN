@@ -169,7 +169,8 @@ func _prepare(room: Room, closed: bool) -> bool:
 		elif node is IceLedge:
 			node.set_script(null)
 		elif node is ShardCluster or node is AbilityShrine or node is FlagLever or node is Checkpoint \
-				or node is MemoryShard or node is PressurePlate or node is EndingAltar or node is UpgradeAltar:
+				or node is MemoryShard or node is PressurePlate or node is EndingAltar or node is UpgradeAltar \
+				or node is WeaponStand or node is RelicStand:
 			var point := (node as Node2D).position
 			_goals[String(node.name)] = Rect2(point - Vector2(14.0, 34.0), Vector2(28.0, 36.0))
 			node.free()

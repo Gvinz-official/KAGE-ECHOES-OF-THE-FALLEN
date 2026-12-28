@@ -17,6 +17,7 @@ var start_concentration: int = 0
 ## даже если Рэй уже сменил оружие.
 var weapon: WeaponData
 var mastery: int = 0
+var relics: Array[RelicData] = []
 
 var action_count: int = 0
 

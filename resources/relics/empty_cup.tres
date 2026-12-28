@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/relic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/relic_empty_cup.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"empty_cup"
+display_name = "Пустая чаша"
+description = "Приём за концентрацию лечит, если попал: 12 здоровья."
+hint = "Проклятые шахты"
+icon = ExtResource("2")
+value = 12.0

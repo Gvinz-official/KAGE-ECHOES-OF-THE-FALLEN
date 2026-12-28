@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/brazier.png" id="p_brazier"]
 [ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="p_lantern"]
 [ext_resource type="Resource" path="res://resources/memories/echo.tres" id="mem_echo"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/mask_shard.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(112, 24)
@@ -86,3 +88,7 @@ memory = ExtResource("mem_echo")
 [node name="RoomShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(664.0, 320)
 amount = 56
+
+[node name="MaskShard" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(392, 320)
+relic = ExtResource("relic_data")

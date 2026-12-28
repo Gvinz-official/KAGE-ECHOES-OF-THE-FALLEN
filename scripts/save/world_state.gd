@@ -11,6 +11,9 @@ signal upgrades_changed
 signal weapon_found(id: StringName)
 ## Сменилось оружие в руках или уровень владения.
 signal weapon_changed
+signal relic_found(id: StringName)
+## Рэй надел или снял реликвию.
+signal relics_changed
 
 ## Порядок важен: состояние комнаты только растёт.
 enum RoomStatus { UNKNOWN, DISCOVERED, VISITED, COMPLETED }
@@ -18,6 +21,9 @@ enum RoomStatus { UNKNOWN, DISCOVERED, VISITED, COMPLETED }
 ## Какая доля осколков теряется при смерти.
 const DEATH_LOSS := 0.5
 const FIRST_WEAPON := &"katana"
+## Сколько реликвий можно надеть сразу и сколько найти ради ещё одного места.
+const RELIC_SLOTS := 2
+const RELICS_FOR_SLOT := 5
 
 var shards: int = 0
 var checkpoint_room: StringName
@@ -32,6 +38,9 @@ var weapons: Array[StringName] = [FIRST_WEAPON]
 var weapon: StringName = FIRST_WEAPON
 ## id оружия -> нанесённый им урон.
 var mastery: Dictionary[StringName, int] = {}
+## Найденные и надетые реликвии.
+var relics: Array[StringName] = []
+var worn_relics: Array[StringName] = []
 ## Осколки на месте гибели. Пустая комната — ничего не потеряно.
 var drop_room: StringName
 var drop_position: Vector2
@@ -127,6 +136,33 @@ func add_mastery(id: StringName, points: int) -> void:
 		changed.emit()
 
 
+func get_relic_slots() -> int:
+	return RELIC_SLOTS + (1 if relics.size() >= RELICS_FOR_SLOT else 0)
+
+
+## Если есть свободное место, находка сразу надевается.
+func unlock_relic(id: StringName) -> void:
+	if id in relics:
+		return
+	relics.append(id)
+	relic_found.emit(id)
+	if not toggle_relic(id):
+		changed.emit()
+
+
+## Надеть или снять. false — не найдена или все места заняты.
+func toggle_relic(id: StringName) -> bool:
+	if id in worn_relics:
+		worn_relics.erase(id)
+	elif id in relics and worn_relics.size() < get_relic_slots():
+		worn_relics.append(id)
+	else:
+		return false
+	relics_changed.emit()
+	changed.emit()
+	return true
+
+
 func set_checkpoint(room_id: StringName) -> void:
 	checkpoint_room = room_id
 	light_shrine(room_id)
@@ -180,6 +216,8 @@ func to_dict() -> Dictionary:
 		"weapons": weapons.map(func(id: StringName) -> String: return String(id)),
 		"weapon": String(weapon),
 		"mastery": skills,
+		"relics": relics.map(func(id: StringName) -> String: return String(id)),
+		"worn_relics": worn_relics.map(func(id: StringName) -> String: return String(id)),
 		"rooms": rooms,
 		"flags": _flags.keys().map(func(id: StringName) -> String: return String(id)),
 		"drop": {"room": String(drop_room), "x": drop_position.x, "y": drop_position.y, "amount": drop_amount},
@@ -202,13 +240,19 @@ static func from_dict(data: Dictionary) -> WorldState:
 	for id: Variant in levels:
 		state.upgrades[StringName(str(id))] = maxi(_int(levels[id]), 0)
 	for id: Variant in _list(data.get("weapons")):
-		if id is String and not StringName(id) in state.weapons and _is_weapon(id):
+		if id is String and not StringName(id) in state.weapons and _is_known(WeaponData.FOLDER, id):
 			state.weapons.append(StringName(id))
 	var in_hand := _text(data.get("weapon"))
 	state.weapon = in_hand if in_hand in state.weapons else FIRST_WEAPON
 	var skills := _dict(data.get("mastery"))
 	for id: Variant in skills:
 		state.mastery[StringName(str(id))] = maxi(_int(skills[id]), 0)
+	for id: Variant in _list(data.get("relics")):
+		if id is String and not StringName(id) in state.relics and _is_known(RelicData.FOLDER, id):
+			state.relics.append(StringName(id))
+	for id: Variant in _list(data.get("worn_relics")):
+		if id is String and not StringName(id) in state.worn_relics:
+			state.toggle_relic(StringName(id))
 	var rooms := _dict(data.get("rooms"))
 	for id: Variant in rooms:
 		state._rooms[StringName(str(id))] = clampi(_int(rooms[id]), 0, RoomStatus.COMPLETED) as RoomStatus
@@ -227,9 +271,9 @@ static func _int(value: Variant) -> int:
 	return int(value) if value is float or value is int else 0
 
 
-## Оружия из испорченного файла может не быть в игре.
-static func _is_weapon(id: String) -> bool:
-	return id.is_valid_identifier() and ResourceLoader.exists(WeaponData.FOLDER + id + ".tres")
+## Предмета из испорченного файла может не быть в игре.
+static func _is_known(folder: String, id: String) -> bool:
+	return id.is_valid_identifier() and ResourceLoader.exists(folder + id + ".tres")
 
 
 static func _text(value: Variant) -> StringName:

@@ -31,6 +31,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 
 
 func revive() -> void:
+	combat.is_ash_spent = false
 	health.restore()
 	concentration.reset()
 	echo.restore_energy()

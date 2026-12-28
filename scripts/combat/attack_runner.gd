@@ -15,6 +15,8 @@ const WALL_LAYER := 1
 
 ## Множитель урона бойца.
 var damage_scale: float = 1.0
+## Множитель реликвий для текущего удара, его ставит PlayerCombat.
+var relic_scale: float = 1.0
 var attack: AttackData
 var facing: int = 1
 var phase: Phase = Phase.NONE
@@ -131,7 +133,7 @@ func _find_targets(body: CharacterBody2D) -> void:
 		hit.target = hurtbox
 		hit.attack = attack
 		hit.facing = facing
-		hit.damage = roundi(attack.damage * damage_scale)
+		hit.damage = roundi(attack.damage * damage_scale * relic_scale)
 		var result := hurtbox.receive(hit)
 		if result == HitInfo.Result.IGNORED:
 			continue

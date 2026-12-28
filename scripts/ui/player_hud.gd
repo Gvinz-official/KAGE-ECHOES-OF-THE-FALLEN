@@ -39,11 +39,20 @@ func _draw() -> void:
 	_draw_bar(FOCUS_BAR, float(focus.current) / Concentration.MAXIMUM, ready_color)
 	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
 	_draw_echo(player.echo)
+	_draw_relics(Vector2(80, 46))
 	draw_texture(EMBLEM, Vector2(3, 9))
 	draw_colored_polygon(PackedVector2Array([SHARD_ICON + Vector2(0, -6), SHARD_ICON + Vector2(3, 0),
 		SHARD_ICON + Vector2(0, 5), SHARD_ICON + Vector2(-3, 0)]), Color(1.0, 0.82, 0.45))
 	draw_string(get_theme_default_font(), SHARD_ICON + Vector2(8, 4), str(save_manager.state.shards),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.95, 0.92, 0.85))
+
+
+## Надетые реликвии. Потухший «Пепел дома» ждёт святилища.
+func _draw_relics(point: Vector2) -> void:
+	for relic in player.combat.relics:
+		var is_spent := relic.id == RelicData.ASH and player.combat.is_ash_spent
+		draw_texture(relic.icon, point, Color(1, 1, 1, 0.3 if is_spent else 1.0))
+		point.x += 19.0
 
 
 func _draw_echo(echo: EchoController) -> void:

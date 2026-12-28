@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/crystal_lens.tscn" id="crystal_lens"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/echo_hunter.tscn" id="echo_hunter"]
 [ext_resource type="Resource" path="res://resources/memories/ore.tres" id="mem_ore"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/empty_cup.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(112, 24)
@@ -208,3 +210,7 @@ position = Vector2(1728, 264)
 [node name="StoneTunnel" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(1824, 448)
 text = "Срок — пока не погаснет лампа. Лампы здесь не гаснут."
+
+[node name="EmptyCup" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(376, 224)
+relic = ExtResource("relic_data")

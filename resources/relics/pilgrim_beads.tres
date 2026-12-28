@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/relic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/relic_pilgrim_beads.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pilgrim_beads"
+display_name = "Чётки паломника"
+description = "Все враги комнаты без единой раны: осколков больше наполовину."
+hint = "Гора мёртвых"
+icon = ExtResource("2")
+value = 0.5

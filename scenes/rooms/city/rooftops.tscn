@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/roof_shade.tscn" id="roof_shade"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/lamplighter.tscn" id="lamplighter"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/duelist.tscn" id="duelist"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/red_thread.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(112, 24)
@@ -154,3 +156,7 @@ amount = 24
 [node name="StoneSun" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(752, 256)
 text = "Солнце погасили, чтобы никто не видел, сколько нас осталось."
+
+[node name="RedThread" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(1128, 80)
+relic = ExtResource("relic_data")

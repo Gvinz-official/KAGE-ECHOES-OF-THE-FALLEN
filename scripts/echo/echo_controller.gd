@@ -7,6 +7,9 @@ extends Node
 
 signal energy_changed(current: float, maximum: float)
 
+## Обрыв «Красной нити» — не чаще, чем раз в столько тиков.
+const THREAD_COOLDOWN := 45
+
 @export var player: Player
 @export var stats: EchoStats
 @export var echo_scene: PackedScene
@@ -25,6 +28,7 @@ var recording: EchoRecording ## последняя готовая запись
 var _current: EchoRecording ## запись, которая идёт сейчас
 var _cooldown_left: int = 0
 var _burst_cooldown: int = 0
+var _thread_cooldown: int = 0
 var _player_hit_at: int = -1000
 var _echo_hit_at: int = -1000
 
@@ -85,6 +89,7 @@ func interrupt() -> void:
 func tick(frame: InputFrame) -> void:
 	_cooldown_left = maxi(_cooldown_left - 1, 0)
 	_burst_cooldown = maxi(_burst_cooldown - 1, 0)
+	_thread_cooldown = maxi(_thread_cooldown - 1, 0)
 	_set_energy(energy + stats.energy_per_second / Engine.physics_ticks_per_second)
 
 	if frame.is_pressed(InputFrame.Btn.RECORD):
@@ -127,6 +132,10 @@ func swap() -> bool:
 	player.global_position = echo_point
 	echo.global_position = player_point
 	CombatEvents.echo_swapped.emit(player_point, echo_point)
+	var thread := player.combat.get_relic(RelicData.THREAD)
+	if thread != null and _thread_cooldown == 0:
+		_thread_cooldown = THREAD_COOLDOWN
+		SoulBurst.launch.call_deferred(burst_scene, player, player_point + Vector2(0.0, -20.0), thread.attack)
 	return true
 
 
@@ -158,6 +167,7 @@ func _start_recording() -> void:
 	_current.start_concentration = player.concentration.current
 	_current.weapon = player.combat.combo.weapon
 	_current.mastery = player.combat.combo.mastery
+	_current.relics = player.combat.relics
 	CombatEvents.echo_record_changed.emit(true)
 
 
@@ -211,7 +221,8 @@ func _set_energy(value: float) -> void:
 
 
 func _on_echo_dissolved() -> void:
-	_cooldown_left = stats.cooldown_ticks
+	var bell := player.combat.get_relic(RelicData.BELL)
+	_cooldown_left = roundi(stats.cooldown_ticks * (bell.value if bell != null else 1.0))
 	CombatEvents.echo_vanished.emit(echo.global_position)
 
 

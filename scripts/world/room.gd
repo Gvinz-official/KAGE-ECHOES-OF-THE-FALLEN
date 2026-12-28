@@ -11,6 +11,8 @@ signal exit_triggered(exit_id: StringName)
 signal upgrades_requested
 ## Рэй у стойки в додзё хочет сменить оружие.
 signal weapons_requested
+## Рэй у полки в додзё хочет сменить реликвии.
+signal relics_requested
 ## Рэй у святилища хочет перейти к другому.
 signal travel_requested
 ## Рэй коснулся осколка памяти или открыл свиток: point — место на полу.

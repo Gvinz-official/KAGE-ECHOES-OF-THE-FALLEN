@@ -764,6 +764,27 @@ def weapon_objects():
     part('weapon_rack', 52, 44, rack)
 
 
+def relic_objects():
+    GOLD, BONE, RED_, IRON = ramp((92, 62, 38), (204, 160, 86), (250, 220, 140)), ramp((120, 114, 130), (214, 208, 206), (250, 246, 240)), ramp((88, 18, 34), (190, 44, 56), (240, 110, 96)), ramp((40, 42, 62), (112, 118, 150), (180, 190, 220))
+    def tsuba(c): c.ellipse((8, 8), 6.5, 6.5, GOLD); c.ellipse((8, 8), 2.2, 2.6, ramp((14, 12, 22), (28, 24, 38))); c.line((9, 5), (13, 2), (30, 20, 26)); c.line((9, 5), (11, 6), (30, 20, 26))
+    def ash(c): c.poly([(3, 6), (13, 6), (12, 14), (4, 14)], IRON); c.ellipse((8, 6), 5, 1.8, ramp((70, 66, 78), (150, 144, 152))); [c.dot(p, (255, 150, 80)) for p in ((7, 5), (10, 3), (6, 2), (9, 6))]
+    def bell(c): c.ellipse((8, 6), 4, 4, GOLD); c.poly([(4, 6), (12, 6), (14, 12), (2, 12)], GOLD); c.line((8, 0), (8, 3), (190, 44, 56), width=2); c.line((3, 13), (13, 13), (92, 62, 38))
+    def thread(c):
+        for y in (3, 12): c.capsule((4, y), (12, y), 1.6, 1.6, WOOD)
+        c.poly([(5, 4), (11, 4), (11, 12), (5, 12)], RED_, folds=[((5, 6), (11, 7), 3), ((5, 9), (11, 10), 0)]); c.line((11, 9), (15, 14), (220, 60, 70))
+    def cup(c): c.poly([(2, 5), (14, 5), (12, 11), (4, 11)], RED_); c.ellipse((8, 5), 6, 1.8, ramp((20, 12, 22), (44, 22, 34))); c.line((3, 4), (13, 4), (204, 160, 86)); c.poly([(6, 11), (10, 11), (11, 14), (5, 14)], RED_)
+    def feather(c): c.poly([(13, 1), (14, 6), (7, 13), (4, 13), (5, 8)], ramp((20, 22, 42), (56, 64, 108), (120, 140, 200)), folds=[((13, 2), (4, 13), 3)]); c.line((5, 12), (2, 15), (190, 190, 210))
+    def beads(c):
+        for i in range(9): c.ellipse(ang((8, 7), i * 40, 5.2), 1.7, 1.7, RED_ if i % 3 else GOLD)
+        c.line((8, 12), (8, 15), (204, 160, 86), width=2)
+    def mask(c): c.poly([(3, 2), (11, 1), (13, 5), (10, 8), (11, 12), (6, 15), (3, 9)], BONE); c.line((5, 6), (9, 5), (20, 12, 22), width=2); c.line((10, 1), (8, 4), (120, 114, 130)); c.line((6, 10), (6, 13), (190, 44, 56))
+    for name, fn in (('cracked_tsuba', tsuba), ('home_ash', ash), ('mute_bell', bell), ('red_thread', thread), ('empty_cup', cup), ('raven_feather', feather), ('pilgrim_beads', beads), ('mask_shard', mask)): part('relic_' + name, 17, 17, fn)
+    def shelf(c):
+        for x in (4, 84): c.capsule((x, 43), (x, 3), 2.0, 1.7, WOOD)
+        for y in (20, 41): c.poly([(0, y), (88, y), (88, y + 4), (0, y + 4)], WOOD)
+    part('relic_shelf', 88, 46, shelf)
+
+
 def memory_objects():
     ICE = ramp((56, 66, 170), (140, 170, 255), (236, 246, 255))
     part('memory_shard', 20, 26, lambda c: c.poly([(9, 0), (17, 9), (13, 25), (4, 20), (2, 8)], ICE, base=2, folds=[((9, 1), (8, 22), 3), ((2, 8), (16, 10), 1)]), rim=(236, 246, 255))
@@ -1058,4 +1079,4 @@ if __name__ == '__main__':
     forest(); forest_props(); memory_objects()
     city(); city_props(); city_objects()
     mines(); mines_props()
-    snow(); snow_props(); empire(); empire_props(); last_heart(); weapon_objects()
+    snow(); snow_props(); empire(); empire_props(); last_heart(); weapon_objects(); relic_objects()

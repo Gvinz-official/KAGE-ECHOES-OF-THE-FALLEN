@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="9_k6ca7"]
 
 [ext_resource type="Texture2D" path="res://assets/props/shelf.png" id="d_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/home_ash.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qrvmm"]
 size = Vector2(24, 80)
@@ -123,3 +125,7 @@ texture = ExtResource("d_shelf")
 [node name="MemoryNames" parent="Objects" instance=ExtResource("mem")]
 position = Vector2(600, 640)
 memory = ExtResource("mem_data")
+
+[node name="HomeAsh" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(160, 640)
+relic = ExtResource("relic_data")

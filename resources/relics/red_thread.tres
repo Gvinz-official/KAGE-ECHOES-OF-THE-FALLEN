@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/relic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/relic_red_thread.png" id="2"]
+[ext_resource type="Resource" path="res://resources/attacks/relics/thread_burst.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"red_thread"
+display_name = "Красная нить"
+description = "Обмен местами с Эхо ранит врагов там, откуда ушёл Рэй."
+hint = "Город без солнца"
+icon = ExtResource("2")
+value = 0.0
+attack = ExtResource("3")

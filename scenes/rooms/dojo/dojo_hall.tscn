@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/pots.png" id="d_pots"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/weapon_rack.tscn" id="weapon_rack"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/still_blade.tscn" id="still_blade"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_shelf.tscn" id="relic_shelf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7syg"]
 size = Vector2(24, 96)
@@ -154,3 +155,6 @@ flag = &"ending_free"
 
 [node name="WeaponRack" parent="Objects" instance=ExtResource("weapon_rack")]
 position = Vector2(704, 288)
+
+[node name="RelicShelf" parent="Objects" instance=ExtResource("relic_shelf")]
+position = Vector2(400, 272)

@@ -177,7 +177,7 @@ region_id = &"ash_village"
 display_name = "Забытый провал"
 scene_path = "res://scenes/rooms/ash_village/forgotten_chasm.tscn"
 map_rect = Rect2i(15, 7, 9, 4)
-secret_count = 1
+secret_count = 2
 
 [sub_resource type="Resource" id="Resource_4owt8"]
 script = ExtResource("2_hkou2")
@@ -207,7 +207,7 @@ region_id = &"ash_village"
 display_name = "Безмолвный архив"
 scene_path = "res://scenes/rooms/ash_village/silent_archive.tscn"
 map_rect = Rect2i(-16, 1, 7, 8)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="room_forest_edge"]
 script = ExtResource("2_hkou2")
@@ -254,7 +254,7 @@ display_name = "Храм без колокола"
 scene_path = "res://scenes/rooms/forest/bell_temple.tscn"
 map_rect = Rect2i(63, 1, 6, 13)
 has_checkpoint = true
-secret_count = 3
+secret_count = 4
 
 [sub_resource type="Resource" id="room_silence_court"]
 script = ExtResource("2_hkou2")
@@ -382,7 +382,7 @@ region_id = &"city"
 display_name = "Крыши"
 scene_path = "res://scenes/rooms/city/rooftops.tscn"
 map_rect = Rect2i(92, -5, 13, 4)
-secret_count = 1
+secret_count = 2
 
 [sub_resource type="Resource" id="room_watchtower"]
 script = ExtResource("2_hkou2")
@@ -535,7 +535,7 @@ region_id = &"mines"
 display_name = "Рудные ходы"
 scene_path = "res://scenes/rooms/mines/ore_tunnels.tscn"
 map_rect = Rect2i(107, 9, 15, 4)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="room_blade_vault"]
 script = ExtResource("2_hkou2")
@@ -642,7 +642,7 @@ region_id = &"mountain"
 display_name = "Перевал ветров"
 scene_path = "res://scenes/rooms/mountain/wind_pass.tscn"
 map_rect = Rect2i(160, 11, 14, 4)
-secret_count = 1
+secret_count = 2
 
 [sub_resource type="Resource" id="room_monk_cells"]
 script = ExtResource("2_hkou2")
@@ -680,7 +680,7 @@ region_id = &"mountain"
 display_name = "Погребённое святилище"
 scene_path = "res://scenes/rooms/mountain/avalanche_shrine.tscn"
 map_rect = Rect2i(165, 16, 7, 3)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="room_moon_bridge"]
 script = ExtResource("2_hkou2")
@@ -736,7 +736,7 @@ region_id = &"empire"
 display_name = "Комната палача"
 scene_path = "res://scenes/rooms/empire/executioner_room.tscn"
 map_rect = Rect2i(218, 8, 7, 3)
-secret_count = 2
+secret_count = 3
 
 [sub_resource type="Resource" id="room_shadow_throne"]
 script = ExtResource("2_hkou2")

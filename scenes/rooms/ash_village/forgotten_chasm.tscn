@@ -11,6 +11,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/props/grave.png" id="d_grave"]
 [ext_resource type="Texture2D" path="res://assets/props/stone_lantern.png" id="d_stone_lantern"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/cracked_tsuba.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_03sv0"]
 size = Vector2(24, 96)
@@ -109,3 +111,7 @@ texture = ExtResource("d_grave")
 [node name="StoneLantern_2" type="Sprite2D" parent="Decor"]
 position = Vector2(200, 200)
 texture = ExtResource("d_stone_lantern")
+
+[node name="CrackedTsuba" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(720, 496)
+relic = ExtResource("relic_data")

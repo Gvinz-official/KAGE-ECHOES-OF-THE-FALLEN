@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objects/shard_cluster.tscn" id="shard_cluster"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/snow_raven.tscn" id="snow_raven"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/frozen_novice.tscn" id="frozen_novice"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/raven_feather.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(24, 80)
@@ -195,3 +197,7 @@ text = "Ветер старше горы. Переждите его за кам�
 [node name="PassShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(952.0, 176)
 amount = 30
+
+[node name="RavenFeather" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(1448, 480)
+relic = ExtResource("relic_data")

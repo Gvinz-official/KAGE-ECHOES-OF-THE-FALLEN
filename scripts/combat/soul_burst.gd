@@ -7,14 +7,16 @@ extends CharacterBody2D
 @onready var _runner: AttackRunner = $AttackRunner
 
 
-static func launch(scene: PackedScene, player: Player, point: Vector2) -> void:
+static func launch(scene: PackedScene, player: Player, point: Vector2, blow: AttackData = null) -> void:
 	var burst := scene.instantiate() as SoulBurst
 	burst.position = point
+	if blow != null:
+		burst.attack = blow
 	player.add_sibling(burst)
 	burst._runner.damage_scale = player.combat.runner.damage_scale
 	burst._runner.start(burst.attack, player.movement.facing)
-	CombatEvents.impact.emit(point, 6.0)
-	CombatEvents.sound_requested.emit(&"soul_break", point)
+	CombatEvents.impact.emit(point, burst.attack.shake)
+	CombatEvents.sound_requested.emit(&"soul_break" if blow == null else &"thread_snap", point)
 
 
 func _physics_process(_delta: float) -> void:
@@ -27,6 +29,8 @@ func _physics_process(_delta: float) -> void:
 func _draw() -> void:
 	if _runner.phase == AttackRunner.Phase.STARTUP:
 		return
+	var size := attack.hitbox.size.x / 92.0
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(size, size))
 	var part := 1.0 if _runner.phase == AttackRunner.Phase.RECOVERY else 0.0
 	part = part * 0.4 + _runner.get_phase_progress() * (0.6 if part > 0.0 else 0.4)
 	var fade := 1.0 - part

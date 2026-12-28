@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/bamboo.png" id="p_bamboo"]
 [ext_resource type="Texture2D" path="res://assets/props/grave.png" id="p_grave"]
 [ext_resource type="Texture2D" path="res://assets/props/lantern.png" id="p_lantern"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="Resource" path="res://resources/relics/mute_bell.tres" id="relic_data"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(24, 80)
@@ -192,3 +194,7 @@ amount = 35
 position = Vector2(916, 800)
 flag = &"temple_shortcut"
 size = Vector2(8, 64)
+
+[node name="MuteBell" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(368, 256)
+relic = ExtResource("relic_data")

@@ -13,6 +13,11 @@ const HURT_INVULNERABLE_TICKS := 55
 const BLOCK_STUN_TICKS := 9
 ## Сколько тиков после парирования тяжёлый удар станет контратакой.
 const COUNTER_TICKS := 32
+## Сколько тиков после парирования ждёт «Треснувшая цуба».
+const PARRY_BONUS_TICKS := 150
+## При какой доле здоровья просыпается «Осколок маски».
+const LOW_HEALTH := 0.35
+const ASH_INVULNERABLE_TICKS := 90
 const PARRY_CONCENTRATION := 25
 ## Неуязвимость после раны, которая не сбила удар: иначе враг ранил бы каждый тик.
 const ARMORED_INVULNERABLE_TICKS := 30
@@ -29,6 +34,12 @@ const PARRY_HITSTOP := 9
 
 var state: State = State.FREE
 
+## Надетые реликвии. У Эхо — те, что были на Рэе во время записи.
+var relics: Array[RelicData] = []
+## «Пепел дома» уже спас Рэя и ждёт святилища.
+var is_ash_spent: bool = false
+var _parry_bonus_left: int = 0
+var _is_cup_ready: bool = false
 var _stun_left: int = 0
 var _invulnerable_left: int = 0
 var _dodge_link_left: int = 0
@@ -53,6 +64,8 @@ func reset() -> void:
 	_dodge_link_left = 0
 	_counter_left = 0
 	_air_attack_used = false
+	_parry_bonus_left = 0
+	_is_cup_ready = false
 	_update_movement_lock()
 
 
@@ -69,6 +82,38 @@ func equip(weapon: WeaponData, mastery: int) -> void:
 	combo.reset()
 	_dodge_link_left = 0
 	_update_movement_lock()
+
+
+## null — такая реликвия не надета.
+func get_relic(id: StringName) -> RelicData:
+	for relic in relics:
+		if relic.id == id:
+			return relic
+	return null
+
+
+## Во сколько раз реликвии усиливают удар, который начинается сейчас.
+func _take_relic_scale() -> float:
+	var scale := 1.0
+	var tsuba := get_relic(RelicData.TSUBA)
+	if tsuba != null and _parry_bonus_left > 0:
+		scale *= 1.0 + tsuba.value
+	_parry_bonus_left = 0
+	var feather := get_relic(RelicData.FEATHER)
+	if feather != null and not player.is_on_floor():
+		scale *= 1.0 + feather.value
+	var mask := get_relic(RelicData.MASK)
+	if mask != null and health.current <= health.maximum * LOW_HEALTH:
+		scale *= 1.0 + mask.value
+	return scale
+
+
+## «Пустая чаша» лечит один раз за приём, сколько бы ударов в нём ни было.
+func _drink_cup() -> void:
+	var cup := get_relic(RelicData.CUP)
+	if cup != null and _is_cup_ready:
+		health.heal(roundi(cup.value))
+	_is_cup_ready = false
 
 
 ## Сколько концентрации стоит удар с учётом владения.
@@ -112,6 +157,7 @@ func tick(frame: InputFrame) -> void:
 func _update_timers() -> void:
 	_invulnerable_left = maxi(_invulnerable_left - 1, 0)
 	_counter_left = maxi(_counter_left - 1, 0)
+	_parry_bonus_left = maxi(_parry_bonus_left - 1, 0)
 	_dodge_link_left = maxi(_dodge_link_left - 1, 0)
 	if movement.is_dodging():
 		_dodge_link_left = combo.weapon.dodge_link_ticks
@@ -168,6 +214,8 @@ func _try_attack() -> bool:
 	concentration.spend(get_cost(attack))
 	movement.face_input()
 	combo.commit(attack)
+	runner.relic_scale = _take_relic_scale()
+	_is_cup_ready = attack.concentration_cost > 0
 	runner.start(attack, movement.facing)
 	state = State.ATTACK
 	_counter_left = 0
@@ -218,7 +266,11 @@ func _update_movement_lock() -> void:
 func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
 	player.freeze(hit.attack.hitstop)
 	if result == HitInfo.Result.HIT:
-		concentration.add(hit.attack.concentration_gain)
+		var gain := hit.attack.concentration_gain
+		if not player.is_on_floor() and get_relic(RelicData.FEATHER) != null:
+			gain *= 2
+		concentration.add(gain)
+		_drink_cup()
 
 
 func receive_hit(hit: HitInfo) -> HitInfo.Result:
@@ -239,6 +291,7 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 			guard.parry_succeeded()
 			concentration.add(PARRY_CONCENTRATION + (WeaponData.MASTERY_PARRY if combo.mastery >= 3 else 0))
 			_counter_left = COUNTER_TICKS
+			_parry_bonus_left = PARRY_BONUS_TICKS
 			_stun_left = 0
 			player.freeze(PARRY_HITSTOP)
 			parried.emit()
@@ -269,6 +322,12 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 
 
 func _take_damage(amount: int) -> void:
+	if amount >= health.current and not is_ash_spent and get_relic(RelicData.ASH) != null:
+		is_ash_spent = true
+		amount = health.current - 1
+		_invulnerable_left = maxi(_invulnerable_left, ASH_INVULNERABLE_TICKS)
+		CombatEvents.sound_requested.emit(&"ability", player.global_position)
+		CombatEvents.impact.emit(player.global_position + Vector2(0.0, -16.0), 4.0)
 	health.damage(amount)
 	if health.current == 0:
 		state = State.DEAD

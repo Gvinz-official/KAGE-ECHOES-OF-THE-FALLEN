@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/relic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/relic_raven_feather.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"raven_feather"
+display_name = "Перо ворона"
+description = "Удары в воздухе сильнее на 40% и дают вдвое больше сил."
+hint = "Гора мёртвых"
+icon = ExtResource("2")
+value = 0.4

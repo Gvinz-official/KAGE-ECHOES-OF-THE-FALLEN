@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="10_jscy8"]
 [ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="16_2f3dj"]
 [ext_resource type="PackedScene" path="res://scenes/map/map_screen.tscn" id="18_pm3ni"]
+[ext_resource type="PackedScene" path="res://scenes/ui/relic_screen.tscn" id="relic_screen"]
+[ext_resource type="Script" path="res://scripts/progression/relic_keeper.gd" id="relic_keeper"]
 [ext_resource type="PackedScene" path="res://scenes/ui/weapon_screen.tscn" id="weapon_screen"]
 [ext_resource type="Script" path="res://scripts/progression/weapon_arsenal.gd" id="weapon_arsenal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade_screen.tscn" id="20_yq6so"]
@@ -125,6 +127,11 @@ anchors_preset = 15
 room_manager = NodePath("../../RoomManager")
 touch_controls = NodePath("../TouchControls")
 
+[node name="RelicScreen" parent="UI" node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("relic_screen")]
+anchors_preset = 15
+room_manager = NodePath("../../RoomManager")
+touch_controls = NodePath("../TouchControls")
+
 [node name="MemoryScene" parent="UI" node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("memory")]
 anchors_preset = 15
 room_manager = NodePath("../../RoomManager")
@@ -201,3 +208,8 @@ boss_music = ExtResource("boss")
 [node name="UiSounds" type="Node" parent="UI"]
 process_mode = 3
 script = ExtResource("uis")
+
+[node name="RelicKeeper" type="Node" parent="." node_paths=PackedStringArray("room_manager", "player")]
+script = ExtResource("relic_keeper")
+room_manager = NodePath("../RoomManager")
+player = NodePath("../Player")

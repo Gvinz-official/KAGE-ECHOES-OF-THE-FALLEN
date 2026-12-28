@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/relic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/relic_cracked_tsuba.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cracked_tsuba"
+display_name = "Треснувшая цуба"
+description = "После парирования следующий удар сильнее на 60%."
+hint = "Пепельная деревня"
+icon = ExtResource("2")
+value = 0.6

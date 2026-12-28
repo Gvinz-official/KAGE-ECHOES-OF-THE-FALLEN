@@ -58,7 +58,7 @@
 
 ## Сборка Android
 
-`godot --headless --path . --export-debug Android build/kage.apk`. Ключи, пароли и APK не коммитить. Для магазина — настройка `Google Play` (AAB), она должна совпадать с `Android` во всём, кроме формата; номер версии (`version/code`) менять в обеих. Выпуск — `docs/RELEASE.md`, материалы — `store/`.
+`godot --headless --path . --export-debug Android build/kage.apk`. Ключи, пароли и APK не коммитить. Windows: `--export-release Windows build/windows/KAGE.exe`. Для магазина — настройка `Google Play` (AAB), она должна совпадать с `Android` во всём, кроме формата; номер версии (`version/code`) менять в обеих. Выпуск — `docs/RELEASE.md`, материалы — `store/`.
 
 ## Проверка
 

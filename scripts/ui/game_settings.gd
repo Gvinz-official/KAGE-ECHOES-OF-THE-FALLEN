@@ -1,0 +1,87 @@
+class_name GameSettings
+extends RefCounted
+## Настройки устройства: управление, звук, вибрация. Хранятся отдельно от
+## прогресса, поэтому «Новая игра» их не сбрасывает.
+##
+## Нужны и на начальном экране, и в игре, поэтому один общий экземпляр:
+##   GameSettings.get_current()
+
+signal changed
+
+## Тесты подменяют путь, чтобы не трогать настоящие настройки.
+static var path: String = "user://settings.cfg"
+static var _current: GameSettings
+
+var button_scale: float = 1.0: ## 0.7–1.4
+	set(value): button_scale = clampf(value, 0.7, 1.4); changed.emit()
+var button_opacity: float = 0.7: ## 0.2–1
+	set(value): button_opacity = clampf(value, 0.2, 1.0); changed.emit()
+## Больше — джойстик срабатывает от меньшего движения пальца. 0–1.
+var stick_sensitivity: float = 0.6:
+	set(value): stick_sensitivity = clampf(value, 0.0, 1.0); changed.emit()
+var volume: float = 0.8: ## 0–1
+	set(value): volume = clampf(value, 0.0, 1.0); _apply_volume(); changed.emit()
+var vibration: bool = true:
+	set(value): vibration = value; changed.emit()
+var show_fps: bool = false:
+	set(value): show_fps = value; changed.emit()
+## На сколько игрок сдвинул кнопки от обычных мест.
+var button_shifts: Dictionary[StringName, Vector2] = {}
+
+
+static func get_current() -> GameSettings:
+	if _current == null:
+		_current = GameSettings.new()
+		_current._load()
+	return _current
+
+
+func shift_button(action: StringName, shift: Vector2) -> void:
+	button_shifts[action] = shift
+	changed.emit()
+
+
+func reset_buttons() -> void:
+	button_shifts.clear()
+	changed.emit()
+
+
+func save() -> void:
+	var file := ConfigFile.new()
+	file.set_value("touch", "scale", button_scale)
+	file.set_value("touch", "opacity", button_opacity)
+	file.set_value("touch", "sensitivity", stick_sensitivity)
+	file.set_value("game", "volume", volume)
+	file.set_value("game", "vibration", vibration)
+	file.set_value("game", "show_fps", show_fps)
+	for action in button_shifts:
+		file.set_value("buttons", action, button_shifts[action])
+	var error := file.save(path)
+	if error != OK:
+		push_warning("Настройки не сохранились: %s" % error_string(error))
+
+
+func _load() -> void:
+	var file := ConfigFile.new()
+	if file.load(path) == OK:
+		button_scale = _read(file, "touch", "scale", button_scale)
+		button_opacity = _read(file, "touch", "opacity", button_opacity)
+		stick_sensitivity = _read(file, "touch", "sensitivity", stick_sensitivity)
+		volume = _read(file, "game", "volume", volume)
+		vibration = _read(file, "game", "vibration", vibration)
+		show_fps = _read(file, "game", "show_fps", show_fps)
+		if file.has_section("buttons"):
+			for action in file.get_section_keys("buttons"):
+				button_shifts[StringName(action)] = _read(file, "buttons", action, Vector2.ZERO)
+	_apply_volume()
+
+
+## Значение другого типа (файл правили руками) заменяется обычным.
+func _read(file: ConfigFile, section: String, key: String, default: Variant) -> Variant:
+	var value: Variant = file.get_value(section, key, default)
+	return value if typeof(value) == typeof(default) else default
+
+
+func _apply_volume() -> void:
+	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
+	AudioServer.set_bus_mute(0, is_zero_approx(volume))

@@ -1,0 +1,81 @@
+class_name SettingsScreen
+extends Control
+## Настройки. Одна и та же сцена на начальном экране и в карте.
+## «Расположить кнопки» включает режим, где кнопки перетаскивают пальцем.
+
+var _close_requested: bool = false
+
+@onready var _panel: Control = $Panel
+@onready var _editor: Control = $Editor
+@onready var _scale: Slider = $Panel/List/Grid/Scale
+@onready var _opacity: Slider = $Panel/List/Grid/Opacity
+@onready var _sensitivity: Slider = $Panel/List/Grid/Sensitivity
+@onready var _volume: Slider = $Panel/List/Grid/Volume
+@onready var _vibration: CheckButton = $Panel/List/Checks/Vibration
+@onready var _fps: CheckButton = $Panel/List/Checks/Fps
+
+
+func _ready() -> void:
+	hide()
+	var settings := GameSettings.get_current()
+	_scale.value_changed.connect(func(value: float) -> void: settings.button_scale = value)
+	_opacity.value_changed.connect(func(value: float) -> void: settings.button_opacity = value)
+	_sensitivity.value_changed.connect(func(value: float) -> void: settings.stick_sensitivity = value)
+	_volume.value_changed.connect(func(value: float) -> void: settings.volume = value)
+	_vibration.toggled.connect(func(on: bool) -> void: settings.vibration = on)
+	_fps.toggled.connect(func(on: bool) -> void: settings.show_fps = on)
+	($Panel/List/Buttons/Layout as Button).pressed.connect(_show_editor.bind(true))
+	($Panel/List/Buttons/Close as Button).pressed.connect(close)
+	($Editor/Bar/Reset as Button).pressed.connect(settings.reset_buttons)
+	($Editor/Bar/Done as Button).pressed.connect(_show_editor.bind(false))
+
+
+func open() -> void:
+	var settings := GameSettings.get_current()
+	_scale.set_value_no_signal(settings.button_scale)
+	_opacity.set_value_no_signal(settings.button_opacity)
+	_sensitivity.set_value_no_signal(settings.stick_sensitivity)
+	_volume.set_value_no_signal(settings.volume)
+	_vibration.set_pressed_no_signal(settings.vibration)
+	_fps.set_pressed_no_signal(settings.show_fps)
+	_show_editor(false)
+	show()
+	_scale.grab_focus()
+
+
+func close() -> void:
+	GameSettings.get_current().save()
+	hide()
+
+
+## Шаг назад: из расстановки кнопок — в настройки, из настроек — наружу.
+func go_back() -> void:
+	if _editor.visible:
+		_show_editor(false)
+	else:
+		close()
+
+
+func _show_editor(on: bool) -> void:
+	_editor.visible = on
+	_panel.visible = not on
+	if not on:
+		GameSettings.get_current().save()
+
+
+## В конце кадра, после карты: иначе та же кнопка закроет сразу оба экрана.
+func _process(_delta: float) -> void:
+	if _close_requested:
+		_close_requested = false
+		go_back()
+
+
+func _input(event: InputEvent) -> void:
+	if visible and (event.is_action_pressed(&"map") or event.is_action_pressed(&"ui_cancel")):
+		get_viewport().set_input_as_handled()
+		_close_requested = true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_close_requested = visible

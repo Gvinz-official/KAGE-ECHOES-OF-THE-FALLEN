@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="safe"]
+[ext_resource type="Script" path="res://scripts/ui/haptics.gd" id="hap"]
+[ext_resource type="Script" path="res://scripts/ui/fps_counter.gd" id="fps"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_o6xl0"]
 [ext_resource type="Script" path="res://scripts/save/save_manager.gd" id="1_yc10j"]
 [ext_resource type="Script" path="res://scripts/camera/room_camera.gd" id="2_tipki"]
@@ -145,3 +148,22 @@ player = NodePath("../Player")
 camera = NodePath("../RoomCamera")
 room_container = NodePath("../RoomContainer")
 fader = NodePath("../FadeLayer/ScreenFader")
+
+[node name="SafeArea" type="Node" parent="UI" node_paths=PackedStringArray("controls")]
+script = ExtResource("safe")
+controls = [NodePath("../PlayerHud")]
+
+[node name="Haptics" type="Node" parent="."]
+script = ExtResource("hap")
+
+[node name="FpsCounter" type="Label" parent="FadeLayer"]
+process_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.7, 1, 0.75, 1)
+horizontal_alignment = 1
+script = ExtResource("fps")

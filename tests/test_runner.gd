@@ -10,10 +10,12 @@ const SUITES: Dictionary[String, GDScript] = {
 	"echo": preload("res://tests/test_echo.gd"),
 	"world": preload("res://tests/test_world.gd"),
 	"slice": preload("res://tests/test_slice.gd"),
+	"mobile": preload("res://tests/test_mobile.gd"),
 }
 
 
 func _ready() -> void:
+	GameSettings.path = "user://test_settings_%d.cfg" % OS.get_process_id()
 	var names := OS.get_cmdline_user_args()
 	if names.is_empty():
 		names = PackedStringArray(SUITES.keys())
@@ -28,5 +30,7 @@ func _ready() -> void:
 		failures += await suite.run_all()
 		suite.free()
 	SaveStorage.delete(TestSuite.get_test_save())
+	if FileAccess.file_exists(GameSettings.path):
+		DirAccess.remove_absolute(GameSettings.path)
 	print("Ошибок: %d" % failures)
 	get_tree().quit(1 if failures > 0 else 0)

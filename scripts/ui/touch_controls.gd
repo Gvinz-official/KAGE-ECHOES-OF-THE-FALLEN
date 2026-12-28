@@ -6,7 +6,6 @@ extends Control
 ## На ПК скрыто. Чтобы посмотреть: запустить игру с параметром  -- --touch
 
 const JOYSTICK_RADIUS := 44.0
-const DEADZONE := 0.35
 const MOVE_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down"]
 const INK := Color(0.72, 0.82, 1.0)
 
@@ -33,13 +32,21 @@ const LABELS: Dictionary[StringName, String] = {
 	&"map": "Карта",
 }
 
+## Режим расстановки в настройках: палец двигает кнопку, а не нажимает.
+@export var editing: bool = false
+
 var _stick_finger: int = -1
 var _stick_center: Vector2
 var _stick_offset: Vector2
 var _button_fingers: Dictionary[int, StringName] = {}
+var _settings := GameSettings.get_current()
 
 
 func _ready() -> void:
+	_settings.changed.connect(_apply_settings)
+	_apply_settings()
+	if editing:
+		return
 	visible = DisplayServer.is_touchscreen_available() or "--touch" in OS.get_cmdline_user_args()
 	set_process_input(visible)
 
@@ -50,7 +57,16 @@ func _notification(what: int) -> void:
 		release_all()
 
 
+func _apply_settings() -> void:
+	modulate.a = _settings.button_opacity
+	queue_redraw()
+
+
 func _input(event: InputEvent) -> void:
+	if editing:
+		if is_visible_in_tree():
+			_edit(event)
+		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed and not touch.canceled:
@@ -71,23 +87,69 @@ func release_all() -> void:
 
 
 func get_button_center(action: StringName) -> Vector2:
-	if action == &"map":
-		return Vector2(size.x - BUTTONS[action].x, BUTTONS[action].y)
-	return size - Vector2(BUTTONS[action].x, BUTTONS[action].y)
+	var offset := Vector2(BUTTONS[action].x, BUTTONS[action].y) * _settings.button_scale
+	var right := size.x - SafeArea.get_margins(get_viewport()).y
+	var center := Vector2(right - offset.x, offset.y if action == &"map" else size.y - offset.y)
+	center += _settings.button_shifts.get(action, Vector2.ZERO)
+	# На другом экране сдвинутая кнопка не должна оказаться за краем.
+	var radius := Vector2.ONE * get_button_radius(action)
+	return center.clamp(radius, size - radius)
+
+
+func get_button_radius(action: StringName) -> float:
+	return BUTTONS[action].z * _settings.button_scale
+
+
+func _get_stick_radius() -> float:
+	return JOYSTICK_RADIUS * _settings.button_scale
+
+
+## Расстановка кнопок: пальцем на телефоне, мышью на компьютере.
+func _edit(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		_edit_press(touch.index, touch.position, touch.pressed)
+	elif event is InputEventScreenDrag:
+		_edit_drag(event.index, event.relative)
+	elif event.device == InputEvent.DEVICE_ID_EMULATION:
+		return # тот же палец, повторённый как мышь
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_edit_press(0, event.position, event.pressed)
+	elif event is InputEventMouseMotion:
+		_edit_drag(0, event.relative)
+
+
+func _edit_press(finger: int, point: Vector2, pressed: bool) -> void:
+	var action := _find_button(point) if pressed else &""
+	if action.is_empty():
+		_button_fingers.erase(finger)
+	else:
+		_button_fingers[finger] = action
+	queue_redraw()
+
+
+func _edit_drag(finger: int, relative: Vector2) -> void:
+	if not _button_fingers.has(finger):
+		return
+	var action := _button_fingers[finger]
+	var before := get_button_center(action)
+	var radius := Vector2.ONE * get_button_radius(action)
+	var after := (before + relative).clamp(radius, size - radius)
+	var shift: Vector2 = _settings.button_shifts.get(action, Vector2.ZERO)
+	_settings.shift_button(action, shift + after - before)
 
 
 func _finger_down(finger: int, point: Vector2) -> void:
-	if point.x < size.x * 0.5:
-		if _stick_finger == -1:
-			_stick_finger = finger
-			_stick_center = point
-			_move_stick(point)
-		return
+	# Сначала кнопки: игрок мог перенести их и на левую половину.
 	var action := _find_button(point)
 	if not action.is_empty():
 		_button_fingers[finger] = action
 		Input.action_press(action)
 		queue_redraw()
+	elif point.x < size.x * 0.5 and _stick_finger == -1:
+		_stick_finger = finger
+		_stick_center = point
+		_move_stick(point)
 
 
 ## Ближайшая кнопка. Зона нажатия больше рисунка: пальцу не нужно целиться.
@@ -95,7 +157,7 @@ func _find_button(point: Vector2) -> StringName:
 	var best: StringName = &""
 	var best_distance := 1.3
 	for action in BUTTONS:
-		var distance := point.distance_to(get_button_center(action)) / BUTTONS[action].z
+		var distance := point.distance_to(get_button_center(action)) / get_button_radius(action)
 		if distance < best_distance:
 			best = action
 			best_distance = distance
@@ -117,8 +179,8 @@ func _finger_up(finger: int) -> void:
 
 
 func _move_stick(point: Vector2) -> void:
-	_stick_offset = (point - _stick_center).limit_length(JOYSTICK_RADIUS)
-	var tilt := _stick_offset / JOYSTICK_RADIUS
+	_stick_offset = (point - _stick_center).limit_length(_get_stick_radius())
+	var tilt := _stick_offset / _get_stick_radius()
 	_set_axis(&"move_left", &"move_right", tilt.x)
 	# По вертикали порог выше, чтобы не приседать случайно на бегу.
 	_set_axis(&"move_up", &"move_down", tilt.y if absf(tilt.y) > 0.6 else 0.0)
@@ -126,8 +188,9 @@ func _move_stick(point: Vector2) -> void:
 
 
 func _set_axis(negative: StringName, positive: StringName, value: float) -> void:
-	_set_action(negative, value < -DEADZONE)
-	_set_action(positive, value > DEADZONE)
+	var threshold := lerpf(0.6, 0.15, _settings.stick_sensitivity)
+	_set_action(negative, value < -threshold)
+	_set_action(positive, value > threshold)
 
 
 func _set_action(action: StringName, active: bool) -> void:
@@ -138,18 +201,19 @@ func _set_action(action: StringName, active: bool) -> void:
 
 
 func _draw() -> void:
-	var resting := Vector2(84.0, size.y - 74.0)
+	var stick := _get_stick_radius()
+	var resting := Vector2(40.0 + stick, size.y - 30.0 - stick)
 	var center := _stick_center if _stick_finger != -1 else resting
-	draw_circle(center, JOYSTICK_RADIUS, Color(INK, 0.08))
-	draw_arc(center, JOYSTICK_RADIUS, 0.0, TAU, 40, Color(INK, 0.35), 1.0)
-	draw_circle(center + _stick_offset, 17.0, Color(INK, 0.4))
+	draw_circle(center, stick, Color(INK, 0.12))
+	draw_arc(center, stick, 0.0, TAU, 40, Color(INK, 0.5), 1.0)
+	draw_circle(center + _stick_offset, stick * 0.38, Color(INK, 0.4))
 
 	var font := get_theme_default_font()
 	for action in BUTTONS:
-		var radius := BUTTONS[action].z
+		var radius := get_button_radius(action)
 		var point := get_button_center(action)
 		var down := action in _button_fingers.values()
-		draw_circle(point, radius, Color(INK, 0.4 if down else 0.12))
-		draw_arc(point, radius, 0.0, TAU, 40, Color(INK, 0.45), 1.0)
+		draw_circle(point, radius, Color(INK, 0.55 if down else 0.17))
+		draw_arc(point, radius, 0.0, TAU, 40, Color(INK, 0.65), 1.0)
 		draw_string(font, point + Vector2(-radius, 3.0), LABELS[action],
-			HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, 9, Color(INK, 0.9))
+			HORIZONTAL_ALIGNMENT_CENTER, radius * 2.0, 9, Color(INK, 1.0))

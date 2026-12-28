@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_screen.tscn" id="set"]
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1_p6dhs"]
 [ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="2_pyl7j"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="3_b3w7a"]
@@ -41,9 +42,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -120.0
-offset_top = -140.0
+offset_top = -160.0
 offset_right = 120.0
-offset_bottom = -40.0
+offset_bottom = -20.0
 theme_override_constants/separation = 10
 alignment = 1
 
@@ -54,3 +55,10 @@ text = "Продолжить"
 [node name="NewGame" type="Button" parent="Menu" unique_id=1498549325]
 layout_mode = 2
 text = "Новая игра"
+
+[node name="Settings" type="Button" parent="Menu"]
+layout_mode = 2
+text = "Настройки"
+
+[node name="SettingsScreen" parent="." instance=ExtResource("set")]
+layout_mode = 1

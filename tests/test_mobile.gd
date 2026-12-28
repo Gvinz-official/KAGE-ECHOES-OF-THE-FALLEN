@@ -186,3 +186,28 @@ func _back() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	for i in 3:
 		await get_tree().process_frame
+
+
+## Лицензии движка и шрифта обязаны быть в игре.
+func test_about_screen_shows_licenses() -> void:
+	_stage = Node2D.new()
+	add_child(_stage)
+	var title := (load("res://scenes/title.tscn") as PackedScene).instantiate() as TitleScreen
+	_stage.add_child(title)
+	(title.get_node("Menu/About") as Button).pressed.emit()
+	var about := title.get_node("AboutScreen") as AboutScreen
+	_check(about.visible, "«Об игре» не открылось")
+	_check("Godot Engine contributors" in about._text.text, "нет лицензии Godot")
+	_check("SIL OPEN FONT LICENSE" in about._text.text.to_upper(), "нет лицензии шрифта")
+	_check("FreeType" in about._text.text, "нет лицензий частей движка")
+	about.hide()
+
+
+## Оба способа сборки обязаны отличаться только форматом файла.
+func test_export_presets_agree() -> void:
+	var file := ConfigFile.new()
+	_check(file.load("res://export_presets.cfg") == OK, "нет настроек сборки")
+	for key in file.get_section_keys("preset.0.options"):
+		if not key.begins_with("gradle_build/"):
+			_check(file.get_value("preset.0.options", key) == file.get_value("preset.1.options", key, null), "расходится %s" % key)
+	_check(file.get_value("preset.0", "exclude_filter") == file.get_value("preset.1", "exclude_filter"), "расходятся файлы")

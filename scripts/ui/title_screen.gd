@@ -9,12 +9,14 @@ var _is_confirming: bool = false
 @onready var _continue: Button = $Menu/Continue
 @onready var _new_game: Button = $Menu/NewGame
 @onready var _settings: SettingsScreen = $SettingsScreen
+@onready var _about: AboutScreen = $AboutScreen
 
 
 func _ready() -> void:
 	_continue.visible = SaveStorage.exists(save_path)
 	_continue.pressed.connect(_start)
 	($Menu/Settings as Button).pressed.connect(_settings.open)
+	($Menu/About as Button).pressed.connect(_about.open)
 	_new_game.pressed.connect(_on_new_game_pressed)
 	if _continue.visible:
 		_continue.grab_focus()
@@ -36,5 +38,5 @@ func _start() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not _settings.visible:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not _settings.visible and not _about.visible:
 		get_tree().quit()

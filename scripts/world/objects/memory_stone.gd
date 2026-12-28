@@ -14,6 +14,9 @@ var _tween: Tween
 func _ready() -> void:
 	_label.text = text
 	_label.modulate.a = 0.0
+	var room := owner as Room
+	if room != null: # камень у края комнаты: надпись не должна уйти за экран
+		_label.global_position.x = clampf(_label.global_position.x, 8.0, maxf(room.size.x - _label.size.x - 8.0, 8.0))
 	body_entered.connect(func(_body: Node2D) -> void: _fade(1.0))
 	body_exited.connect(func(_body: Node2D) -> void: _fade(0.0))
 

@@ -121,7 +121,7 @@ func _draw_room(data: RoomData) -> void:
 	if not data.boss_flag.is_empty():
 		_draw_boss(middle, state.has_flag(data.boss_flag))
 	if zoom >= 0.9:
-		draw_multiline_string(get_theme_default_font(), rect.position + Vector2(4.0, 11.0), data.display_name,
+		draw_multiline_string(get_theme_default_font(), rect.position + Vector2(4.0, 11.0), tr(data.display_name),
 			HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 6.0, 8, 3, Color(INK, 0.9))
 
 

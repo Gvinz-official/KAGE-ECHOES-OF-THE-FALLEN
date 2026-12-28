@@ -15,8 +15,7 @@ func _ready() -> void:
 
 
 func open() -> void:
-	if _text.text.is_empty():
-		_text.text = _build_text()
+	_text.text = _build_text() # каждый раз: язык могли сменить
 	show()
 	_text.scroll_to_line(0)
 	_close.grab_focus()
@@ -24,17 +23,18 @@ func open() -> void:
 
 func _build_text() -> String:
 	var parts: PackedStringArray = [
-		"KAGE: Echoes of the Fallen, версия %s" % ProjectSettings.get_setting("application/config/version"),
-		"Игра работает без интернета и не собирает никаких данных.",
-		"Сделано на Godot Engine — godotengine.org",
+		tr("KAGE: Echoes of the Fallen, версия %s") % ProjectSettings.get_setting("application/config/version"),
+		tr("Игра работает без интернета и не собирает никаких данных."),
+		tr("Сделано на Godot Engine — godotengine.org"),
 		_unwrap(Engine.get_license_text()),
-		"Шрифт Press Start 2P",
+		tr("Шрифт Press Start 2P"),
 		_unwrap(FileAccess.get_file_as_string(FONT_LICENSE)),
-		"Части движка Godot, созданные другими авторами",
+		tr("Части движка Godot, созданные другими авторами"),
 	]
 	for part: Dictionary in Engine.get_copyright_info():
 		for piece: Dictionary in part.parts:
-			parts.append("%s\n© %s\nЛицензия: %s" % [part.name, "\n© ".join(piece.copyright), piece.license])
+			parts.append("%s\n© %s\n%s" % [part.name, "\n© ".join(piece.copyright),
+				tr("Лицензия: %s") % piece.license])
 	var licenses := Engine.get_license_info()
 	for id: String in licenses:
 		parts.append("%s\n\n%s" % [id, _unwrap(licenses[id])])

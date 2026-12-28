@@ -8,9 +8,15 @@ extends RefCounted
 
 signal changed
 
+const LANGUAGES: Dictionary[String, String] = {"ru": "Русский", "en": "English"}
+## Где русский обычно понимают: там игра начинается на нём, в остальных местах — на английском.
+const RUSSIAN_SPEAKING: Array[String] = ["ru", "uk", "be", "kk", "ky", "uz", "tg", "hy", "az", "ka"]
+
 ## Тесты подменяют путь, чтобы не трогать настоящие настройки.
 static var path: String = "user://settings.cfg"
 static var _current: GameSettings
+## Язык, пока игрок не выбрал сам. Тесты ставят русский.
+static var default_language: String = _guess_language()
 
 var button_scale: float = 1.0: ## 0.7–1.4
 	set(value): button_scale = clampf(value, 0.7, 1.4); changed.emit()
@@ -27,6 +33,12 @@ var vibration: bool = true:
 	set(value): vibration = value; changed.emit()
 var show_fps: bool = false:
 	set(value): show_fps = value; changed.emit()
+## Русские тексты записаны прямо в сценах и коде, остальные языки — в translations/.
+var language: String = "ru":
+	set(value):
+		language = value if value in LANGUAGES else default_language
+		TranslationServer.set_locale(language)
+		changed.emit()
 ## На сколько игрок сдвинул кнопки от обычных мест.
 var button_shifts: Dictionary[StringName, Vector2] = {}
 
@@ -48,6 +60,15 @@ func reset_buttons() -> void:
 	changed.emit()
 
 
+func next_language() -> void:
+	var codes := LANGUAGES.keys()
+	language = codes[(codes.find(language) + 1) % codes.size()]
+
+
+static func _guess_language() -> String:
+	return "ru" if OS.get_locale_language() in RUSSIAN_SPEAKING else "en"
+
+
 func save() -> void:
 	var file := ConfigFile.new()
 	file.set_value("touch", "scale", button_scale)
@@ -57,6 +78,7 @@ func save() -> void:
 	file.set_value("game", "music_volume", music_volume)
 	file.set_value("game", "vibration", vibration)
 	file.set_value("game", "show_fps", show_fps)
+	file.set_value("game", "language", language)
 	for action in button_shifts:
 		file.set_value("buttons", action, button_shifts[action])
 	var error := file.save(path)
@@ -65,6 +87,7 @@ func save() -> void:
 
 
 func _load() -> void:
+	language = default_language
 	var file := ConfigFile.new()
 	if file.load(path) == OK:
 		button_scale = _read(file, "touch", "scale", button_scale)
@@ -74,6 +97,7 @@ func _load() -> void:
 		music_volume = _read(file, "game", "music_volume", music_volume)
 		vibration = _read(file, "game", "vibration", vibration)
 		show_fps = _read(file, "game", "show_fps", show_fps)
+		language = _read(file, "game", "language", language)
 		if file.has_section("buttons"):
 			for action in file.get_section_keys("buttons"):
 				button_shifts[StringName(action)] = _read(file, "buttons", action, Vector2.ZERO)

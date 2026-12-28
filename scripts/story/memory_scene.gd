@@ -83,7 +83,7 @@ func _start() -> void:
 		_stage.add_child(ghost)
 		_ghosts.append(ghost)
 	_title.text = data.title
-	_count.text = "Воспоминания: %d из %d" % [
+	_count.text = tr("Воспоминания: %d из %d") % [
 		room_manager.world.count_memories(room_manager.state), room_manager.world.memories.size()]
 	_count.visible = not data.flag.is_empty() # сцена концовки — не воспоминание
 	_hint.hide()

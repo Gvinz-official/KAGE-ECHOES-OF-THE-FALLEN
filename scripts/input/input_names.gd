@@ -29,8 +29,14 @@ static func notice(event: InputEvent) -> void:
 		device = Device.GAMEPAD
 
 
+static func _translate(text: String) -> String:
+	return TranslationServer.translate(text)
+
+
+## Подставляет кнопки в текст и переводит его на выбранный язык.
 static func fill(text: String) -> String:
-	text = text.replace("{move}", MOVE_NAMES[device]).replace("{up}", UP_NAMES[device]).replace("{down}", DOWN_NAMES[device])
+	text = _translate(text).replace("{move}", _translate(MOVE_NAMES[device])) \
+		.replace("{up}", _translate(UP_NAMES[device])).replace("{down}", _translate(DOWN_NAMES[device]))
 	for action: StringName in TouchControls.BUTTONS:
 		text = text.replace("{%s}" % action, get_name_of(action))
 	return text
@@ -39,11 +45,11 @@ static func fill(text: String) -> String:
 static func get_name_of(action: StringName) -> String:
 	match device:
 		Device.TOUCH:
-			return "«%s»" % TouchControls.LABELS[action]
+			return _translate("«%s»") % _translate(TouchControls.LABELS[action])
 		Device.GAMEPAD:
 			return PAD_NAMES[action]
 	for event in InputMap.action_get_events(action):
 		if event is InputEventKey:
 			var code := (event as InputEventKey).physical_keycode
-			return "Пробел" if code == KEY_SPACE else OS.get_keycode_string(code)
+			return _translate("Пробел") if code == KEY_SPACE else OS.get_keycode_string(code)
 	return String(action)

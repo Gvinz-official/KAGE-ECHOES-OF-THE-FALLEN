@@ -16,7 +16,12 @@ func _ready() -> void:
 	super()
 	if is_found():
 		_prepare_portrait()
-	_hint.text = "%s\nВверх — вспомнить" % memory.title if is_found() else "%s\nЕщё не найдено" % memory.place
+	_update_hint()
+
+
+func _update_hint() -> void:
+	_hint.text = "%s\n%s" % ([tr(memory.title), tr("Вверх — вспомнить")] if is_found()
+		else [tr(memory.place), tr("Ещё не найдено")])
 
 
 func is_found() -> bool:

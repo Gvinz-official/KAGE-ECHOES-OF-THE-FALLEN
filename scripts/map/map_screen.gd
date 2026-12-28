@@ -49,11 +49,15 @@ func open() -> void:
 	view.player_part = (room_manager.player.global_position
 		/ Vector2(room_manager.current_room.size)).clamp(Vector2.ZERO, Vector2.ONE)
 	_region_label.text = room_manager.world.get_region(room_manager.current_data.region_id).display_name
-	_progress_label.text = "Исследовано: %d%%" % roundi(
-		room_manager.world.get_exploration(room_manager.state) * 100.0)
+	_show_progress()
 	show()
 	view.center_on_player()
 	get_tree().paused = true
+
+
+func _show_progress() -> void:
+	_progress_label.text = tr("Исследовано: %d%%") % roundi(
+		room_manager.world.get_exploration(room_manager.state) * 100.0)
 
 
 ## Открыть карту у святилища, чтобы выбрать другое.
@@ -103,7 +107,7 @@ func _choose(room_id: StringName) -> void:
 	view.destination = room_id
 	var data := room_manager.world.get_room(room_id)
 	_region_label.text = data.display_name
-	_progress_label.text = "Куда идти? %s" % room_manager.world.get_region(data.region_id).display_name
+	_progress_label.text = tr("Куда идти? %s") % tr(room_manager.world.get_region(data.region_id).display_name)
 
 
 func _pick_room_at(point: Vector2) -> void:
@@ -162,6 +166,9 @@ func _process(delta: float) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and visible:
+		_show_progress() # язык меняют в настройках поверх карты
+		view.queue_redraw()
 	# «Назад» на Android закрывает карту, а не игру.
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		open() # игру свернули — после возвращения Рэй не стоит под ударами

@@ -39,8 +39,8 @@ keytool -genkeypair -v -keystore kage-release.jks -alias kage -keyalg RSA -keysi
 
 1. Зарегистрируйтесь в [Google Play Console](https://play.google.com/console). Регистрация платная, Google попросит подтвердить личность.
 2. Создайте приложение: игра, бесплатная, язык — русский.
-3. Перенесите тексты и картинки из `store/listing.md`, там же ответы на анкеты.
-4. Политика конфиденциальности должна открываться по ссылке. Впишите почту и дату в `store/privacy.md` и опубликуйте текст, например, на GitHub Pages или Google Sites.
+3. Перенесите тексты и картинки из `store/listing.md`, английский перевод — из `store/listing_en.md`, там же ответы на анкеты.
+4. Политика конфиденциальности должна открываться по ссылке. Впишите почту и дату в `store/privacy.md` и `store/privacy_en.md` и опубликуйте текст, например, на GitHub Pages или Google Sites.
 
 ## 5. Закрытое тестирование
 

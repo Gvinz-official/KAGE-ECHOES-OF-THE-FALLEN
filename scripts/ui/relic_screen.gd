@@ -66,11 +66,11 @@ func _toggle(id: StringName) -> void:
 func _refresh() -> void:
 	var state := room_manager.state
 	var worn := state.worn_relics.size()
-	_slots.text = "Надето %d из %d" % [worn, state.get_relic_slots()]
+	_slots.text = tr("Надето %d из %d") % [worn, state.get_relic_slots()]
 	if state.relics.size() < WorldState.RELICS_FOR_SLOT:
-		_slots.text += ". Ещё одно место — за %d найденных реликвий" % WorldState.RELICS_FOR_SLOT
+		_slots.text += ". " + tr("Ещё одно место — за %d найденных реликвий") % WorldState.RELICS_FOR_SLOT
 	elif worn == state.get_relic_slots():
-		_slots.text += ". Чтобы надеть другую, сначала снимите одну"
+		_slots.text += ". " + tr("Чтобы надеть другую, сначала снимите одну")
 	for i in _buttons.size():
 		var id := RelicKeeper.ORDER[i]
 		var relic := RelicData.find(id)
@@ -78,8 +78,9 @@ func _refresh() -> void:
 		var is_worn := id in state.worn_relics
 		_buttons[i].icon = relic.icon if is_found else null
 		_buttons[i].modulate.a = 1.0 if is_worn else 0.75 if is_found else 0.45
-		_buttons[i].text = "%s%s\n%s" % [relic.display_name, " — надето" if is_worn else "", relic.description] \
-			if is_found else "Не найдено\n%s" % relic.hint
+		_buttons[i].text = "%s%s\n%s" % [tr(relic.display_name), " — " + tr("надето") if is_worn else "",
+			tr(relic.description)] \
+			if is_found else "%s\n%s" % [tr("Не найдено"), tr(relic.hint)]
 
 
 func _input(event: InputEvent) -> void:

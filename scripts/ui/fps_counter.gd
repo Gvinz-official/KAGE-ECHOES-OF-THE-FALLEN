@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	_left -= delta
 	if not visible or _left > 0.0:
 		return
-	text = "%d FPS   худший кадр %.0f мс   отрисовок %d   память %.0f МБ" % [
+	text = tr("%d FPS   худший кадр %.0f мс   отрисовок %d   память %.0f МБ") % [
 		Engine.get_frames_per_second(), _worst * 1000.0,
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		(Performance.get_monitor(Performance.MEMORY_STATIC)

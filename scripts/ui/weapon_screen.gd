@@ -77,10 +77,11 @@ func _refresh() -> void:
 		_buttons[i].icon = _pad(weapon.icon) if is_found else null
 		_buttons[i].modulate.a = 1.0 if is_found else 0.5
 		if is_found:
-			_buttons[i].text = "%s%s   владение %d/%d\n%s" % [weapon.display_name, "  — в руках" if id == state.weapon else "",
-				state.get_mastery_level(id), WeaponData.MASTERY_STEPS.size(), weapon.description]
+			_buttons[i].text = "%s%s   %s\n%s" % [tr(weapon.display_name),
+				"  — " + tr("в руках") if id == state.weapon else "",
+				tr("владение %d/%d") % [state.get_mastery_level(id), WeaponData.MASTERY_STEPS.size()], tr(weapon.description)]
 		else:
-			_buttons[i].text = "Не найдено\n%s" % weapon.hint
+			_buttons[i].text = "%s\n%s" % [tr("Не найдено"), tr(weapon.hint)]
 	_mastery.text = _describe_mastery(state)
 
 
@@ -97,9 +98,9 @@ func _pad(icon: Texture2D) -> Texture2D:
 func _describe_mastery(state: WorldState) -> String:
 	var level := state.get_mastery_level(state.weapon)
 	if level == WeaponData.MASTERY_STEPS.size():
-		return "Этим оружием Рэй владеет полностью"
-	return "Владение растёт в бою: %d из %d. Дальше — %s" % [state.mastery.get(state.weapon, 0),
-		WeaponData.MASTERY_STEPS[level], WeaponData.MASTERY_PERKS[level]]
+		return tr("Этим оружием Рэй владеет полностью")
+	return tr("Владение растёт в бою: %d из %d. Дальше — %s") % [state.mastery.get(state.weapon, 0),
+		WeaponData.MASTERY_STEPS[level], tr(WeaponData.MASTERY_PERKS[level])]
 
 
 func _input(event: InputEvent) -> void:

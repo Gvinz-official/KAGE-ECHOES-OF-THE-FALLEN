@@ -228,8 +228,9 @@ func _draw() -> void:
 		if action == _highlighted:
 			_draw_pulse(point, radius)
 		# Ширину не ограничиваем: длинная надпись на маленькой кнопке обрезалась.
-		var width := font.get_string_size(LABELS[action], HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-		draw_string(font, (point + Vector2(-width * 0.5, 3.0)).round(), LABELS[action],
+		var label := tr(LABELS[action])
+		var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		draw_string(font, (point + Vector2(-width * 0.5, 3.0)).round(), label,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(INK, 1.0))
 
 

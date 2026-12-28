@@ -13,6 +13,7 @@ var _close_requested: bool = false
 @onready var _volume: Slider = $Panel/List/Grid/Volume
 @onready var _music: Slider = $Panel/List/Grid/Music
 @onready var _vibration: CheckButton = $Panel/List/Checks/Vibration
+@onready var _language: Button = $Panel/List/Grid/Language
 @onready var _fps: CheckButton = $Panel/List/Checks/Fps
 
 
@@ -26,6 +27,9 @@ func _ready() -> void:
 	_music.value_changed.connect(func(value: float) -> void: settings.music_volume = value)
 	_vibration.toggled.connect(func(on: bool) -> void: settings.vibration = on)
 	_fps.toggled.connect(func(on: bool) -> void: settings.show_fps = on)
+	_language.pressed.connect(func() -> void:
+		settings.next_language()
+		_show_language())
 	($Panel/List/Buttons/Layout as Button).pressed.connect(_show_editor.bind(true))
 	($Panel/List/Buttons/Close as Button).pressed.connect(close)
 	($Editor/Bar/Reset as Button).pressed.connect(settings.reset_buttons)
@@ -41,6 +45,7 @@ func open() -> void:
 	_music.set_value_no_signal(settings.music_volume)
 	_vibration.set_pressed_no_signal(settings.vibration)
 	_fps.set_pressed_no_signal(settings.show_fps)
+	_show_language()
 	_show_editor(false)
 	show()
 	_scale.grab_focus()
@@ -49,6 +54,11 @@ func open() -> void:
 func close() -> void:
 	GameSettings.get_current().save()
 	hide()
+
+
+func _show_language() -> void:
+	var settings := GameSettings.get_current()
+	_language.text = GameSettings.LANGUAGES[settings.language]
 
 
 ## Шаг назад: из расстановки кнопок — в настройки, из настроек — наружу.

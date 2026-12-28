@@ -47,6 +47,7 @@
 - Графика и звук создаются в `tools/art/*.py` (`characters`, `world`, `interface`, `audio`). Перед запуском проверить, что разработчик не заменил файлы своими.
 - Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты, снег, дворец.
 - Импорт в одном потоке (`editor/import/use_multiple_threads`): в фоновом первый импорт изредка падал на шрифте проекта.
+- Язык: русский текст — он же ключ перевода, английский — `translations/en.po`. Новый или изменённый текст сразу перевести: `tests/test_language.gd` ищет пропуски и лишнее. Готовую надпись Godot переводит сам, собранную из частей — через `tr()` каждой части, рисованную (`draw_string`) — тоже. Выбор языка — `GameSettings.language`.
 - Размер текста кратен 8, иначе пиксельный шрифт мылится.
 - `Fighter` и `Player` только связывают компоненты. Новая логика — отдельным узлом.
 - `RoomManager` держит одну комнату; куда ведут выходы, решает `WorldGraph`.
@@ -69,4 +70,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`.

@@ -16,7 +16,7 @@ config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
 config/icon="res://assets/icon/icon.png"
-config/version="0.18.0"
+config/version="0.19.0"
 boot_splash/bg_color=Color(0.04, 0.04, 0.08, 1)
 
 [autoload]
@@ -125,6 +125,11 @@ map={
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":4,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/en.po")
+locale/fallback="ru"
 
 [layer_names]
 

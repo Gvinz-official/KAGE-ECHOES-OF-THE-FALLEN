@@ -65,13 +65,13 @@ func _buy(data: UpgradeData) -> void:
 
 func _refresh() -> void:
 	var state := room_manager.state
-	_shards.text = "Осколки: %d" % state.shards
+	_shards.text = tr("Осколки: %d") % state.shards
 	for i in _buttons.size():
 		var data := progression.upgrades[i]
 		var level := mini(state.get_upgrade_level(data.id), data.costs.size())
 		var is_full := level == data.costs.size()
-		_buttons[i].text = "%s  %d/%d   —   %s\n%s" % [data.display_name, level, data.costs.size(),
-			"освоено" if is_full else "%d оск." % data.costs[level], data.description]
+		_buttons[i].text = "%s  %d/%d   —   %s\n%s" % [tr(data.display_name), level, data.costs.size(),
+			tr("освоено") if is_full else tr("%d оск.") % data.costs[level], tr(data.description)]
 		# Не disabled: иначе с геймпада нельзя прочитать, чего не хватает.
 		_buttons[i].modulate.a = 0.5 if is_full or state.shards < data.costs[level] else 1.0
 

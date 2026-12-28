@@ -27,7 +27,7 @@ func _draw() -> void:
 	if not is_instance_valid(_boss):
 		return
 	var health := _boss.health
-	draw_string(get_theme_default_font(), Vector2(0.0, 10.0), _boss.data.display_name,
+	draw_string(get_theme_default_font(), Vector2(0.0, 10.0), tr(_boss.data.display_name),
 		HORIZONTAL_ALIGNMENT_CENTER, size.x, 8, Color(0.92, 0.88, 0.9))
 	var bar := Rect2(0.0, 17.0, size.x, HEIGHT)
 	draw_rect(bar.grow(1.0), Color(0.05, 0.04, 0.09, 0.9))

@@ -1,0 +1,1259 @@
+# Английский перевод KAGE. msgid — русский текст в точности как в игре, msgstr — перевод.
+# Поменяли русский текст в сцене или коде — поменяйте и msgid здесь. Проверяет tests/test_language.gd.
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# === Меню и настройки ===
+msgid "Продолжить"
+msgstr "Continue"
+
+msgid "Новая игра"
+msgstr "New Game"
+
+msgid "Настройки"
+msgstr "Settings"
+
+msgid "Об игре"
+msgstr "About"
+
+msgid "Стереть прогресс? Нажмите ещё раз"
+msgstr "Erase progress? Press again"
+
+msgid "Где я"
+msgstr "Find me"
+
+msgid "Перейти"
+msgstr "Travel"
+
+msgid "Закрыть"
+msgstr "Close"
+
+msgid "Приёмы"
+msgstr "Moves"
+
+msgid "В меню"
+msgstr "Main menu"
+
+msgid "Язык"
+msgstr "Language"
+
+msgid "Размер кнопок"
+msgstr "Button size"
+
+msgid "Заметность кнопок"
+msgstr "Button opacity"
+
+msgid "Чувствительность джойстика"
+msgstr "Stick sensitivity"
+
+msgid "Общая громкость"
+msgstr "Master volume"
+
+msgid "Громкость музыки"
+msgstr "Music volume"
+
+msgid "Вибрация"
+msgstr "Vibration"
+
+msgid "Показывать FPS"
+msgstr "Show FPS"
+
+msgid "Расположить кнопки"
+msgstr "Arrange buttons"
+
+msgid "Готово"
+msgstr "Done"
+
+msgid "Перетащите кнопки туда, где удобно"
+msgstr "Drag the buttons where they suit you"
+
+msgid "Вернуть как было"
+msgstr "Reset"
+
+msgid "Исследовано: %d%%"
+msgstr "Explored: %d%%"
+
+msgid "Куда идти? %s"
+msgstr "Where to? %s"
+
+msgid "%d FPS   худший кадр %.0f мс   отрисовок %d   память %.0f МБ"
+msgstr "%d FPS   worst frame %.0f ms   draw calls %d   memory %.0f MB"
+
+# === Об игре ===
+msgid "KAGE: Echoes of the Fallen, версия %s"
+msgstr "KAGE: Echoes of the Fallen, version %s"
+
+msgid "Игра работает без интернета и не собирает никаких данных."
+msgstr "The game works offline and collects no data."
+
+msgid "Сделано на Godot Engine — godotengine.org"
+msgstr "Made with Godot Engine — godotengine.org"
+
+msgid "Шрифт Press Start 2P"
+msgstr "Font: Press Start 2P"
+
+msgid "Части движка Godot, созданные другими авторами"
+msgstr "Third-party components of Godot Engine"
+
+msgid "Лицензия: %s"
+msgstr "License: %s"
+
+# === Кнопки. В тексте кнопка пишется {jump}, её имя подставит игра ===
+msgid "Прыжок"
+msgstr "Jump"
+
+msgid "Удар"
+msgstr "Attack"
+
+msgid "Рывок"
+msgstr "Dash"
+
+msgid "Сила"
+msgstr "Heavy"
+
+msgid "Блок"
+msgstr "Block"
+
+msgid "Эхо"
+msgstr "Echo"
+
+msgid "Запись"
+msgstr "Record"
+
+msgid "Карта"
+msgstr "Map"
+
+msgid "«%s»"
+msgstr "\"%s\""
+
+msgid "Пробел"
+msgstr "Space"
+
+msgid "A и D"
+msgstr "A and D"
+
+msgid "левый стик"
+msgstr "left stick"
+
+msgid "джойстик слева"
+msgstr "stick on the left"
+
+msgid "стик вверх"
+msgstr "stick up"
+
+msgid "джойстик вверх"
+msgstr "stick up"
+
+msgid "стик вниз"
+msgstr "stick down"
+
+msgid "джойстик вниз"
+msgstr "stick down"
+
+# === Подсказки новому игроку ===
+msgid "{echo} ещё раз — поменяться местами с Эхо"
+msgstr "{echo} again — swap places with the Echo"
+
+msgid "Держать {block} — блок. Нажать в миг удара — парирование"
+msgstr "Hold {block} — block. Press as the blow lands — parry"
+
+msgid "Концентрации хватает на приём: {down} + {heavy_attack}"
+msgstr "Enough focus for a technique: {down} + {heavy_attack}"
+
+msgid "Идти — {move}"
+msgstr "Move — {move}"
+
+msgid "Прыжок — {jump}. Держать — прыгнуть выше"
+msgstr "Jump — {jump}. Hold to jump higher"
+
+msgid "Быстрый удар — {light_attack}"
+msgstr "Quick attack — {light_attack}"
+
+msgid "Серия — {light_attack} несколько раз, в конце {heavy_attack}"
+msgstr "Combo — {light_attack} several times, then {heavy_attack}"
+
+msgid "Рывок — {dodge}. Удары проходят сквозь него"
+msgstr "Dash — {dodge}. Blows pass right through you"
+
+msgid "Карта и пауза — {map}"
+msgstr "Map and pause — {map}"
+
+msgid "Запись готова. {echo} — Эхо повторит её рядом с вами"
+msgstr "Recorded. {echo} — the Echo repeats it beside you"
+
+msgid "{echo_record} — начать запись. Ударьте и нажмите {echo_record} ещё раз"
+msgstr "{echo_record} — start recording. Attack, then {echo_record} again"
+
+# === Список приёмов ===
+msgid "Серия"
+msgstr "Combo"
+
+msgid "{light_attack} несколько раз, затем {heavy_attack}"
+msgstr "{light_attack} several times, then {heavy_attack}"
+
+msgid "Тяжёлый удар"
+msgstr "Heavy attack"
+
+msgid "{heavy_attack}"
+msgstr "{heavy_attack}"
+
+msgid "Подбросить"
+msgstr "Launcher"
+
+msgid "Приём"
+msgstr "Technique"
+
+msgid "{down} + {heavy_attack}, тратит концентрацию"
+msgstr "{down} + {heavy_attack}, costs focus"
+
+msgid "Удар вниз"
+msgstr "Plunge"
+
+msgid "в прыжке {heavy_attack}"
+msgstr "{heavy_attack} in the air"
+
+msgid "{dodge}, сквозь удары"
+msgstr "{dodge}, through attacks"
+
+msgid "Выпад"
+msgstr "Lunge"
+
+msgid "{dodge}, затем {heavy_attack}"
+msgstr "{dodge}, then {heavy_attack}"
+
+msgid "держать {block}"
+msgstr "hold {block}"
+
+msgid "Парирование"
+msgstr "Parry"
+
+msgid "{block} в миг удара"
+msgstr "{block} as the blow lands"
+
+msgid "Контратака"
+msgstr "Counter"
+
+msgid "после парирования {heavy_attack}"
+msgstr "{heavy_attack} after a parry"
+
+msgid "Спрыгнуть"
+msgstr "Drop down"
+
+msgid "{down} + {jump} на тонкой платформе"
+msgstr "{down} + {jump} on a thin platform"
+
+msgid "Записать Эхо"
+msgstr "Record Echo"
+
+msgid "{echo_record}, действия, {echo_record}"
+msgstr "{echo_record}, act, {echo_record}"
+
+msgid "Вызвать Эхо"
+msgstr "Call Echo"
+
+msgid "Обмен местами"
+msgstr "Swap places"
+
+msgid "{echo}, пока Эхо рядом"
+msgstr "{echo} while the Echo is here"
+
+msgid "{dodge} в воздухе"
+msgstr "{dodge} in the air"
+
+msgid "прижаться к стене, затем {jump}"
+msgstr "push against a wall, then {jump}"
+
+msgid "ударить вместе с Эхо"
+msgstr "strike together with the Echo"
+
+msgid "записать {block}, встать рядом с Эхо"
+msgstr "record {block}, stand by the Echo"
+
+msgid "{jump} ещё раз в воздухе"
+msgstr "{jump} again in the air"
+
+msgid "ещё не найдено"
+msgstr "not found yet"
+
+# === Способности ===
+msgid "Призрачная стража"
+msgstr "Phantom Guard"
+
+msgid "Запиши блок — и встань под купол Эхо"
+msgstr "Record a block, then stand under the Echo's dome"
+
+msgid "Теневой рывок"
+msgstr "Shadow Dash"
+
+msgid "Рывок теперь работает и в воздухе"
+msgstr "You can now dash in the air"
+
+msgid "Шаг тени"
+msgstr "Shadow Step"
+
+msgid "Прыгни ещё раз — прямо в воздухе"
+msgstr "Jump once more in mid-air"
+
+msgid "Разлом души"
+msgstr "Soul Break"
+
+msgid "Ударь вместе с Эхо — и камень треснет"
+msgstr "Strike together with the Echo, and stone will crack"
+
+msgid "Хватка стены"
+msgstr "Wall Cling"
+
+msgid "Держись за стену и отталкивайся"
+msgstr "Hold on to walls and leap off them"
+
+# === Предметы, у которых нажимают «вверх» ===
+msgid "Вверх — в путь"
+msgstr "Up — travel"
+
+msgid "Вверх — реликвии"
+msgstr "Up — relics"
+
+msgid "Вверх — улучшить"
+msgstr "Up — upgrade"
+
+msgid "Вверх — оружие"
+msgstr "Up — weapons"
+
+msgid "Вверх — выбрать"
+msgstr "Up — choose"
+
+msgid "Вверх — взять"
+msgstr "Up — take"
+
+msgid "Вверх — вспомнить"
+msgstr "Up — remember"
+
+msgid "Ещё раз вверх — да"
+msgstr "Up again — yes"
+
+msgid "Ещё не найдено"
+msgstr "Not found yet"
+
+msgid "Пустые ножны"
+msgstr "Empty sheath"
+
+msgid "Встретить себя прежнего?"
+msgstr "Meet who you used to be?"
+
+# === Экраны додзё ===
+msgid "Не найдено"
+msgstr "Not found"
+
+msgid "Алтарь клинка"
+msgstr "Altar of the Blade"
+
+msgid "Осколки: %d"
+msgstr "Shards: %d"
+
+msgid "освоено"
+msgstr "mastered"
+
+msgid "%d оск."
+msgstr "%d shards"
+
+msgid "Закалка клинка"
+msgstr "Tempered Blade"
+
+msgid "Удары Рэя и Эхо сильнее на 10%"
+msgstr "Rei and the Echo hit 10% harder"
+
+msgid "Крепость тела"
+msgstr "Hardened Body"
+
+msgid "На 20 больше здоровья"
+msgstr "20 more health"
+
+msgid "Глубина Эхо"
+msgstr "Depth of the Echo"
+
+msgid "На 20 больше энергии Эхо"
+msgstr "20 more Echo energy"
+
+msgid "Стойка оружия"
+msgstr "Weapon Rack"
+
+msgid "в руках"
+msgstr "in hand"
+
+msgid "владение %d/%d"
+msgstr "mastery %d/%d"
+
+msgid "Этим оружием Рэй владеет полностью"
+msgstr "Rei has fully mastered this weapon"
+
+msgid "Владение растёт в бою: %d из %d. Дальше — %s"
+msgstr "Mastery grows in battle: %d of %d. Next — %s"
+
+msgid "приём дешевле на 10"
+msgstr "technique costs 10 less"
+
+msgid "дольше окно серии"
+msgstr "more time to continue a combo"
+
+msgid "больше сил за парирование"
+msgstr "more focus from a parry"
+
+msgid "Реликвии"
+msgstr "Relics"
+
+msgid "Надето %d из %d"
+msgstr "Worn: %d of %d"
+
+msgid "Ещё одно место — за %d найденных реликвий"
+msgstr "One more slot for finding %d relics"
+
+msgid "Чтобы надеть другую, сначала снимите одну"
+msgstr "To wear another, take one off first"
+
+msgid "надето"
+msgstr "worn"
+
+msgid "Сменить: стойка в додзё"
+msgstr "Change it at the rack in the dojo"
+
+msgid "Реликвия. Сменить: полка в додзё"
+msgstr "Relic. Change it at the shelf in the dojo"
+
+msgid "%s повержен"
+msgstr "Defeated: %s"
+
+# === Оружие ===
+msgid "Катана"
+msgstr "Katana"
+
+msgid ""
+"Ровное оружие без слабых мест: хорошо и бьёт, и защищает.\n"
+"Эхо: повторяет её точнее всего, без выгод и потерь."
+msgstr ""
+"A balanced weapon with no weak side: strikes and guards well.\n"
+"Echo: repeats it faithfully, no gains and no losses."
+
+msgid "Ровное оружие без слабых мест"
+msgstr "A balanced weapon, no weak side"
+
+msgid "Кусаригама"
+msgstr "Kusarigama"
+
+msgid ""
+"Серп вблизи, цепь издалека: тяжёлый удар подтягивает врага.\n"
+"Блок чуть слабее. Эхо: обмен местами почти ничего не стоит."
+msgstr ""
+"Sickle up close, chain from afar: heavy attacks pull the foe in.\n"
+"Weaker block. Echo: swapping places costs almost nothing."
+
+msgid "Тяжёлый удар подтягивает врага"
+msgstr "A heavy attack pulls the foe in"
+
+msgid "Нодати"
+msgstr "Nodachi"
+
+msgid ""
+"Длинный и медленный: замах не сбить, стойка врага ломается сразу.\n"
+"Блок крепче. Эхо: бьёт сильнее, но вызов дороже."
+msgstr ""
+"Long and slow: heavy swings can't be stopped and break any stance.\n"
+"Stronger block. Echo: hits harder, but costs more to call."
+
+msgid "Тяжёлый замах не сбить"
+msgstr "Heavy swings can't be interrupted"
+
+msgid "Парные клинки"
+msgstr "Twin Blades"
+
+msgid ""
+"Быстрая серия из шести ударов, а уклонение даёт больше сил.\n"
+"Блок слабее. Эхо: вызов дешевле."
+msgstr ""
+"A fast six-hit combo, and dodging grants more focus.\n"
+"Weaker block. Echo: costs less to call."
+
+msgid "Быстрая серия из шести ударов"
+msgstr "A fast six-hit combo"
+
+# === Реликвии ===
+msgid "Треснувшая цуба"
+msgstr "Cracked Tsuba"
+
+msgid "После парирования следующий удар сильнее на 60%."
+msgstr "After a parry, the next hit is 60% stronger."
+
+msgid "Пустая чаша"
+msgstr "Empty Cup"
+
+msgid "Приём за концентрацию лечит, если попал: 12 здоровья."
+msgstr "A technique that lands restores 12 health."
+
+msgid "Пепел дома"
+msgstr "Ashes of Home"
+
+msgid "Один раз спасает от смерти. Возвращается у святилища."
+msgstr "Saves you from death once. Restored at a shrine."
+
+msgid "Осколок маски"
+msgstr "Mask Shard"
+
+msgid "Когда здоровья меньше трети, удары сильнее на 40%."
+msgstr "Below a third of health, hits are 40% stronger."
+
+msgid "Колокольчик без языка"
+msgstr "Mute Bell"
+
+msgid "Эхо можно вызвать снова почти сразу."
+msgstr "The Echo can be called again almost at once."
+
+msgid "Чётки паломника"
+msgstr "Pilgrim's Beads"
+
+msgid "Все враги комнаты без единой раны: осколков больше наполовину."
+msgstr "Clear a room without a wound: 50% more shards."
+
+msgid "Перо ворона"
+msgstr "Raven Feather"
+
+msgid "Удары в воздухе сильнее на 40% и дают вдвое больше сил."
+msgstr "Air attacks are 40% stronger and give double focus."
+
+msgid "Красная нить"
+msgstr "Red Thread"
+
+msgid "Обмен местами с Эхо ранит врагов там, откуда ушёл Рэй."
+msgstr "Swapping with the Echo wounds foes where Rei stood."
+
+# === Враги ===
+msgid "Слепой мастер"
+msgstr "Blind Master"
+
+msgid "Осколок-линза"
+msgstr "Crystal Lens"
+
+msgid "Каторжник"
+msgstr "Cursed Miner"
+
+msgid "Дуэлянт"
+msgstr "Duelist"
+
+msgid "Охотник на Эхо"
+msgstr "Echo Hunter"
+
+msgid "Палач"
+msgstr "Executioner"
+
+msgid "Безликий копейщик"
+msgstr "Faceless Spearman"
+
+msgid "Падший страж"
+msgstr "Fallen Guardian"
+
+msgid "Падший воин"
+msgstr "Fallen Warrior"
+
+msgid "Ледяной послушник"
+msgstr "Frozen Novice"
+
+msgid "Железный монах"
+msgstr "Iron Monk"
+
+msgid "Фонарщик"
+msgstr "Lamplighter"
+
+msgid "Зеркальный ронин"
+msgstr "Mirror Ronin"
+
+msgid "Дворцовый лучник"
+msgstr "Palace Archer"
+
+msgid "Красная вдова"
+msgstr "Red Widow"
+
+msgid "Тень с крыши"
+msgstr "Roof Shade"
+
+msgid "Император теней"
+msgstr "Shadow Emperor"
+
+msgid "Страж тени"
+msgstr "Shadow Guard"
+
+msgid "Снежный ворон"
+msgstr "Snow Raven"
+
+msgid "Манекен"
+msgstr "Training Dummy"
+
+msgid "Голос"
+msgstr "Voice"
+
+# === Регионы и комнаты ===
+msgid "Додзё"
+msgstr "Dojo"
+
+msgid "Пепельная деревня"
+msgstr "Ashen Village"
+
+msgid "Лес тысячи голосов"
+msgstr "Forest of a Thousand Voices"
+
+msgid "Город без солнца"
+msgstr "City Without Sun"
+
+msgid "Проклятые шахты"
+msgstr "Cursed Mines"
+
+msgid "Гора мёртвых"
+msgstr "Mountain of the Dead"
+
+msgid "Империя теней"
+msgstr "Empire of Shadows"
+
+msgid "Врата пепла"
+msgstr "Gate of Ash"
+
+msgid "Торговая улица"
+msgstr "Market Street"
+
+msgid "Старый колодец"
+msgstr "Old Well"
+
+msgid "Погребённый ход"
+msgstr "Buried Passage"
+
+msgid "Зал отголосков"
+msgstr "Hall of Echoes"
+
+msgid "Забытый провал"
+msgstr "Forgotten Chasm"
+
+msgid "Тропа святилища"
+msgstr "Shrine Path"
+
+msgid "Двор стража"
+msgstr "Guardian's Court"
+
+msgid "Безмолвный архив"
+msgstr "Silent Archive"
+
+msgid "Опушка голосов"
+msgstr "Edge of Voices"
+
+msgid "Бамбуковый двор"
+msgstr "Bamboo Court"
+
+msgid "Глухой водопад"
+msgstr "Mute Falls"
+
+msgid "Зал шёпота"
+msgstr "Whisper Hall"
+
+msgid "Храм без колокола"
+msgstr "Temple Without a Bell"
+
+msgid "Двор безмолвия"
+msgstr "Court of Silence"
+
+msgid "Гнездо голосов"
+msgstr "Nest of Voices"
+
+msgid "Комната воспоминаний"
+msgstr "Room of Memories"
+
+msgid "Ворота фонарей"
+msgstr "Lantern Gate"
+
+msgid "Улица фонарей"
+msgstr "Lantern Street"
+
+msgid "Крыши"
+msgstr "Rooftops"
+
+msgid "Сторожевая башня"
+msgstr "Watchtower"
+
+msgid "Подземный канал"
+msgstr "Sunken Canal"
+
+msgid "Театр теней"
+msgstr "Shadow Theatre"
+
+msgid "Зал красных нитей"
+msgstr "Hall of Red Threads"
+
+msgid "Спуск в шахту"
+msgstr "Mine Descent"
+
+msgid "Подъёмный колодец"
+msgstr "Lift Shaft"
+
+msgid "Хрустальная галерея"
+msgstr "Crystal Gallery"
+
+msgid "Тихая жила"
+msgstr "Quiet Vein"
+
+msgid "Рудные ходы"
+msgstr "Ore Tunnels"
+
+msgid "Хранилище клинков"
+msgstr "Vault of Blades"
+
+msgid "Кузница душ"
+msgstr "Forge of Souls"
+
+msgid "Снежный порог"
+msgstr "Snowy Threshold"
+
+msgid "Ледяной подъём"
+msgstr "Ice Ascent"
+
+msgid "Перевал ветров"
+msgstr "Pass of Winds"
+
+msgid "Кельи молчания"
+msgstr "Cells of Silence"
+
+msgid "Монастырь мёртвых"
+msgstr "Monastery of the Dead"
+
+msgid "Зеркальное озеро"
+msgstr "Mirror Lake"
+
+msgid "Погребённое святилище"
+msgstr "Buried Shrine"
+
+msgid "Мост красной луны"
+msgstr "Red Moon Bridge"
+
+msgid "Внешний дворец"
+msgstr "Outer Palace"
+
+msgid "Зал испытаний"
+msgstr "Hall of Trials"
+
+msgid "Архив имён"
+msgstr "Archive of Names"
+
+msgid "Двор казней"
+msgstr "Execution Yard"
+
+msgid "Комната палача"
+msgstr "Executioner's Room"
+
+msgid "Тронный зал"
+msgstr "Throne Room"
+
+msgid "Сердце клинков"
+msgstr "Heart of Blades"
+
+msgid "Сердце без имени"
+msgstr "Nameless Heart"
+
+# === Надписи в деревне и додзё ===
+msgid ""
+"Люк в додзё заперт снизу.\n"
+"Старый рычаг ещё помнит удар клинка."
+msgstr ""
+"The hatch to the dojo is locked from below.\n"
+"The old lever still remembers a blade's blow."
+
+msgid ""
+"Плита помнит вес лишь одного.\n"
+"Запиши себя — и оставь Эхо вместо себя."
+msgstr ""
+"The slab remembers the weight of only one.\n"
+"Record yourself, and leave the Echo in your place."
+
+msgid ""
+"Завеса не пускает живых.\n"
+"Пусть Эхо пройдёт первым — и поменяйся с ним."
+msgstr ""
+"The veil lets no living soul through.\n"
+"Send the Echo first, then trade places with it."
+
+msgid ""
+"«Клинок помнит руку, что его держала.\n"
+"Рука — не помнит ничего.»"
+msgstr ""
+"\"The blade remembers the hand that held it.\n"
+"The hand remembers nothing.\""
+
+msgid ""
+"Здесь был мост.\n"
+"Теперь лишь тени переходят на ту сторону."
+msgstr ""
+"There was a bridge here.\n"
+"Now only shadows cross to the other side."
+
+msgid ""
+"«Мы записали имена всех, чьи души взяли.\n"
+"Одно имя вырезано. Здесь — пустота.»"
+msgstr ""
+"\"We wrote down all whose souls we took.\n"
+"One name is cut out. Here, only emptiness.\""
+
+msgid "За печатью — лес. Она держится, пока страж не сложил щит."
+msgstr "Beyond the seal lies the forest. It holds until the guardian lays down his shield."
+
+msgid ""
+"Они слышат отголоски раньше, чем шаги.\n"
+"Отдай им тень — и бей в спину."
+msgstr ""
+"They hear echoes before footsteps.\n"
+"Give them a shadow, and strike from behind."
+
+msgid ""
+"Страж стерёг не двор.\n"
+"Он стерёг имена тех, кому не позволили уйти."
+msgstr ""
+"It was not the court the guardian kept.\n"
+"He kept the names of those not allowed to leave."
+
+msgid ""
+"«Рукоять помнит руку.\n"
+"Чью — мы вычеркнули.»"
+msgstr ""
+"\"The hilt remembers the hand.\n"
+"Whose hand, we struck out.\""
+
+msgid "Катана больше не светится. В ней никого нет."
+msgstr "The katana no longer glows. There is no one inside."
+
+msgid "Клинок помнит за тебя."
+msgstr "The blade remembers for you."
+
+# === Надписи в лесу ===
+msgid "«Учитель велел молчать. Мы замолчали навсегда — и он всё ещё слушает.»"
+msgstr "\"The master bade us be silent. We fell silent forever, and still he listens.\""
+
+msgid "Колокол сняли, чтобы не слышать, кто в него бьёт."
+msgstr "They took the bell down so as not to hear who was ringing it."
+
+msgid "Лес повторяет всё, что услышит. Говори тише."
+msgstr "The forest repeats all that it hears. Speak softly."
+
+msgid "Он не видит. Он слышит. Эхо шумит не тише тебя."
+msgstr "He does not see. He hears. The Echo is as loud as you."
+
+msgid "Дальше — город, где не гасят фонарей."
+msgstr "Ahead lies the city where lanterns are never put out."
+
+msgid "Стены гладкие, как голос без слов. Здесь лазал тот, кто умел держаться за тишину."
+msgstr "Walls as smooth as a voice without words. The one who climbed here knew how to hold on to silence."
+
+msgid "Здесь голоса спят. Не буди их."
+msgstr "Voices sleep here. Do not wake them."
+
+msgid "Дверь ждёт двух голосов сразу. Один — твой. Второй — тоже твой."
+msgstr "The door awaits two voices at once. One is yours. The other is yours too."
+
+msgid "«Мы держались за стены, пока лес звал нас вниз.»"
+msgstr "\"We clung to the walls while the forest called us down.\""
+
+# === Надписи в городе ===
+msgid "Сюда сливали воск и кровь. Воск застыл."
+msgstr "Wax and blood were poured down here. The wax has set."
+
+msgid "Фонари не гасить. Праздник ещё не кончился."
+msgstr "Do not put out the lanterns. The feast is not over yet."
+
+msgid "«Стучали в каждый дом. Открывали все: стучали вежливо.»"
+msgstr "\"They knocked at every house. Everyone opened: the knock was polite.\""
+
+msgid "Солнце погасили, чтобы никто не видел, сколько нас осталось."
+msgstr "They put out the sun so no one could see how few of us were left."
+
+msgid "Две куклы, одна нить."
+msgstr "Two puppets, one thread."
+
+msgid "Камень помнит два удара. Запиши один, нанеси второй."
+msgstr "The stone remembers two blows. Record one, strike the other."
+
+msgid "Две катушки держат её над полом. У тебя один клинок — и одно Эхо."
+msgstr "Two spools hold her above the floor. You have one blade, and one Echo."
+
+# === Надписи в шахтах ===
+msgid "Сто клинков и сто имён. На последнем имени нет."
+msgstr "A hundred blades and a hundred names. The last one bears no name."
+
+msgid "Не смотри в них долго. Они уже смотрят."
+msgstr "Do not look into them for long. They are already looking."
+
+msgid "За светом куют. Свет не разрубить — его можно только заслонить."
+msgstr "Beyond the light they are forging. Light cannot be cut. It can only be blocked."
+
+msgid "Здесь добывали свет. Чем глубже, тем громче он пел."
+msgstr "Here they mined light. The deeper they went, the louder it sang."
+
+msgid "Срок — пока не погаснет лампа. Лампы здесь не гаснут."
+msgstr "Your term lasts until the lamp goes out. Lamps here do not go out."
+
+msgid "Запиши блок, пока он держится. Поставь Эхо у самого света."
+msgstr "Record a block while you hold it. Place the Echo right by the light."
+
+msgid "Железо не режут. Его бьют тяжёлым, пока не треснет."
+msgstr "Iron is not cut. It is struck with heavy blows until it cracks."
+
+# === Надписи на горе ===
+msgid "Могила пуста. Тело ушло раньше, чем его успели оплакать."
+msgstr "The grave is empty. The body left before anyone could mourn it."
+
+msgid "Лёд держит один вздох. Не стой — иди."
+msgstr "The ice holds for one breath. Do not stand. Walk."
+
+msgid "Для него сшили тело. Он не дождался — и стал собой."
+msgstr "A body was sewn for another. It grew tired of waiting, and became itself."
+
+msgid "Они молились, чтобы он не вернулся. Он вернулся."
+msgstr "They prayed he would not return. He returned."
+
+msgid "В озере живёт тот, кто запоминает. Не бей дважды одинаково."
+msgstr "In the lake lives one who remembers. Never strike the same way twice."
+
+msgid "Сорок лет ни слова. Потом замёрзли и слова."
+msgstr "Forty years without a word. Then the words froze too."
+
+msgid "Тень — тоже опора. Ступи на неё."
+msgstr "A shadow is a foothold too. Step on it."
+
+msgid "Сюда шли, чтобы забыть имя. Снег помогал."
+msgstr "People came here to forget a name. The snow helped."
+
+msgid "Ветер старше горы. Переждите его за камнем или в стойке."
+msgstr "The wind is older than the mountain. Wait it out behind a stone, or with your guard up."
+
+# === Надписи в империи ===
+msgid "Он вставал здесь на рассвете. К закату двор был пуст."
+msgstr "He stood here at dawn. By sunset the yard was empty."
+
+msgid "Циновка. Чаша. Крюк для маски. Маски нет."
+msgstr "A mat. A bowl. A hook for a mask. No mask."
+
+msgid "Здесь все клинки. Слева их отпускают. Справа — помнят."
+msgstr "All the blades are here. On the left they are released. On the right, remembered."
+
+msgid "Когда луна смотрит, прячься под крышу. Она ищет того же, кого и ты."
+msgstr "When the moon looks, hide under a roof. She seeks the same one you do."
+
+msgid "Придворные кланяются пустому трону. Давно и каждый день."
+msgstr "The courtiers bow to an empty throne. Every day, for a long time now."
+
+msgid "Здесь записан каждый. Напротив каждого — одна и та же подпись."
+msgstr "Everyone is written here. Beside every name, the same signature."
+
+msgid "Две печати держат путь к трону. Одна помнит имена, другая — казни."
+msgstr "Two seals bar the way to the throne. One remembers names, the other executions."
+
+# === Воспоминания ===
+msgid "Воспоминания: %d из %d"
+msgstr "Memories: %d of %d"
+
+msgid "Ещё раз — пропустить"
+msgstr "Again — skip"
+
+msgid "Сытый клинок"
+msgstr "The Sated Blade"
+
+msgid "— Деревня пуста, повелитель."
+msgstr "— The village is empty, my lord."
+
+msgid "— Клинок сыт?"
+msgstr "— Is the blade sated?"
+
+msgid "— Он никогда не бывает сыт."
+msgstr "— It is never sated."
+
+msgid "Повязка"
+msgstr "The Blindfold"
+
+msgid "— Сколько их было, Рэй?"
+msgstr "— How many were there, Rei?"
+
+msgid "— Я не считал."
+msgstr "— I did not count."
+
+msgid "— Тогда и я не стану смотреть."
+msgstr "— Then I shall not look, either."
+
+msgid "Пустое тело"
+msgstr "The Empty Body"
+
+msgid "— Тело готово. Лица у него нет."
+msgstr "— The body is ready. It has no face."
+
+msgid "— Оно пойдёт без вопросов?"
+msgstr "— Will it go without questions?"
+
+msgid "— Оно пойдёт, куда пошлют."
+msgstr "— It will go where it is sent."
+
+msgid "Последний поклон"
+msgstr "The Last Bow"
+
+msgid "— Кто из них настоящий, матушка?"
+msgstr "— Which of them is real, Mother?"
+
+msgid "— Тот, кто кланяется последним."
+msgstr "— The one who bows last."
+
+msgid "— А если поклонятся оба?"
+msgstr "— And if they both bow?"
+
+msgid "Без могилы"
+msgstr "No Grave"
+
+msgid "— Здесь лежит тот, кто отказался."
+msgstr "— Here lies the one who refused."
+
+msgid "— Под чьим именем?"
+msgstr "— Under whose name?"
+
+msgid "— Имя осталось в клинке."
+msgstr "— The name stayed in the blade."
+
+msgid "— Кто ты?"
+msgstr "— Who are you?"
+
+msgid "— Тот, кем ты был."
+msgstr "— The one you used to be."
+
+msgid "— Тогда иди первым. Я повторю."
+msgstr "— Then go first. I will repeat."
+
+msgid "Ворота"
+msgstr "The Gate"
+
+msgid "— Имя?"
+msgstr "— Name?"
+
+msgid "— Ты знаешь, зачем я пришёл."
+msgstr "— You know why I have come."
+
+msgid "— Приказ есть приказ. Входи."
+msgstr "— An order is an order. Enter."
+
+msgid "Пустой клинок"
+msgstr "The Hollow Blade"
+
+msgid "— Клинок пуст. Принеси ему душу."
+msgstr "— The blade is empty. Bring it a soul."
+
+msgid "— Чью?"
+msgstr "— Whose?"
+
+msgid "— Он примет любую. Даже твою."
+msgstr "— It will take any. Even yours."
+
+msgid "Ученик"
+msgstr "The Pupil"
+
+msgid "— Не смотри на меч. Слушай его."
+msgstr "— Do not watch the sword. Listen to it."
+
+msgid "— Я слышу только лес, учитель."
+msgstr "— I hear only the forest, master."
+
+msgid "— Значит, уже слушаешь."
+msgstr "— Then you are already listening."
+
+msgid "Клинок без имени"
+msgstr "The Nameless Blade"
+
+msgid "— Здесь каждый, кого ты привёл."
+msgstr "— Everyone you brought is here."
+
+msgid "— А этот? На нём нет имени."
+msgstr "— And this one? It bears no name."
+
+msgid "— Он ждёт последнего."
+msgstr "— It awaits the last."
+
+msgid "Имена"
+msgstr "Names"
+
+msgid "— Здесь все имена деревни, господин."
+msgstr "— Here are all the names of the village, sir."
+
+msgid "— Имена мне не нужны."
+msgstr "— I have no need of names."
+
+msgid "— Тогда зачем вы здесь?.."
+msgstr "— Then why are you here?.."
+
+msgid "Руда"
+msgstr "Ore"
+
+msgid "— Что мы здесь добываем, господин?"
+msgstr "— What do we mine here, sir?"
+
+msgid "— Свет."
+msgstr "— Light."
+
+msgid "— Он кричит, когда его бьют."
+msgstr "— It screams when we strike it."
+
+msgid "Отказ"
+msgstr "Refusal"
+
+msgid "— Остался последний приговор."
+msgstr "— One last sentence remains."
+
+msgid "— Чьё имя на нём?"
+msgstr "— Whose name is on it?"
+
+msgid "— Твоё."
+msgstr "— Yours."
+
+msgid "Приговор"
+msgstr "The Sentence"
+
+msgid "— Я больше не подниму клинок."
+msgstr "— I will not raise the blade again."
+
+msgid "— Тогда ты — последний."
+msgstr "— Then you are the last."
+
+msgid "— Заприте меня со всеми, кого я привёл."
+msgstr "— Lock me in with all those I brought."
+
+msgid "— Он ничего не сделал."
+msgstr "— He did nothing."
+
+msgid "— В приказе стоит его имя."
+msgstr "— His name is in the order."
+
+msgid "— Тогда запомни и моё."
+msgstr "— Then remember mine as well."
+
+msgid "Голоса"
+msgstr "Voices"
+
+msgid "— Лес повторяет последнее, что слышал."
+msgstr "— The forest repeats the last thing it heard."
+
+msgid "— И что он повторяет?"
+msgstr "— And what does it repeat?"
+
+msgid "— Тебя."
+msgstr "— You."
+
+msgid "Клятва"
+msgstr "The Vow"
+
+msgid "— Тысяча душ — и смерти не станет."
+msgstr "— A thousand souls, and death will be no more."
+
+msgid "— А тысяча первая?"
+msgstr "— And the thousand and first?"
+
+msgid "— До неё не дойдёт."
+msgstr "— It will not come to that."
+
+msgid "Свадьба"
+msgstr "The Wedding"
+
+msgid "— Какой дом, господин?"
+msgstr "— Which house, sir?"
+
+msgid "— Тот, где ещё горит свет."
+msgstr "— The one where the light still burns."
+
+msgid "— Там свадьба."
+msgstr "— There is a wedding there."
+
+# === Концовки ===
+msgid "Нажмите, чтобы вернуться в меню"
+msgstr "Press to return to the menu"
+
+msgid "Спасибо, что прошли этот путь"
+msgstr "Thank you for walking this path"
+
+msgid "Оба свободны"
+msgstr "Both Are Free"
+
+msgid "Назвать имена ещё раз?"
+msgstr "Speak the names once more?"
+
+msgid "— Ты всё-таки помнишь."
+msgstr "— So you do remember."
+
+msgid "— Каждого."
+msgstr "— Every one."
+
+msgid "— Тогда мне больше нечего хранить."
+msgstr "— Then I have nothing left to keep."
+
+msgid "Он назвал их всех. Это заняло ночь."
+msgstr "He named them all. It took the whole night."
+
+msgid "С каждым именем гас один клинок."
+msgstr "With each name, one blade went dark."
+
+msgid "Последним он назвал своё."
+msgstr "The last name he spoke was his own."
+
+msgid ""
+"Утром по дороге в деревню шёл человек.\n"
+"Один. Без эха."
+msgstr ""
+"In the morning a man walked the road to the village.\n"
+"Alone. Without an echo."
+
+msgid "Слиться"
+msgstr "Become One"
+
+msgid "Стать собой и всё вспомнить?"
+msgstr "Become yourself and remember all?"
+
+msgid "— Это будет больно."
+msgstr "— This will hurt."
+
+msgid "— Я знаю. Это уже было."
+msgstr "— I know. It has happened before."
+
+msgid "— Тогда вспоминай."
+msgstr "— Then remember."
+
+msgid "Рэй вспомнил каждое имя."
+msgstr "Rei remembered every name."
+
+msgid "Клинки молчат, но они по-прежнему полны."
+msgstr "The blades are silent, but they are still full."
+
+msgid "Он жив. Он помнит. Он один."
+msgstr "He is alive. He remembers. He is alone."
+
+msgid "И где-то рядом кто-то повторяет его шаги."
+msgstr "And somewhere near, someone repeats his steps."
+
+msgid "Отпустить"
+msgstr "Let Go"
+
+msgid "Отпустить всех, и Эхо тоже?"
+msgstr "Let them all go, and the Echo too?"
+
+msgid "— Ты помнишь дорогу?"
+msgstr "— Do you remember the way?"
+
+msgid "— Нет. Но они помнят."
+msgstr "— No. But they do."
+
+msgid "— Тогда пойдём за ними."
+msgstr "— Then let us follow them."
+
+msgid "Клинки гасли один за другим."
+msgstr "One by one, the blades went dark."
+
+msgid "Тысяча голосов стала тишиной."
+msgstr "A thousand voices became silence."
+
+msgid "Тот, кто их запер, ушёл последним."
+msgstr "He who had locked them in was the last to leave."
+
+msgid "Наутро над деревней впервые не было пепла."
+msgstr "By morning, for the first time, no ash fell on the village."

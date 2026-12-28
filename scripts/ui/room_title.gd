@@ -13,7 +13,7 @@ func _ready() -> void:
 	# Место под названием занимает полоса босса.
 	CombatEvents.boss_woke.connect(func(_boss: Enemy) -> void: hide())
 	room_manager.boss_defeated.connect(func(data: EnemyData) -> void:
-		show_text("%s повержен" % data.display_name, 3.5))
+		show_text(tr("%s повержен") % tr(data.display_name), 3.5))
 	room_manager.save_manager.state.ability_unlocked.connect(_show_ability)
 	room_manager.save_manager.state.weapon_found.connect(_show_weapon)
 	room_manager.save_manager.state.relic_found.connect(_show_relic)
@@ -21,16 +21,16 @@ func _ready() -> void:
 
 func _show_ability(id: StringName) -> void:
 	var ability := AbilityData.find(id)
-	show_text("%s\n%s" % [ability.display_name, ability.description], 5.0)
+	show_text("%s\n%s" % [tr(ability.display_name), tr(ability.description)], 5.0)
 
 
 func _show_weapon(id: StringName) -> void:
 	var weapon := WeaponData.find(id)
-	show_text("%s\n%s\nСменить: стойка в додзё" % [weapon.display_name, weapon.summary], 5.0)
+	show_text("%s\n%s\n%s" % [tr(weapon.display_name), tr(weapon.summary), tr("Сменить: стойка в додзё")], 5.0)
 
 
 func _show_relic(id: StringName) -> void:
-	show_text("%s\nРеликвия. Сменить: полка в додзё" % RelicData.find(id).display_name, 5.0)
+	show_text("%s\n%s" % [tr(RelicData.find(id).display_name), tr("Реликвия. Сменить: полка в додзё")], 5.0)
 
 
 func show_text(message: String, seconds: float) -> void:

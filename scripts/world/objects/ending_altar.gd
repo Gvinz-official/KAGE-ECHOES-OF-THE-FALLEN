@@ -13,16 +13,21 @@ var _is_asked: bool = false
 
 func _ready() -> void:
 	super()
-	_hint.text = "%s\nВверх — выбрать" % ending.title
+	_update_hint()
 	body_exited.connect(func(_body: Node2D) -> void:
 		_is_asked = false
-		_hint.text = "%s\nВверх — выбрать" % ending.title)
+		_update_hint())
+
+
+func _update_hint() -> void:
+	_hint.text = "%s\n%s" % ([tr(ending.question), tr("Ещё раз вверх — да")] if _is_asked
+		else [tr(ending.title), tr("Вверх — выбрать")])
 
 
 func _use() -> void:
 	if not _is_asked:
 		_is_asked = true
-		_hint.text = "%s\nЕщё раз вверх — да" % ending.question
+		_update_hint()
 		CombatEvents.sound_requested.emit(&"ui_move", global_position)
 		return
 	_is_asked = false

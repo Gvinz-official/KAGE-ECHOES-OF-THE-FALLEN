@@ -22,10 +22,13 @@ const SUITES: Dictionary[String, GDScript] = {
 	"weapons": preload("res://tests/test_weapons.gd"),
 	"relics": preload("res://tests/test_relics.gd"),
 	"guide": preload("res://tests/test_guide.gd"),
+	"language": preload("res://tests/test_language.gd"),
 }
 
 
 func _ready() -> void:
+	GameSettings.default_language = "ru" # тесты сверяют русские тексты
+	TranslationServer.set_locale("ru")
 	GameSettings.path = "user://test_settings_%d.cfg" % OS.get_process_id()
 	var names := OS.get_cmdline_user_args()
 	if names.is_empty():

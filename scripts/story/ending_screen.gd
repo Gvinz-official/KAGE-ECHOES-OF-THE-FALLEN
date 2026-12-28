@@ -56,8 +56,8 @@ func _on_scene_finished(memory: MemoryData) -> void:
 	show()
 	var state := room_manager.state
 	_title.text = ending.title
-	_summary.text = "Воспоминания: %d из %d\nСпасибо, что прошли этот путь" % [
-		room_manager.world.count_memories(state), room_manager.world.memories.size()]
+	_summary.text = "%s\n%s" % [tr("Воспоминания: %d из %d") % [
+		room_manager.world.count_memories(state), room_manager.world.memories.size()], tr("Спасибо, что прошли этот путь")]
 
 
 func _process(delta: float) -> void:

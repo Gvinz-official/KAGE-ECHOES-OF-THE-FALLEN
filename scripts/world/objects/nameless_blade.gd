@@ -29,12 +29,13 @@ func is_ready() -> bool:
 func _update_hint() -> void:
 	if not is_ready():
 		var world := _room.world
-		_hint.text = "Пустые ножны" if world == null else "Пустые ножны\nВоспоминания: %d из %d" % [
-			world.count_memories(_room.state), world.memories.size()]
+		_hint.text = tr("Пустые ножны")
+		if world != null:
+			_hint.text += "\n" + tr("Воспоминания: %d из %d") % [world.count_memories(_room.state), world.memories.size()]
 	elif _is_asked:
-		_hint.text = "Встретить себя прежнего?\nЕщё раз вверх — да"
+		_hint.text = "%s\n%s" % [tr("Встретить себя прежнего?"), tr("Ещё раз вверх — да")]
 	else:
-		_hint.text = "Клинок без имени\nВверх — взять"
+		_hint.text = "%s\n%s" % [tr("Клинок без имени"), tr("Вверх — взять")]
 
 
 func _use() -> void:

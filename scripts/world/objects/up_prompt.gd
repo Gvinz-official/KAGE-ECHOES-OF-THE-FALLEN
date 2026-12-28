@@ -29,6 +29,17 @@ func _physics_process(_delta: float) -> void:
 	_was_up = is_up
 
 
+## Язык сменили в настройках: надпись, собранную из частей, нужно собрать заново.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_update_hint()
+
+
+## Для наследников: составить надпись. Готовую надпись из сцены Godot переведёт сам.
+func _update_hint() -> void:
+	pass
+
+
 ## Для наследников: что происходит по нажатию.
 func _use() -> void:
 	pass

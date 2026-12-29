@@ -27,6 +27,24 @@
 2. Скачайте игру со страницы, как обычный игрок, и запустите.
 3. Чтобы показать друзьям до публикации, выберите **Restricted** и задайте пароль страницы.
 
+## Оформление
+
+На странице игры нажмите **Edit theme**:
+
+| Поле | Значение |
+|---|---|
+| BG | `#0b0914` |
+| BG 2 | `#141126` |
+| Text | `#d5daee` |
+| Link | `#8fb4ff` |
+| Headers | `#e0ebff` |
+| Buttons | `#b02a3f` |
+| BG2 Alpha | до конца вправо |
+| Font / Size | Lato / Large |
+| Screenshots | Auto |
+| Banner | `store/itch_banner.png` |
+| Background | `store/itch_background.png`: без повтора, по центру сверху |
+
 ## 4. Опубликовать
 
 Поменяйте **Visibility** на **Public**. Новая страница может появиться в поиске itch.io не сразу.

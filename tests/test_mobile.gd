@@ -210,6 +210,6 @@ func test_export_presets_agree() -> void:
 	for key in file.get_section_keys("preset.0.options"):
 		if not key.begins_with("gradle_build/"):
 			_check(file.get_value("preset.0.options", key) == file.get_value("preset.1.options", key, null), "расходится %s" % key)
-	for preset: String in ["preset.1", "preset.2"]:
+	for preset: String in ["preset.1", "preset.2", "preset.3"]:
 		for key: String in ["include_filter", "exclude_filter", "export_filter"]:
 			_check(file.get_value("preset.0", key) == file.get_value(preset, key), "%s: расходится %s" % [preset, key])

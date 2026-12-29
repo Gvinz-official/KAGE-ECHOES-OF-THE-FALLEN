@@ -277,6 +277,16 @@ godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn -- languag
 
 Собрать самому: **Project → Export → Windows → Export Project**, без галочки **Export With Debug**. Нужны только шаблоны экспорта Godot.
 
+## Linux
+
+Распакуйте `KAGE-linux.tar.gz` и запустите `KAGE.x86_64`. Если файл не запускается, разрешите это: правая кнопка → **Свойства → Разрешить выполнение** или в терминале:
+
+```bash
+chmod +x KAGE.x86_64
+```
+
+Собрать самому: **Project → Export → Linux → Export Project**. Как выложить игру на itch.io — [docs/ITCH.md](docs/ITCH.md).
+
 ## Android
 
 ### Поставить на телефон

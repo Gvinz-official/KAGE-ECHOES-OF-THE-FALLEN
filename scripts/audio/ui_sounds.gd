@@ -23,5 +23,11 @@ func _setup(player: AudioStreamPlayer, sound: StringName) -> void:
 func _connect_buttons() -> void:
 	for node in get_parent().find_children("*", "BaseButton", true, false):
 		var button := node as BaseButton
-		button.focus_entered.connect(_move.play)
-		button.pressed.connect(_confirm.play)
+		button.focus_entered.connect(_play.bind(_move))
+		button.pressed.connect(_play.bind(_confirm))
+
+
+## Кнопка могла уже сменить сцену, тогда играть негде.
+func _play(player: AudioStreamPlayer) -> void:
+	if player.is_inside_tree():
+		player.play()

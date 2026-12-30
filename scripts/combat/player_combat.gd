@@ -40,6 +40,8 @@ var relics: Array[RelicData] = []
 var is_ash_spent: bool = false
 ## Правила боя двух игроков. В обычной игре null.
 var duel: DuelRules
+## Сколько стрел осталось (лук).
+var arrows: int = 0
 var _parry_bonus_left: int = 0
 var _is_cup_ready: bool = false
 var _stun_left: int = 0
@@ -71,6 +73,7 @@ func reset() -> void:
 	movement.fall_cap = 0.0
 	if duel != null:
 		duel.reset()
+		fill_arrows()
 	_update_movement_lock()
 
 
@@ -80,6 +83,7 @@ func equip(weapon: WeaponData, mastery: int) -> void:
 	if combo.weapon == weapon:
 		return
 	combo.weapon = weapon
+	fill_arrows()
 	guard.parry_ticks = weapon.parry_ticks
 	guard.block_damage = weapon.block_damage
 	runner.close_range = weapon.close_range
@@ -89,6 +93,10 @@ func equip(weapon: WeaponData, mastery: int) -> void:
 	combo.reset()
 	_dodge_link_left = 0
 	_update_movement_lock()
+
+
+func fill_arrows() -> void:
+	arrows = combo.weapon.arrows if combo.weapon != null else 0
 
 
 ## null — такая реликвия не надета.
@@ -159,7 +167,7 @@ func tick(frame: InputFrame) -> void:
 		if frame.is_held(InputFrame.Btn.BLOCK) and _can_guard():
 			state = State.GUARD
 	_update_movement_lock()
-	movement.fall_cap = combo.weapon.glide_speed if _can_glide(frame) else 0.0
+	movement.fall_cap = _get_fall_cap(frame)
 
 
 func _update_timers() -> void:
@@ -226,11 +234,14 @@ func _try_attack() -> bool:
 	if not combo.wants_attack():
 		return false
 	var attack := combo.weapon.get_attack(_pick_attack())
+	if attack != null and attack.arrow_cost > arrows:
+		attack = combo.weapon.get_attack(combo.weapon.no_arrows if _is_steady() else combo.weapon.air_heavy)
 	if attack == null or not concentration.has(get_cost(attack)):
 		return false
 	if movement.is_dodging():
 		movement.end_dodge(player)
 	concentration.spend(get_cost(attack))
+	arrows -= attack.arrow_cost
 	movement.face_input()
 	if movement.is_clinging() and attack.id in [combo.weapon.wall_light, combo.weapon.wall_heavy]:
 		movement.facing = -movement.get_wall_side() # бить от стены
@@ -276,6 +287,17 @@ func _pick_attack() -> StringName:
 	return weapon.ground_heavy if heavy else weapon.ground_light
 
 
+## «Катушка змея»: держать прыжок, падая, — и ветер подхватит.
+func _get_fall_cap(frame: InputFrame) -> float:
+	if _can_glide(frame):
+		return combo.weapon.glide_speed
+	var reel := get_relic(RelicData.REEL)
+	if reel != null and state == State.FREE and frame.is_held(InputFrame.Btn.JUMP) and player.velocity.y > 0.0 \
+			and not _is_steady() and not movement.is_dodging():
+		return reel.value
+	return 0.0
+
+
 func _can_glide(frame: InputFrame) -> bool:
 	return combo.weapon.glide_speed > 0.0 and state == State.FREE and frame.is_held(InputFrame.Btn.BLOCK) \
 		and not _is_steady() and not movement.is_dodging()
@@ -296,7 +318,8 @@ func _update_movement_lock() -> void:
 
 
 func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
-	player.freeze(hit.attack.hitstop)
+	if hit.attacker == player:
+		player.freeze(hit.attack.hitstop)
 	if duel != null and result == HitInfo.Result.PARRIED:
 		_stagger(DuelRules.PARRIED_STUN)
 	if result == HitInfo.Result.HIT:
@@ -305,6 +328,8 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
 			gain *= 2
 		concentration.add(gain)
 		_drink_cup()
+		if hit.attacker == player:
+			arrows = mini(arrows + 1, combo.weapon.arrows)
 
 
 func receive_hit(hit: HitInfo) -> HitInfo.Result:

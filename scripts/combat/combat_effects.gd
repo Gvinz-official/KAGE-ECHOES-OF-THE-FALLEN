@@ -66,7 +66,7 @@ func _on_attack_connected(hit: HitInfo, result: HitInfo.Result, point: Vector2) 
 			var amount := clampi(hit.attack.damage, 6, 30)
 			_burst(point, hit.facing, amount, 110.0 + hit.attack.damage * 5.0, Color(0.85, 0.16, 0.22))
 			_flash(point, lerpf(0.8, 1.6, clampf(hit.attack.damage / 36.0, 0.0, 1.0)),
-				ECHO_COLOR if hit.attacker is Echo else Color.WHITE)
+				ECHO_COLOR if hit.get_fighter() is Echo else Color.WHITE)
 			camera.shake(hit.attack.shake)
 
 

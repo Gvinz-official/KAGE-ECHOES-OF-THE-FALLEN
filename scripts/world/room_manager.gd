@@ -110,6 +110,8 @@ func _load_room(room_id: StringName) -> void:
 	current_room.state = state
 	current_room.world = world
 	current_room.exit_triggered.connect(_on_exit_triggered)
+	current_room.restart_requested.connect(func() -> void:
+		change_room.call_deferred(current_data.id, _last_exit_id))
 	room_container.add_child(current_room)
 	_prepare_enemies()
 	_place_drop()

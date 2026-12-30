@@ -21,7 +21,7 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `InkHound`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`), арену держит `BossArena`.
 - Общие правила против спама — в `Boss`: `_reads()` (третий одинаковый удар) и `is_steady()` (твёрд после оглушения). Наследник, который принимает удар в обход `super`, должен брать урон стойке из `_get_poise_damage()`. Проверяет `tests/test_spam.gd`.
 - Учебный двор: `training_yard` (`WorldGraph.intro_room`), таблички — `LessonBoard`, решётки — `LessonGate`. Подсказки о боссах — `LessonGuide.BOSS_LESSONS`.
 - Свет комнаты — `RoomLight` (лампы в `RoomDresser.LAMPS`), опоры фонарей и помостов — `Supports`: оба строятся сами при загрузке. Надписи в комнате ставить на `z_index` выше 1, иначе свет их затемнит.
@@ -52,6 +52,11 @@
 - `Scarecrow` стоит, пока Рэй на него смотрит. `MaskDuelist` наследует `Executioner`: убить её нельзя, на половине здоровья она говорит и уходит, это засчитывается как победа.
 - Гавань (`scenes/rooms/harbor/`): `SeaWater` (море: стоит, ходит приливом по тикам или его зовёт босс — `Mode`) каждый тик ставит `MovementController.water_depth`. Держаться на воде умеют все бойцы, нырять — `can_dive` («Дыхание глубины»). `Raft` плавает на поверхности. `DrownedCaptain`: колокол (`is_ringing()`) зовёт прилив, тяжёлый удар его обрывает.
 - `RainMask` + `RoofFall`: в конце дуэли крыша рушится, Рэй висит (`MovementController.is_hanging`), пока идёт разговор. У босса, который уходит живым, — `EnemyData.leaves_alive`.
+- Выбор в разговоре: `DialogueData.answers` с `answer_flags` и `answer_next`; строки ответов — `DialogueScreen.is_choosing()`. Второй путь задания — `QuestData.other_flags`.
+- Тюрьма (`mines/prison`): `PrisonGuard` не бьёт, а просит `Room.restart_requested` — комната начинается заново. Прячет `HideSpot` (только стоящего), отвлекает Эхо. У клетки свет стражей доставать не должен.
+- Дзин: `quest_smith/cage` — спасён, `left` — оставлен, `dead` — казнён. Всё, где он появляется, проверяет `cage`.
+- Лук: тяжёлый удар (`AttackData.shot`, `arrow_cost`) пускает `BowArrow`, запас — `PlayerCombat.arrows`, у Эхо — из записи. Веера: `AttackData.returns_shots`.
+- Конец первой части: `StoryTrigger` (додзё опустело) → `InkJournal` → комната `dojo_ink` → `InkHound` + `MaskAlly` → `PartEnd` → `EndingScreen` (`EndingData.leaves_by` возвращает в игру). Последние слова боссов — флаги `words/…`, в тестах они уже стоят.
 - Когти: `AttackData.bleed` (кровь считает `Enemy`), `WeaponData.wall_light` и `wall_heavy` — удары со стены.
 - Нагината: `WeaponData.close_range` и `close_damage` — вплотную бьёт слабее.
 - Новым связям и комнатам в `world_graph.tres` давать свои id: при совпадении Godot молча берёт последнюю.
@@ -93,4 +98,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

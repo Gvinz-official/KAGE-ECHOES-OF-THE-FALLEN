@@ -734,6 +734,60 @@ def harbor_props():
     part('small_sandal', 22, 14, sandal)
 
 
+def part_one_props():
+    """Конец первой части: оружие, находки заданий, тюрьма, опустевшее додзё."""
+    seed(181); WOOD = wood((50, 28, 34), (118, 72, 58), (178, 124, 86)); OLD = wood((38, 30, 42), (90, 76, 84), (142, 122, 120)); PAPER = Mat(ramp((122, 112, 116), (222, 210, 188), (254, 248, 232)), 'cloth'); IRON = iron((32, 36, 54), (86, 94, 120), (162, 176, 204)); RED = Mat(ramp((78, 16, 34), (178, 40, 56), (238, 104, 96)), 'cloth'); ROPE = Mat(ramp((70, 56, 48), (150, 124, 90), (210, 184, 138)), 'cloth'); INK_ = ramp((8, 8, 20), (28, 26, 52), (84, 80, 140))
+    def fan(c, x, y, r_, a0, a1):
+        pts = [(x + r_ * math.cos(math.radians(a)), y + r_ * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 12)]
+        c.poly([(x, y)] + pts, RED, base=2, folds=[((x, y), q, (0, 3)[i % 2]) for i, q in enumerate(pts[1:-1])])
+        for q in pts[::2]: c.line((x, y), q, (244, 212, 140), width=1)
+        for a, b in zip(pts, pts[1:]): c.line(a, b, (226, 236, 250), width=1 + c.fine, glow=True)
+    def fans(c): fan(c, 9, 14, 12, -150, -42); fan(c, 23, 14, 11, -140, -30)
+    part('weapon_fans', 32, 16, fans)
+    def bow(c):
+        for a, b, w in (((2, 11), (8, 5), 1.4), ((8, 5), (18, 3), 1.7), ((18, 3), (26, 6), 1.5), ((26, 6), (30, 11), 1.1)): c.capsule(a, b, w, w, WOOD)
+        c.line((2, 11), (30, 11), (226, 230, 240), width=1); c.box(14, 2, 18, 5, RED); c.line((5, 13), (27, 13), (208, 190, 150), width=1); c.line((27, 13), (30, 13), (220, 244, 255), width=2, glow=True)
+    part('weapon_bow', 32, 16, bow)
+    def reel(c): c.box(2, 3, 5, 13, WOOD); c.box(11, 3, 14, 13, WOOD); c.box(5, 5, 11, 11, RED); [c.line((5, y), (11, y), (250, 170, 150)) for y in (6, 8, 10)]; c.line((11, 6), (15, 1), (250, 200, 170))
+    part('relic_reel', 16, 16, reel)
+    def sheet(c): c.poly([(2, 3), (16, 1), (18, 13), (4, 15)], PAPER, base=2); [c.line((5 + i * .3, 5 + i * 2.6), (14 + i * .3, 4 + i * 2.6), (92, 60, 76)) for i in range(4)]; c.ellipse((15, 12), 1.6, 1.6, RED)
+    part('song_sheet', 20, 17, sheet)
+    def arrow(c): c.line((3, 27), (25, 5), (206, 184, 148), width=2); c.poly([(25, 1), (30, 0), (29, 6), (24, 7)], IRON, base=3); c.line((26, 4), (30, 0), (214, 232, 255), width=1, glow=True); [c.line((3 + i * 2, 27 - i * 2), (0 + i * 2, 23 - i * 2), (190, 60, 70), width=2) for i in range(3)]
+    part('moon_arrow', 32, 30, arrow)
+    def kite(c):
+        c.poly([(15, 0), (28, 13), (15, 30), (2, 13)], PAPER, base=2, folds=[((15, 0), (15, 30), 0), ((2, 13), (28, 13), 0)]); c.ellipse((15, 13), 5, 5, RED)
+        for i in range(4): c.line((15 + (i % 2) * 3, 30 + i * 3), (18 - (i % 2) * 3, 33 + i * 3), (214, 70, 80), width=2)
+    part('kite', 30, 43, kite)
+    SK = ramp((150, 126, 122), (232, 218, 204), (255, 250, 240)); HAIR = ramp((16, 12, 24), (48, 40, 60), (98, 86, 112))
+    def head(c): c.ellipse((9, 8), 8, 8, HAIR); c.poly([(5, 5), (14, 5), (14, 12), (10, 15), (6, 12)], SK, base=2, round_=2); c.line((6, 9), (8, 9), (40, 24, 36)); c.line((11, 9), (13, 9), (40, 24, 36)); c.line((9, 13), (11, 13), (190, 44, 58)); c.ellipse((4, 2), 2.4, 2.2, RED)
+    part('doll_head', 18, 17, head)
+    def hand(c): c.poly([(1, 5), (10, 2), (12, 11), (3, 13)], RED, base=2); c.capsule((11, 7), (16, 6), 1.8, 1.6, SK); [c.line((16, 5 + i * 2), (19, 4 + i * 2), (232, 218, 204)) for i in range(3)]
+    part('doll_hand', 20, 14, hand)
+    def hammer(c): c.capsule((6, 25), (20, 8), 1.8, 1.8, WOOD); c.poly([(11, 2), (18, -1), (29, 9), (24, 15)], IRON, base=2); c.line((12, 2), (27, 13), (190, 204, 230))
+    part('lone_hammer', 32, 28, hammer, 'props')
+    def desk(c):  # стол писаря: свиток, тушечница, кисть
+        c.box(1, 18, 63, 22, WOOD); c.box(5, 22, 10, 33, WOOD); c.box(54, 22, 59, 33, WOOD); c.box(10, 22, 54, 24, OLD)
+        c.poly([(12, 18), (36, 18), (38, 15), (14, 15)], PAPER, base=2); c.ellipse((11, 16), 2.6, 2.6, PAPER); c.ellipse((39, 16), 2.6, 2.6, PAPER); [c.line((16 + i * 5, 16), (18 + i * 5, 16), (60, 50, 76)) for i in range(4)]
+        c.box(45, 14, 56, 18, INK_); c.line((47, 15), (54, 15), (120, 116, 190)); c.capsule((49, 13), (58, 3), 1.2, .9, WOOD); c.line((48, 14), (50, 12), (14, 12, 26), width=2)
+    part('writing_desk', 64, 34, desk, 'props')
+    def cups(c):  # три чашки, из одной ещё идёт пар
+        C = stone_((60, 70, 92), (140, 156, 176), (216, 228, 236)); c.box(2, 26, 46, 29, WOOD); c.box(6, 29, 9, 36, WOOD); c.box(39, 29, 42, 36, WOOD)
+        for x in (11, 24, 37): c.poly([(x - 5, 19), (x + 5, 19), (x + 3, 26), (x - 3, 26)], C, base=1); c.line((x - 4, 19), (x + 4, 19), (96, 132, 92))
+        for i in range(5): c.line((24 + math.sin(i * 1.4) * 2, 16 - i * 3), (24 + math.sin(i * 1.4 + 1.4) * 2, 13 - i * 3), (176, 190, 214))
+    part('tea_cups', 48, 37, cups, 'props')
+    def chains(c):
+        for x, l in ((5, 44), (17, 30), (29, 52)):
+            for y in range(0, l, 5): c.ellipse((x + (y // 5) % 2, y + 2), 1.8, 2.8, IRON); c.ellipse((x + (y // 5) % 2, y + 2), .7, 1.4, ramp((12, 12, 24), (24, 24, 40)), sep=False)
+            c.ellipse((x, l + 5), 4, 4, IRON); c.ellipse((x, l + 6), 2.2, 2.2, ramp((12, 12, 24), (24, 24, 40)), sep=False)
+    part('chains', 34, 64, chains, 'props')
+    def cell(c):  # решётка камеры в глубине
+        c.box(0, 0, 72, 6, OLD); c.box(0, 52, 72, 56, OLD); c.poly([(3, 6), (69, 6), (69, 52), (3, 52)], ramp((8, 9, 18), (16, 18, 32)), base=0)
+        c.poly([(12, 52), (18, 40), (30, 38), (40, 46), (44, 52)], ramp((24, 24, 40), (46, 46, 70)), base=1)
+        for i in range(8): c.capsule((5 + i * 9, 6), (5 + i * 9, 52), 1.5, 1.5, IRON)
+        c.box(0, 26, 72, 29, IRON)
+    part('prison_cell', 72, 57, cell, 'props')
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -763,4 +817,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); part_one_props(); save_fine()

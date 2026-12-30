@@ -262,6 +262,9 @@ static func from_dict(data: Dictionary) -> WorldState:
 	for flag: Variant in _list(data.get("flags")):
 		if flag is String:
 			state._flags[StringName(flag)] = true
+	# До версии 0.31 тюрьмы не было: кто погасил лампу Дзина, тот его уже спас.
+	if state.has_flag(&"quest_smith/lamp") and not state.has_flag(&"quest_smith/left"):
+		state._flags[&"quest_smith/cage"] = true
 	var drop := _dict(data.get("drop"))
 	state.drop_amount = maxi(_int(drop.get("amount")), 0)
 	state.drop_room = _text(drop.get("room")) if state.drop_amount > 0 else &""

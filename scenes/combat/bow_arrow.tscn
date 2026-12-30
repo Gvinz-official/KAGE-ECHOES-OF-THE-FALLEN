@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/bow_arrow.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="r"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 4.0
+
+[node name="BowArrow" type="CharacterBody2D"]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("s")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("r")
+target_mask = 32

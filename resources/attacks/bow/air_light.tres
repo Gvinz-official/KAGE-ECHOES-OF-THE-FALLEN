@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/attacks/bow/air_light_arrow.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_light"
+animation = &"air_shoot"
+startup = 4
+active = 3
+recovery = 8
+chain_delay = 1
+damage = 10
+poise_damage = 14
+knockback = Vector2(60, 0)
+hitstop = 3
+shake = 0.6
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(0, -30, 8, 8)
+trail = 3
+shot = ExtResource("2")
+shot_angles = PackedFloat32Array(-32.0)
+arrow_cost = 1

@@ -1,5 +1,13 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/memories/doll.tres" id="mem_doll"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/miller_frames.tres" id="fr_miller"]
+[ext_resource type="Resource" path="res://resources/dialogues/doll_ask.tres" id="d_doll_ask"]
+[ext_resource type="Resource" path="res://resources/dialogues/doll_wait.tres" id="d_doll_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/doll_done.tres" id="d_doll_done"]
+[ext_resource type="Resource" path="res://resources/dialogues/doll_rest.tres" id="d_doll_rest"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/city.tscn" id="bg_city"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -97,3 +105,13 @@ amount = 40
 [node name="Kusarigama" parent="Objects" instance=ExtResource("weapon_stand")]
 position = Vector2(560, 320)
 weapon = ExtResource("weapon_data")
+
+[node name="Puppeteer" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(352, 320)
+frames = ExtResource("fr_miller")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_doll_rest"), ExtResource("d_doll_done"), ExtResource("d_doll_wait"), ExtResource("d_doll_ask")])
+
+[node name="MemoryDoll" parent="Objects" instance=ExtResource("memory_shard")]
+position = Vector2(256, 320)
+memory = ExtResource("mem_doll")
+needs = &"quest_doll/done"

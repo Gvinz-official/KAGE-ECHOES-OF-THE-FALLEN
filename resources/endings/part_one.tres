@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Конец первой части"
+flag = &"part_one/done"
+words = Array[String](["В додзё было пять чашек. Теперь одна.", "Список собран заново. Привёл их Рэй.", "За морем горит чужой огонь."])
+summary = "Мир открыт: незаконченные дела ждут.\nПродолжение — за морем."
+leaves_by = &"hall"

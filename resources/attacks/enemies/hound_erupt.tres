@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hound_erupt"
+animation = &"erupt"
+startup = 40
+active = 6
+recovery = 46
+chain_delay = 46
+damage = 20
+poise_damage = 0
+knockback = Vector2(140, -160)
+hitstop = 8
+shake = 6.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-44, -100, 88, 100)

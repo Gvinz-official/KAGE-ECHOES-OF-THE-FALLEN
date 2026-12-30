@@ -75,6 +75,9 @@ func _setup_game(with_enemies: bool = false, keep_save: bool = false) -> RoomMan
 	if not with_enemies:
 		_remove_enemies(manager)
 		manager.room_entered.connect(func(_data: RoomData) -> void: _remove_enemies(manager))
+	# Последние слова боссов звучат сами и ставят игру на паузу: проверяет их test_ink.
+	for boss: String in ["master", "widow", "monk", "ronin", "emperor"]:
+		manager.state.set_flag(StringName("words/" + boss))
 	await _ticks(10)
 	return manager
 

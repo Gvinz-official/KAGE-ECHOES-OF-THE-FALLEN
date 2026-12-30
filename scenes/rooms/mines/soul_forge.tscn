@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/words_monk.tres" id="d_words_monk"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/mines.tscn" id="bg_mines"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -133,3 +136,9 @@ memory = ExtResource("mem_hollow")
 [node name="ForgeShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(1056, 304)
 amount = 40
+
+[node name="LastWords" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(512, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_words_monk")])
+scale = Vector2(9, 3)
+delay = 90

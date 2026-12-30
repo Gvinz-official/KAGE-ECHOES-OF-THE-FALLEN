@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/scribe.tres" id="scribe"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("scribe")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["Сколько имён вы мне принесли! Я уже и забыл, как они звучат живыми.", "Вы не спрашиваете, зачем мне это. Спасибо. Вы очень добры, господин."])
+requires = Array[StringName]([&"quest_journal/done", &"quest_alive/done"])

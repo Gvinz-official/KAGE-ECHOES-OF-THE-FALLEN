@@ -22,7 +22,7 @@ FIGHT
 Blows grow heavier from the start of a combo to its end. Enemies show every swing: block, parry, dodge. Every boss has rules of its own, and every one can be learned.
 
 CHOOSE YOUR STYLE
-Katana, twin blades, nodachi, kusarigama, umbrella sword and naginata: each weapon has its own combos and techniques. Nine relics change the way you fight.
+Katana, twin blades, nodachi, kusarigama, umbrella sword, naginata, iron claws, war fans and bow: each weapon has its own combos and techniques. Eleven relics change the way you fight.
 
 REMEMBER
 Gather the shards of memory and learn who Rei used to be. The game has three endings, and one of them is hidden.

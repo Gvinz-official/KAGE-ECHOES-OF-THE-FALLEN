@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kite"
+title = "Змей"
+giver = "Мальчик, Внешний дворец"
+flags = Array[StringName]([&"quest_kite/started", &"quest_kite/kite", &"quest_kite/done"])
+steps = Array[String](["Змей мальчика улетел на Перевал ветров.", "Змей найден. Вернуть его во Внешний дворец.", "Тэру снова запускает змея. Катушка лежит рядом с ним."])

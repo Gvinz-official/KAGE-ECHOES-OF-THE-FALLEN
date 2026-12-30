@@ -3,7 +3,7 @@ extends Resource
 ## Один удар. Время — в тиках (60 тиков = 1 секунда).
 ## Удар состоит из трёх фаз: замах -> активная (наносит урон) -> возврат.
 
-enum Trail { BLADE, CHAIN, CHAIN_RING }
+enum Trail { BLADE, CHAIN, CHAIN_RING, NONE }
 
 @export var id: StringName
 ## Анимация удара: 3 кадра замаха, затем удар, последние 3 кадра — возврат.
@@ -37,6 +37,15 @@ enum Trail { BLADE, CHAIN, CHAIN_RING }
 ## Замах и удар нельзя сбить: урон проходит, но боец не вздрагивает.
 @export var armored: bool = false
 
+## Снаряд, попавший под удар, летит обратно во врага, а не гаснет (боевые веера).
+@export var returns_shots: bool = false
+@export_group("Выстрел")
+## Чем ранит стрела. Если задано, сам удар никого не задевает: он только пускает стрелы.
+@export var shot: AttackData
+## По стреле на каждый угол в градусах: 0 — прямо, больше нуля — вверх.
+@export var shot_angles: PackedFloat32Array = [0.0]
+## Сколько стрел из запаса стоит выстрел.
+@export var arrow_cost: int = 0
 @export_group("Движение и зона")
 ## Скорость шага вперёд во время замаха и удара.
 @export var lunge_speed: float = 70.0

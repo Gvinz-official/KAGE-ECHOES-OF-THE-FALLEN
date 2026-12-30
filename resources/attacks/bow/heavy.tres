@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/attacks/bow/heavy_arrow.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"heavy"
+animation = &"shoot"
+startup = 18
+active = 3
+recovery = 18
+chain_delay = 8
+damage = 22
+poise_damage = 36
+knockback = Vector2(140, 0)
+hitstop = 6
+shake = 2.6
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(0, -30, 8, 8)
+trail = 3
+shot = ExtResource("2")
+shot_angles = PackedFloat32Array(0.0)
+arrow_cost = 1
+next_light = &"light_3"

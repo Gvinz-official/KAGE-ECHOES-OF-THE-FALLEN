@@ -12,6 +12,8 @@ const HIT_TICK := 30
 
 @export var frames: SpriteFrames
 @export var vein: CrystalVein
+## Он помогает, только если Рэй открыл его клетку.
+@export var needs: StringName = &"quest_smith/cage"
 
 var is_swinging: bool = false
 
@@ -25,6 +27,9 @@ var _sprite: AnimatedSprite2D
 
 
 func _ready() -> void:
+	if not (owner as Room).state.has_flag(needs):
+		queue_free()
+		return
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = frames
 	_sprite.position.y = -frames.get_frame_texture(&"idle", 0).get_size().y * 0.5

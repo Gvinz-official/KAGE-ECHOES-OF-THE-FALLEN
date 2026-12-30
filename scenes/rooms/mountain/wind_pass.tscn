@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/objects/kite.png" id="t_kite"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/snow.tscn" id="bg_snow"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -201,3 +203,9 @@ amount = 30
 [node name="RavenFeather" parent="Objects" instance=ExtResource("relic_stand")]
 position = Vector2(1448, 480)
 relic = ExtResource("relic_data")
+
+[node name="Kite" parent="Objects" instance=ExtResource("flag_item")]
+position = Vector2(1200, 320)
+flag = &"quest_kite/kite"
+needs = &"quest_kite/started"
+texture = ExtResource("t_kite")

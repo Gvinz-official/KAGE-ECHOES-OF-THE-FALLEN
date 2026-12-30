@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wind_4"
+animation = &"slash_wide"
+startup = 3
+active = 5
+recovery = 4
+chain_delay = 1
+damage = 8
+poise_damage = 14
+knockback = Vector2(10, -20)
+hitstop = 1
+shake = 0.8
+concentration_gain = 0
+lunge_speed = 70.0
+hitbox = Rect2(-44, -50, 92, 50)
+follow_up = &"wind_5"
+returns_shots = true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/archer.tres" id="archer"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("archer")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["Упала… Значит, и луна может.", "Бери лук. Он тяжелее, чем кажется: в нём терпение. Береги стрелы."])
+requires = Array[StringName]([&"quest_archer/arrow"])
+forbids = Array[StringName]([&"quest_archer/done"])
+sets = &"quest_archer/done"

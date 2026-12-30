@@ -7,6 +7,8 @@ extends Node2D
 const LID := 64.0
 
 signal exit_triggered(exit_id: StringName)
+## Рэя поймали: комната начинается заново с того же входа.
+signal restart_requested
 ## Рэй у алтаря в додзё попросил улучшения.
 signal upgrades_requested
 ## Рэй у стойки в додзё хочет сменить оружие.

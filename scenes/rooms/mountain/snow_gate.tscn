@@ -1,5 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/lamp_grave.tres" id="d_lamp_grave"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/props/grave.png" id="d_grave"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/snow.tscn" id="bg_snow"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -143,3 +147,12 @@ amount = 26
 [node name="HighShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(264.0, 208)
 amount = 30
+
+[node name="LampGraveStone" type="Sprite2D" parent="Decor"]
+position = Vector2(320, 304.0)
+texture = ExtResource("d_grave")
+
+[node name="LampGrave" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(320, 320)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_grave")])
+hint = "Вверх — прочесть"

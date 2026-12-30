@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/smith.tres" id="smith"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+[ext_resource type="Resource" path="res://resources/dialogues/jin_opened.tres" id="n_jin_opened"]
+[ext_resource type="Resource" path="res://resources/dialogues/jin_left.tres" id="n_jin_left"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("smith"), ExtResource("rei")])
+voices = PackedInt32Array(0, 0, 1, 0)
+lines = Array[String](["О, путник… Живой? Помоги мне выбраться. Я помогу, чем смогу.", "Я кузнец, Дзин. Вышел за углём на минуту. Двадцать лет назад.", "О-Рин просила передать: она не сердится. Почти.", "…Ждёт. Решай, путник. Смена кончается, меня уведут. Оттуда не возвращаются."])
+requires = Array[StringName]([&"quest_smith/bag"])
+forbids = Array[StringName]([&"quest_smith/cage", &"quest_smith/left"])
+answers = Array[String](["Сломать замок", "Оставить в клетке", "Ещё подумать"])
+answer_flags = Array[StringName]([&"quest_smith/cage", &"quest_smith/left", &""])
+answer_next = Array[ExtResource("1")]([ExtResource("n_jin_opened"), ExtResource("n_jin_left"), null])

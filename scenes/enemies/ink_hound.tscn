@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ink_hound.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/ink_hound.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/ink_hound_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/ink_hound_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hound_bite.tres" id="hound_bite"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hound_bite_up.tres" id="hound_bite_up"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hound_charge.tres" id="hound_charge"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hound_dive.tres" id="hound_dive"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hound_erupt.tres" id="hound_erupt"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hound_howl.tres" id="hound_howl"]
+[ext_resource type="PackedScene" path="res://scenes/combat/ink_pool.tscn" id="pool"]
+[ext_resource type="PackedScene" path="res://scenes/combat/shockwave.tscn" id="wave"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(40, 44)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(76, 60)
+
+[node name="InkHound" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+bite = ExtResource("hound_bite")
+bite_up = ExtResource("hound_bite_up")
+charge = ExtResource("hound_charge")
+dive = ExtResource("hound_dive")
+erupt = ExtResource("hound_erupt")
+howl = ExtResource("hound_howl")
+pool_scene = ExtResource("pool")
+wave_scene = ExtResource("wave")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -30)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -56)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(0.75, 0.72, 1, 1)
+color_heavy = Color(0.62, 0.45, 1, 1)

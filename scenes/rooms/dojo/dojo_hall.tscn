@@ -1,5 +1,22 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/part_list.tres" id="d_part_list"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/ink_journal.tscn" id="ink_journal"]
+[ext_resource type="Script" path="res://scripts/world/objects/story_trigger.gd" id="story_trigger"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/mask_frames.tres" id="fr_mask"]
+[ext_resource type="Resource" path="res://resources/dialogues/mask_dojo.tres" id="d_mask_dojo"]
+[ext_resource type="Resource" path="res://resources/dialogues/clue_forge_empty.tres" id="d_clue_forge_empty"]
+[ext_resource type="Resource" path="res://resources/dialogues/clue_forge.tres" id="d_clue_forge"]
+[ext_resource type="Resource" path="res://resources/dialogues/clue_tea.tres" id="d_clue_tea"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/lamplighter_frames.tres" id="fr_lamplighter"]
+[ext_resource type="Resource" path="res://resources/dialogues/lamp_dojo.tres" id="d_lamp_dojo"]
+[ext_resource type="Resource" path="res://resources/dialogues/scribe_work.tres" id="d_scribe_work"]
+[ext_resource type="Resource" path="res://resources/dialogues/scribe_many.tres" id="d_scribe_many"]
+[ext_resource type="Resource" path="res://resources/dialogues/scribe_home.tres" id="d_scribe_home"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/scribe_frames.tres" id="fr_scribe"]
+[ext_resource type="Resource" path="res://resources/dialogues/scribe_ask.tres" id="d_scribe_ask"]
+[ext_resource type="Texture2D" path="res://assets/props/tea_cups.png" id="d_tea_cups"]
+[ext_resource type="Texture2D" path="res://assets/props/writing_desk.png" id="d_writing_desk"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
 [ext_resource type="Resource" path="res://resources/dialogues/jin_work.tres" id="d_jin_work"]
 [ext_resource type="Resource" path="res://resources/dialogues/jin_forge.tres" id="d_jin_forge"]
@@ -137,6 +154,20 @@ shape = SubResource("RectangleShape2D_bd55i")
 [node name="Arrival" type="Marker2D" parent="Exits/Yard"]
 position = Vector2(-36, 40)
 
+[node name="Ink" type="Area2D" parent="Exits"]
+position = Vector2(482, -60)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("5_0l8b6")
+exit_id = &"ink"
+arrival_facing = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Exits/Ink"]
+shape = SubResource("RectangleShape2D_bd55i")
+
+[node name="Arrival" type="Marker2D" parent="Exits/Ink"]
+position = Vector2(-46, 332)
+
 [node name="PlayerStart" type="Marker2D" parent="." unique_id=1518547678]
 position = Vector2(448, 272)
 
@@ -200,3 +231,69 @@ position = Vector2(848, 288)
 frames = ExtResource("fr_smith")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_jin_work"), ExtResource("d_jin_forge")])
 appears_with = &"quest_smith/met"
+never_with = &"part_one/empty"
+
+[node name="ScribeDesk" type="Sprite2D" parent="Decor"]
+position = Vector2(482, 255.0)
+texture = ExtResource("d_writing_desk")
+script = ExtResource("fdecor")
+flag = &"quest_journal/started"
+
+[node name="TeaCups" type="Sprite2D" parent="Decor"]
+position = Vector2(228, 269.5)
+texture = ExtResource("d_tea_cups")
+script = ExtResource("fdecor")
+flag = &"quest_journal/done"
+
+[node name="ScribeGuest" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(472, 272)
+frames = ExtResource("fr_scribe")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_scribe_ask")])
+appears_with = &"silence_court/BlindMaster"
+leaves_with = &"quest_journal/started"
+
+[node name="Scribe" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(472, 272)
+frames = ExtResource("fr_scribe")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_scribe_home"), ExtResource("d_scribe_many"), ExtResource("d_scribe_work")])
+appears_with = &"quest_journal/started"
+never_with = &"part_one/empty"
+
+[node name="Lamplighter" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(212, 288)
+frames = ExtResource("fr_lamplighter")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_dojo")])
+facing = 1
+appears_with = &"quest_lantern/done"
+never_with = &"part_one/empty"
+
+[node name="ClueTea" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(228, 288)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_clue_tea")])
+hint = "Вверх — осмотреть"
+appears_with = &"part_one/empty"
+leaves_with = &"part_one/done"
+
+[node name="ClueForge" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(848, 288)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_clue_forge"), ExtResource("d_clue_forge_empty")])
+hint = "Вверх — осмотреть"
+appears_with = &"part_one/empty"
+leaves_with = &"part_one/done"
+
+[node name="Mask" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(88, 288)
+frames = ExtResource("fr_mask")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_mask_dojo")])
+facing = 1
+appears_with = &"part_one/done"
+
+[node name="Emptiness" type="Node" parent="Objects"]
+script = ExtResource("story_trigger")
+requires = Array[StringName]([&"shadow_throne/ShadowEmperor", &"quest_journal/done"])
+sets = &"part_one/empty"
+
+[node name="InkJournal" parent="Objects" instance=ExtResource("ink_journal")]
+position = Vector2(482, 272)
+needs = Array[StringName]([&"part_one/empty"])
+dialogue = ExtResource("d_part_list")

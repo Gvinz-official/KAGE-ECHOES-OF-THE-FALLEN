@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lantern"
+title = "Фонарь для брата"
+giver = "Фонарщик, Улица красных фонарей"
+flags = Array[StringName]([&"quest_lantern/started", &"quest_lantern/grave", &"quest_lantern/done"])
+steps = Array[String](["Отнести огонь брату фонарщика к Снежным воротам, на Гору мёртвых.", "У Снежных ворот могила самого фонарщика. Вернуться к нему.", "Фонарщик перебрался в додзё."])

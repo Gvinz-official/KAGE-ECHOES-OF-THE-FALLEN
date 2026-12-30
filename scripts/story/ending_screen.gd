@@ -38,6 +38,9 @@ func _watch_room() -> void:
 func play(new_ending: EndingData, point: Vector2) -> void:
 	ending = new_ending
 	music_player.play(music, 3.0)
+	if ending.scene == null: # у конца части своей сцены нет, сразу титры
+		_show_titles()
+		return
 	memory_scene.play(ending.scene, point)
 
 
@@ -48,6 +51,10 @@ func is_final() -> bool:
 func _on_scene_finished(memory: MemoryData) -> void:
 	if ending == null or memory != ending.scene:
 		return
+	_show_titles()
+
+
+func _show_titles() -> void:
 	touch_controls.release_all()
 	get_tree().paused = true
 	_time = 0.0
@@ -56,6 +63,9 @@ func _on_scene_finished(memory: MemoryData) -> void:
 	show()
 	var state := room_manager.state
 	_title.text = ending.title
+	if not ending.summary.is_empty():
+		_summary.text = ending.summary
+		return
 	_summary.text = "%s\n%s" % [tr("Воспоминания: %d из %d") % [
 		room_manager.world.count_memories(state), room_manager.world.memories.size()], tr("Спасибо, что прошли этот путь")]
 
@@ -100,4 +110,15 @@ func _advance() -> void:
 	elif _time > end + INPUT_DELAY:
 		room_manager.save_manager.save_if_needed()
 		get_tree().paused = false
+		if not ending.leaves_by.is_empty():
+			_go_on()
+			return
 		get_tree().change_scene_to_file("res://scenes/title.tscn")
+
+
+func _go_on() -> void:
+	var exit_id := ending.leaves_by
+	ending = null
+	_time = -1.0
+	hide()
+	room_manager.current_room.exit_triggered.emit(exit_id)

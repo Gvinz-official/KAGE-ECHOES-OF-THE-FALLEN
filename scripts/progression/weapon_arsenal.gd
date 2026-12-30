@@ -2,7 +2,7 @@ class_name WeaponArsenal
 extends Node
 ## Даёт Рэю выбранное оружие и считает владение им.
 
-const ORDER: Array[StringName] = [&"katana", &"twin_blades", &"nodachi", &"kusarigama", &"umbrella", &"naginata", &"claws"]
+const ORDER: Array[StringName] = [&"katana", &"twin_blades", &"nodachi", &"kusarigama", &"umbrella", &"naginata", &"claws", &"fans", &"bow"]
 
 @export var save_manager: SaveManager
 @export var player: Player

@@ -1,5 +1,13 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/novice_echo.tres" id="d_novice_echo"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/frozen_novice_frames.tres" id="fr_frozen_novice"]
+[ext_resource type="Resource" path="res://resources/dialogues/novice_ask.tres" id="d_novice_ask"]
+[ext_resource type="Resource" path="res://resources/dialogues/novice_wait.tres" id="d_novice_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/novice_rest.tres" id="d_novice_rest"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="bg_cave"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -106,3 +114,15 @@ text = "Сорок лет ни слова. Потом замёрзли и сло
 [node name="StoneVoid" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(672, 416)
 text = "Тень — тоже опора. Ступи на неё."
+
+[node name="Novice" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(352, 288)
+frames = ExtResource("fr_frozen_novice")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_novice_rest"), ExtResource("d_novice_wait"), ExtResource("d_novice_ask")])
+
+[node name="NoviceSilence" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(352, 288)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_novice_echo")])
+needs_echo = true
+delay = 40
+scale = Vector2(1.6, 1)

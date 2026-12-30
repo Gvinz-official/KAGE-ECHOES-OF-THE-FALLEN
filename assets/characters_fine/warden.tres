@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/warden.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(112, 80)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(320, 2, 84, 78, 84, 82, 1696, 2, 86, 76, 84, 84, 1784, 2, 88, 76, 84, 84, 1874, 2, 86, 76, 84, 84, 406, 2, 84, 78, 84, 82, 492, 2, 82, 78, 84, 82, 576, 2, 82, 78, 84, 82, 660, 2, 82, 78, 84, 82),
+&"walk": PackedInt32Array(1962, 2, 84, 76, 84, 84, 744, 2, 86, 78, 84, 82, 832, 2, 86, 78, 84, 82, 920, 2, 86, 78, 84, 82, 1008, 2, 86, 78, 84, 82, 1096, 2, 86, 78, 84, 82, 2, 110, 84, 76, 84, 84, 1184, 2, 84, 78, 84, 82, 1270, 2, 84, 78, 84, 82, 1356, 2, 82, 78, 84, 82, 1440, 2, 82, 78, 84, 82, 1524, 2, 84, 78, 84, 82),
+&"alarm": PackedInt32Array(1610, 2, 84, 78, 84, 82, 240, 2, 78, 84, 84, 76, 64, 2, 54, 104, 86, 56, 2, 2, 60, 106, 80, 54, 120, 2, 58, 104, 82, 56, 180, 2, 58, 104, 82, 56)
+})

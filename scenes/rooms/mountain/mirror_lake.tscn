@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/words_ronin.tres" id="d_words_ronin"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/snow.tscn" id="bg_snow"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -122,3 +125,9 @@ text = "Для него сшили тело. Он не дождался — и �
 [node name="LakeShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(1024, 304)
 amount = 44
+
+[node name="LastWords" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(544, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_words_ronin")])
+scale = Vector2(9, 3)
+delay = 90

@@ -459,6 +459,34 @@ def harbor_sounds():
     save('swing_claws', pad_to((0, metal((3300, 5200), .16, 26, .3) * .4), (.0, band(int(.16 * R), 2600, 9000) * np.exp(-np.arange(int(.16 * R)) / R * 26))), .5, .1)
 
 
+def inkhound():
+    """Чернильный пёс: додзё стирают, но кто-то выбивает люк снизу."""
+    tr = Track(138, 128); roots = ['D2', 'D2', 'F2', 'E2', 'D2', 'Bb1', 'G1', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); hot = i >= 16
+        for k, g in ((0, .95), (.75, .5), (1.5, .7), (2.5, .85), (3.25, .5)): tr.add(b + k, taiko(48 if k in (0, 2.5) else 82, .7, 1.1), g, (k - 1.6) * .18, .22)
+        for k in range(8): tr.add(b + k * .5, rim(.07, 1300 if k % 2 else 900), .2 + .1 * (k % 4 == 2), .4 if k % 2 else -.4, .1)
+        [tr.add(b + k * .5, shamisen(r * 2 * m, .35), .36, .25, .15) for k, m in enumerate((1, 1, 1.06, 1, 1.5, 1.41, 1.19, 1.06))]
+        if hot: [tr.add(b + 2 + k * .25, shamisen(r * 4 * m, .22), .2, -.35, .25) for k, m in enumerate((2, 1.5, 1.41, 1.19, 1.06, 1, 1.06, 1.19))]
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (1, 1.5, 2, 3)], 8.6 * tr.spb, .3, .6), 1.15, send=.4)
+    cry = 'A4:3 Bb4:1 A4:2 F4:2 E4:3 D4:1 E4:4 F4:2 G4:1 F4:1 E4:2 C#4:2 D4:6 -:2'
+    for b, g in ((0, .4), (32, .55)): line(tr, shaku, b, cry, g, -.1, .45)
+    hope = 'D4:2 F4:1 G4:1 A4:3 D5:1 C5:2 Bb4:1 A4:1 G4:4 F4:2 G4:1 A4:1 Bb4:2 A4:2 A4:2 G4:2 F4:1 E4:1 D4:4'  # вторая половина: рядом Маска
+    line(tr, shaku, 64, hope, .7, -.15, .5); line(tr, sham, 64, hope, .42, .35, .3); line(tr, shaku, 96, hope, .75, -.15, .5); line(tr, soft, 96.5, hope, .3, .5, .6)
+    for b in (0, 32, 64, 96): tr.add(b, gong(4.0, 70), .5, 0, .5)
+    return tr.finish('inkhound', 1.6, -18, 5600)
+
+
+def part_one_sounds():
+    save('swing_fan', pad_to((0, whoosh(.17, 1400, 6200)), (.05, whoosh(.12, 2600, 8000) * .7), (0, metal((4100, 6100), .12, 30, .2) * .2)), .5, .1)
+    save('swing_fan_heavy', pad_to((0, whoosh(.32, 420, 3600, 1.2)), (.1, whoosh(.24, 1200, 6000) * .6)), .62, .25)
+    n = int(.4 * R); t = np.arange(n) / R; save('bow_shot', pad_to((0, np.sin(2 * np.pi * (190 - 120 * t) * t) * np.exp(-t * 16)), (0, metal((640, 1290), .3, 14, .3) * .4), (.02, whoosh(.26, 1500, 7000) * .8)), .62, .15)
+    save('arrow_stuck', pad_to((0, rim(.09, 420)), (0, taiko(150, .16, .6) * .6), (.02, metal((520, 900), .2, 20, .1) * .3)), .55, .15)
+    n = int(.6 * R); t = np.arange(n) / R; save('ink', band(n, 120, 900) * np.minimum(t / .05, 1) * np.exp(-t * 6) * (1 + .7 * np.sin(2 * np.pi * (14 + 30 * t) * t)) + .3 * np.sin(2 * np.pi * (60 + 120 * t) * t) * np.exp(-t * 6), .65, .3)
+    n = int(.55 * R); t = np.arange(n) / R; f = 96 + 60 * np.sin(np.pi * t / .55); ph = 2 * np.pi * np.cumsum(f) / R; save('hound', np.tanh((np.sin(ph) + .7 * np.sin(ph * 2.02) + .5 * np.sin(ph * 3.01) + band(n, 300, 2400)) * 1.6 * (1 + .5 * np.sin(2 * np.pi * 34 * t))) * np.sin(np.pi * t / .55) ** .6, .7, .3)
+    n = int(1.9 * R); t = np.arange(n) / R; f = 210 + 190 * np.minimum(t / .5, 1) - 120 * np.clip((t - 1.2) / .7, 0, 1) + 5 * np.sin(2 * np.pi * 5.5 * t); ph = 2 * np.pi * np.cumsum(f) / R; save('howl', (np.sin(ph) + .45 * np.sin(ph * 2) + .25 * np.sin(ph * 3) + .25 * band(n, 400, 2600)) * np.sin(np.pi * np.minimum(t / 1.9, 1)) ** .7, .7, .9)
+
+
 def city_sounds():
     t = tm(.6); save('fire', pad_to((0, whoosh(.34, 240, 1900) * 1.2), (.05, band(len(t), 500, 5200) * np.exp(-t * 7) * (.5 + .5 * (rng.random(len(t)) > .6)))), .6, .3)
     save('thread', pad_to((0, pluck(hz('A5'), .5, 1.8, .25, .1, .05)), (.03, metal((2600, 3900, 5300), .4, 12, .3) * .5)), .5, .5)
@@ -691,5 +719,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'fields', 'mother', 'mask', 'field_sounds', 'harbor', 'captain', 'harbor_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'fields', 'mother', 'mask', 'field_sounds', 'harbor', 'captain', 'harbor_sounds', 'inkhound', 'part_one_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
     for n in todo: globals()[n]()

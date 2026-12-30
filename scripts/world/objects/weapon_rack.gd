@@ -3,6 +3,7 @@ extends UpPrompt
 ## Стойка в додзё: на ней лежит всё найденное оружие, кроме того, что в руках.
 ## «Вверх» открывает выбор.
 
+const HOOKS := 4
 const RACK := preload("res://assets/objects/weapon_rack.png")
 
 ## Держим оружие у себя: картинку, которую никто не держит, Godot выгрузит,
@@ -23,8 +24,9 @@ func _use() -> void:
 
 func _draw() -> void:
 	draw_texture(RACK, Vector2(-26, -44))
-	for i in _weapons.size():
-		var id := _weapons[i].id
-		if id in _room.state.weapons and id != _room.state.weapon:
-			var icon := _weapons[i].icon
-			draw_texture(icon, Vector2(0, -38 + i * 9) - (icon.get_size() * 0.5).floor())
+	var free := _weapons.filter(func(weapon: WeaponData) -> bool:
+		return weapon.id in _room.state.weapons and weapon.id != _room.state.weapon)
+	# На стойке четыре крюка: видны последние находки, остальное лежит внизу.
+	for i in mini(free.size(), HOOKS):
+		var icon: Texture2D = free[free.size() - 1 - i].icon
+		draw_texture(icon, Vector2(0, -38 + i * 9) - (icon.get_size() * 0.5).floor())

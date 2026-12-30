@@ -84,7 +84,15 @@ func test_smith_quest_from_start_to_reward() -> void:
 	await manager.change_room(&"ore_tunnels", &"east")
 	_player.place_at(Vector2(1768, 440), 1)
 	_idle()
-	await _leave(manager, &"ore_tunnels", &"old_smithy", 200)
+	await _leave(manager, &"ore_tunnels", &"prison", 200)
+	await _ticks(30)
+	await _talk(manager, "Smith", 0)
+	_check(quest.get_progress(state) == 4 and state.has_flag(&"quest_smith/cage"), "клетка не открылась")
+	await _ticks(2)
+	_check(not _get_npc(manager, "Smith").is_here(), "Дзин остался в открытой клетке")
+	_player.place_at(Vector2(93 * 16, 25 * 16), 1)
+	_idle()
+	await _leave(manager, &"prison", &"old_smithy", 200)
 	await _ticks(60)
 	var light := manager.current_room.get_node("Objects/LampLight") as LightWall
 	_player.place_at(light.global_position + Vector2(-26, 160), 1)
@@ -94,10 +102,10 @@ func test_smith_quest_from_start_to_reward() -> void:
 	_player.echo.energy = 100.0
 	await _raise_dome()
 	await _until(light.is_dark, 120)
-	_check(light.is_dark() and quest.get_progress(state) == 4, "купол не погасил лампу")
+	_check(light.is_dark() and quest.get_progress(state) == 5, "купол не погасил лампу")
 	_player.echo.echo.dissolve()
 	await _talk(manager, "Smith")
-	_check(quest.get_progress(state) == 5, "Дзин не отправил к вагонетке")
+	_check(quest.get_progress(state) == 6, "Дзин не отправил к вагонетке")
 	_player.place_at(Vector2(57 * 16, 20 * 16 - 4), 1)
 	_idle()
 	await _leave(manager, &"old_smithy", &"vein_run", 200)
@@ -106,7 +114,7 @@ func test_smith_quest_from_start_to_reward() -> void:
 	await _ticks(4)
 	_check(manager.current_room.get_node_or_null("Objects/SmithAlly") == null, "два Дзина в одной комнате")
 	await _talk(manager, "Smith")
-	_check(quest.get_progress(state) == 6, "Дзин не освобождён")
+	_check(quest.get_progress(state) == 7, "Дзин не освобождён")
 	await manager.change_room(&"dojo_hall", &"east")
 	_check(not _get_npc(manager, "Smith").is_here(), "Дзин в додзё, не повидав жену")
 	await manager.change_room(&"camellia_house", &"down")
@@ -351,6 +359,7 @@ func test_vein_is_safe_only_underground() -> void:
 
 func test_smith_stuns_the_vein() -> void:
 	var manager := await _setup_game(true)
+	manager.state.set_flag(&"quest_smith/cage")
 	await manager.change_room(&"vein_run", &"up")
 	_player.place_at(Vector2(3680, 320), 1)
 	await _ticks(10)
@@ -367,7 +376,15 @@ func test_smith_stuns_the_vein() -> void:
 
 
 func test_bot_beats_vein() -> void:
+	for has_ally: bool in [true, false]: # кто оставил Дзина в клетке, дерётся один
+		await _fight_vein(has_ally)
+		_clear_stage()
+
+
+func _fight_vein(has_ally: bool) -> void:
 	var manager := await _setup_game(true)
+	if has_ally:
+		manager.state.set_flag(&"quest_smith/cage")
 	await manager.change_room(&"vein_run", &"up")
 	_player.place_at(Vector2(3560, 320), 1)
 	await _ticks(10)

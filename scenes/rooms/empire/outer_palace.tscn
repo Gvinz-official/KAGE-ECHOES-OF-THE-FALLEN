@@ -1,5 +1,21 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/relics/kite_reel.tres" id="w_kite_reel"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/teru_frames.tres" id="fr_teru"]
+[ext_resource type="Resource" path="res://resources/dialogues/teru_ask.tres" id="d_teru_ask"]
+[ext_resource type="Resource" path="res://resources/dialogues/teru_wait.tres" id="d_teru_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/teru_done.tres" id="d_teru_done"]
+[ext_resource type="Resource" path="res://resources/dialogues/teru_rest.tres" id="d_teru_rest"]
+[ext_resource type="Resource" path="res://resources/weapons/bow.tres" id="w_bow"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/weapon_stand.tscn" id="weapon_stand"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/palace_archer_frames.tres" id="fr_palace_archer"]
+[ext_resource type="Resource" path="res://resources/dialogues/archer_ask.tres" id="d_archer_ask"]
+[ext_resource type="Resource" path="res://resources/dialogues/archer_wait.tres" id="d_archer_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/archer_done.tres" id="d_archer_done"]
+[ext_resource type="Resource" path="res://resources/dialogues/archer_rest.tres" id="d_archer_rest"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/palace.tscn" id="bg_palace"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -157,3 +173,25 @@ amount = 30
 [node name="PalaceShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(520.0, 272)
 amount = 30
+
+[node name="Archer" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(144, 544)
+frames = ExtResource("fr_palace_archer")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_archer_rest"), ExtResource("d_archer_done"), ExtResource("d_archer_wait"), ExtResource("d_archer_ask")])
+facing = 1
+
+[node name="Bow" parent="Objects" instance=ExtResource("weapon_stand")]
+position = Vector2(96, 544)
+weapon = ExtResource("w_bow")
+needs = &"quest_archer/done"
+
+[node name="Teru" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(1344, 544)
+frames = ExtResource("fr_teru")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_teru_rest"), ExtResource("d_teru_done"), ExtResource("d_teru_wait"), ExtResource("d_teru_ask")])
+leaves_with = &"shadow_throne/ShadowEmperor"
+
+[node name="KiteReel" parent="Objects" instance=ExtResource("relic_stand")]
+position = Vector2(1392, 544)
+relic = ExtResource("w_kite_reel")
+needs = &"quest_kite/done"

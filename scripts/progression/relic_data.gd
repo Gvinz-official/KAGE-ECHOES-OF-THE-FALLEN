@@ -15,6 +15,7 @@ const BEADS := &"pilgrim_beads"
 const MASK := &"mask_shard"
 const GRAIN := &"last_grain"
 const LETTER := &"unsent_letter"
+const REEL := &"kite_reel"
 
 @export var id: StringName
 @export var display_name: String

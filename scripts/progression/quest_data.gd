@@ -5,7 +5,8 @@ extends Resource
 
 const FOLDER := "res://resources/quests/"
 ## Порядок в журнале.
-const ORDER: Array[StringName] = [&"smith", &"fields", &"sack", &"alive", &"letter"]
+const ORDER: Array[StringName] = [&"journal", &"smith", &"fields", &"alive", &"tea",
+	&"sack", &"letter", &"bride", &"archer", &"lantern", &"doll", &"silence", &"kite"]
 
 @export var id: StringName
 @export var title: String
@@ -15,6 +16,10 @@ const ORDER: Array[StringName] = [&"smith", &"fields", &"sack", &"alive", &"lett
 @export var flags: Array[StringName]
 ## Что делать после каждого флага. Последняя строка — чем всё кончилось.
 @export var steps: Array[String]
+@export_group("Развилка")
+## Рэй выбрал иначе: с первым из этих флагов задание идёт по второму пути.
+@export var other_flags: Array[StringName]
+@export var other_steps: Array[String]
 
 
 static func find(quest_id: StringName) -> QuestData:
@@ -24,15 +29,24 @@ static func find(quest_id: StringName) -> QuestData:
 ## Сколько шагов пройдено; 0 — задание ещё не взято.
 ## Считаем по самому дальнему флагу: шаги можно сделать не по порядку.
 func get_progress(state: WorldState) -> int:
-	for i in range(flags.size() - 1, -1, -1):
-		if state.has_flag(flags[i]):
+	var path := get_flags(state)
+	for i in range(path.size() - 1, -1, -1):
+		if state.has_flag(path[i]):
 			return i + 1
 	return 0
 
 
 func is_done(state: WorldState) -> bool:
-	return get_progress(state) == flags.size()
+	return get_progress(state) == get_flags(state).size()
+
+
+func is_other(state: WorldState) -> bool:
+	return not other_flags.is_empty() and state.has_flag(other_flags[0])
+
+
+func get_flags(state: WorldState) -> Array[StringName]:
+	return other_flags if is_other(state) else flags
 
 
 func get_task(state: WorldState) -> String:
-	return steps[get_progress(state) - 1]
+	return (other_steps if is_other(state) else steps)[get_progress(state) - 1]

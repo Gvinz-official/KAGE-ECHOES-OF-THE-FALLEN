@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/bard.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(96, 64)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(2, 2, 52, 56, 76, 72, 56, 2, 52, 56, 76, 72, 110, 2, 52, 56, 76, 72, 164, 2, 52, 56, 76, 72, 218, 2, 52, 56, 76, 72, 272, 2, 52, 56, 76, 72, 326, 2, 52, 56, 76, 72, 380, 2, 52, 56, 76, 72),
+&"rest": PackedInt32Array(434, 2, 52, 56, 76, 72, 488, 2, 50, 56, 76, 72, 540, 2, 48, 56, 76, 72, 590, 2, 48, 56, 76, 72, 640, 2, 52, 56, 76, 72, 694, 2, 52, 56, 76, 72, 748, 2, 54, 56, 76, 72, 804, 2, 52, 56, 76, 72),
+&"bow": PackedInt32Array(858, 2, 52, 56, 76, 72, 912, 2, 52, 56, 76, 72, 1074, 2, 54, 54, 76, 74, 1186, 2, 56, 52, 76, 76, 1244, 2, 56, 52, 76, 76, 1302, 2, 56, 52, 76, 76, 1360, 2, 56, 52, 76, 76, 1418, 2, 56, 52, 76, 76, 1476, 2, 56, 52, 76, 76, 1130, 2, 54, 54, 76, 74, 966, 2, 52, 56, 76, 72, 1020, 2, 52, 56, 76, 72)
+})

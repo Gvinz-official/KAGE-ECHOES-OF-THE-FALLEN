@@ -51,6 +51,10 @@ func _on_connected(_hit: HitInfo, result: HitInfo.Result) -> void:
 	if result != HitInfo.Result.PARRIED or is_returned:
 		_burst()
 		return
+	_return()
+
+
+func _return() -> void:
 	is_returned = true
 	_heading = -_heading
 	_hurtbox.queue_free()
@@ -58,9 +62,13 @@ func _on_connected(_hit: HitInfo, result: HitInfo.Result) -> void:
 	_runner.start(returned_attack, 1 if _heading.x >= 0.0 else -1)
 
 
-func _on_cut(_hit: HitInfo) -> HitInfo.Result:
-	if is_queued_for_deletion():
+func _on_cut(hit: HitInfo) -> HitInfo.Result:
+	if is_queued_for_deletion() or is_returned:
 		return HitInfo.Result.IGNORED
+	if hit.attack.returns_shots:
+		_return.call_deferred()
+		CombatEvents.sound_requested.emit(&"parry", global_position)
+		return HitInfo.Result.HIT
 	_burst()
 	return HitInfo.Result.HIT
 

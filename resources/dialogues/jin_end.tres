@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/warden.tres" id="warden"]
+[ext_resource type="Resource" path="res://resources/speakers/smith.tres" id="smith"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("warden"), ExtResource("smith"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 1, 2, 0)
+lines = Array[String](["Мастер Дзин. Смена окончена.", "…Это ты, путник? Не смотри. Говорят, это быстро.", "И скажи ей. Как договорились.", "…", "Приказ исполнен. Клетка свободна."])
+requires = Array[StringName]([&"quest_smith/left"])
+forbids = Array[StringName]([&"quest_smith/dead"])
+sets = &"quest_smith/dead"

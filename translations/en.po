@@ -1735,17 +1735,8 @@ msgstr "She didn't notice a thing. Right?"
 msgid "У вас в додзё есть место для горна? Приду, как только допью."
 msgstr "Is there room for a forge in your dojo? I'll come once I finish this cup."
 
-msgid "Не подходи к лампе, обожжёт. Она горит, пока я должен работать."
-msgstr "Stay away from the lamp, it burns. It is lit for as long as I have to work."
-
 msgid "«Пока не погаснет». Так в приказе. Двадцать лет не гаснет."
 msgstr "\"Until it goes out.\" So says the order. Twenty years, and it never has."
-
-msgid "Жена? Она, поди, замужем давно. И правильно."
-msgstr "My wife? Married again long ago, I suppose. And rightly so."
-
-msgid "Гребень… ты нашёл гребень. Значит, она ещё ждёт. Погаси её. Прошу."
-msgstr "The comb… you found the comb. So she is still waiting. Put it out. I beg you."
 
 msgid "Погасла. …Погасла?"
 msgstr "It's out. …It's out?"
@@ -1854,9 +1845,6 @@ msgstr "O-Rin's husband went out for charcoal and never came back. Ask the lampl
 
 msgid "Кузнеца увели вдоль канала. Поискать его сумку под Улицей фонарей."
 msgstr "The smith was led along the canal. Look for his bag beneath Lantern Street."
-
-msgid "В сумке гребень и бумага: «Забытая кузня, до погашения лампы». Люк — на востоке Рудных ходов."
-msgstr "In the bag: a comb and a paper, \"Forgotten Smithy, until the lamp goes out.\" The hatch is in the east of the Ore Tunnels."
 
 msgid "Лампа погасла. Поговорить с Дзином."
 msgstr "The lamp is out. Talk to Jin."
@@ -2607,3 +2595,627 @@ msgstr "Dive — {down}, swim up — {jump}"
 
 msgid "Короткие и быстрые. Раны кровоточат ещё пару секунд.\nСо стены: лёгкий бьёт, не срываясь, тяжёлый — прыжок с ударом."
 msgstr "Short and fast. Wounds keep bleeding for a couple of seconds.\nOn a wall: light strikes without letting go, heavy leaps off."
+
+msgid "Содзю, писарь"
+msgstr "Sozu the Scribe"
+
+msgid "Музыкантша"
+msgstr "Musician"
+
+msgid "Тэру"
+msgstr "Teru"
+
+msgid "Кукольник"
+msgstr "Puppeteer"
+
+msgid "Страж смены"
+msgstr "Shift Warden"
+
+msgid "Лучник"
+msgstr "Archer"
+
+msgid "Послушник"
+msgstr "Novice"
+
+msgid "Тише… Открыто. Двадцать лет я смотрел на этот замок."
+msgstr "Quiet… It's open. Twenty years I stared at that lock."
+
+msgid "Клетка — полдела. Меня держит лампа в кузне, внизу за дверью. Погаси её."
+msgstr "The cage is only half of it. A lamp in the forge below holds me. Put it out."
+
+msgid "Стражи стерегли меня, а не тебя. Клетка пуста — они уйдут. Жду у горна!"
+msgstr "The wardens guarded me, not you. The cage is empty, so they'll go. I'll be at the forge!"
+
+msgid "Я не могу."
+msgstr "I can't."
+
+msgid "…Понимаю. У каждого своя дорога."
+msgstr "…I see. Everyone has a road of their own."
+
+msgid "Тогда скажи ей: ушёл за углём. Далеко. Она поверит."
+msgstr "Then tell her I went for charcoal. Far away. She'll believe it."
+
+msgid "О, путник… Живой? Помоги мне выбраться. Я помогу, чем смогу."
+msgstr "Oh, a traveler… Alive? Help me out of here. I'll help you however I can."
+
+msgid "Я кузнец, Дзин. Вышел за углём на минуту. Двадцать лет назад."
+msgstr "I'm a smith. Jin. I stepped out for charcoal, just for a minute. Twenty years ago."
+
+msgid "О-Рин просила передать: она не сердится. Почти."
+msgstr "O-Rin asked me to tell you she isn't angry. Almost."
+
+msgid "…Ждёт. Решай, путник. Смена кончается, меня уведут. Оттуда не возвращаются."
+msgstr "…She's waiting. Decide, traveler. The shift is ending and they'll take me. No one comes back."
+
+msgid "Сломать замок"
+msgstr "Break the lock"
+
+msgid "Оставить в клетке"
+msgstr "Leave him in the cage"
+
+msgid "Ещё подумать"
+msgstr "Think about it"
+
+msgid "Вот она. Близко не подходи, обожжёт. Горит, пока я должен работать."
+msgstr "There it is. Stay back, it burns. It's lit for as long as I have to work."
+
+msgid "Уйду от неё на сто шагов — рассыплюсь пеплом. Другие пробовали."
+msgstr "A hundred steps away from it and I crumble to ash. Others have tried."
+
+msgid "Гребень ты нашёл. Значит, дойдёшь и до лампы. Погаси её. Прошу."
+msgstr "You found the comb. You'll get to the lamp too. Put it out. I beg you."
+
+msgid "Мастер Дзин. Смена окончена."
+msgstr "Master Jin. Your shift is over."
+
+msgid "…Это ты, путник? Не смотри. Говорят, это быстро."
+msgstr "…Is that you, traveler? Don't look. They say it's quick."
+
+msgid "И скажи ей. Как договорились."
+msgstr "And tell her. As we agreed."
+
+msgid "…"
+msgstr "…"
+
+msgid "Приказ исполнен. Клетка свободна."
+msgstr "The order is carried out. The cage is free."
+
+msgid "Лампа погасла сама. Работать больше некому."
+msgstr "The lamp went out by itself. There is no one left to work."
+
+msgid "Под полом рвётся цепь. Её тоже некому держать."
+msgstr "A chain is snapping under the floor. No one is left to hold that either."
+
+msgid "…Я знала. Чайник не пустеет, а чашка его двадцать лет холодная."
+msgstr "…I knew. The kettle never empties, and his cup has been cold for twenty years."
+
+msgid "Вы могли солгать. Спасибо. Возьмите: копил мне на гребень."
+msgstr "You could have lied. Thank you. Take this. He was saving it for my comb."
+
+msgid "За углём? Опять?.. Ну что с него взять."
+msgstr "For charcoal? Again?.. What can you do with that man."
+
+msgid "Тогда заварю свежий. К его приходу."
+msgstr "Then I'll make a fresh pot. For when he's back."
+
+msgid "Вы видели его? Он где-то рядом, правда?"
+msgstr "Did you see him? He's somewhere near, isn't he?"
+
+msgid "Я его видел."
+msgstr "I saw him."
+
+msgid "И что он сказал?"
+msgstr "And what did he say?"
+
+msgid "Сказать правду"
+msgstr "Tell the truth"
+
+msgid "«Ушёл за углём. Далеко»"
+msgstr "\"Gone for charcoal. Far away\""
+
+msgid "Я убрала вторую чашку. Стол теперь такой большой."
+msgstr "I put the second cup away. The table is so big now."
+
+msgid "Тише, господин. Мне показалось, шаги."
+msgstr "Hush, sir. I thought I heard footsteps."
+
+msgid "В сумке гребень и бумага: «Тюрьма при кузне, камера последняя». Люк — на востоке Рудных ходов."
+msgstr "In the bag: a comb and a paper, \"Smithy Prison, the last cell.\" The hatch is in the east of the Ore Tunnels."
+
+msgid "Клетка открыта, но Дзина держит лампа в Забытой кузне под тюрьмой. Погасить её."
+msgstr "The cage is open, but a lamp in the Forgotten Smithy below still holds Jin. Put it out."
+
+msgid "Рэй оставил Дзина в клетке. Уйти из тюрьмы."
+msgstr "Rei left Jin in the cage. Leave the prison."
+
+msgid "Дзина казнили. О-Рин в Доме Камелии всё ещё ждёт."
+msgstr "Jin was executed. O-Rin is still waiting at Camellia House."
+
+msgid "О-Рин больше не спрашивает о муже."
+msgstr "O-Rin no longer asks about her husband."
+
+msgid "Осторожнее, тут чернила не высохли… Простите. Я Содзю. Переписываю имена."
+msgstr "Careful, the ink is still wet… Forgive me. I am Sozu. I copy out the names."
+
+msgid "Я слишком долго сижу среди имён и ни одного не могу назвать. Как вас зовут, господин?"
+msgstr "I have sat among names so long that I can't speak a single one. What is yours, sir?"
+
+msgid "Рэй."
+msgstr "Rei."
+
+msgid "Просто Рэй. Хорошо. Короткие имена легче беречь."
+msgstr "Just Rei. Good. Short names are easier to keep safe."
+
+msgid "Есть у вас дома стол? Я записывал бы тех, кому вы помогли. Людей надо помнить."
+msgstr "Is there a table where you live? I'd write down everyone you help. People should be remembered."
+
+msgid "Хороший стол. Светло. Отсюда видно каждого, кто приходит."
+msgstr "A fine table. Good light. From here you can see everyone who comes."
+
+msgid "Я завёл вам журнал, он рядом с картой. Кого спасёте, того я запишу."
+msgstr "I started a journal for you, next to the map. Whoever you save, I will write down."
+
+msgid "У вас пальцы в туши."
+msgstr "There is ink on your fingers."
+
+msgid "Ремесло, господин. Не отмывается. Садитесь, чай ещё тёплый."
+msgstr "The trade, sir. It never washes off. Sit down, the tea is still warm."
+
+msgid "Сколько имён вы мне принесли! Я уже и забыл, как они звучат живыми."
+msgstr "So many names you've brought me! I had forgotten how they sound alive."
+
+msgid "Вы не спрашиваете, зачем мне это. Спасибо. Вы очень добры, господин."
+msgstr "You never ask what I need it for. Thank you. You are very kind, sir."
+
+msgid "Отдохните, господин. Я посижу у двери. Я всё равно не сплю."
+msgstr "Rest, sir. I'll sit by the door. I don't sleep anyway."
+
+msgid "Говорят, в списке Императора не хватило одной души. Одной! Обидная ошибка."
+msgstr "They say the Emperor's list came up one soul short. One! What a pity of a mistake."
+
+msgid "Человек среди имён"
+msgstr "A Man Among Names"
+
+msgid "Содзю, Тихий архив"
+msgstr "Sozu, the Silent Archive"
+
+msgid "Старый писарь просит места за столом. Он ждёт в додзё."
+msgstr "An old scribe asks for a place at your table. He is waiting in the dojo."
+
+msgid "Содзю поселился в додзё и ведёт журнал."
+msgstr "Sozu has settled in the dojo and keeps the journal."
+
+msgid "Чай ещё тёплый. Три чашки. И ни одного шага на полу."
+msgstr "The tea is still warm. Three cups. And not a footprint on the floor."
+
+msgid "Горн остыл. Дзин никогда не бросал огонь."
+msgstr "The forge has gone cold. Jin never left a fire."
+
+msgid "Здесь никого."
+msgstr "No one here."
+
+msgid "Это не журнал."
+msgstr "This is not a journal."
+
+msgid "«Кого вы спасли, те записаны. А кто записан, того легко позвать»."
+msgstr "\"Whoever you saved is written down. And whoever is written down is easy to call.\""
+
+msgid "«Не хватало одной души. Я искал её двадцать лет, а двери открывали вы»."
+msgstr "\"One soul was missing. I searched for twenty years, and you opened the doors for me.\""
+
+msgid "«Простите, господин. Чай ещё тёплый»."
+msgstr "\"Forgive me, sir. The tea is still warm.\""
+
+msgid "…Чернила. Они шевелятся."
+msgstr "…The ink. It's moving."
+
+msgid "Он забрал их за море. Я знаю куда."
+msgstr "He took them across the sea. I know where."
+
+msgid "Почему ты помогаешь?"
+msgstr "Why are you helping me?"
+
+msgid "Я не помогаю. Просто ты единственный, кого он ещё не вычеркнул."
+msgstr "I'm not. You're just the only one he hasn't crossed out yet."
+
+msgid "Я сам привёл их сюда. Каждого."
+msgstr "I brought them here myself. Every one."
+
+msgid "Да. Ты всегда приводишь. Теперь попробуй увести обратно."
+msgstr "Yes. You always do. Now try leading them back."
+
+msgid "Корабли за море не ходят. Пока не ходят."
+msgstr "No ships cross the sea. Not yet."
+
+msgid "Я побуду у люка. Привычка."
+msgstr "I'll stay by the hatch. Habit."
+
+msgid "Кто заварил чай"
+msgstr "Who Made the Tea"
+
+msgid "Пустое додзё"
+msgstr "The Empty Dojo"
+
+msgid "В додзё никого, а чай ещё тёплый. Осмотреться и заглянуть в журнал на столе."
+msgstr "The dojo is empty, but the tea is still warm. Look around and check the journal on the table."
+
+msgid "Журнал оказался списком. Чернила ожили и стирают додзё."
+msgstr "The journal was a list all along. The ink has come alive and is erasing the dojo."
+
+msgid "Чернильный пёс повержен. Поговорить с Маской."
+msgstr "The Ink Hound is defeated. Talk to the Mask."
+
+msgid "Содзю увёл всех за море. Рэй и Маска пойдут следом."
+msgstr "Sozu took everyone across the sea. Rei and the Mask will follow."
+
+msgid "Я играла на свадьбе. Песню никто не дослушал: жениха увели на третьем куплете."
+msgstr "I played at a wedding. No one heard the song out: they took the groom at the third verse."
+
+msgid "Невеста велела ждать. И начала прясть. Вы, верно, видели, что из неё вышло."
+msgstr "The bride told me to wait. And began to spin. You must have seen what became of her."
+
+msgid "Ноты унесло в лес, в зал, где всё повторяют шёпотом. Принесёте — отдам её веера."
+msgstr "The wind took my notes to the forest, to the hall of whispers. Bring them and her fans are yours."
+
+msgid "Лес тысячи голосов. Там каждый звук кто-нибудь подхватит. Прислушайтесь."
+msgstr "The Forest of a Thousand Voices. Someone there picks up every sound. Listen closely."
+
+msgid "Четвёртый куплет… «Дождись меня у огня». Вот почему она не гасила свечей."
+msgstr "The fourth verse… \"Wait for me by the fire.\" So that is why she never put out the candles."
+
+msgid "Возьмите. Она танцевала с ними, пока ей было для кого."
+msgstr "Take them. She danced with these while there was someone to dance for."
+
+msgid "Теперь доигрываю до конца. Каждый вечер. Окна напротив уже не горят."
+msgstr "Now I play it to the end. Every evening. The windows across the way are dark at last."
+
+msgid "Невеста без песни"
+msgstr "A Bride Without a Song"
+
+msgid "Музыкантша, Улица фонарей"
+msgstr "Musician, Lantern Street"
+
+msgid "Ноты свадебной песни унесло в Зал шёпота, в Лес тысячи голосов."
+msgstr "The wedding song was blown away to the Whisper Hall in the Forest of a Thousand Voices."
+
+msgid "Ноты найдены. Вернуть их на Улицу фонарей."
+msgstr "The notes are found. Take them back to Lantern Street."
+
+msgid "Песня доиграна. Боевые веера лежат рядом с музыкантшей."
+msgstr "The song is finished. The war fans lie beside the musician."
+
+msgid "Проходи. Я больше не стреляю. Последнюю стрелу я пустил в луну."
+msgstr "Go on through. I don't shoot any more. I loosed my last arrow at the moon."
+
+msgid "Двадцать лет назад. Она ещё не упала: я бы услышал."
+msgstr "Twenty years ago. It hasn't come down yet. I would have heard."
+
+msgid "Найди её над Лунным мостом. Принесёшь — отдам лук. Целиться мне будет некуда."
+msgstr "Find it above the Moon Bridge. Bring it and the bow is yours. I'll have nothing left to aim at."
+
+msgid "Лунный мост. Смотри не под ноги, а вверх. Все смотрят под ноги."
+msgstr "The Moon Bridge. Look up, not down. Everyone looks down."
+
+msgid "Упала… Значит, и луна может."
+msgstr "It came down… Then so can the moon."
+
+msgid "Бери лук. Он тяжелее, чем кажется: в нём терпение. Береги стрелы."
+msgstr "Take the bow. It's heavier than it looks: there is patience in it. Mind your arrows."
+
+msgid "Слышишь? Тихо. Ничего больше не падает."
+msgstr "Hear that? Silence. Nothing is falling any more."
+
+msgid "Лучник без луны"
+msgstr "The Moonless Archer"
+
+msgid "Лучник, Внешний дворец"
+msgstr "Archer, the Outer Palace"
+
+msgid "Стрела, пущенная в луну, застряла где-то над Лунным мостом."
+msgstr "The arrow shot at the moon is stuck somewhere above the Moon Bridge."
+
+msgid "Стрела найдена. Отнести её лучнику во Внешний дворец."
+msgstr "The arrow is found. Take it to the archer in the Outer Palace."
+
+msgid "Лук юми стоит рядом с лучником."
+msgstr "The yumi bow stands beside the archer."
+
+msgid "Тише, стража услышит. Ты умеешь лазать?"
+msgstr "Shh, the guards will hear. Are you good at climbing?"
+
+msgid "У меня змей улетел в горы, туда, где ветер. Красный круг и хвост."
+msgstr "My kite flew off to the mountains, where the wind is. A red circle and a tail."
+
+msgid "Отец обещал посмотреть, как он летит. Только он занят. Он побеждает смерть."
+msgstr "Father promised to watch it fly. Only he's busy. He is defeating death."
+
+msgid "Перевал ветров. Я бы сам сходил, но мне нельзя за ворота. Уже давно нельзя."
+msgstr "The Wind Pass. I'd go myself, but I'm not allowed past the gate. I haven't been for a long time."
+
+msgid "Он! Даже хвост цел!"
+msgstr "That's it! Even the tail is whole!"
+
+msgid "Держи катушку. Я всё равно не расту, а ты падаешь с таких высот."
+msgstr "Take the reel. I'm not growing anyway, and you fall from such heights."
+
+msgid "Кто твой отец?"
+msgstr "Who is your father?"
+
+msgid "Он сидит в самом большом зале. Ты к нему? Скажи, что ветер хороший."
+msgstr "He sits in the biggest hall. Are you going there? Tell him the wind is good."
+
+msgid "Выше! Ещё выше! Пусть из зала будет видно."
+msgstr "Higher! Higher! So he can see it from the hall."
+
+msgid "Он всё-таки посмотрел."
+msgstr "He looked after all."
+
+msgid "Один раз. В самом конце. Но посмотрел."
+msgstr "Just once. At the very end. But he looked."
+
+msgid "Это мой отец. Он обещал посмотреть, как летит змей."
+msgstr "That is my father. He promised to watch my kite fly."
+
+msgid "Змей"
+msgstr "The Kite"
+
+msgid "Мальчик, Внешний дворец"
+msgstr "A Boy, the Outer Palace"
+
+msgid "Змей мальчика улетел на Перевал ветров."
+msgstr "The boy's kite flew away to the Wind Pass."
+
+msgid "Змей найден. Вернуть его во Внешний дворец."
+msgstr "The kite is found. Return it to the Outer Palace."
+
+msgid "Тэру снова запускает змея. Катушка лежит рядом с ним."
+msgstr "Teru is flying his kite again. The reel lies beside him."
+
+msgid "Господин, вы ходите далеко. У меня брат в горах. Тоже фонарщик."
+msgstr "Sir, you walk far. I have a brother in the mountains. A lamplighter too."
+
+msgid "Там, говорят, темно и снег. Отнесите ему огня. Вот, прикройте рукой."
+msgstr "They say it is dark there, and snowing. Take him some fire. Here, shield it with your hand."
+
+msgid "Снежные ворота, у самой дороги. Он не отходит от фонаря."
+msgstr "The Snow Gate, right by the road. He never leaves his lantern."
+
+msgid "«Фонарщик с Улицы красных фонарей. Замёрз по дороге к брату»."
+msgstr "\"Lamplighter of Red Lantern Street. Froze on the way to his brother.\""
+
+msgid "Это он меня и послал."
+msgstr "He is the one who sent me."
+
+msgid "Пусть здесь будет светло."
+msgstr "Let there be light here."
+
+msgid "Отнесли? Ему светло?"
+msgstr "You took it? Does he have light?"
+
+msgid "Светло."
+msgstr "He does."
+
+msgid "…Хорошо. А знаете, руки у меня больше не мёрзнут. Двадцать лет мёрзли."
+msgstr "…Good. You know, my hands aren't cold any more. Twenty years they've been cold."
+
+msgid "Возьмите, это на масло. У вас дома есть фонарь? Я бы за ним присмотрел."
+msgstr "Take this, it was for oil. Is there a lantern where you live? I could look after it."
+
+msgid "Повесил у входа. Теперь вас издалека видно."
+msgstr "I hung it by the door. Now they can see you from afar."
+
+msgid "Фонарь для брата"
+msgstr "A Lantern for a Brother"
+
+msgid "Фонарщик, Улица красных фонарей"
+msgstr "Lamplighter, Red Lantern Street"
+
+msgid "Отнести огонь брату фонарщика к Снежным воротам, на Гору мёртвых."
+msgstr "Take fire to the lamplighter's brother at the Snow Gate, on the Mountain of the Dead."
+
+msgid "У Снежных ворот могила самого фонарщика. Вернуться к нему."
+msgstr "At the Snow Gate stands the lamplighter's own grave. Go back to him."
+
+msgid "Фонарщик перебрался в додзё."
+msgstr "The lamplighter has moved to the dojo."
+
+msgid "Сядь. Спектакль не окончен: кукла ещё не поклонилась."
+msgstr "Sit down. The play isn't over: the doll hasn't bowed yet."
+
+msgid "Её разбили, когда пришли за зрителями. Голову закинули на Сторожевую башню."
+msgstr "They broke her when they came for the audience. Threw her head up onto the Watchtower."
+
+msgid "А рука уплыла по Каналам. Собери — и я опущу занавес."
+msgstr "And her hand floated away down the Canals. Gather her, and I will lower the curtain."
+
+msgid "Сначала голова, потом рука. Кукла без головы руки не подаст."
+msgstr "First the head, then the hand. A doll without a head won't give you her hand."
+
+msgid "Вот так… Кланяйся. Ну же. …Не хочет."
+msgstr "There… Now bow. Come on. …She won't."
+
+msgid "Я резал её с живой девочки, из деревни. Всех уводили, а она одна не плакала."
+msgstr "I carved her from a living girl, from the village. They took everyone; she alone didn't cry."
+
+msgid "Смотрела на человека в маске. Вот так же. Прямо."
+msgstr "She was looking at the man in the mask. Just like this. Straight at him."
+
+msgid "Пусть не кланяется. Лучшая моя роль."
+msgstr "Let her not bow. My finest role."
+
+msgid "Гордая кукла"
+msgstr "The Proud Doll"
+
+msgid "Кукольник, Театр теней"
+msgstr "Puppeteer, the Shadow Theatre"
+
+msgid "Голова куклы — на Сторожевой башне, на самом верху."
+msgstr "The doll's head is at the very top of the Watchtower."
+
+msgid "Осталась рука: её унесло в Каналы под городом."
+msgstr "The hand remains: it was carried off into the Canals beneath the city."
+
+msgid "Кукла собрана. Вернуть её в Театр теней."
+msgstr "The doll is whole. Return it to the Shadow Theatre."
+
+msgid "Кукла так и не поклонилась. На сцене осталось воспоминание."
+msgstr "The doll never did bow. A memory remains on the stage."
+
+msgid "Здесь молчат вдвоём. Один не умеет: у одного всегда есть голос внутри."
+msgstr "Here silence is kept by two. One alone cannot: there is always a voice inside."
+
+msgid "Приведи того, кто молчит с тобой."
+msgstr "Bring the one who is silent with you."
+
+msgid "Ты один. Я слышу, как ты думаешь."
+msgstr "You are alone. I can hear you thinking."
+
+msgid "Вот. Твоя тень молчит лучше тебя."
+msgstr "There. Your shadow keeps silence better than you do."
+
+msgid "Двадцать лет я храню одно слово. Ей — скажу."
+msgstr "For twenty years I have kept one word. To her I will tell it."
+
+msgid "Что он сказал?"
+msgstr "What did he say?"
+
+msgid "…Эхо не отвечает. Но дышать стало легче."
+msgstr "…The Echo doesn't answer. But it is easier to breathe."
+
+msgid "Молчание на двоих"
+msgstr "Silence for Two"
+
+msgid "Послушник, Кельи"
+msgstr "Novice, the Cells"
+
+msgid "Послушник молчит только вдвоём. Вызвать Эхо рядом с ним."
+msgstr "The novice keeps silence only in company. Call the Echo beside him."
+
+msgid "Слово послушника хранит Эхо: запас энергии вырос на 10."
+msgstr "The Echo keeps the novice's word: maximum energy grew by 10."
+
+msgid "Она приходила раньше тебя. Шаг твой, а сердце стучит."
+msgstr "She came before you did. Your step, but with a beating heart."
+
+msgid "Слушай внимательнее. Я ведь учил тебя."
+msgstr "Listen closer. I did teach you."
+
+msgid "Гости разошлись. Я и не заметила когда."
+msgstr "The guests have gone. I never noticed when."
+
+msgid "Свечу… задуй. Он уже не придёт."
+msgstr "The candle… blow it out. He isn't coming."
+
+msgid "Девятьсот девяносто девять раз этот молот спел. Один раз — промолчал."
+msgstr "Nine hundred and ninety-nine times this hammer sang. Once it stayed silent."
+
+msgid "Я не спросил почему. Спроси ты."
+msgstr "I never asked why. You should."
+
+msgid "Меня сделали, чтобы закончить за тебя. Осталось одно имя."
+msgstr "I was made to finish it for you. One name was left."
+
+msgid "Чьё?"
+msgstr "Whose?"
+
+msgid "Мне не сказали."
+msgstr "They didn't tell me."
+
+msgid "Ты считал их?"
+msgstr "Did you count them?"
+
+msgid "Тысяча."
+msgstr "A thousand."
+
+msgid "Я тоже так думал."
+msgstr "So did I."
+
+msgid "Последняя камера"
+msgstr "The Last Cell"
+
+msgid "— За что его?"
+msgstr "\"What did he do?\""
+
+msgid "— Ни за что. У него руки хорошие."
+msgstr "\"Nothing. He has good hands.\""
+
+msgid "— Тогда пусть работает."
+msgstr "\"Then let him work.\""
+
+msgid "Она не плакала"
+msgstr "She Did Not Cry"
+
+msgid "— Почему эта не плачет?"
+msgstr "\"Why isn't this one crying?\""
+
+msgid "— Смотрит на вас."
+msgstr "\"She is looking at you.\""
+
+msgid "— …Отвернитесь все."
+msgstr "\"…Turn away, all of you.\""
+
+msgid "Конец первой части"
+msgstr "End of Part One"
+
+msgid "В додзё было пять чашек. Теперь одна."
+msgstr "There were five cups in the dojo. Now there is one."
+
+msgid "Список собран заново. Привёл их Рэй."
+msgstr "The list is gathered anew. Rei led them all to it."
+
+msgid "За морем горит чужой огонь."
+msgstr "Across the sea, a stranger's fire is burning."
+
+msgid "Мир открыт: незаконченные дела ждут.\nПродолжение — за морем."
+msgstr "The world is open: unfinished business awaits.\nThe story continues across the sea."
+
+msgid "СПИСОК"
+msgstr "THE LIST"
+
+msgid "Вверх — открыть журнал"
+msgstr "Up — open the journal"
+
+msgid "Вверх — осмотреть"
+msgstr "Up — examine"
+
+msgid "Вверх — прочесть"
+msgstr "Up — read"
+
+msgid "Тюрьма при кузне"
+msgstr "Smithy Prison"
+
+msgid "Стёртое додзё"
+msgstr "The Erased Dojo"
+
+msgid "Чернильный пёс"
+msgstr "Ink Hound"
+
+msgid "Боевые веера"
+msgstr "War Fans"
+
+msgid "Лук юми"
+msgstr "Yumi Bow"
+
+msgid "Катушка змея"
+msgstr "Kite Reel"
+
+msgid "Кто молчит — сидит. Кто работает — живёт. Кто устал — уходит через первую дверь."
+msgstr "The silent sit. The working live. The weary leave by the first door."
+
+msgid "Удары идут по кругу, как танец. Парировать легче всего.\nТяжёлый удар возвращает снаряды врагам."
+msgstr "Strikes flow in a circle, like a dance. The easiest parry of all.\nThe heavy attack sends projectiles back."
+
+msgid "Тяжёлый удар возвращает снаряды"
+msgstr "Heavy attack returns projectiles"
+
+msgid "Тяжёлый удар пускает стрелу, лёгкий в воздухе — вниз и вперёд.\nСтрел шесть: удар вблизи возвращает одну. Защита слабая."
+msgstr "Heavy shoots an arrow; light in the air shoots down and forward.\nSix arrows: a close hit returns one. Weak guard."
+
+msgid "Стрелы возвращаются ударами вблизи"
+msgstr "Close hits return arrows"
+
+msgid "Держите прыжок, падая: ветер подхватит."
+msgstr "Hold jump while falling and the wind will catch you."
+
+msgid "Собрано заново: 27. Привёл: Рэй."
+msgstr "Gathered: 27. Brought by Rei."

@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/lamp_brother.tres" id="d_lamp_brother"]
+[ext_resource type="Resource" path="res://resources/dialogues/lamp_brother_wait.tres" id="d_lamp_brother_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/lamp_brother_done.tres" id="d_lamp_brother_done"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/city.tscn" id="bg_city"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -251,7 +254,8 @@ dialogues = Array[ExtResource("dd")]([ExtResource("d_drummer_after"), ExtResourc
 position = Vector2(840, 448)
 frames = ExtResource("fr_lamplighter")
 facing = 1
-dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_end"), ExtResource("d_lamp_after"), ExtResource("d_lamp_ask"), ExtResource("d_lamp_idle")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_brother_done"), ExtResource("d_lamp_brother_wait"), ExtResource("d_lamp_brother"), ExtResource("d_lamp_end"), ExtResource("d_lamp_after"), ExtResource("d_lamp_ask"), ExtResource("d_lamp_idle")])
+leaves_with = &"quest_lantern/done"
 
 [node name="Dancer" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(1168, 448)

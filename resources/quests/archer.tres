@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"archer"
+title = "Лучник без луны"
+giver = "Лучник, Внешний дворец"
+flags = Array[StringName]([&"quest_archer/started", &"quest_archer/arrow", &"quest_archer/done"])
+steps = Array[String](["Стрела, пущенная в луну, застряла где-то над Лунным мостом.", "Стрела найдена. Отнести её лучнику во Внешний дворец.", "Лук юми стоит рядом с лучником."])

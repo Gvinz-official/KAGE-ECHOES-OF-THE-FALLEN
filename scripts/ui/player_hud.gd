@@ -40,6 +40,7 @@ func _draw() -> void:
 	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
 	_draw_echo(player.echo)
 	_draw_relics(Vector2(80, 46))
+	_draw_arrows(player.combat)
 	draw_texture(EMBLEM, Vector2(3, 9))
 	if save_manager == null: # в главах на двоих осколков нет
 		return
@@ -55,6 +56,16 @@ func _draw_relics(point: Vector2) -> void:
 		var is_spent := relic.id == RelicData.ASH and player.combat.is_ash_spent
 		draw_texture(relic.icon, point, Color(1, 1, 1, 0.3 if is_spent else 1.0))
 		point.x += 19.0
+
+
+## Запас стрел: потраченные бледнее.
+func _draw_arrows(combat: PlayerCombat) -> void:
+	for i in combat.combo.weapon.arrows:
+		var tip := Vector2(29.0 + i * 7.0, 62.0)
+		var color := Color(0.85, 0.94, 1.0) if i < combat.arrows else Color(0.3, 0.32, 0.48)
+		draw_line(tip, tip + Vector2(0.0, 9.0), color, 1.0)
+		draw_line(tip + Vector2(-2.0, 3.0), tip, color, 1.0)
+		draw_line(tip + Vector2(2.0, 3.0), tip, color, 1.0)
 
 
 func _draw_echo(echo: EchoController) -> void:

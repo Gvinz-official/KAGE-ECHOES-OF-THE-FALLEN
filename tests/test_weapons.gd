@@ -16,6 +16,8 @@ const CHAINS: Dictionary[StringName, Array] = {
 	&"umbrella": [&"light_1", &"light_2", &"light_3", &"finisher"],
 	&"naginata": [&"light_1", &"light_2", &"light_3", &"finisher"],
 	&"claws": [&"light_1", &"light_2", &"light_3", &"light_4", &"finisher"],
+	&"fans": [&"light_1", &"light_2", &"light_3", &"light_4", &"finisher"],
+	&"bow": [&"light_1", &"light_2", &"light_3", &"finisher"],
 }
 
 
@@ -98,7 +100,9 @@ func test_techniques_pay_once() -> void:
 		await _spawn(DUMMY, 30)
 		var used := _record()
 		var landed: Array[StringName] = []
-		_player.combat.runner.connected.connect(func(hit: HitInfo, _result: HitInfo.Result) -> void: landed.append(hit.attack.id))
+		_player.combat.runner.connected.connect(func(hit: HitInfo, _result: HitInfo.Result) -> void:
+			if not hit.attack.id in landed: # стрел может быть несколько
+				landed.append(hit.attack.id))
 		_player.concentration.add(100)
 		_input.play(func(t: int, f: InputFrame) -> void:
 			f.move_y = 1

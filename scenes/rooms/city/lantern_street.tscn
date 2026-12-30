@@ -1,5 +1,14 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/weapons/fans.tres" id="w_fans"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/weapon_stand.tscn" id="weapon_stand"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/bard_frames.tres" id="fr_bard"]
+[ext_resource type="Resource" path="res://resources/dialogues/bard_ask.tres" id="d_bard_ask"]
+[ext_resource type="Resource" path="res://resources/dialogues/bard_wait.tres" id="d_bard_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/bard_done.tres" id="d_bard_done"]
+[ext_resource type="Resource" path="res://resources/dialogues/bard_rest.tres" id="d_bard_rest"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/city.tscn" id="bg_city"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -258,3 +267,14 @@ text = "«Стучали в каждый дом. Открывали все: ст
 [node name="StepShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(1712, 496)
 amount = 34
+
+[node name="Musician" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(352, 608)
+frames = ExtResource("fr_bard")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bard_rest"), ExtResource("d_bard_done"), ExtResource("d_bard_wait"), ExtResource("d_bard_ask")])
+facing = 1
+
+[node name="Fans" parent="Objects" instance=ExtResource("weapon_stand")]
+position = Vector2(400, 608)
+weapon = ExtResource("w_fans")
+needs = &"quest_bride/done"

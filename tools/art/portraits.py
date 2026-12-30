@@ -10,6 +10,14 @@ FACES = {
     'guest_man': (ch.GUEST_M, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 5.0, (-3, 6)),
     'guest_woman': (ch.GUEST_F, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 5.0, (-3, 6)),
     'drummer': (ch.DRUMMER, dict(lean=3, head=6, arm=(88, 40), off=(96, 60), weapon=False), 5.0, (-3, 6)),
+    'warden': (ch.WARDEN, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.4, (-3, 8)),
+    'archer': (ch.ARCHER, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.8, (-3, 6)),
+    'novice': (ch.NOVICE, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.8, (-3, 6)),
+    'blind_master': (ch.MASTER, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.6, (-3, 6)),
+    'red_widow': (ch.WIDOW, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.4, (-3, 6)),
+    'iron_monk': (ch.MONK, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 3.6, (-3, 8)),
+    'mirror_ronin': (ch.REI, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.8, (-3, 6)),
+    'emperor': (ch.EMPEROR, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 3.8, (-3, 8)),
     'festival_host': (ch.HOST, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.6, (-3, 6)),
 }
 
@@ -116,7 +124,20 @@ def tami(c):  # мать: седая, в платке, письмо в рука�
     P = ramp((122, 112, 116), (222, 210, 188), (254, 248, 232)); c.poly([(26, 74), (56, 70), (59, 87), (29, 88)], P, base=2, folds=[((26, 74), (43, 82), 0), ((56, 70), (43, 82), 0)]); c.ellipse((43, 82), 3, 3, ramp((80, 16, 28), (196, 48, 58), (246, 118, 108)))
 
 
-DRAWN = {'ferryman': (ferryman, (150, 230, 236)), 'tami': (tami, (180, 200, 236)), 'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
+def scribe(c):  # писарь: добрый старик, кисть за ухом, пальцы в туши
+    peasant(ch.SCRIBE, beard=True, tired=1)(c); W = ramp((60, 34, 40), (150, 96, 66), (214, 160, 108))
+    c.capsule((62, 40), (80, 18), 1.6, 1.4, W); c.capsule((60, 43), (63, 38), 2.6, 1.2, ramp((10, 10, 22), (30, 28, 56))); c.line((29, 31), (39, 30), (232, 228, 240), width=2)
+    S = ch.SCRIBE['mat']['skin']; c.capsule((20, 87), (27, 74), 5, 4, S)
+    for i in range(3): c.capsule((26 + i * 4, 76 - i), (28 + i * 5, 68 - i), 2.0, 1.6, S); c.ellipse((28 + i * 5, 68 - i), 2.2, 2.6, ramp((8, 8, 20), (28, 26, 52)))
+
+
+def bard(c):  # музыкантша без песни: веки опущены, у плеча гриф бивы
+    peasant(ch.BARD, tired=1)(c); W = ramp((66, 32, 36), (160, 92, 60), (226, 160, 104)); c.capsule((70, 88), (80, 30), 3.4, 2.4, W); c.capsule((80, 30), (72, 20), 2.6, 1.8, W)
+    for i in range(3): c.capsule((74 + i, 34 + i * 6), (83 + i, 32 + i * 6), 1.2, 1.2, W)
+    c.line((40, 53), (50, 53), (206, 54, 70), width=2); D = ch.CAMELLIA; c.ellipse((25, 20), 5, 5, D); c.ellipse((25, 20), 1.6, 1.6, ramp((180, 130, 60), (250, 220, 130)))
+
+
+DRAWN = {'scribe': (scribe, (190, 190, 255)), 'bard': (bard, (255, 180, 190)), 'teru': (peasant(ch.TERU), (190, 220, 255)), 'puppeteer': (peasant(ch.MILLER, stern=True, tired=1), (255, 170, 150)), 'ferryman': (ferryman, (150, 230, 236)), 'tami': (tami, (180, 200, 236)), 'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
     'o_rin': (orin, (255, 190, 180)), 'smith': (smith, (255, 186, 130)), 'lamplighter': (lamplighter, (255, 170, 120))}
 
 

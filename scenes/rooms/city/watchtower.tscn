@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/objects/doll_head.png" id="t_doll_head"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/city.tscn" id="bg_city"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -175,3 +177,9 @@ size = Vector2(16, 64)
 [node name="StoneSplit" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(544, 1088)
 text = "Камень помнит два удара. Запиши один, нанеси второй."
+
+[node name="DollHead" parent="Objects" instance=ExtResource("flag_item")]
+position = Vector2(304, 224)
+flag = &"quest_doll/head"
+needs = &"quest_doll/started"
+texture = ExtResource("t_doll_head")

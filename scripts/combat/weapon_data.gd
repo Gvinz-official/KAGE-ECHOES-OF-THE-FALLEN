@@ -61,6 +61,11 @@ const MASTERY_PARRY := 10
 ## Концентрация за точное уклонение.
 @export var dodge_concentration: int = 15
 
+@export_group("Стрелы")
+## Запас стрел. Пополняется ударами вблизи: одно попадание — одна стрела.
+@export var arrows: int = 0
+## Чем бить, когда стрелы кончились.
+@export var no_arrows: StringName
 @export_group("Эхо")
 ## Множители цены вызова и обмена местами, урона Эхо.
 @export var echo_call_scale: float = 1.0

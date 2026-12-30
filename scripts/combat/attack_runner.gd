@@ -20,6 +20,9 @@ var relic_scale: float = 1.0
 ## Длинное древко вплотную бьёт слабее (WeaponData.close_range). Ставит PlayerCombat.
 var close_range: float = 0.0
 var close_scale: float = 1.0
+## Стрела ищет только бойцов и врагов.
+var only_living: bool = false
+
 var attack: AttackData
 var facing: int = 1
 var phase: Phase = Phase.NONE
@@ -91,8 +94,11 @@ func tick(body: CharacterBody2D) -> void:
 				if attack.self_velocity_y != 0.0:
 					body.velocity.y = attack.self_velocity_y
 				CombatEvents.attack_swung.emit(attack, body)
+				if attack.shot != null:
+					BowArrow.launch(body as Fighter, self)
 		Phase.ACTIVE:
-			_find_targets(body)
+			if attack.shot == null:
+				_find_targets(body)
 			# Во время поиска удар могли парировать — тогда он уже остановлен.
 			if phase == Phase.ACTIVE and _is_active_over(body):
 				_enter(Phase.RECOVERY)
@@ -135,6 +141,8 @@ func _find_targets(body: CharacterBody2D) -> void:
 	for found in body.get_world_2d().direct_space_state.intersect_shape(query, 16):
 		var hurtbox := found.collider as Hurtbox
 		if hurtbox == null or hurtbox in _already_hit:
+			continue
+		if only_living and not hurtbox.get_parent() is Enemy and not hurtbox.get_parent() is Fighter:
 			continue
 		if attack.stopped_by_walls and _is_behind_wall(body, hurtbox):
 			continue

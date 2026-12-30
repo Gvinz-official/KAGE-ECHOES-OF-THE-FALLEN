@@ -7,6 +7,8 @@ const PLANKS := preload("res://assets/objects/door_planks.png")
 const SEAL := preload("res://assets/objects/door_seal.png")
 
 @export var flag: StringName
+## Второй флаг, который тоже её открывает.
+@export var other_flag: StringName
 @export var size: Vector2 = Vector2(64.0, 8.0)
 
 @onready var _room := owner as Room
@@ -23,7 +25,7 @@ func _ready() -> void:
 
 
 func _update() -> void:
-	var is_open := _room.state.has_flag(flag)
+	var is_open := _room.state.has_flag(flag) or (not other_flag.is_empty() and _room.state.has_flag(other_flag))
 	visible = not is_open
 	_shape.set_deferred(&"disabled", is_open)
 

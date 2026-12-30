@@ -105,9 +105,10 @@ func _reflect(attack: AttackData) -> void:
 # --- Память -----------------------------------------------------------------
 
 static func get_kind(hit: HitInfo) -> Kind:
-	if not hit.attacker is Fighter:
+	var fighter := hit.get_fighter()
+	if fighter == null:
 		return Kind.OTHER
-	if not (hit.attacker as Fighter).is_on_floor():
+	if not fighter.is_on_floor():
 		return Kind.AIR
 	return Kind.HEAVY if hit.attack.poise_damage >= HEAVY_POISE else Kind.LIGHT
 

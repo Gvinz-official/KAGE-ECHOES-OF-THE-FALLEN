@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hound_bite_up"
+animation = &"bite_up"
+startup = 22
+active = 5
+recovery = 36
+chain_delay = 36
+damage = 16
+poise_damage = 0
+knockback = Vector2(120, -150)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 90.0
+hitbox = Rect2(-4, -92, 84, 88)

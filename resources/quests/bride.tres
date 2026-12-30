@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bride"
+title = "Невеста без песни"
+giver = "Музыкантша, Улица фонарей"
+flags = Array[StringName]([&"quest_bride/started", &"quest_bride/song", &"quest_bride/done"])
+steps = Array[String](["Ноты свадебной песни унесло в Зал шёпота, в Лес тысячи голосов.", "Ноты найдены. Вернуть их на Улицу фонарей.", "Песня доиграна. Боевые веера лежат рядом с музыкантшей."])

@@ -10,3 +10,7 @@ extends Resource
 @export var scene: MemoryData
 ## Строки на чёрном экране, одна за другой.
 @export var words: Array[String]
+## Что написано под названием. Пусто — благодарность за пройденную игру.
+@export var summary: String
+## Не конец игры, а конец части: Рэй уходит этим выходом и играет дальше.
+@export var leaves_by: StringName

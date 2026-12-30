@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/puppeteer.tres" id="puppeteer"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("puppeteer")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Сядь. Спектакль не окончен: кукла ещё не поклонилась.", "Её разбили, когда пришли за зрителями. Голову закинули на Сторожевую башню.", "А рука уплыла по Каналам. Собери — и я опущу занавес."])
+forbids = Array[StringName]([&"quest_doll/started"])
+sets = &"quest_doll/started"

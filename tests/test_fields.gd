@@ -438,8 +438,9 @@ func test_quest_news_fit_the_screen() -> void:
 		TranslationServer.set_locale(locale)
 		for id in QuestData.ORDER:
 			var quest := QuestData.find(id)
-			for i in quest.flags.size():
-				title._show_quest(quest, i + 1)
+			for i in quest.steps.size() + quest.other_steps.size():
+				var step := (quest.steps + quest.other_steps)[i]
+				title._show_quest(quest, step, i == 0, i == quest.steps.size() - 1)
 				var width := title.get_theme_font(&"font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 				_check(width <= 630.0, "%s, %s: заголовок шире экрана, %.0f" % [id, locale, width])
 				_check(title.details.get_line_count() <= 3, "%s, %s: шаг %d в %d строк" % [id, locale, i, title.details.get_line_count()])

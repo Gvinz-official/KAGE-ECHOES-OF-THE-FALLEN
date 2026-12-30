@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"silence"
+title = "Молчание на двоих"
+giver = "Послушник, Кельи"
+flags = Array[StringName]([&"quest_silence/started", &"quest_silence/done"])
+steps = Array[String](["Послушник молчит только вдвоём. Вызвать Эхо рядом с ним.", "Слово послушника хранит Эхо: запас энергии вырос на 10."])

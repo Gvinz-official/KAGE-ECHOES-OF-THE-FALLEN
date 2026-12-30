@@ -141,7 +141,7 @@ func _spawn_waves() -> void:
 func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	if not is_awake or is_roaring or state == State.DEAD:
 		return HitInfo.Result.IGNORED
-	if hit.attacker is Echo:
+	if hit.get_fighter() is Echo:
 		_distract_left = DISTRACT_TICKS
 	if is_shielded() and (hit.attacker.global_position.x - global_position.x) * facing >= 0.0:
 		return _block(hit)

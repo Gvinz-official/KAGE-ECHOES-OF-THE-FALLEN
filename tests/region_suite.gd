@@ -198,7 +198,8 @@ func _get_npc(manager: RoomManager, npc_name: String) -> Npc:
 
 
 ## Подойти, нажать «вверх» и дослушать до конца.
-func _talk(manager: RoomManager, npc_name: String) -> DialogueData:
+## pick — какой ответ выбрать, если Рэя о чём-то спросят.
+func _talk(manager: RoomManager, npc_name: String, pick: int = 0) -> DialogueData:
 	var npc := _get_npc(manager, npc_name)
 	_player.place_at(npc.global_position + Vector2(-26, 0), 1)
 	_idle()
@@ -211,12 +212,7 @@ func _talk(manager: RoomManager, npc_name: String) -> DialogueData:
 	if dialogue == null:
 		return null
 	_check(get_tree().paused, "%s: игра идёт во время разговора" % npc_name)
-	for i in dialogue.lines.size() * 2 + 2:
-		if screen.data == null:
-			break
-		screen.advance()
-		await get_tree().process_frame
-		await get_tree().process_frame
+	await _read(screen, pick)
 	_check(screen.data == null and not get_tree().paused, "%s: разговор не закрылся" % npc_name)
 	await _ticks(2)
 	return dialogue
@@ -229,3 +225,15 @@ func _any_exit(manager: RoomManager, room_id: StringName) -> StringName:
 		if link.room_b == room_id:
 			return link.exit_b
 	return &""
+
+
+## Дочитывает разговор до конца, вместе с тем, что идёт после выбора.
+func _read(screen: DialogueScreen, pick: int = 0) -> void:
+	for i in 60:
+		if screen.data == null:
+			break
+		if screen.is_choosing():
+			screen.choose(pick)
+		screen.advance()
+		await get_tree().process_frame
+		await get_tree().process_frame

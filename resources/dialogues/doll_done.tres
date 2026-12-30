@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/puppeteer.tres" id="puppeteer"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("puppeteer")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Вот так… Кланяйся. Ну же. …Не хочет.", "Я резал её с живой девочки, из деревни. Всех уводили, а она одна не плакала.", "Смотрела на человека в маске. Вот так же. Прямо."])
+requires = Array[StringName]([&"quest_doll/hand"])
+forbids = Array[StringName]([&"quest_doll/done"])
+sets = &"quest_doll/done"

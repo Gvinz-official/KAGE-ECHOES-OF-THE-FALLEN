@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/words_master.tres" id="d_words_master"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
 [ext_resource type="Resource" path="res://resources/memories/blindfold.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
@@ -142,3 +145,9 @@ amount = 30
 [node name="MemoryBlindfold" parent="Objects" instance=ExtResource("mem")]
 position = Vector2(936, 304)
 memory = ExtResource("mem_data")
+
+[node name="LastWords" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(672, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_words_master")])
+scale = Vector2(9, 3)
+delay = 90

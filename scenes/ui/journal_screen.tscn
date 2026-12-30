@@ -36,7 +36,19 @@ theme_override_font_sizes/font_size = 16
 text = "Журнал"
 horizontal_alignment = 1
 
-[node name="Rows" type="VBoxContainer" parent="Panel/List"]
+[node name="Note" type="Label" parent="Panel/List"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.86, 0.3, 0.34, 1)
+text = "Собрано заново: 27. Привёл: Рэй."
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/List"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Panel/List/Scroll"]
 layout_mode = 2
 theme_override_constants/separation = 6
 

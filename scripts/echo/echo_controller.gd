@@ -172,6 +172,7 @@ func _start_recording() -> void:
 	_current.start_velocity = player.velocity
 	_current.start_dodge_cooldown = player.movement.get_dodge_cooldown()
 	_current.start_concentration = player.concentration.current
+	_current.start_arrows = player.combat.arrows
 	_current.weapon = player.combat.combo.weapon
 	_current.mastery = player.combat.combo.mastery
 	_current.relics = player.combat.relics

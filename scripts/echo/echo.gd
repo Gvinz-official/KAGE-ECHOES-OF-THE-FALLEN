@@ -46,6 +46,7 @@ func start(recording: EchoRecording, point: Vector2, facing: int, stats: EchoSta
 	movement.set_dodge_cooldown(recording.start_dodge_cooldown)
 	health.restore()
 	combat.equip(recording.weapon, recording.mastery)
+	combat.arrows = recording.start_arrows
 	combat.relics = recording.relics
 	combat.is_ash_spent = true # пепел спасает только Рэя
 	concentration.reset()

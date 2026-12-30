@@ -5,6 +5,8 @@ extends Area2D
 const SHARD := preload("res://assets/objects/memory_shard.png")
 
 @export var memory: MemoryData
+## Пока этого флага нет, осколка не видно.
+@export var needs: StringName
 
 @onready var _room := owner as Room
 
@@ -14,9 +16,18 @@ func _ready() -> void:
 		queue_free()
 		return
 	body_entered.connect(_on_body_entered)
+	_room.state.changed.connect(_update)
+	_update()
+
+
+func _update() -> void:
+	visible = needs.is_empty() or _room.state.has_flag(needs)
+	set_deferred(&"monitoring", visible)
 
 
 func _on_body_entered(_body: Node2D) -> void:
+	if not visible or is_queued_for_deletion():
+		return
 	_room.state.set_flag(memory.flag)
 	_room.memory_requested.emit(memory, global_position)
 	queue_free()

@@ -15,7 +15,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	if not runner.is_running() or runner.phase == AttackRunner.Phase.STARTUP or runner.attack.hitbox.size.x < 6.0:
+	if not runner.is_running() or runner.phase == AttackRunner.Phase.STARTUP or runner.attack.hitbox.size.x < 6.0 \
+			or runner.attack.trail == AttackData.Trail.NONE:
 		return
 	var fade := 1.0
 	var sweep := runner.get_phase_progress()

@@ -15,6 +15,9 @@ const DEEP_BREATH := &"deep_breath"
 ## Дзин вернулся к горну: так он благодарит за спасение.
 const SMITH := &"quest_smith/done"
 const SMITH_BONUS := 0.1
+## Послушник доверил Эхо свою тайну: молчать вдвоём легче.
+const SILENCE := &"quest_silence/done"
+const SILENCE_BONUS := 10.0
 
 @export var save_manager: SaveManager
 @export var player: Player
@@ -27,7 +30,7 @@ func _ready() -> void:
 	_base_health = player.health.maximum
 	save_manager.state.upgrades_changed.connect(_apply)
 	save_manager.state.ability_unlocked.connect(func(_id: StringName) -> void: _apply())
-	save_manager.state.changed.connect(_apply_blade) # кузнец появляется по флагу
+	save_manager.state.changed.connect(_apply_gifts) # подарки людей приходят по флагам
 	_apply()
 
 
@@ -38,9 +41,14 @@ func _apply() -> void:
 	player.movement.can_dive = save_manager.state.has_ability(DEEP_BREATH)
 	player.echo.can_soul_break = save_manager.state.has_ability(SOUL_BREAK)
 	player.echo.can_shield = save_manager.state.has_ability(PHANTOM_GUARD)
-	_apply_blade()
+	_apply_gifts()
 	player.health.set_maximum(_base_health + roundi(_get_bonus(BODY)))
-	player.echo.max_energy = player.echo.stats.max_energy + _get_bonus(ECHO)
+
+
+func _apply_gifts() -> void:
+	_apply_blade()
+	player.echo.max_energy = player.echo.stats.max_energy + _get_bonus(ECHO) \
+		+ (SILENCE_BONUS if save_manager.state.has_flag(SILENCE) else 0.0)
 
 
 func _apply_blade() -> void:

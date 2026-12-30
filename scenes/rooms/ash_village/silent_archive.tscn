@@ -1,5 +1,10 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/props/writing_desk.png" id="d_writing_desk"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/scribe_frames.tres" id="fr_scribe"]
+[ext_resource type="Resource" path="res://resources/dialogues/scribe_ask.tres" id="d_scribe_ask"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
 [ext_resource type="Resource" path="res://resources/memories/names.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_5ek3a"]
@@ -129,3 +134,15 @@ memory = ExtResource("mem_data")
 [node name="HomeAsh" parent="Objects" instance=ExtResource("relic_stand")]
 position = Vector2(160, 640)
 relic = ExtResource("relic_data")
+
+[node name="Scribe" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(160, 640)
+frames = ExtResource("fr_scribe")
+dialogues = Array[ExtResource("dd")]([ExtResource("d_scribe_ask")])
+facing = 1
+leaves_with = &"quest_journal/started"
+never_with = &"silence_court/BlindMaster"
+
+[node name="ScribeDesk" type="Sprite2D" parent="Decor"]
+position = Vector2(212, 623.0)
+texture = ExtResource("d_writing_desk")

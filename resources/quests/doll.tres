@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"doll"
+title = "Гордая кукла"
+giver = "Кукольник, Театр теней"
+flags = Array[StringName]([&"quest_doll/started", &"quest_doll/head", &"quest_doll/hand", &"quest_doll/done"])
+steps = Array[String](["Голова куклы — на Сторожевой башне, на самом верху.", "Осталась рука: её унесло в Каналы под городом.", "Кукла собрана. Вернуть её в Театр теней.", "Кукла так и не поклонилась. На сцене осталось воспоминание."])

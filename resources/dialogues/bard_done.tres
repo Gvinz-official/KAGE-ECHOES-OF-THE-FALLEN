@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/bard.tres" id="bard"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("bard")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["Четвёртый куплет… «Дождись меня у огня». Вот почему она не гасила свечей.", "Возьмите. Она танцевала с ними, пока ей было для кого."])
+requires = Array[StringName]([&"quest_bride/song"])
+forbids = Array[StringName]([&"quest_bride/done"])
+sets = &"quest_bride/done"

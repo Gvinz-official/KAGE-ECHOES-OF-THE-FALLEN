@@ -39,10 +39,9 @@ func _ready() -> void:
 
 
 ## Чем кончилось — тоже новость: последняя строка задания говорит о награде.
-func _show_quest(quest: QuestData, progress: int) -> void:
-	var heading := "Задание выполнено: %s" if progress == quest.flags.size() \
-		else "Новое задание: %s" if progress == 1 else "Задание: %s"
-	show_text(tr(heading) % tr(quest.title), 4.5, tr(quest.steps[progress - 1]))
+func _show_quest(quest: QuestData, task: String, is_new: bool, is_done: bool) -> void:
+	var heading := "Задание выполнено: %s" if is_done else "Новое задание: %s" if is_new else "Задание: %s"
+	show_text(tr(heading) % tr(quest.title), 4.5, tr(task))
 
 
 func _show_ability(id: StringName) -> void:

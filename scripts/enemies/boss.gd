@@ -74,7 +74,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 
 ## Запоминает удар и отвечает, не надоел ли он боссу.
 func _reads(hit: HitInfo) -> bool:
-	if state == State.STAGGER or state == State.DEAD or hit.attacker is Echo:
+	if state == State.STAGGER or state == State.DEAD or hit.get_fighter() is Echo:
 		return false
 	var is_heavy := hit.attack.poise_damage >= HABIT_HEAVY
 	if is_heavy != _habit_is_heavy:

@@ -13,6 +13,7 @@ var start_facing: int = 1
 var start_velocity: Vector2
 var start_dodge_cooldown: int = 0
 var start_concentration: int = 0
+var start_arrows: int = 0
 ## Оружие и владение им на момент записи: Эхо повторяет приём тем же клинком,
 ## даже если Рэй уже сменил оружие.
 var weapon: WeaponData

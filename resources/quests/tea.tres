@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tea"
+title = "Кто заварил чай"
+giver = "Пустое додзё"
+flags = Array[StringName]([&"part_one/empty", &"part_one/list", &"dojo_ink/InkHound", &"part_one/done"])
+steps = Array[String](["В додзё никого, а чай ещё тёплый. Осмотреться и заглянуть в журнал на столе.", "Журнал оказался списком. Чернила ожили и стирают додзё.", "Чернильный пёс повержен. Поговорить с Маской.", "Содзю увёл всех за море. Рэй и Маска пойдут следом."])

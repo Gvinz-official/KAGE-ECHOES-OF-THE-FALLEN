@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/lamp_dark.tres" id="d_lamp_dark"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/mines.tscn" id="bg_mines"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -111,11 +113,13 @@ size = Vector2(24, 160)
 position = Vector2(568, 320)
 frames = ExtResource("fr_smith")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_jin_hurry"), ExtResource("d_jin_free"), ExtResource("d_jin_cell")])
+appears_with = &"quest_smith/cage"
 leaves_with = &"quest_smith/freed"
 
 [node name="RailHatch" parent="Objects" instance=ExtResource("flag_door")]
 position = Vector2(912, 320)
 flag = &"quest_smith/run"
+other_flag = &"quest_smith/dead"
 size = Vector2(96, 8)
 
 [node name="StoneSmithy" parent="Objects" instance=ExtResource("memory_stone")]
@@ -125,3 +129,9 @@ text = "Смена началась. Смена кончится, когда п�
 [node name="SmithyShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(208, 224)
 amount = 20
+
+[node name="LampDark" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(336, 320)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_dark")])
+sound = &"rumble"
+scale = Vector2(1.6, 1)

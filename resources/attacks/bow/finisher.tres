@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/attacks/bow/finisher_arrow.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"finisher"
+animation = &"shoot"
+startup = 9
+active = 3
+recovery = 24
+chain_delay = 10
+damage = 28
+poise_damage = 56
+knockback = Vector2(260, -60)
+hitstop = 8
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(0, -30, 8, 8)
+trail = 3
+shot = ExtResource("2")
+shot_angles = PackedFloat32Array(0.0)
+arrow_cost = 1

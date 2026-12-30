@@ -226,6 +226,7 @@ frames = ExtResource("fr_smith")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_jin_saved")])
 appears_with = &"vein_run/CrystalVein"
 leaves_with = &"quest_smith/freed"
+never_with = &"quest_smith/dead"
 
 [node name="VeinShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(3944.0, 320)

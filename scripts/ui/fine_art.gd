@@ -1,17 +1,20 @@
 class_name FineArt
 extends RefCounted
-## Подробные бойцы: настройка «Подробная графика».
+## Подробные бойцы и предметы: настройка «Подробная графика».
 ##
 ## Подменяет картинки внутри общих SpriteFrames, поэтому сцены, анимации и бой
 ## ничего об этом не знают: кадры те же, размер в игре тот же, точек вдвое больше.
 ## Экран при этом рисуется в родном разрешении, а не в 640×360.
 
 const FOLDER := "res://assets/characters_fine/"
+const PROPS := "res://assets/props_fine/props.tres" ## дома, деревья, фонари и прочие предметы
 const META := &"plain_atlas" ## путь обычного листа, пока стоит подробный
 
 static var is_on: bool = false
 static var _tree: SceneTree
 static var _changed: Array[WeakRef] = []
+## Обычные картинки предметов, пока под ними лежат подробные. Держим их, чтобы подмена не пропала.
+static var _props: Array[Texture2D] = []
 
 
 static func set_enabled(on: bool) -> void:
@@ -23,6 +26,7 @@ static func set_enabled(on: bool) -> void:
 		_tree = tree
 		tree.node_added.connect(_on_node_added)
 	tree.root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS if on else Window.CONTENT_SCALE_MODE_VIEWPORT
+	_set_props(on)
 	for ref in _changed:
 		if ref.get_ref() and not on:
 			_restore(ref.get_ref() as SpriteFrames)
@@ -90,3 +94,26 @@ static func _on_node_added(node: Node) -> void:
 
 static func _update(sprite: AnimatedSprite2D) -> void:
 	refine(sprite.sprite_frames)
+
+
+## Предметы подменяются прямо в видеопамяти: сцены и код рисуют ту же картинку
+## того же размера, но точек в ней вдвое больше.
+static func _set_props(on: bool) -> void:
+	if on == not _props.is_empty():
+		return
+	if on:
+		var sheet := load(PROPS) as FineProps
+		for path in sheet.cells:
+			var plain := load(path) as Texture2D
+			_put_image(plain, sheet.image.get_region(sheet.cells[path]))
+			_props.append(plain)
+		return
+	for plain in _props:
+		var fresh := ResourceLoader.load(plain.resource_path, "", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
+		_put_image(plain, fresh.get_image())
+	_props.clear()
+
+
+static func _put_image(texture: Texture2D, image: Image) -> void:
+	RenderingServer.texture_replace(texture.get_rid(), RenderingServer.texture_2d_create(image))
+	RenderingServer.texture_set_size_override(texture.get_rid(), texture.get_width(), texture.get_height())

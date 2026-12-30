@@ -179,3 +179,24 @@ func test_fine_art_matches_plain() -> void:
 			_check([plain.atlas, plain.region, plain.margin, plain.get_size()] == before, "%s: обычный вид не вернулся" % file)
 	_check(checked >= 32, "проверено листов: %d" % checked)
 	FineArt.set_enabled(was)
+
+
+## Подробный предмет ровно вдвое больше обычного, а в игре занимает то же место.
+func test_fine_props_match_plain() -> void:
+	var was := FineArt.is_on
+	FineArt.set_enabled(false)
+	var sheet := load(FineArt.PROPS) as FineProps
+	_check(sheet.cells.size() >= 70, "подробных предметов: %d" % sheet.cells.size())
+	var inside := Rect2i(Vector2i.ZERO, sheet.image.get_size())
+	for folder: String in ["res://assets/props/", "res://assets/objects/"]:
+		for file in ResourceLoader.list_directory(folder):
+			if file.ends_with(".png"):
+				_check(sheet.cells.has(folder + file), "%s: нет подробной картинки" % file)
+	for path in sheet.cells:
+		var plain := load(path) as Texture2D
+		var size := plain.get_size()
+		_check(sheet.cells[path].size == Vector2i(size) * 2 and inside.encloses(sheet.cells[path]), "%s: не тот размер" % path)
+	FineArt.set_enabled(true)
+	_check((load("res://assets/props/house.png") as Texture2D).get_size() == Vector2(192, 80), "дом изменил размер")
+	FineArt.set_enabled(false)
+	FineArt.set_enabled(was)

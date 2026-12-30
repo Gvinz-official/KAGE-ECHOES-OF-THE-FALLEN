@@ -1654,8 +1654,8 @@ msgstr "PvP arena"
 msgid "Акира и Сэн идут на зов учителя. Проходите три главы вместе"
 msgstr "Akira and Sen seek their teacher. Three chapters together"
 
-msgid "Дерётесь друг против друга. Три арены, семь видов оружия"
-msgstr "Fight each other. Three arenas, seven weapons"
+msgid "Дерётесь друг против друга. Три арены, девять видов оружия"
+msgstr "Fight each other. Three arenas, nine weapons"
 
 msgid "Играть на одном устройстве"
 msgstr "Play on one device"

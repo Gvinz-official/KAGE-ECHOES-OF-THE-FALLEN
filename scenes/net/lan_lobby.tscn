@@ -113,7 +113,7 @@ text = "PvP на арене"
 [node name="About" type="Label" parent="Choice/Cards/Duel"]
 custom_minimum_size = Vector2(250, 40)
 theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
-text = "Дерётесь друг против друга. Три арены, семь видов оружия"
+text = "Дерётесь друг против друга. Три арены, девять видов оружия"
 horizontal_alignment = 1
 autowrap_mode = 2
 

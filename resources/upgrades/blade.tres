@@ -7,5 +7,5 @@ script = ExtResource("1_ffniw")
 id = &"blade"
 display_name = "Закалка клинка"
 description = "Удары Рэя и Эхо сильнее на 10%"
-costs = Array[int]([20, 45, 80, 170, 260, 400, 520, 680, 840])
+costs = Array[int]([20, 45, 80, 170, 260, 400, 520, 680, 840, 1040])
 step = 0.1

@@ -24,6 +24,7 @@ const MOVES: Array[Array] = [
 	["Призрачная стража", "записать {block}, встать рядом с Эхо", &"phantom_guard"],
 	["Шаг тени", "{jump} ещё раз в воздухе", &"shadow_step"],
 	["Нырнуть", "{down} в воде, {jump} — гребок", &"deep_breath"],
+	["Бумажное крыло", "{jump} в воздухе и держать", &"paper_wing"],
 ]
 
 var _close_requested: bool = false

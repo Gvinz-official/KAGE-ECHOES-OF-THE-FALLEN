@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/o_sei.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/o_sei.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/o_sei_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/o_sei_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/osei_sweep.tres" id="osei_sweep"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/osei_sweep_back.tres" id="osei_sweep_back"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/osei_thrust.tres" id="osei_thrust"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/osei_charms.tres" id="osei_charms"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/osei_pray.tres" id="osei_pray"]
+[ext_resource type="PackedScene" path="res://scenes/combat/paper_charm.tscn" id="charm"]
+[ext_resource type="PackedScene" path="res://scenes/combat/paper_rise.tscn" id="guest"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(18, 38)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(22, 46)
+
+[node name="OSei" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+sweep = ExtResource("osei_sweep")
+sweep_back = ExtResource("osei_sweep_back")
+thrust = ExtResource("osei_thrust")
+charms = ExtResource("osei_charms")
+pray = ExtResource("osei_pray")
+charm_scene = ExtResource("charm")
+guest_scene = ExtResource("guest")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -19)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -23)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -56)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.95, 0.8, 1)
+color_heavy = Color(1, 0.75, 0.45, 1)

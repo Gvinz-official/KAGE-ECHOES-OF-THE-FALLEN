@@ -52,8 +52,10 @@ func _pick_animation(on_floor: bool) -> StringName:
 		return &"dodge"
 	if player.movement.is_clinging() or player.movement.is_hanging:
 		return &"cling"
-	if player.movement.is_gliding(player):
+	if player.movement.is_gliding(player) and sprite_frames.has_animation(&"glide"):
 		return &"glide"
+	if player.movement.is_winging():
+		return &"fall"
 	if player.movement.is_swimming():
 		return &"swim"
 	if not on_floor:

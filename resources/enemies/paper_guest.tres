@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/paper_slash.tres" id="a"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/paper_slash_up.tres" id="f"]
+
+[resource]
+script = ExtResource("s")
+id = &"paper_guest"
+display_name = "Бумажный гость"
+max_health = 96
+poise = 40
+shards = 14
+attack = ExtResource("a")
+follow_up = ExtResource("f")
+patrol_speed = 24.0
+chase_speed = 74.0
+sight = Vector2(190, 80)
+lose_distance = 320.0
+attack_range = 42.0
+attack_cooldown_ticks = 46

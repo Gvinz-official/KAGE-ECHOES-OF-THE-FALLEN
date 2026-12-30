@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hills"
+title = "Очередь с цветами"
+giver = "Маска, Ворота холмов"
+flags = Array[StringName]([&"hills/arrived", &"hills/queue", &"chair_hall/OSei", &"burning_hill/Mask", &"hills/truth"])
+steps = Array[String](["Беженцы уходят в холмы и не возвращаются. Дорогу к ним держит ветер: найти святилище под террасами.", "Люди сами вписывают себя в список. Он у настоятельницы, в Зале пустого стула.", "О-Сэй отпустила список. Маска хочет его сжечь вместе с холмами. Успеть на Горящий холм.", "Эхо отказалось бить. Маска сняла маску. Поговорить с ней у колодца.", "Юкари — девочка из колодца. Писарь ушёл в Бумажный город."])

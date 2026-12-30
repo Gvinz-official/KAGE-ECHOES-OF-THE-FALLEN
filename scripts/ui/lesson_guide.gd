@@ -15,7 +15,7 @@ const PAUSE := 0.7
 const PATIENCE := 25.0
 ## Эти ждут сколько угодно: без них не сыграть.
 ## Эти говорят о самом бое с боссом, поэтому нужны и опытным.
-const BOSS_LESSONS: Array[StringName] = [&"spools", &"embrace", &"habit", &"bell", &"name", &"grip"]
+const BOSS_LESSONS: Array[StringName] = [&"spools", &"embrace", &"habit", &"bell", &"name", &"grip", &"chair", &"refusal"]
 const BOSS_LESSON_TIME := 4.0
 const BASICS: Array[StringName] = [&"move", &"jump", &"light", &"series", &"dodge"]
 ## Порядок важен: показывается первая, для которой пришло время.
@@ -26,6 +26,9 @@ const TEXTS: Dictionary[StringName, String] = {
 	&"bell": "Колокол зовёт прилив. {heavy_attack} оборвёт звон",
 	&"name": "Волна показала лицо. Подойдите к нему и нажмите {up}",
 	&"grip": "Он живой, его не ранить. {block} в миг удара выбьет меч",
+	&"chair": "Она бережёт стул. Ударьте по нему — и она откроется",
+	&"refusal": "Одному её не взять. {echo} — позовите Эхо",
+	&"wing": "{jump} в воздухе и держать — раскрыть крыло",
 	&"dive": "Нырнуть — {down}, гребок вверх — {jump}",
 	&"swap": "{echo} ещё раз — поменяться местами с Эхо",
 	&"guard": "Держать {block} — блок. Нажать в миг удара — парирование",
@@ -42,7 +45,7 @@ const TEXTS: Dictionary[StringName, String] = {
 ## Какую кнопку подсветить на экране телефона.
 const BUTTONS: Dictionary[StringName, StringName] = {
 	&"spools": &"light_attack", &"embrace": &"heavy_attack", &"habit": &"heavy_attack",
-	&"bell": &"heavy_attack", &"name": &"move", &"grip": &"block", &"dive": &"jump",
+	&"bell": &"heavy_attack", &"name": &"move", &"grip": &"block", &"chair": &"light_attack", &"refusal": &"echo", &"wing": &"jump", &"dive": &"jump",
 	&"swap": &"echo", &"guard": &"block", &"technique": &"heavy_attack", &"move": &"move", &"jump": &"jump",
 	&"light": &"light_attack", &"series": &"light_attack", &"dodge": &"dodge", &"map": &"map",
 	&"call": &"echo", &"record": &"echo_record",
@@ -56,6 +59,7 @@ var current: StringName = &""
 
 var _state: WorldState
 var _walked: float = 0.0
+var _glided: float = 0.0
 var _pause_left: float = PAUSE
 var _shown: Dictionary[StringName, float] = {}
 
@@ -107,6 +111,10 @@ func _process(delta: float) -> void:
 			finish(&"move")
 	if player.movement.is_under_water() and not is_done(&"dive"):
 		finish(&"dive")
+	if player.movement.is_winging() and not is_done(&"wing"):
+		_glided += delta
+		if _glided > 1.0:
+			finish(&"wing")
 	if player.echo.recording != null and not is_done(&"record"):
 		finish(&"record")
 	_pause_left = maxf(_pause_left - delta, 0.0)
@@ -180,6 +188,15 @@ func _choose_for_boss(boss: Boss) -> StringName:
 			finish(&"grip")
 		elif hunter.has_felt_hit():
 			return &"grip"
+	var abbess := boss as OSei
+	if abbess != null and not is_done(&"chair"):
+		if abbess.saved > 0:
+			finish(&"chair")
+		elif abbess.has_felt_hit():
+			return &"chair"
+	var rival := boss as HillMask
+	if rival != null and rival.is_unbeatable:
+		return &"refusal"
 	if not is_done(&"habit"):
 		var shown: float = _shown.get(&"habit", 0.0)
 		if shown > BOSS_LESSON_TIME:
@@ -193,6 +210,8 @@ func _is_time(id: StringName, distance: float) -> bool:
 	match id:
 		&"dive":
 			return player.movement.can_dive and player.movement.is_swimming()
+		&"wing":
+			return player.movement.can_glide
 		&"swap":
 			return player.echo.echo.is_present()
 		&"guard":

@@ -97,7 +97,7 @@ func tick(frame: InputFrame) -> void:
 	_cooldown_left = maxi(_cooldown_left - 1, 0)
 	_burst_cooldown = maxi(_burst_cooldown - 1, 0)
 	_thread_cooldown = maxi(_thread_cooldown - 1, 0)
-	_set_energy(energy + stats.energy_per_second / Engine.physics_ticks_per_second)
+	_set_energy(energy + stats.energy_per_second * _get_rest_scale(frame) / Engine.physics_ticks_per_second)
 
 	if frame.is_pressed(InputFrame.Btn.RECORD):
 		if is_recording():
@@ -121,6 +121,14 @@ func tick(frame: InputFrame) -> void:
 		if _current.size() >= stats.max_record_ticks or _current.action_count >= stats.max_actions:
 			# Последнее нажатие ещё должно доиграть, но записывать больше нельзя.
 			_finish_recording()
+
+
+## «Подушка с пустого стула»: пока Рэй стоит без дела, силы возвращаются быстрее.
+func _get_rest_scale(frame: InputFrame) -> float:
+	var seat := player.combat.get_relic(RelicData.SEAT)
+	var is_resting := frame.move_x == 0 and player.is_on_floor() and player.combat.state == PlayerCombat.State.FREE \
+		and not is_recording() and not echo.is_present()
+	return seat.value if seat != null and is_resting else 1.0
 
 
 ## Shadow Swap. Возвращает false, если обмен невозможен.
@@ -196,6 +204,7 @@ func _summon() -> void:
 	echo.movement.can_wall_cling = player.movement.can_wall_cling
 	echo.movement.can_air_jump = player.movement.can_air_jump
 	echo.movement.can_dive = player.movement.can_dive
+	echo.movement.can_glide = player.movement.can_glide
 	echo.can_shield = can_shield
 	echo.shield_radius = stats.shield_radius
 	echo.start(recording, player.global_position, player.movement.facing, stats)

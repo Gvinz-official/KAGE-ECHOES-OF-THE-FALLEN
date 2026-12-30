@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/burning_sky.png" id="burning_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/burning_far.png" id="burning_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/burning_near.png" id="burning_near"]
+
+[node name="BurningBackground" type="Node2D"]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+texture = ExtResource("burning_sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 10)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-26, 0)
+modulate = Color(0.4, 0.2, 0.22, 0.8)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.09, 0.05)
+scroll_offset = Vector2(0, 60)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+texture = ExtResource("burning_far")
+centered = false
+
+[node name="Fog" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.16, 0.1)
+scroll_offset = Vector2(0, 120)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-34, 0)
+modulate = Color(0.9, 0.42, 0.24, 0.6)
+
+[node name="Sprite" type="Sprite2D" parent="Fog"]
+texture = ExtResource("fog")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.28, 0.15)
+scroll_offset = Vector2(0, 90)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+texture = ExtResource("burning_near")
+centered = false
+
+[node name="Sparks" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Sparks"]
+position = Vector2(450, 120)
+amount = 70
+lifetime = 4.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 260)
+direction = Vector2(-0.8, -1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30
+initial_velocity_max = 80
+color = Color(1, 0.62, 0.28, 0.9)
+scale_amount_min = 1.0
+scale_amount_max = 2.0

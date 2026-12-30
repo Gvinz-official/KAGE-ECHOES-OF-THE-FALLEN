@@ -37,7 +37,7 @@ func test_every_enemy_attack_has_telegraph() -> void:
 				&"widow_fan_back", &"widow_needle", &"widow_needle_returned", &"lantern_hit", &"lantern_fire", &"crystal_fall",
 				&"novice_riposte", &"mirror_slash_up", &"mirror_riposte", &"executioner_riposte", &"guard_slash_up", &"palace_arrow", &"palace_arrow_returned", &"emperor_sweep_back", &"keeper_sweep_back", &"host_spin_up", &"rail_splinters",
 				&"mask_slash_up", &"mask_riposte", &"reaper_slash_up", &"crow_hit", &"crow_hit_returned",
-				&"harpoon_hit", &"harpoon_hit_returned", &"drowned_claw", &"rain_slash_up", &"rain_riposte", &"rain_last", &"ink_burn", &"hunter_knife", &"hunter_knife_returned"]:
+				&"harpoon_hit", &"harpoon_hit_returned", &"drowned_claw", &"rain_slash_up", &"rain_riposte", &"rain_last", &"ink_burn", &"hunter_knife", &"hunter_knife_returned", &"paper_charm", &"paper_charm_returned", &"hill_slash_up", &"hill_riposte"]:
 			continue
 		_check(attack.startup >= 20, "%s: замах слишком короткий" % attack.id)
 
@@ -224,19 +224,19 @@ func test_upgrades_cost_and_apply() -> void:
 	var manager := await _setup_game()
 	var state := manager.state
 	_check(not state.buy_upgrade(BLADE), "куплено без осколков")
-	state.add_shards(10000)
+	state.add_shards(20000)
 	for data: UpgradeData in [BLADE, BODY, DEPTH]:
 		for level in data.costs.size():
 			var before := state.shards
 			_check(state.buy_upgrade(data) and before - state.shards == data.costs[level], "%s: неверная цена" % data.id)
 		_check(not state.buy_upgrade(data), "%s: куплен лишний уровень" % data.id)
-	_check(is_equal_approx(_player.combat.runner.damage_scale, 1.9), "клинок не усилен")
-	_check(_player.health.maximum == 280 and _player.health.current == 280, "здоровье не выросло")
-	_check(is_equal_approx(_player.echo.max_energy, 280.0), "энергия не выросла")
+	_check(is_equal_approx(_player.combat.runner.damage_scale, 2.0), "клинок не усилен")
+	_check(_player.health.maximum == 300 and _player.health.current == 300, "здоровье не выросло")
+	_check(is_equal_approx(_player.echo.max_energy, 300.0), "энергия не выросла")
 	await _ticks(5)
 	_stage.free()
 	await _setup_game(false, true)
-	_check(_player.health.maximum == 280, "улучшение не сохранилось")
+	_check(_player.health.maximum == 300, "улучшение не сохранилось")
 
 
 func test_health_upgrade_does_not_revive() -> void:

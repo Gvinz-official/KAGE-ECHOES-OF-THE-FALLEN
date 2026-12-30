@@ -4,7 +4,8 @@ extends Node
 ## они награждают за комнату, пройденную без единой раны.
 
 const ORDER: Array[StringName] = [RelicData.TSUBA, RelicData.ASH, RelicData.BELL, RelicData.THREAD,
-	RelicData.CUP, RelicData.FEATHER, RelicData.BEADS, RelicData.MASK, RelicData.GRAIN, RelicData.LETTER, RelicData.REEL]
+	RelicData.CUP, RelicData.FEATHER, RelicData.BEADS, RelicData.MASK, RelicData.GRAIN, RelicData.LETTER, RelicData.REEL,
+	RelicData.SEAT]
 
 @export var room_manager: RoomManager
 @export var player: Player

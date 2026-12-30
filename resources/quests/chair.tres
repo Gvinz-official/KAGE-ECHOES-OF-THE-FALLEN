@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chair"
+title = "Стул у окна"
+giver = "О-Сэй, Зал пустого стула"
+flags = Array[StringName]([&"quest_chair/started", &"quest_chair/taken", &"quest_chair/placed", &"quest_chair/done"])
+steps = Array[String](["О-Сэй просит унести стул мужа. Сама она не может.", "Поставить стул к окну в Гостевом доме, над Дорогой очереди.", "Стул у окна. Рассказать О-Сэй.", "О-Сэй отдала свою подушку. Она лежит на подставке в зале."])

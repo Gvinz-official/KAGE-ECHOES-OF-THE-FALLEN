@@ -124,8 +124,8 @@ def face(theme):
     if theme == 10: return boards(((20, 19, 30), (36, 32, 44), (54, 47, 58), (82, 70, 74)))  # борт корабля
     s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
     if theme in (0, 4, 7, 11): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
-    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30, 9: 42}[theme])
-    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7}[theme])
+    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30, 9: 42, 12: 40}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7, 12: 1.4}[theme])
     big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
     def spill(where, colors, soft=.2):
         """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
@@ -153,6 +153,7 @@ def face(theme):
     elif theme == 7:
         gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
         spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    elif theme == 12: spill(big - .7, [(44, 78, 52), (76, 116, 62), (128, 164, 82)])  # тёплая земля и трава
     elif theme == 11: spill(big - .76, [(52, 72, 66), (84, 108, 82), (128, 150, 104)])  # тёплый камень и мох
     elif theme == 9:  # мокрый камень: водоросли, соль, ракушки в швах
         spill(big - .66, [(16, 34, 38), (28, 56, 54), (48, 84, 72)])
@@ -179,13 +180,14 @@ PALS = [  # тона камня от тени к свету и цвет шва
     ([(10, 16, 27), (18, 28, 42), (30, 45, 60), (48, 68, 82), (80, 104, 112)], (5, 9, 18)),
     None,
     ([(40, 38, 56), (62, 58, 76), (88, 82, 96), (120, 110, 116), (160, 146, 140)], (28, 26, 42)),
+    ([(46, 34, 40), (72, 54, 52), (102, 78, 64), (136, 106, 80), (176, 142, 102)], (34, 26, 36)),
 ]
 
 
 def blade(theme, kind):
     """Тёмная трава и камни ПЕРЕД героем: низкие, чтобы не прятать ноги целиком."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); th = THEMES[theme]; dark = tuple(int(c * .55) for c in th['top'][0]); mid = tuple(int(c * .8) for c in th['top'][1])
-    if theme in (0, 2, 3, 6, 8, 9, 11):
+    if theme in (0, 2, 3, 6, 8, 9, 11, 12):
         for _ in range(7 + kind * 3):
             x, h, b = random.randint(0, 15), random.randint(2, 6), random.choice([-2, -1, 1, 2])
             d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=random.choice([dark, dark, mid]))
@@ -797,7 +799,29 @@ def asagiri():
     s.finish('asagiri_near.png', (110, 126, 148), (225, 300, .6), (226, 218, 204), .4, glow=.3)
 
 
-ALL = [open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+def terraces(name, sd, top, height, pal, dark, waves, step, far=False):
+    """Чайные холмы: гряда в полосках кустов, полосы идут вдоль склона."""
+    seed(sd); w, h = 960, 300; y, x = np.mgrid[0:h, 0:w]; a = x / w * math.tau
+    crest = top - sum(np.sin(a * n + p) * k for n, p, k in waves) * height; d = y - crest; grain = fbm(h, w, 8, 4, 3)
+    row = (d * (1 + d * .002) + grain * 5) / step; ridge = np.abs((row % 1.0) - .45) * 2; light = np.gradient(crest, axis=1) * -.35
+    v = np.clip(.78 - ridge * .42 + light + (grain - .5) * .5 - d / 460, 0, 1); rgb = tones(v, more(pal, 9), .8)
+    rgb = tint(rgb.astype(float), dark, np.clip(d / 260, 0, 1) * .55, 6); save(name, rgb, np.where(d >= 0, 255., 0.))
+
+
+def hills():
+    """Чайные холмы: полдень, лестницы кустов, бумажные змеи. И те же холмы в огне."""
+    heaven('hills_sky.png', 231, [(84, 138, 184), (122, 172, 204), (166, 204, 214), (208, 224, 210), (240, 232, 198)], (690, 84, 24, [(252, 238, 196), (255, 246, 214), (255, 252, 232), (255, 255, 246)]), (255, 240, 200), dict(y=120, h=110, cut=.5, pal=[(158, 190, 206), (194, 214, 220), (224, 232, 228), (246, 244, 232), (255, 254, 246)]), 0, craters=False)
+    terraces('hills_far.png', 232, 150, 30, [(112, 154, 146), (134, 176, 152), (162, 196, 158), (194, 214, 170)], (140, 174, 170), [(2, .4, .9), (5, 2, .4), (9, 1, .15)], 11)
+    terraces('hills_mid.png', 233, 176, 34, [(70, 118, 96), (94, 146, 100), (128, 174, 108), (172, 200, 124)], (86, 132, 120), [(3, 1.6, .8), (7, .2, .35)], 15)
+    seed(234); s = Sheet(960, 300); p = dict(wall=[(124, 116, 108), (158, 144, 124), (196, 178, 146)], roof=[(72, 74, 84), (94, 96, 104), (122, 122, 124), (170, 168, 158)], beam=[(98, 72, 62), (150, 112, 86)], lit=[(244, 214, 150)], paper=(214, 204, 178), ground=(70, 104, 76)); yard(s, 268, p, 300)
+    for i, x in enumerate((90, 330, 560, 800)): house(s, x, 270, 96 + i % 2 * 22, 1 + i % 2, p, 1.0, .2)
+    s.finish('hills_near.png', (118, 150, 126), (250, 300, .6), (236, 232, 196), .4, glow=.3)
+    heaven('burning_sky.png', 235, [(44, 24, 44), (96, 40, 50), (164, 66, 50), (226, 112, 60), (250, 170, 88)], (300, 130, 26, [(255, 150, 80), (255, 180, 100), (255, 206, 130), (255, 230, 170)]), (255, 140, 70), dict(y=110, h=170, cut=.4, pal=[(40, 24, 40), (70, 36, 48), (112, 52, 54), (166, 78, 60), (222, 124, 74)]), 8, craters=False)
+    terraces('burning_far.png', 236, 160, 30, [(66, 30, 44), (104, 42, 46), (160, 64, 48), (232, 118, 58)], (60, 26, 40), [(2, .4, .9), (5, 2, .4), (9, 1, .15)], 11)
+    terraces('burning_near.png', 237, 196, 30, [(26, 16, 28), (46, 24, 34), (82, 36, 38), (156, 66, 44)], (22, 14, 26), [(3, 1.6, .8), (7, .2, .35)], 15)
+
+
+ALL = [hills, open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
 if __name__ == '__main__':
     wanted = sys.argv[1:]
     for f in ALL:

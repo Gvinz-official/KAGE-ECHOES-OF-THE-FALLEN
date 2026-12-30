@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hill_dash"
+animation = &"dodge"
+startup = 20
+active = 16
+recovery = 3
+chain_delay = 0
+damage = 3
+poise_damage = 0
+knockback = Vector2(0, 0)
+hitstop = 0
+shake = 0.0
+concentration_gain = 0
+lunge_speed = 330.0
+hitbox = Rect2(0, 900, 1, 1)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/pilgrim_man.tres" id="pilgrim_man"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("pilgrim_man")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["У сестры был смешной смех. Как у утки. Я последний, кто его помнит.", "Впишусь — и пусть хоть она меня вспоминает."])
+forbids = Array[StringName]([&"burning_hill/Mask"])

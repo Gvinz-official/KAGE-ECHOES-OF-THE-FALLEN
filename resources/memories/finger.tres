@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/well_girl_frames.tres" id="g"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="e"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("g")
+x = -30.0
+action = &"rest"
+action_time = 0
+holds_action = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("e")
+x = 34.0
+looks_left = true
+
+[resource]
+script = ExtResource("data")
+title = "Палец к губам"
+place = "Чайные холмы"
+flag = &"well_view/MemoryWell"
+lines = Array[String](["— Сколько тебе лет?", "— Семь.", "— Дыши тихо. И ни слова.", "Он закрыл крышку и записал: «никого»."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

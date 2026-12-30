@@ -3840,3 +3840,459 @@ msgstr "Slow and heavy: breaks enemy shields and stance.\nParrying is harder. Th
 
 msgid "Письмо для Дзиро у Рэя. Искать его за морем."
 msgstr "Rei carries the letter for Jiro. Look for him across the sea."
+
+msgid "О-Сэй"
+msgstr "O-Sei"
+
+msgid "Мужчина с цветами"
+msgstr "Man with Flowers"
+
+msgid "Женщина с цветами"
+msgstr "Woman with Flowers"
+
+msgid "Старик с цветами"
+msgstr "Old Man with Flowers"
+
+msgid "Юкари"
+msgstr "Yukari"
+
+msgid "Красиво. Не верь."
+msgstr "Pretty. Don't trust it."
+
+msgid "Чему?"
+msgstr "Trust what?"
+
+msgid "Чай цветёт, только когда его некому собирать."
+msgstr "Tea only blooms when there's no one left to pick it."
+
+msgid "Сюда идут беженцы со всего берега. Обратно не идёт никто."
+msgstr "Refugees come here from all along the coast. No one goes back."
+
+msgid "Дорогу к ним перекрыл ветер. Под террасами есть святилище, старики там запускали змеев."
+msgstr "The wind has cut the road. There's a shrine under the terraces where the old folk flew kites."
+
+msgid "Я пройду низом. Ты всё равно быстрее: тебе не нужно дышать."
+msgstr "I'll take the low road. You're faster anyway. You don't need to breathe."
+
+msgid "Вы тоже к списку? Вставайте за нами. Там никого не торопят."
+msgstr "Going to the list too? Get in line behind us. Nobody rushes you there."
+
+msgid "К какому списку?"
+msgstr "What list?"
+
+msgid "Пишешь своё имя — и тот, кого ждёшь, выходит к воротам. Живой."
+msgstr "You write your name, and the one you're waiting for walks up to the gate. Alive."
+
+msgid "Вы это видели?"
+msgstr "Have you seen it?"
+
+msgid "…Мне рассказывали."
+msgstr "…I was told."
+
+msgid "Список улетел. Я стоял и смотрел. Красиво летел."
+msgstr "The list blew away. I stood and watched. It flew beautifully."
+
+msgid "Посижу тут ещё. Чай заварю. Писарь врал, а чай хороший."
+msgstr "I'll sit here a while. Make some tea. The Scribe lied, but the tea is good."
+
+msgid "Кто вас сюда согнал?"
+msgstr "Who drove you here?"
+
+msgid "Никто. Мы сами."
+msgstr "No one. We came ourselves."
+
+msgid "Имя за имя. Пишешь своё, родное возвращается."
+msgstr "A name for a name. You write yours, and your loved one comes back."
+
+msgid "Кто-нибудь вернулся?"
+msgstr "Has anyone come back?"
+
+msgid "Ещё нет."
+msgstr "Not yet."
+
+msgid "Ты пришёл забрать у нас надежду?"
+msgstr "Did you come to take our hope away?"
+
+msgid "Муж вышел за рыбой. Девять лет назад. Лодку нашли."
+msgstr "My husband went out to fish. Nine years ago. They found the boat."
+
+msgid "Если впишешь себя, кто его встретит?"
+msgstr "If you write yourself in, who'll be there to meet him?"
+
+msgid "…Не спрашивайте такое. Я почти дошла."
+msgstr "…Don't ask me that. I'm almost at the front."
+
+msgid "Стою и думаю, что готовить на ужин. Впервые за девять лет — на одну."
+msgstr "I'm standing here wondering what to cook for supper. For one. First time in nine years."
+
+msgid "У сестры был смешной смех. Как у утки. Я последний, кто его помнит."
+msgstr "My sister had a funny laugh. Like a duck. I'm the last one who remembers it."
+
+msgid "Впишусь — и пусть хоть она меня вспоминает."
+msgstr "I'll write myself in. Then at least she can remember me."
+
+msgid "Пойду домой. Расскажу кому-нибудь, как она смеялась."
+msgstr "I'm going home. I'll tell somebody how she used to laugh."
+
+msgid "Расскажи мне."
+msgstr "Tell me."
+
+msgid "…Кря. Вот так. Нет, громче."
+msgstr "…Quack. Like that. No, louder."
+
+msgid "Тише. Он устал с дороги."
+msgstr "Hush. He's tired from the road."
+
+msgid "Стул пуст."
+msgstr "The chair is empty."
+
+msgid "Он в гостях у предков. Я вписала его сама. Писарь обещал: вернётся к чаю."
+msgstr "He's visiting the ancestors. I wrote him in myself. The Scribe promised he'd be back for tea."
+
+msgid "Когда это было?"
+msgstr "When was that?"
+
+msgid "…Чай ещё тёплый."
+msgstr "…The tea is still warm."
+
+msgid "Мне нужен список."
+msgstr "I need the list."
+
+msgid "Остыл. Чай остыл."
+msgstr "Cold. The tea's gone cold."
+
+msgid "Одиннадцать лет я его подогревала."
+msgstr "Eleven years I kept it warm."
+
+msgid "Он не придёт."
+msgstr "He isn't coming."
+
+msgid "Знаю. Я же сама его вписала. Кому и знать."
+msgstr "I know. I wrote him in myself. Who would know better."
+
+msgid "Список на холме. Идите скорее. Ваша спутница уже там, и у неё факел."
+msgstr "The list is on the hill. Hurry. Your companion is already there, and she has a torch."
+
+msgid "Помогите мне. Стул. Уберите его отсюда."
+msgstr "Help me with something. The chair. Take it away from here."
+
+msgid "Сама не могу. Берусь за спинку — и ставлю на место."
+msgstr "I can't do it myself. I take hold of the back, and I put it right where it was."
+
+msgid "Куда его?"
+msgstr "Where should it go?"
+
+msgid "В гостевой дом, к окну. Он любил смотреть, как дождь идёт по террасам."
+msgstr "The guest house, by the window. He loved to watch the rain cross the terraces."
+
+msgid "К окну. Это наверху, над очередью. Я не смотрю."
+msgstr "By the window. It's upstairs, above the queue. I'm not looking."
+
+msgid "Лёгкий. Будто на нём и правда никто не сидел."
+msgstr "It's light. As if no one had ever really sat in it."
+
+msgid "Отсюда видно все террасы. Дождя нет. Ничего, подождёт."
+msgstr "You can see every terrace from here. No rain. That's all right. It can wait."
+
+msgid "Поставили?.. И как там?"
+msgstr "Did you do it?.. How is it up there?"
+
+msgid "Видно все холмы."
+msgstr "You can see all the hills."
+
+msgid "Вот и пусть смотрит."
+msgstr "Then let him look."
+
+msgid "Возьмите мою подушку. Я просидела на ней рядом одиннадцать лет."
+msgstr "Take my cushion. I sat beside him on it for eleven years."
+
+msgid "Вам нужнее. Вы совсем не умеете отдыхать."
+msgstr "You need it more. You don't know how to rest at all."
+
+msgid "Сегодня заварила на одну чашку. Вышло крепко. Ничего, привыкну."
+msgstr "Today I made tea for one. It came out strong. Never mind, I'll get used to it."
+
+msgid "Не подходи. Я сама."
+msgstr "Stay back. I'll do it myself."
+
+msgid "Там люди."
+msgstr "There are people there."
+
+msgid "Там имена. Сгорят имена — и людей отпустит."
+msgstr "There are names there. Burn the names, and it lets the people go."
+
+msgid "Или не отпустит. Ты не знаешь."
+msgstr "Or it doesn't. You don't know."
+
+msgid "А ты двадцать лет назад знал? Отойди, палач."
+msgstr "Did you know, twenty years ago? Move, executioner."
+
+msgid "Нет."
+msgstr "No."
+
+msgid "…Встань."
+msgstr "…Get up."
+
+msgid "Я ему не приказывал."
+msgstr "I didn't tell it to do that."
+
+msgid "Этот знак. Палец у губ."
+msgstr "That sign. A finger to the lips."
+
+msgid "Это ты сказал мне молчать."
+msgstr "You're the one who told me to keep quiet."
+
+msgid "Колодец. Чёрная вода. Мне было семь."
+msgstr "The well. Black water. I was seven."
+
+msgid "Я молчала двадцать лет. Можно уже говорить?"
+msgstr "I've been quiet for twenty years. Can I speak now?"
+
+msgid "…Можно."
+msgstr "…You can."
+
+msgid "Меня зовут Юкари."
+msgstr "My name is Yukari."
+
+msgid "В твоём списке меня нет. Ты написал «никого»."
+msgstr "I'm not on your list. You wrote \"no one\"."
+
+msgid "Я ослушался."
+msgstr "I disobeyed."
+
+msgid "Один раз. Я до сих пор не решила, благодарить тебя или нет."
+msgstr "Once. I still haven't decided whether to thank you."
+
+msgid "Вот он. Такой же, как мой."
+msgstr "Here it is. Just like mine."
+
+msgid "Ты помнишь?"
+msgstr "Do you remember?"
+
+msgid "Воду. Темноту. Палец у губ. Больше ничего."
+msgstr "Water. The dark. A finger to the lips. Nothing else."
+
+msgid "А больше ничего и не было. Ты закрыл крышку и ушёл."
+msgstr "There was nothing else. You closed the lid and left."
+
+msgid "За остальными."
+msgstr "To get the others."
+
+msgid "…Да. За остальными."
+msgstr "…Yes. To get the others."
+
+msgid "Твоё Эхо вспомнило раньше тебя."
+msgstr "Your Echo remembered before you did."
+
+msgid "Оно впервые сделало то, чего не делал я."
+msgstr "It did something I never did. That's a first."
+
+msgid "Делал. Ты просто забыл."
+msgstr "You did. You just forgot."
+
+msgid "Писарь ушёл в Бумажный город. Там он и живёт, в своих свитках."
+msgstr "The Scribe went to the Paper City. That's where he lives, among his scrolls."
+
+msgid "Дорогу туда ещё надо найти. Я поспрашиваю. Меня теперь слышно."
+msgstr "We still have to find the way. I'll ask around. People can hear me now."
+
+msgid "Очередь с цветами"
+msgstr "The Queue with Flowers"
+
+msgid "Маска, Ворота холмов"
+msgstr "The Mask, Hill Gate"
+
+msgid "Беженцы уходят в холмы и не возвращаются. Дорогу к ним держит ветер: найти святилище под террасами."
+msgstr "Refugees go into the hills and never return. The wind holds the road: find the shrine under the terraces."
+
+msgid "Люди сами вписывают себя в список. Он у настоятельницы, в Зале пустого стула."
+msgstr "People write themselves into the list. The abbess keeps it in the Hall of the Empty Chair."
+
+msgid "О-Сэй отпустила список. Маска хочет его сжечь вместе с холмами. Успеть на Горящий холм."
+msgstr "O-Sei let the list go. The Mask means to burn it and the hills with it. Get to the Burning Hill."
+
+msgid "Эхо отказалось бить. Маска сняла маску. Поговорить с ней у колодца."
+msgstr "The Echo refused to strike. The Mask took off her mask. Talk to her at the well."
+
+msgid "Юкари — девочка из колодца. Писарь ушёл в Бумажный город."
+msgstr "Yukari is the girl from the well. The Scribe has gone to the Paper City."
+
+msgid "Стул у окна"
+msgstr "The Chair by the Window"
+
+msgid "О-Сэй, Зал пустого стула"
+msgstr "O-Sei, Hall of the Empty Chair"
+
+msgid "О-Сэй просит унести стул мужа. Сама она не может."
+msgstr "O-Sei asks you to take her husband's chair away. She can't do it herself."
+
+msgid "Поставить стул к окну в Гостевом доме, над Дорогой очереди."
+msgstr "Put the chair by the window in the Guest House, above the Queue Road."
+
+msgid "Стул у окна. Рассказать О-Сэй."
+msgstr "The chair is by the window. Tell O-Sei."
+
+msgid "О-Сэй отдала свою подушку. Она лежит на подставке в зале."
+msgstr "O-Sei gave you her cushion. It waits on the stand in the hall."
+
+msgid "Палец к губам"
+msgstr "A Finger to the Lips"
+
+msgid "— Сколько тебе лет?"
+msgstr "\"How old are you?\""
+
+msgid "— Семь."
+msgstr "\"Seven.\""
+
+msgid "— Дыши тихо. И ни слова."
+msgstr "\"Breathe quietly. Not a word.\""
+
+msgid "Он закрыл крышку и записал: «никого»."
+msgstr "He closed the lid and wrote: \"no one.\""
+
+msgid "В гости к предкам"
+msgstr "A Visit to the Ancestors"
+
+msgid "— Кого вы ждёте, матушка?"
+msgstr "\"Who are you waiting for, Mother?\""
+
+msgid "— Никого. Он дома. Он очень болен."
+msgstr "\"No one. He's home. He's very ill.\""
+
+msgid "— Впишите. Отдохнёт и вернётся."
+msgstr "\"Write him in. He'll rest and return.\""
+
+msgid "Кисть она держала сама."
+msgstr "She held the brush herself."
+
+msgid "Чай из дома"
+msgstr "Tea from Home"
+
+msgid "— Это мама прислала. С холмов."
+msgstr "\"Mother sent this. From the hills.\""
+
+msgid "— Там правда всегда ветер?"
+msgstr "\"Is it really always windy there?\""
+
+msgid "— Всегда. Поедем весной?"
+msgstr "\"Always. Shall we go in spring?\""
+
+msgid "Весной он был на службе."
+msgstr "In spring he was on duty."
+
+msgid "Никого"
+msgstr "No One"
+
+msgid "— Рыбацкий дом. Сколько?"
+msgstr "\"The fisherman's house. How many?\""
+
+msgid "— Трое."
+msgstr "\"Three.\""
+
+msgid "— А в колодце смотрел?"
+msgstr "\"Did you check the well?\""
+
+msgid "— Никого."
+msgstr "\"No one.\""
+
+msgid "Чайные холмы"
+msgstr "Tea Hills"
+
+msgid "Ворота холмов"
+msgstr "Hill Gate"
+
+msgid "Чайные террасы"
+msgstr "Tea Terraces"
+
+msgid "Святилище ветра"
+msgstr "Shrine of Wind"
+
+msgid "Ущелье ветров"
+msgstr "Ravine of Winds"
+
+msgid "Дорога очереди"
+msgstr "Queue Road"
+
+msgid "Гостевой дом"
+msgstr "Guest House"
+
+msgid "Зал пустого стула"
+msgstr "Hall of the Empty Chair"
+
+msgid "Горящий холм"
+msgstr "Burning Hill"
+
+msgid "Настоятельница О-Сэй"
+msgstr "Abbess O-Sei"
+
+msgid "Стул пуст"
+msgstr "The chair is empty"
+
+msgid "Маска среди огня"
+msgstr "The Mask amid the Fire"
+
+msgid "Маска снята"
+msgstr "The mask is off"
+
+msgid "Бумажное крыло"
+msgstr "Paper Wing"
+
+msgid "Прыжок в воздухе и держать: ловить ветер"
+msgstr "Jump in the air and hold: ride the wind"
+
+msgid "Подушка с пустого стула"
+msgstr "Cushion from the Empty Chair"
+
+msgid "Стойте на месте: энергия Эхо копится втрое быстрее."
+msgstr "Stand still: Echo energy builds up three times faster."
+
+msgid "Она бережёт стул. Ударьте по нему — и она откроется"
+msgstr "She guards the chair. Strike it and she will leave herself open"
+
+msgid "Одному её не взять. {echo} — позовите Эхо"
+msgstr "You can't beat her alone. {echo} to call the Echo"
+
+msgid "{jump} в воздухе и держать — раскрыть крыло"
+msgstr "{jump} in the air and hold to open the wing"
+
+msgid "Вверх — поставить стул"
+msgstr "Up — place the chair"
+
+msgid "Вверх — взять стул"
+msgstr "Up — take the chair"
+
+msgid "Чайные холмы. Ветер здесь старше деревьев."
+msgstr "The Tea Hills. The wind here is older than the trees."
+
+msgid "Верхний лист — гостю. Нижний — себе. Средний — ветру."
+msgstr "The top leaf for the guest. The bottom for yourself. The middle one for the wind."
+
+msgid "Прыгни дважды и держись. Ветер сделает остальное."
+msgstr "Jump twice and hold on. The wind will do the rest."
+
+msgid "Старики запускали отсюда змеев. Змеи возвращались."
+msgstr "The old folk flew kites from here. The kites came back."
+
+msgid "Кто пришёл без цветов, возьмёт из корзины. Никто не проверяет."
+msgstr "If you came without flowers, take some from the basket. No one checks."
+
+msgid "Гостям: постель до утра, чай до отъезда. Никто не уехал."
+msgstr "For guests: a bed until morning, tea until you leave. No one has left."
+
+msgid "Место занято. Он отошёл ненадолго."
+msgstr "This seat is taken. He only stepped out for a moment."
+
+msgid "Самый высокий холм. Отсюда звали тех, кто не слышит."
+msgstr "The highest hill. From here they called to those who could not hear."
+
+msgid "Дальше дорога выложена чужими письмами. Она ещё не дописана."
+msgstr "Beyond here the road is paved with other people's letters. It isn't finished yet."
+
+msgid "Бумажный журавль"
+msgstr "Paper Crane"
+
+msgid "Бумажный гость"
+msgstr "Paper Guest"
+
+msgid "{jump} в воздухе и держать"
+msgstr "{jump} in the air and hold"

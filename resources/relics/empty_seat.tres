@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/relic_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/relic_seat.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"empty_seat"
+display_name = "Подушка с пустого стула"
+description = "Стойте на месте: энергия Эхо копится втрое быстрее."
+hint = "Чайные холмы"
+icon = ExtResource("2")
+value = 3.0

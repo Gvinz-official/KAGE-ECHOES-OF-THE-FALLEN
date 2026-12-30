@@ -10,7 +10,7 @@ const FINDS: Array[Array] = [
 	[&"ore_tunnels", "EmptyCup", &"empty_cup"], [&"wind_pass", "RavenFeather", &"raven_feather"],
 	[&"avalanche_shrine", "PilgrimBeads", &"pilgrim_beads"], [&"executioner_room", "MaskShard", &"mask_shard"],
 	[&"field_road", "LastGrain", &"last_grain"], [&"ferry_pier", "UnsentLetter", &"unsent_letter"],
-	[&"outer_palace", "KiteReel", &"kite_reel"]]
+	[&"outer_palace", "KiteReel", &"kite_reel"], [&"chair_hall", "Seat", &"empty_seat"]]
 
 
 func test_relic_data_is_complete() -> void:
@@ -180,6 +180,7 @@ func test_relics_are_found_worn_and_saved() -> void:
 	manager.state.set_flag(&"quest_sack/done") # зерно дарит старик Току
 	manager.state.set_flag(&"quest_kite/done") # катушку дарит Тэру
 	manager.state.set_flag(&"quest_letter/done") # письмо отдаёт О-Тами
+	manager.state.set_flag(&"quest_chair/done") # подушку отдаёт О-Сэй
 	for find in FINDS:
 		await manager.change_room(find[0], _first_exit(manager, find[0]))
 		var stand := manager.current_room.get_node("Objects/%s" % find[1]) as RelicStand

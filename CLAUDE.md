@@ -21,7 +21,7 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `InkHound`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`, `Umibozu`, `Hayao`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `InkHound`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`, `Umibozu`, `Hayao`, `OSei`, `HillMask`), арену держит `BossArena`.
 - Общие правила против спама — в `Boss`: `_reads()` (третий одинаковый удар) и `is_steady()` (твёрд после оглушения). Наследник, который принимает удар в обход `super`, должен брать урон стойке из `_get_poise_damage()`. Проверяет `tests/test_spam.gd`.
 - Учебный двор: `training_yard` (`WorldGraph.intro_room`), таблички — `LessonBoard`, решётки — `LessonGate`. Подсказки о боссах — `LessonGuide.BOSS_LESSONS`.
 - Свет комнаты — `RoomLight` (лампы в `RoomDresser.LAMPS`), опоры фонарей и помостов — `Supports`: оба строятся сами при загрузке. Надписи в комнате ставить на `z_index` выше 1, иначе свет их затемнит.
@@ -62,6 +62,8 @@
 - Море (`scenes/rooms/sea/`): `SwingDeck` (доски качаются по тикам), `HandsCaller` → `SeaHands`, `DeckBreak` (палуба ломается, реи падают ступенями). После флага `drowning_deck/Umibozu` шторм кончается: `SkyByFlag`, `Rain.calm_flag`, `RegionData.calm_music`.
 - `Umibozu`: узел — это рука, лицо открывается, когда сбит кусок покрова (`get_shell_floor()`), имя называет «вверх». Рисует его `UmibozuVisual`: волну кладёт в комнату перед `Tiles`, чтобы доски её закрывали, картинки — `tools/art/umibozu.py`. `Hayao`: полоса — хватка, ниже `get_grip_floor()` её опускает только парирование. Надпись победы — `EnemyData.victory`.
 - Порт (`scenes/rooms/asagiri/`): ночь — между флагами `asagiri/night` и `night_pier/Hayao`, людей прячут `Npc.away_from` и `away_until`. `RoofHunter` идёт по следу Рэя. `StillTrial` — стоять и не шевелиться. Кику — ребёнок, хозяйка чайной — Михару.
+- Чайные холмы (`scenes/rooms/hills/`): «Бумажное крыло» — `MovementController.can_glide` (прыжок в воздухе и держать), потоки — `WindLift`. `OSei` бережёт `EmptyChair`: удар по стулу её открывает, убить её нельзя. `HillMask` на половине здоровья неодолима, бой кончает сцена `EchoRefusal` (Эхо отказывается бить); помостов на её арене быть не должно. Под открытым небом камень не висит: либо скала до края, либо помост на опорах.
+- Лица портретов рисует `human()` в `tools/art/portraits.py`: форма задана высотой, свет считается по ней.
 - «Чай в дорогу» — `Player.has_tea`, пьётся сам, святилище возвращает через `Player.refill()`. Канабо: `AttackData.breaks_guard`.
 - Новым связям и комнатам в `world_graph.tres` давать свои id: при совпадении Godot молча берёт последнюю.
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
@@ -102,4 +104,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `asagiri`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `asagiri`, `hills`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

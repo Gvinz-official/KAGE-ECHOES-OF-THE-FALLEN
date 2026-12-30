@@ -14,8 +14,9 @@ const BODIES := 260
 const MAX_NODES := 1500
 const BODY := Vector2(12, 30)
 const SETS: Dictionary[String, Array] = {
-	"none": [false, false, false, false], "dash": [true, false, false, false],
-	"cling": [true, true, false, false], "dive": [true, true, false, true], "step": [true, true, true, true]}
+	"none": [false, false, false, false, false], "dash": [true, false, false, false, false],
+	"cling": [true, true, false, false, false], "dive": [true, true, false, true, false], "step": [true, true, true, true, false],
+	"wing": [true, true, true, true, true]}
 const STATS := preload("res://resources/player/rei_movement.tres")
 const J := InputFrame.Btn.JUMP
 const D := InputFrame.Btn.DODGE
@@ -34,6 +35,8 @@ var _deep: Array[Rect2] = []
 ## Моря комнаты и на сколько их поверхность опущена в каждом из уровней.
 var _seas: Array[Dictionary] = []
 var _levels: int = 1
+## Восходящий ветер: где и куда несёт крыло.
+var _winds: Array[Array] = []
 var _size: Vector2
 var _file: FileAccess
 
@@ -98,6 +101,12 @@ func _make_macros() -> void:
 		_water_macros.append({"x": side, "jumps": [[2, 26]], "len": 90})
 		_water_macros.append({"x": side, "from": 12, "jumps": [[2, 26]], "len": 90})
 		_water_macros.append({"x": side, "jumps": [[2, 26]], "dash": 24, "len": 90})
+	# Крыло: второй прыжок держат, а с ним — в сторону, сразу или когда ветер поднимет.
+	for side: int in [-1, 1]:
+		for from: int in [0, 30, 60, 100, 150, 200, 260]:
+			_macros.append({"x": side, "from": from, "jumps": [[2, 24], [26, 420]], "wing": true, "len": 420})
+		_macros.append({"x": side, "jumps": [[2, 24], [26, 100], [104, 420]], "wing": true, "len": 420})
+		_macros.append({"x": side, "len": 420, "from": 0, "jumps": [[14, 420]], "wing": true})
 	_macros.append({"x": 0, "len": 90}) # ждать: прилив поднимет или отпустит
 
 
@@ -113,6 +122,8 @@ func _run_all() -> void:
 		if index % parts != part or (args.size() > 3 and data.id != args[3]):
 			continue
 		for set_name in SETS:
+			if args.size() > 4 and set_name != args[4]:
+				continue
 			# Без рывка дальше деревни не уйти, закрытые двери важны для сильного Рэя.
 			if set_name == "none" and not data.region_id in [&"dojo", &"ash_village"]:
 				continue
@@ -147,6 +158,7 @@ func _run_room(data: RoomData, set_name: String, closed: bool) -> void:
 		movement.can_wall_cling = SETS[set_name][1]
 		movement.can_air_jump = SETS[set_name][2]
 		movement.can_dive = SETS[set_name][3]
+		movement.can_glide = SETS[set_name][4]
 	var starts := {}
 	for room_exit in room.get_exits():
 		starts[String(room_exit.exit_id)] = _add_node("f", room_exit.arrival.global_position)
@@ -165,6 +177,7 @@ func _prepare(room: Room, closed: bool) -> bool:
 	_goals.clear()
 	_deep.clear()
 	_seas.clear()
+	_winds.clear()
 	_levels = 1
 	for id: String in ["Enemies", "Decor"]:
 		if room.has_node(id):
@@ -199,6 +212,9 @@ func _prepare(room: Room, closed: bool) -> bool:
 			if sea.mode != SeaWater.Mode.CALLED:
 				_seas.append({"area": Rect2(sea.position, sea.size), "drop": sea.drop})
 				_levels = maxi(_levels, 1 if sea.drop == 0.0 else 2)
+			node.free()
+		elif node is WindLift:
+			_winds.append([Rect2(node.position, (node as WindLift).size), (node as WindLift).flow])
 			node.free()
 		elif node is IceLedge:
 			node.set_script(null)
@@ -263,7 +279,7 @@ func _start(slot: Dictionary, task: Array) -> void:
 	slot.tick = 0
 	slot.last = task[0]
 	slot.wall = 0 if node.kind in ["f", "w"] else (1 if node.kind == "r" else -1)
-	slot.skip = (macro.has("dash") and not movement.can_air_dodge) \
+	slot.skip = (macro.has("wing") and not movement.can_glide) or (macro.has("dash") and not movement.can_air_dodge) \
 		or (macro.get("jumps", []).size() == 2 and not movement.can_air_jump) \
 		or (macro.get("jumps", []).size() == 4 and not movement.can_wall_cling)
 
@@ -293,6 +309,9 @@ func _tick(slot: Dictionary, delta: float) -> void:
 	if macro.has("y") and t < macro.len:
 		frame.move_y = macro.y
 	movement.water_depth = _get_depth(body.global_position, slot.task[2])
+	for wind in _winds:
+		if movement.can_glide and (wind[0] as Rect2).has_point(body.global_position + Vector2(0.0, -16.0)):
+			WindLift.blow(movement, wind[1])
 	if macro.has("down") and t < 6:
 		frame.move_y = 1
 		if t == 2:

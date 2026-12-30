@@ -247,7 +247,7 @@ MASTER = dict(scale=1.22, leg=8.4, torso=9.6, width=8.8, arm=6.0, arm_w=2.2, thi
 
 
 # --- Позы ---------------------------------------------------------------------
-LOOPS = {'idle_short', 'walk_short', 'kneel', 'raise', 'drop', 'wag', 'swim', 'reach', 'idle_anger', 'idle_sorrow', 'idle_empty', 'walk_anger', 'walk_sorrow', 'walk_empty', 'glide', 'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'dodge'}
+LOOPS = {'save', 'hurt_open', 'bare', 'idle_short', 'walk_short', 'kneel', 'raise', 'drop', 'wag', 'swim', 'reach', 'idle_anger', 'idle_sorrow', 'idle_empty', 'walk_anger', 'walk_sorrow', 'walk_empty', 'glide', 'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'dodge'}
 
 
 def rows_for(style, table, size=(W, H), foot=FOOT):
@@ -1944,7 +1944,171 @@ def dog():
     return [('idle', [pose(breath=math.sin(i / 8 * 2 * math.pi) * .6) for i in range(8)]), ('rest', [pose(breath=math.sin(i / 8 * 2 * math.pi) * .6, head=2 if i > 4 else 0) for i in range(8)]), ('wag', [pose(up=True, tail=math.sin(i / 8 * 4 * math.pi) * 26) for i in range(8)])]
 
 
-SHEETS = (('rei_kanabo', rei_kanabo, 144, 96), ('hayao', hayao, 144, 96), ('avenger', avenger, W, H), ('miharu', tea_lady(MIHARU), W, H), ('sayo', tea_lady(SAYO), W, H), ('kiku', lambda: peasant(KIKU), W, H), ('boy', lambda: peasant(BOY), W, H),
+# --- Чайные холмы -------------------------------------------------------------------
+
+PAPER = ramp((150, 138, 128), (232, 222, 200), (255, 252, 240)); PETALS = [ramp((120, 40, 60), (226, 96, 118), (255, 176, 180)), ramp((130, 96, 40), (240, 196, 96), (255, 238, 170)), ramp((110, 110, 130), (226, 226, 240), (255, 255, 255))]
+
+
+def nun_head(k):  # белый платок монахини, строгое лицо, седая прядь
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    ribbon(c, pt(-2.8, .6), 11 * s, 4, 150 - k['P']['wind'] * 9, 14, k['P']['phase'] + 1, 2.6 * s, 1.5 * s, m['hood'], droop=40)
+    c.poly([pt(-4.6, -3.0), pt(-4.6, 2.4), pt(-2.4, 5.4), pt(1.6, 5.2), pt(3.0, 3.0), pt(1.4, 2.0), pt(.6, -1.2), pt(1.2, -4.8)], m['hood'], base=2, folds=[(pt(-2, 5), pt(-3.4, -2.6), 0), (pt(.6, 5), pt(-.4, -3.4), 1)])
+    c.line(pt(1.5, .5), pt(3.0, .1), (44, 26, 36)); c.line(pt(1.4, 1.5), pt(3.0, 1.0), (150, 146, 156)); c.dot(pt(2.6, -2.0), (170, 84, 80), glow=False); c.line(pt(1.6, 2.6), pt(2.8, 2.2), (196, 194, 204))
+
+
+def nun_beads(k):  # чётки на груди и чёрная накидка через плечо
+    c, s = k['c'], k['s']; a, b = ang(k['neck'], k['side'], 2.2 * s), ang(k['hip'], k['side'], 1.2 * s); m = mix(a, b, .5)
+    c.poly([ang(k['neck'], k['side'], -2.6 * s), ang(k['neck'], k['side'], .4 * s), ang(k['hip'], k['side'], 3.4 * s), ang(k['hip'], k['side'], -.6 * s)], ramp((26, 22, 34), (62, 54, 76), (116, 104, 134)), base=1)
+    for i in range(6): t = i / 5; q = mix(a, b, t); c.dot((q[0] + math.sin(t * math.pi) * 1.8 * s, q[1]), (222, 150, 74), glow=False)
+
+
+def nun_pole(k):
+    if not k['P'].get('empty'): naginata(k)
+    if k['P'].get('charm'):
+        q = k['hand_b']
+        for d in (-26, 0, 26): e = ang(q, k['P']['off'][1] + d, 7 * k['s']); c = k['c']; c.line(ang(q, k['P']['off'][1] + d, 2 * k['s']), e, (255, 250, 232), width=2, glow=True); c.dot(e, (220, 60, 60), glow=False)
+
+
+OSEI = dict(scale=1.12, leg=8.4, torso=9.4, width=8.2, arm=6.0, arm_w=2.6, thigh=2.5, shin=1.9, skirt=11.0, knot=4, drape=6.4, fall=.46,
+    mat=dict(torso=ramp((86, 78, 92), (196, 188, 194), (244, 240, 238)), skirt=ramp((74, 68, 86), (176, 168, 180), (232, 226, 228)), sleeve=ramp((92, 84, 98), (206, 198, 202), (250, 246, 242)), leg=ramp((40, 36, 50), (92, 84, 100)), shin=ramp((80, 72, 80), (180, 170, 168)), wrap=ramp((96, 84, 76), (200, 182, 156)), boot=STRAW, plate=ramp((44, 38, 52), (104, 94, 120)),
+             trim=ramp((60, 50, 74), (130, 116, 150)), skin=ramp((128, 92, 86), (228, 190, 168), (252, 224, 202)), sash=ramp((92, 48, 30), (214, 124, 62), (250, 182, 110)), hair=ramp((110, 106, 118), (206, 204, 212)), hood=ramp((120, 114, 128), (226, 222, 224), (255, 254, 250))),
+    behind=[], body=[nun_beads], face=[nun_head], front=[], weapon=nun_pole, rim=(255, 224, 170), rim_power=.46)
+
+
+OSEI_FACE = farmer(((86, 78, 92), (196, 188, 194), (244, 240, 238)), 'band', hair=((110, 106, 118), (206, 204, 212), (240, 240, 244)))
+
+
+def osei():
+    size, foot = (192, 112), (96, 111)
+    idle = P(lean=3, arm=(56, -10), off=(96, 30), blade=-82, bob=.8, wind=.6, back=(-5, 0), front=(5, 0))
+    kneel = P(lean=22, head=20, arm=(82, 86), off=(74, 80), blade=0, bob=8.0, back=(-9, 0), front=(6, 0), empty=True, wind=.3)
+    sit = P(lean=10, head=14, arm=(70, 14), off=(72, 18), blade=0, bob=8.4, back=(-7, 0), front=(8, 0), empty=True, wind=.4)
+    return rows_for(OSEI, [('idle', breathe(idle, 8, .8, 1)), ('walk', walk_of(P(lean=9, arm=(64, 0), off=(100, 40), blade=-76, bob=1, wind=1.8), 12, 6.5, 3, 14)),
+      ('sweep', strike(idle, P(lean=-12, arm=(-150, -160), off=(-100, -130), blade=-196, two=True, bob=2, wind=1, **WIDE), P(lean=24, arm=(10, 6), off=(30, 20), blade=10, two=True, bob=3.4, wind=5, head=-8, **WIDE), P(lean=20, arm=(60, 76), off=(80, 90), blade=74, two=True, bob=3, wind=2.4, **WIDE))),
+      ('sweep_back', strike(P(lean=18, arm=(66, 80), blade=84, two=True, bob=3, **WIDE), P(lean=20, arm=(120, 130), off=(100, 110), blade=150, two=True, bob=3.6, wind=1, **WIDE), P(lean=2, arm=(-30, -36), off=(0, -10), blade=-30, two=True, bob=1, wind=5, **WIDE), P(lean=-6, arm=(-80, -90), off=(-50, -60), blade=-98, two=True, bob=.6, wind=2, **STEP))),
+      ('thrust', strike(idle, P(lean=-10, arm=(150, 176), off=(40, 20), blade=0, two=True, bob=3, wind=1, head=6, **WIDE), P(lean=30, arm=(4, 0), off=(30, 10), blade=0, two=True, bob=4, wind=5, head=-18, back=(-15, 0), front=(12, 0)), P(lean=20, arm=(24, 10), off=(50, 30), blade=-4, two=True, bob=3, wind=2, **WIDE))),
+      ('charms', strike(idle, P(lean=-8, arm=(70, 30), off=(-120, -140), blade=-80, bob=1, wind=1, head=6, charm=True, **STEP), P(lean=18, arm=(80, 40), off=(-6, 0), blade=-70, bob=2, wind=4, charm=True, **WIDE), P(lean=12, arm=(76, 30), off=(30, 20), blade=-76, bob=1.6, wind=2, **STEP))),
+      ('pray', strike(idle, P(lean=4, head=16, arm=(60, -50), off=(56, -56), blade=-90, bob=1.4, wind=.6, **STEP), P(lean=-8, head=-10, arm=(-60, -80), off=(-110, -96), blade=-88, bob=-.6, wind=5, charm=True, **STEP), P(lean=-2, arm=(10, -40), off=(-150, -120), blade=-84, bob=.4, wind=3, **STEP))),
+      ('save', cycle(8, 10.0, 6.0, P(lean=30, bob=2, arm=(10, -10), off=(-14, -30), blade=-150, wind=5, head=-14), sway=1.5, bob=1.8, arms=4)),
+      ('hurt', breathe(P(lean=26, head=18, arm=(90, 90), off=(40, -60), blade=88, bob=4.4, wind=.6, **WIDE), 8, 1.0, 1)),
+      ('roar', [P(lean=-8 - i % 2 * 2, head=-6, arm=(-40, -70), off=(-140, -110), blade=-90, bob=.2, wind=4 + i % 2, phase=i * 1.6, charm=True, **WIDE) for i in range(4)]),
+      ('kneel', breathe(kneel, 8, .6, 0)), ('rest', breathe(sit, 8, .5, 0)),
+      ('stagger', keys([P(lean=-20, head=14, arm=(110, 80), off=(10, -30), blade=-60, bob=1.6, wind=-3, **STEP), P(lean=-10, head=14, arm=(90, 60), off=(60, 30), blade=-70, bob=3, back=(-10, 0), front=(5, 0))], 3)),
+      ('death', fall_down(P(lean=-16, head=14, arm=(120, 90), blade=-60, bob=2, **STEP)))], size, foot)
+
+
+def paper_head(k):  # сложенный лист вместо лица, на нём одно имя
+    c, s, h, u, f = k['c'], k['s'], k['head'], k['up'], k['side']; pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.poly([pt(-4.0, 0), pt(-.2, 5.2), pt(4.4, .6), pt(2.6, -4.2), pt(-2.0, -4.4)], PAPER, base=2, folds=[(pt(-.2, 5.2), pt(.4, -4.2), 0), (pt(-4, 0), pt(4.4, .6), 1)])
+    c.line(pt(1.6, 2.2), pt(1.8, -2.6), (60, 40, 60)); c.line(pt(.8, 1.0), pt(2.8, 1.2), (60, 40, 60)); c.line(pt(1.0, -.8), pt(2.6, -.6), (190, 50, 54))
+
+
+def paper_creases(k):
+    c, s = k['c'], k['s']; a, b, f = k['neck'], k['hip'], k['side']
+    c.line(ang(a, f, 2.4 * s), ang(b, f, -1.6 * s), (176, 164, 152)); c.line(ang(a, f, -2.0 * s), ang(b, f, 2.6 * s), (255, 253, 244))
+
+
+GUEST_P = dict(scale=1.02, leg=8.0, torso=9.0, width=8.4, arm=6.2, arm_w=2.6, thigh=2.3, shin=1.7, skirt=9.0, knot=0, drape=4.8, fall=.5,
+    mat={n: PAPER for n in ('torso', 'skirt', 'sleeve', 'leg', 'shin', 'wrap', 'boot', 'plate', 'trim', 'skin', 'hair', 'mask')} | dict(sash=ramp((110, 34, 40), (214, 74, 70), (250, 140, 120))),
+    behind=[], body=[paper_creases], face=[paper_head], front=[], weapon=lambda k: None, rim=(255, 236, 190), rim_power=.5)
+
+
+def paper_guest():
+    idle = P(lean=6, head=6, arm=(80, 60), off=(96, 74), blade=0, bob=1, wind=.8, back=(-5, 0), front=(5, 0)); claw = lambda **k: P(blade=0, **k)
+    return rows_for(GUEST_P, [('idle', breathe(idle, 8, 1.2, 0)), ('walk', walk_of(P(lean=14, head=4, arm=(70, 40), off=(84, 50), blade=0, bob=1.2, wind=1.6), 12, 6, 4, 18)),
+      ('slash', strike(idle, claw(lean=-14, arm=(-120, -150), off=(-100, -130), bob=1.6, wind=1, head=8, **STEP), claw(lean=28, arm=(20, 30), off=(10, 16), bob=3, wind=4, head=-10, **WIDE), claw(lean=22, arm=(60, 80), off=(50, 70), bob=3, wind=2, **WIDE))),
+      ('slash_up', strike(claw(lean=22, arm=(60, 80), off=(50, 70), bob=3, **WIDE), claw(lean=26, arm=(120, 130), off=(110, 120), bob=4, wind=1, **WIDE), claw(lean=2, arm=(-30, -50), off=(-10, -30), bob=.6, wind=4, **WIDE), claw(lean=-4, arm=(-80, -90), off=(-60, -70), bob=.4, wind=2, **STEP))),
+      ('stagger', keys([claw(lean=-26, head=18, arm=(130, 100), off=(10, -30), bob=2, wind=-3, **STEP), claw(lean=-16, head=18, arm=(110, 90), off=(60, 40), bob=4, back=(-10, 0), front=(5, 0))], 3)),
+      ('death', fall_down(claw(lean=-20, arm=(120, 90), bob=2, **STEP)))])
+
+
+def paper_crane():
+    """Бумажный журавль с воронку величиной: сгибы вместо перьев, красная нить на шее."""
+    out = []; size = 80; SH = ramp((120, 112, 120), (206, 198, 190), (246, 240, 228))
+    def bird(flap, tilt=0.0, open_=0.0, fold=0.0, y=0.0):
+        c = Canvas(size, size); o = (40, 40 + y); f = tilt; pt = lambda a, b: ang(ang(o, f, a), f - 90, b)
+        def wing(root, a, l, mat, sh):
+            tip = ang(root, a, l); back = ang(root, f + 180, 11); c.poly([root, tip, back], mat, base=sh, folds=[(mix(root, back, .5), tip, 1 - sh)])
+        span = 27 - fold * 11
+        wing(pt(0, 2), f - 90 - 30 + flap * 60 + fold * -50, span, SH, 0)
+        c.poly([pt(-5, 0), pt(-20, 9), pt(-8, -4)], SH, base=1); c.poly([pt(-9, 1), pt(1, 5), pt(9, 2), pt(1, -6)], PAPER, base=2, folds=[(pt(1, 5), pt(1, -6), 0)])
+        c.poly([pt(5, 1), pt(16, 9 + open_), pt(9, -1)], PAPER, base=2); c.poly([pt(14.5, 9 + open_), pt(22, 5.4), pt(15, 6.4)], PAPER, base=1)
+        c.line(pt(9.6, 5), pt(11.4, 2.4), (220, 60, 64), width=2); c.dot(pt(16.4, 7.6), (60, 40, 60), glow=False)
+        wing(pt(2, 2), f - 90 - 12 + flap * 74 + fold * -66, span + 2, PAPER, 2)
+        return c.finish((255, 236, 190), .5)
+    s_ = lambda i, n: math.sin(i / n * 2 * math.pi)
+    out.append(('idle', [bird(s_(i, 8), 0, 0, 0, -s_(i, 8) * 2) for i in range(8)])); out.append(('walk', [bird(s_(i, 8), 12, 0, 0, -s_(i, 8) * 2) for i in range(8)]))
+    out.append(('dive', [bird(-.7, -14, 1, 0), bird(-1.0, -22, 1.6, 0, -2), bird(-1.1, -26, 2, 0, -3), bird(.2, 42, .4, 1.0), bird(.26, 46, .4, 1.0), bird(.2, 42, .4, 1.0), bird(.9, 6, 0, .3, 6), bird(.4, 0, 0, .2, 4), bird(-.2, -6, 0, 0, 0)]))
+    out.append(('stagger', [bird(-.9, -40, 2, .3), bird(-.4, -30, 1.4, .5), bird(.4, -16, .8, .6)])); out.append(('grounded', [bird(1.2, 4, 1.2, .5, 24), bird(1.1, 6, .4, .5, 24), bird(1.25, 2, 1.0, .5, 24), bird(1.1, 6, .2, .5, 24)]))
+    out.append(('death', [bird(-.8, -30, 2, .3, i * 3) if i < 3 else bird(1.2, 160, 1, .8, min(6 + i * 3, 26)) for i in range(8)]))
+    return out
+
+
+def hush_hand(k):  # ладонь у лица, палец поперёк губ
+    if not k['P'].get('hush'): return
+    c, s, h, u, f = k['c'], k['s'], k['head'], k['up'], k['side']; pt = lambda a, b: ang(ang(h, f, a * s), u, b * s); SKIN = ramp((150, 110, 110), (240, 208, 196), (255, 236, 226))
+    c.capsule(k['hand_f'], pt(5.4, -7.0), 1.8 * s, 1.7 * s, k['m']['sleeve']); c.ellipse(pt(5.2, -5.4), 2.0 * s, 1.8 * s, SKIN); c.line(pt(4.9, -4.4), pt(4.7, .4), (255, 240, 230), width=2)
+
+
+def echo_hush():
+    """Эхо, которое отказалось: идёт, роняет меч, встаёт на колени и подносит палец к губам."""
+    size, foot = (96, 80), (48, 79); st = {**REI, 'front': REI['front'] + [hush_hand], 'weapon': lambda k: None if k['P'].get('empty') else katana(18, (226, 246, 255), (104, 176, 236))(k)}
+    idle = P(lean=5, arm=(80, 60), off=(100, 60), blade=70, bob=1.2, wind=.8, **STEP); bare = P(lean=8, head=6, arm=(86, 76), off=(96, 80), blade=0, bob=1.2, wind=.8, empty=True, **STEP)
+    knee = P(lean=2, head=-6, arm=(84, 70), off=(86, 74), blade=0, bob=7.4, wind=.5, empty=True, back=(-9, 0), front=(6, 0)); hush = {**knee, 'arm': (34, -40), 'head': -2, 'hush': True}
+    return rows_for(st, [('idle', breathe(idle, 8, .8, 1)), ('walk', walk_of(P(lean=8, arm=(84, 66), off=(98, 60), blade=78, bob=1, wind=1.2), 12, 6, 3.4, 12)),
+      ('walk_empty', walk_of(P(lean=6, head=4, arm=(90, 78), off=(92, 76), blade=0, bob=1, wind=1, empty=True), 12, 6, 3.4, 16)),
+      ('kneel_down', keys([bare, {**bare, 'lean': 16, 'bob': 4}, knee, knee], 12)), ('hush', keys([knee, {**hush, 'hush': False}], 4) + [hush] * 4)], size, foot)
+
+
+def truth_face(k):  # без маски: светлое лицо, глаза опущены, прядь и шрам
+    if not k['P'].get('open'): return mask_face(k)
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']; pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    ribbon(c, pt(-2.8, 2.6), 17 * s, 6, 140 - k['P']['wind'] * 9, 18, k['P']['phase'] + 1, 2.2 * s, .6 * s, m['hair'], droop=46)
+    c.poly([pt(-.6, 3.0), pt(3.4, 2.6), pt(4.0, -.2), pt(3.0, -3.8), pt(.6, -4.0), pt(-.8, -1)], ramp((168, 120, 112), (246, 212, 194), (255, 238, 226)), base=2)
+    c.ellipse(pt(-1.4, 1.6), 3.4 * s, 3.4 * s, m['hair']); c.capsule(pt(-1.0, 4.0), pt(3.0, 3.0), 1.4 * s, 1.0 * s, m['hair']); c.line(pt(1.0, 2.6), pt(.6, -3.4), (56, 34, 52))
+    c.line(pt(1.8, .1), pt(3.2, -.1), (60, 34, 46)); c.line(pt(2.4, -1.0), pt(2.2, -2.0), (196, 104, 104)); c.dot(pt(3.2, -2.4), (214, 96, 96), glow=False)
+    q = ang(k['shoulder_b'], k['side'], -2.4 * s); c.poly([ang(q, -60, 3.2 * s), ang(q, 20, 2.6 * s), ang(q, 80, 3.6 * s), ang(q, 150, 3.0 * s)], m['mask'], base=2); c.line(ang(q, -20, 1.0 * s), ang(q, 60, 1.6 * s), (180, 34, 44))
+
+
+def mask_truth():
+    """Маска: клинок замирает у горла, опускается, и она впервые снимает маску при Рэе."""
+    size, foot = (128, 80), (64, 79); st = {**YUKARI, 'face': [truth_face]}
+    idle = P(lean=8, arm=(66, 20), off=(118, 60), blade=30, bob=1.6, wind=1.4, **STEP)
+    raise_ = P(lean=-10, arm=(-120, -100), blade=-150, two=True, bob=1.4, wind=1, **STEP); stop = P(lean=20, arm=(26, 16), blade=24, two=True, bob=3, wind=2, head=2, **WIDE)
+    low = P(lean=10, head=16, arm=(84, 86), off=(92, 90), blade=96, bob=1.4, wind=.8, back=(-5, 0), front=(5, 0))
+    hand = {**low, 'off': (30, -90), 'head': 8}; away = {**low, 'open': True, 'off': (40, 20), 'head': 10}; bare = {**low, 'open': True, 'lean': 6, 'head': 8}
+    shake = [{**stop, 'blade': 24 + (i % 2) * 3, 'arm': (26 + (i % 2), 16), 'phase': i * .8} for i in range(10)]
+    return rows_for(st, [('idle', breathe(idle, 8, .9, 2)), ('stop', keys([idle, raise_, stop], 6) + shake), ('unmask', keys([stop, low, hand, hand], 9) + keys([away, bare], 5)), ('bare', breathe(bare, 8, .6, 1))], size, foot)
+
+
+def flowers(k):  # охапка цветов в руках
+    c, s = k['c'], k['s']; h = mix(k['hand_f'], k['hand_b'], .5)
+    if k['P'].get('cup') is False: return
+    for i, d in enumerate((-34, -12, 10, 30)): e = ang(h, -90 + d, (6 + i % 2 * 1.6) * s); c.line(h, e, (76, 132, 74)); c.ellipse(e, 1.7 * s, 1.5 * s, PETALS[i % 3]); c.dot(e, (255, 246, 190), glow=False)
+
+
+def pilgrim(style):  # стоит в очереди с цветами
+    def fn():
+        st = dict(style, front=[flowers]); idle = P(lean=7, arm=(62, -8), off=(66, 0), blade=0, bob=.7, wind=.3, back=(-3, 0), front=(3, 0))
+        return rows_for(st, [('idle', breathe(idle, 8, .7, 0))]) + [r for r in peasant(style) if r[0] in ('rest', 'bow', 'run')]
+    return fn
+
+
+PILGRIM_M = farmer(((44, 58, 74), (104, 132, 156), (166, 194, 206)), 'band', sash=((96, 60, 40), (204, 140, 86)), hair=((28, 20, 26), (72, 52, 56), (130, 102, 98)), width=8.6, body=[])
+PILGRIM_W = lady(((92, 52, 62), (206, 128, 130), (248, 190, 176)), ((78, 46, 60), (178, 108, 120), (230, 166, 164)), ((90, 80, 40), (214, 190, 110)), 'bare')
+PILGRIM_O = farmer(((70, 60, 54), (156, 138, 116), (210, 192, 160)), 'old hat', sash=((60, 70, 50), (130, 146, 104)), hair=((100, 96, 108), (196, 192, 200), (240, 238, 244)), width=8.0, body=[])
+WELL_GIRL = farmer(((70, 40, 66), (156, 92, 128), (216, 150, 172)), 'top', sash=((96, 74, 44), (222, 186, 110)), hair=((18, 10, 20), (56, 34, 52), (116, 80, 104)), scale=.68, width=7.4, leg=6.6, torso=7.6, body=[])
+
+
+def well_girl():
+    sit = P(lean=16, head=10, arm=(50, -10), off=(56, -4), blade=0, bob=7.8, back=(-6, 0), front=(8, 0)); hush = {**sit, 'arm': (34, -40), 'hush': True}; st = dict(WELL_GIRL, front=[hush_hand])
+    return peasant(WELL_GIRL) + rows_for(st, [('hush', keys([sit, {**hush, 'hush': False}], 4) + [hush] * 4)])
+
+
+SHEETS = (('o_sei', osei, 192, 112), ('paper_guest', paper_guest, W, H), ('paper_crane', paper_crane, 80, 80), ('echo_hush', echo_hush, 96, 80), ('mask_truth', mask_truth, 128, 80),
+    ('pilgrim_man', pilgrim(PILGRIM_M), W, H), ('pilgrim_woman', pilgrim(PILGRIM_W), W, H), ('pilgrim_old', pilgrim(PILGRIM_O), W, H), ('well_girl', well_girl, W, H),
+    ('rei_kanabo', rei_kanabo, 144, 96), ('hayao', hayao, 144, 96), ('avenger', avenger, W, H), ('miharu', tea_lady(MIHARU), W, H), ('sayo', tea_lady(SAYO), W, H), ('kiku', lambda: peasant(KIKU), W, H), ('boy', lambda: peasant(BOY), W, H),
     ('tami_son', lambda: peasant(TAMI_SON), W, H), ('fisher', lambda: peasant(FISHER), W, H), ('trader', lambda: peasant(TRADER), W, H), ('yukari_bare', yukari_eats, W, H), ('dog', dog, 64, 48),
     ('rei_fans', rei_fans, W, H), ('rei_bow', rei_bow, 128, 96), ('scribe', lambda: peasant(SCRIBE), W, H), ('bard', bard, W, H), ('teru', lambda: peasant(TERU), W, H), ('warden', warden, 112, 80), ('ink_hound', hound, 208, 112),
     ('rei_claws', rei_claws, W, H), ('drowned', drowned, 112, 64), ('harpooner', harpooner, 112, 80), ('drowned_captain', captain, 240, 144), ('ferryman', lambda: ferry_rows(FERRYMAN), 96, 80), ('tami', lambda: peasant(TAMI), W, H),

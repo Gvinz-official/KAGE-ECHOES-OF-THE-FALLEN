@@ -24,6 +24,10 @@ const DRIFT_UP := 26.0 ## под водой без нажатий медленн
 const STROKE := 235.0
 const LEAP_TICKS := 14 ## столько после прыжка из воды она не держит
 
+## «Бумажное крыло»: с какой скоростью Рэй опускается и как быстро его подхватывает ветер.
+const WING_FALL := 58.0
+const WING_RATE := 900.0
+
 @export var stats: MovementStats
 
 var facing: int = 1
@@ -48,6 +52,10 @@ var wade: float = 1.0
 var fall_cap: float = 0.0
 ## «Дыхание глубины»: вниз — нырнуть, прыжок под водой — гребок.
 var can_dive: bool = false
+## «Бумажное крыло»: нажать прыжок в воздухе и держать.
+var can_glide: bool = false
+## С какой скоростью ветер поднимает раскрытое крыло в этом тике. Ставит WindLift.
+var lift: float = 0.0
 ## На сколько ступни ниже поверхности моря в этом тике. Ставит SeaWater.
 var water_depth: float = 0.0
 ## Удар со стены: висеть на ней, пока он идёт. Ставит бой.
@@ -72,6 +80,8 @@ var _wall_lock: int = 0
 var _depth: float = 0.0
 var _is_swimming: bool = false
 var _leap_left: int = 0
+var _is_wing_ready: bool = false ## прыжок нажат уже в воздухе и не отпущен
+var _is_winging: bool = false
 
 
 func is_clinging() -> bool:
@@ -94,6 +104,11 @@ func get_wall_side() -> int:
 
 func is_gliding(body: CharacterBody2D) -> bool:
 	return fall_cap > 0.0 and not body.is_on_floor() and body.velocity.y > 0.0 and not is_clinging()
+
+
+## Крыло раскрыто: Рэй медленно опускается или поднимается с ветром.
+func is_winging() -> bool:
+	return _is_winging
 
 
 func is_dodging() -> bool:
@@ -149,6 +164,9 @@ func reset(body: CharacterBody2D) -> void:
 	_depth = 0.0
 	_is_swimming = false
 	_leap_left = 0
+	lift = 0.0
+	_is_wing_ready = false
+	_is_winging = false
 	_dodge_buffer = 0
 	_dodge_cooldown = 0
 	_drop_left = 0
@@ -171,6 +189,7 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	if _is_swimming:
 		slowed = minf(slowed, SWIM_SCALE)
 	_update_timers(body, frame, on_floor)
+	_update_wing(frame, on_floor)
 	if not hold_wall:
 		_wall_side = 0
 	if locked:
@@ -209,6 +228,14 @@ func _update_water(on_floor: bool) -> void:
 	water_depth = 0.0
 	_leap_left = maxi(_leap_left - 1, 0)
 	_is_swimming = _leap_left == 0 and _depth > (FLOAT_DEPTH + 3.0 if on_floor else SWIM_FROM)
+
+
+## Крыло раскрывает только прыжок, нажатый в воздухе: обычный высокий прыжок не меняется.
+func _update_wing(frame: InputFrame, on_floor: bool) -> void:
+	if not can_glide or on_floor or _is_swimming or not frame.is_held(InputFrame.Btn.JUMP):
+		_is_wing_ready = false
+	elif frame.is_pressed(InputFrame.Btn.JUMP) and _coyote == 0 and _wall_coyote == 0:
+		_is_wing_ready = true
 
 
 ## Держаться можно, пока игрок жмёт в сторону стены.
@@ -296,6 +323,10 @@ func _apply_run(body: CharacterBody2D, frame: InputFrame, on_floor: bool, delta:
 
 
 func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
+	var rise := lift
+	lift = 0.0
+	_is_winging = _is_wing_ready and not locked and not on_floor and not is_clinging() and not is_dodging() \
+		and (body.velocity.y > 0.0 or rise > 0.0)
 	if _is_swimming:
 		_apply_water(body, delta)
 		return
@@ -304,12 +335,17 @@ func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void
 	if is_dodging() and can_air_dodge:
 		body.velocity.y = 0.0 # рывок в воздухе идёт ровно
 		return
+	if _is_winging and rise > 0.0:
+		body.velocity.y = move_toward(body.velocity.y, -rise, WING_RATE * delta)
+		return
 	var gravity := stats.get_gravity() * gravity_scale
 	if body.velocity.y > 0.0:
 		gravity *= stats.fall_gravity_multiplier
 	body.velocity.y = minf(body.velocity.y + gravity * delta, stats.max_fall_speed)
 	if fall_cap > 0.0:
 		body.velocity.y = minf(body.velocity.y, fall_cap)
+	if _is_winging:
+		body.velocity.y = minf(body.velocity.y, WING_FALL)
 	if is_clinging():
 		body.velocity.y = minf(body.velocity.y, stats.wall_slide_speed)
 

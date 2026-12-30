@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"osei_thrust"
+animation = &"thrust"
+startup = 38
+active = 7
+recovery = 46
+chain_delay = 46
+damage = 19
+poise_damage = 0
+knockback = Vector2(230, -50)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 230.0
+hitbox = Rect2(0, -36, 112, 24)

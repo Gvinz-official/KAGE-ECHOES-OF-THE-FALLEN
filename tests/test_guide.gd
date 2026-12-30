@@ -105,7 +105,7 @@ func test_moves_screen_hides_unknown_abilities() -> void:
 	var screen := map.get_node("MovesScreen") as MovesScreen
 	var texts := screen._grid.get_children().map(func(label: Node) -> String: return (label as Label).text)
 	_check(screen.visible and "Хватка стены" in texts, "нет известного приёма")
-	_check(not "Шаг тени" in texts and texts.count("???") == 5, "видны ненайденные: %s" % [texts])
+	_check(not "Шаг тени" in texts and texts.count("???") == 6, "видны ненайденные: %s" % [texts])
 	_key(KEY_ESCAPE, true)
 	await get_tree().process_frame
 	await get_tree().process_frame

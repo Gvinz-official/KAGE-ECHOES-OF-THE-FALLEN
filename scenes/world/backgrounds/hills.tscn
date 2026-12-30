@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/hills_sky.png" id="hills_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/hills_far.png" id="hills_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/hills_mid.png" id="hills_mid"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/hills_near.png" id="hills_near"]
+
+[node name="HillsBackground" type="Node2D"]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+texture = ExtResource("hills_sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 6)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-7, 0)
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.09, 0.05)
+scroll_offset = Vector2(0, 56)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+texture = ExtResource("hills_far")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 0.11)
+scroll_offset = Vector2(0, 70)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+texture = ExtResource("hills_mid")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.36, 0.2)
+scroll_offset = Vector2(0, 120)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+texture = ExtResource("hills_near")
+centered = false
+
+[node name="Leaves" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Leaves"]
+position = Vector2(450, 120)
+amount = 26
+lifetime = 4.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 260)
+direction = Vector2(-1, 0.25)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 24
+initial_velocity_max = 58
+color = Color(0.72, 0.86, 0.5, 0.8)

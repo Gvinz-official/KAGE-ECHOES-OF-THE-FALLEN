@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("rei")])
+voices = PackedInt32Array(0)
+lines = Array[String](["Лёгкий. Будто на нём и правда никто не сидел."])
+requires = Array[StringName]([&"quest_chair/started"])
+forbids = Array[StringName]([&"quest_chair/taken"])
+sets = &"quest_chair/taken"

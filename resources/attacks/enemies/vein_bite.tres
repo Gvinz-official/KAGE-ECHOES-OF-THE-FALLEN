@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vein_bite"
+animation = &"bite"
+startup = 30
+active = 8
+recovery = 34
+chain_delay = 34
+damage = 17
+poise_damage = 0
+knockback = Vector2(150, -50)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 250.0
+hitbox = Rect2(-6, -62, 70, 58)

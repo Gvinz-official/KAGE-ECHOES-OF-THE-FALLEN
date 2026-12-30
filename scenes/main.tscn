@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="10_jscy8"]
 [ext_resource type="Script" path="res://scripts/ui/boss_bar.gd" id="16_2f3dj"]
 [ext_resource type="PackedScene" path="res://scenes/map/map_screen.tscn" id="18_pm3ni"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_screen.tscn" id="dialogue"]
+[ext_resource type="Script" path="res://scripts/progression/quest_keeper.gd" id="quests"]
 [ext_resource type="PackedScene" path="res://scenes/ui/relic_screen.tscn" id="relic_screen"]
 [ext_resource type="Script" path="res://scripts/progression/relic_keeper.gd" id="relic_keeper"]
 [ext_resource type="Script" path="res://scripts/ui/lesson_guide.gd" id="lessons"]
@@ -38,6 +40,10 @@
 
 [node name="SaveManager" type="Node" parent="." unique_id=1901967562]
 script = ExtResource("1_yc10j")
+
+[node name="QuestKeeper" type="Node" parent="." node_paths=PackedStringArray("save_manager")]
+script = ExtResource("quests")
+save_manager = NodePath("../SaveManager")
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=1554925046]
 
@@ -87,7 +93,7 @@ offset_bottom = 80.0
 mouse_filter = 2
 script = ExtResource("16_2f3dj")
 
-[node name="RoomTitle" type="Label" parent="UI" unique_id=565683496 node_paths=PackedStringArray("room_manager")]
+[node name="RoomTitle" type="Label" parent="UI" unique_id=565683496 node_paths=PackedStringArray("room_manager", "quests")]
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 48.0
@@ -98,6 +104,7 @@ theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.09, 1)
 theme_override_constants/outline_size = 5
 horizontal_alignment = 1
 script = ExtResource("3_85g3d")
+quests = NodePath("../../QuestKeeper")
 room_manager = NodePath("../../RoomManager")
 
 [node name="TouchControls" type="Control" parent="UI" unique_id=54717093]
@@ -140,6 +147,10 @@ touch_controls = NodePath("../TouchControls")
 
 [node name="WeaponScreen" parent="UI" node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("weapon_screen")]
 anchors_preset = 15
+room_manager = NodePath("../../RoomManager")
+touch_controls = NodePath("../TouchControls")
+
+[node name="DialogueScreen" parent="UI" node_paths=PackedStringArray("room_manager", "touch_controls") instance=ExtResource("dialogue")]
 room_manager = NodePath("../../RoomManager")
 touch_controls = NodePath("../TouchControls")
 

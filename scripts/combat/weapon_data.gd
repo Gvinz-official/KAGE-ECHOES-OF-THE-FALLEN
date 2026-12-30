@@ -44,6 +44,10 @@ const MASTERY_PARRY := 10
 ## Доля урона, проходящая через блок.
 @export_range(0.0, 1.0) var block_damage: float = 0.25
 @export var parry_ticks: int = 9
+## Блок закрывает от снарядов и сзади, и сверху (раскрытый зонт).
+@export var blocks_shots_around: bool = false
+## Блок в воздухе замедляет падение до этой скорости. 0 — не умеет.
+@export var glide_speed: float = 0.0
 ## Сколько тиков после уклонения тяжёлый удар станет выпадом.
 @export var dodge_link_ticks: int = 9
 ## Концентрация за точное уклонение.

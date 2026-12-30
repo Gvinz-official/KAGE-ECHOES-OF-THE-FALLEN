@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/drummer.tres" id="drummer"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("drummer")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["Три удара — он весел. Два — он зол. Один, протяжный, — он плачет.", "Смотрите на маску, а не на руки. Маска не врёт, врёт тот, кто под ней."])
+forbids = Array[StringName]([&"festival_square/FestivalHost"])

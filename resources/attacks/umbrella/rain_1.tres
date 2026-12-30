@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rain_1"
+animation = &"thrust"
+startup = 7
+active = 3
+recovery = 6
+chain_delay = 2
+damage = 7
+poise_damage = 14
+knockback = Vector2(20, 0)
+hitstop = 2
+shake = 0.8
+concentration_gain = 0
+lunge_speed = 120.0
+hitbox = Rect2(0, -34, 60, 22)
+concentration_cost = 50
+follow_up = &"rain_2"

@@ -33,6 +33,8 @@ var can_wall_cling: bool = false
 var can_air_jump: bool = false
 ## Ветер: на сколько сносит в этом тике, пикселей в секунду. Ставит WindZone.
 var drift: float = 0.0
+## Быстрее этого не падать: раскрытый меч-зонт. 0 — обычное падение. Ставит бой.
+var fall_cap: float = 0.0
 
 var _air_dodge_ready: bool = true
 var _air_jump_ready: bool = true
@@ -52,6 +54,10 @@ var _wall_lock: int = 0
 
 func is_clinging() -> bool:
 	return _wall_side != 0
+
+
+func is_gliding(body: CharacterBody2D) -> bool:
+	return fall_cap > 0.0 and not body.is_on_floor() and body.velocity.y > 0.0 and not is_clinging()
 
 
 func is_dodging() -> bool:
@@ -237,6 +243,8 @@ func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void
 	if body.velocity.y > 0.0:
 		gravity *= stats.fall_gravity_multiplier
 	body.velocity.y = minf(body.velocity.y + gravity * delta, stats.max_fall_speed)
+	if fall_cap > 0.0:
+		body.velocity.y = minf(body.velocity.y, fall_cap)
 	if is_clinging():
 		body.velocity.y = minf(body.velocity.y, stats.wall_slide_speed)
 

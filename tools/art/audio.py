@@ -305,6 +305,64 @@ def widow():
     return tr.finish('widow', 1.8, -18, 5000)
 
 
+def quarter():
+    """Квартал красных фонарей: тёплый праздник, где мелодия всё время начинается сначала."""
+    tr = Track(92, 96)
+    for i, ch in enumerate((('D2', 'A2', 'F3'), ('G2', 'D3', 'Bb3'), ('C2', 'G2', 'E3'), ('F2', 'C3', 'A3'), ('Bb1', 'F2', 'D3'), ('A1', 'E2', 'C#3'))):
+        for r in (0, 48): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.0 * tr.spb, 1.0, 1.4), 1.15, send=.5)
+    riff = ('D4:.5 F4:.5 A4:.5 F4:.5 D4:1 A3:1 D4:.5 F4:.5 A4:1 -:2', 'G3:.5 Bb3:.5 D4:.5 Bb3:.5 G4:1 D4:1 F4:.5 D4:.5 Bb3:1 -:2', 'C4:.5 E4:.5 G4:.5 E4:.5 C4:1 G3:1 C4:.5 D4:.5 E4:1 -:2',
+            'F3:.5 A3:.5 C4:.5 F4:.5 A4:1 F4:1 E4:.5 D4:.5 C4:1 -:2', 'Bb3:.5 D4:.5 F4:.5 D4:.5 Bb3:1 F3:1 Bb3:.5 C4:.5 D4:1 -:2', 'A3:.5 C#4:.5 E4:.5 C#4:.5 A3:1 E3:1 A3:.5 Bb3:.5 C#4:1 -:2')
+    for r in (0, 48):
+        for i, x in enumerate(riff): line(tr, sham, r + i * 8, x, .4, -.35, .35)
+    for b in range(0, 96, 4):
+        tr.add(b, taiko(64, .8, .5), .3, .2, .5); tr.add(b + 1.5, taiko(88, .4, .5), .14, -.3, .5); tr.add(b + 2, taiko(72, .6, .5), .22, .2, .5)
+        for k in (1, 3): tr.add(b + k, rim(.06, 1500), .07, .5, .4)
+    mel = 'A4:1.5 Bb4:.5 A4:1 F4:1 G4:2 A4:2 D5:1.5 C5:.5 Bb4:1 G4:1 A4:4 G4:1.5 A4:.5 G4:1 E4:1 F4:2 G4:2 A4:1.5 G4:.5 F4:1 D4:1 F4:4 D5:1.5 C5:.5 Bb4:1 A4:1 Bb4:2 F4:2 E4:1.5 F4:.5 G4:1 E4:1 C#4:4'
+    line(tr, shaku, 0, mel, .5, .2, .6); line(tr, koto, 48, mel, .36, .45, .5); line(tr, soft, 48, mel, .2, -.5, .8)
+    wind(tr, .04, 200, 700); return tr.finish('quarter', 2.0, -21, 4400)
+
+
+def festival():
+    """Бой с Распорядителем: тот же праздник, но барабан не даёт остановиться."""
+    tr = Track(144, 128); roots = ['D2', 'D2', 'G1', 'A1', 'Bb1', 'Bb1', 'G1', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); hot = i >= 16
+        for k, g in ((0, .75), (1.5, .4), (2, .6), (3, .35), (3.5, .45)): tr.add(b + k, taiko(52 if k in (0, 2) else 74, .6, 1.0), g, (k - 2) * .15, .2)
+        if hot or i % 4 == 3: [tr.add(b + k, taiko(92, .35, 1.1), .24, .4, .2) for k in (.5, 1, 2.5, 2.75, 3.25)]
+        for k in np.arange(0, 4, .5): tr.add(b + k, rim(.06, 1300 if k % 1 else 900), .1, -.5, .2)
+        for k, m in enumerate((1, 1.5, 2, 1.5, 2.4, 2, 1.5, 1.2)): tr.add(b + k * .5, shamisen(r * 2 * m, .35), .34, -.35, .2)
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (2, 3, 4.76)], 8.6 * tr.spb, .5, .5), .75, send=.4)
+    mel = 'D5:.5 F5:.5 A5:1 F5:.5 D5:.5 A4:1 D5:.5 F5:.5 G5:1 F5:1 -:1 G4:.5 Bb4:.5 D5:1 G5:.5 F5:.5 D5:1 C#5:.5 E5:.5 G5:1 E5:1 -:1 Bb4:.5 D5:.5 F5:1 Bb5:.5 A5:.5 F5:1 D5:.5 F5:.5 A5:1 F5:1 -:1 G5:1 F5:.5 E5:.5 D5:1 Bb4:1 A4:1 C#5:1 E5:1 A5:1'
+    line(tr, shaku, 0, mel, .62, .1, .4); line(tr, sham, 32, mel, .5, .3, .3); line(tr, shaku, 64, mel, .6, .1, .4); line(tr, koto, 64, mel, .34, .5, .4); line(tr, shaku, 96, mel, .62, -.1, .4); line(tr, lambda f, d: bell(f * 2, 1.8, .4) * .8, 96, mel, .18, .5, .7)
+    for b in (0, 64): tr.add(b, gong(4.0), .5, 0, .5)
+    return tr.finish('festival', 1.6, -18, 5400)
+
+
+def vein():
+    """Погоня и бой с Жилой: стук колёс, цепи и то, что ползёт следом."""
+    tr = Track(156, 128); roots = ['E2', 'E2', 'F2', 'E2', 'C2', 'C2', 'D2', 'B1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); hot = i % 16 >= 8
+        for k in np.arange(0, 4, .5): tr.add(b + k, taiko(58 if k % 2 == 0 else 80, .4, 1.1), .62 if k % 2 == 0 else .26, (k % 1) - .25, .15)
+        for k in (0, .25, 2, 2.25): tr.add(b + k, rim(.07, 520), .22, .4, .2)  # стык рельсов
+        if hot: [tr.add(b + k, metal((980, 1710, 2630), .25, 14, .5), .14, -.5, .3) for k in (1, 3, 3.5)]
+        for k, m in enumerate((1, 1, 2, 1, 1.06, 1, 1.5, 1.41)): tr.add(b + k * .5, shamisen(r * 2 * m, .3), .36, -.3, .15)
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (1, 2, 2.83)], 8.6 * tr.spb, .4, .3), 1.0, send=.35)
+    mel = 'E4:2 F4:1 E4:1 B4:3 A4:1 G4:2 F4:2 E4:4 C5:2 B4:1 A4:1 F4:3 E4:1 D4:2 F4:2 B3:4'
+    for b, g in ((0, .5), (32, .6), (64, .6), (96, .66)): line(tr, shaku, b, mel, g, .15, .45)
+    line(tr, sham, 64, mel, .4, .45, .3); line(tr, sham, 96, mel, .46, .45, .3)
+    for b in (0, 32, 64, 96): tr.add(b, gong(3.4, 74), .5, 0, .4)
+    return tr.finish('vein', 1.4, -18, 4800)
+
+
+def quarter_sounds():
+    save('drum', pad_to((0, thud(84, .5, 1.4, .9, 120, 1800, 9)), (0, rim(.05, 620) * .5)), .9, .5)
+    n = int(1.1 * R); t = tm(1.1)[:n]; save('rumble', np.tanh(band(n, 30, 240) * np.sin(np.pi * np.minimum(t / 1.1, 1)) * (1 + .5 * np.sin(t * 60)) * 2), .8, .3)
+    save('cart', pad_to((0, rim(.1, 260)), (.02, metal((420, 910, 1500), .5, 9, .6) * .6), (.12, rim(.08, 320)), (.3, rim(.08, 300) * .8), (.42, rim(.08, 340) * .8)), .6, .3)
+    save('cart_stop', pad_to((0, metal((2200, 3100, 4300), .5, 6, .3) * .5), (.3, thud(90, .3, 1.2, .9)), (.32, metal((420, 910), .4, 9, .6) * .5)), .6, .3)
+    save('wood_break', pad_to((0, rim(.1, 420)), (.01, thud(130, .2, .8, 1.2, 300, 3400, 18)), (.05, rim(.08, 700) * .7), (.09, rim(.06, 540) * .5)), .7, .25)
+
+
 def city_sounds():
     t = tm(.6); save('fire', pad_to((0, whoosh(.34, 240, 1900) * 1.2), (.05, band(len(t), 500, 5200) * np.exp(-t * 7) * (.5 + .5 * (rng.random(len(t)) > .6)))), .6, .3)
     save('thread', pad_to((0, pluck(hz('A5'), .5, 1.8, .25, .1, .05)), (.03, metal((2600, 3900, 5300), .4, 12, .3) * .5)), .5, .5)
@@ -537,5 +595,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
     for n in todo: globals()[n]()

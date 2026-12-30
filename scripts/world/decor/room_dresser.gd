@@ -18,6 +18,8 @@ const STREET_LAMP := preload("res://assets/props/street_lamp.png")
 const CRYSTALS := preload("res://assets/props/crystal_cluster.png")
 const FURNACE := preload("res://assets/props/furnace.png")
 const BRAZIER := preload("res://assets/props/brazier.png")
+const GARLAND := preload("res://assets/props/lantern_garland.png")
+const FORGE := preload("res://assets/props/forge.png")
 const TOP := 1
 const BOTTOM := 4
 const ROWS := 8 ## рядов на тему
@@ -34,6 +36,8 @@ static var LAMPS: Dictionary[Texture2D, Array] = {
 	STREET_LAMP: [9.0, Color(1.0, 0.46, 0.22, 0.36), Vector2(0.0, -19.0)],
 	CRYSTALS: [7.0, Color(0.5, 0.42, 1.0, 0.36), Vector2(0.0, 8.0)],
 	BRAZIER: [9.0, Color(1.0, 0.4, 0.24, 0.38), Vector2(0.0, -12.0)],
+	GARLAND: [9.0, Color(1.0, 0.5, 0.26, 0.3), Vector2(0.0, 2.0)],
+	FORGE: [11.0, Color(1.0, 0.46, 0.2, 0.42), Vector2(-12.0, 18.0)],
 	FURNACE: [12.0, Color(1.0, 0.46, 0.2, 0.42), Vector2(0.0, 22.0)],
 }
 const SHRINE_LIGHT := Color(0.34, 0.62, 1.0, 0.28)
@@ -50,7 +54,7 @@ static func dress(room: Room) -> void:
 	if decor != null:
 		for child in decor.get_children():
 			var sprite := child as Sprite2D
-			if sprite == null or not LAMPS.has(sprite.texture):
+			if sprite == null or not sprite.visible or not LAMPS.has(sprite.texture):
 				continue
 			var lamp: Array = LAMPS[sprite.texture]
 			var middle := sprite.get_rect().get_center()

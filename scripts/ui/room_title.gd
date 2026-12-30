@@ -3,6 +3,7 @@ extends Label
 ## Ненадолго показывает название комнаты или новую способность.
 
 @export var room_manager: RoomManager
+@export var quests: QuestKeeper
 
 var _tween: Tween
 
@@ -16,7 +17,15 @@ func _ready() -> void:
 		show_text(tr("%s повержен") % tr(data.display_name), 3.5))
 	room_manager.save_manager.state.ability_unlocked.connect(_show_ability)
 	room_manager.save_manager.state.weapon_found.connect(_show_weapon)
+	quests.advanced.connect(_show_quest)
 	room_manager.save_manager.state.relic_found.connect(_show_relic)
+
+
+## Чем кончилось — тоже новость: последняя строка задания говорит о награде.
+func _show_quest(quest: QuestData, progress: int) -> void:
+	var heading := "Задание выполнено: %s" if progress == quest.flags.size() \
+		else "Новое задание: %s" if progress == 1 else "Задание: %s"
+	show_text("%s\n%s" % [tr(heading) % tr(quest.title), tr(quest.steps[progress - 1])], 4.5)
 
 
 func _show_ability(id: StringName) -> void:

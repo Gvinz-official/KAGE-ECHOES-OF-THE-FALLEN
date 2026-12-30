@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/smith.tres" id="smith"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("smith")])
+voices = PackedInt32Array(0, 0, 0, 0)
+lines = Array[String](["Я надевал на неё цепи. Мне и снимать. Спасибо, что придержал.", "Покажи меч. …Это моя работа. Единственная, которую я просил не забирать.", "Человек в белой маске тогда промолчал. Ты бы на него посмотрел. Плечи — как у тебя.", "Я пойду к ней. Только не говорите ей, сколько прошло."])
+requires = Array[StringName]([&"vein_run/CrystalVein"])
+forbids = Array[StringName]([&"quest_smith/freed"])
+sets = &"quest_smith/freed"

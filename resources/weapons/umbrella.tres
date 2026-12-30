@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_umbrella_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/objects/weapon_umbrella.png" id="icon"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/light_1.tres" id="a0"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/light_2.tres" id="a1"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/light_3.tres" id="a2"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/finisher.tres" id="a3"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/flow_heavy.tres" id="a4"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/heavy.tres" id="a5"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/air_light.tres" id="a6"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/air_slam.tres" id="a7"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/dodge_thrust.tres" id="a8"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/counter.tres" id="a9"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/launcher.tres" id="a10"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/rain_1.tres" id="a11"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/rain_2.tres" id="a12"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/rain_3.tres" id="a13"]
+[ext_resource type="Resource" path="res://resources/attacks/umbrella/bloom.tres" id="a14"]
+
+[resource]
+script = ExtResource("weapon")
+id = &"umbrella"
+display_name = "Меч-зонт"
+description = "Блок почти не пропускает урон и ловит снаряды с любой стороны.
+Блок в воздухе: плавный спуск."
+hint = "Квартал красных фонарей"
+summary = "Блок ловит снаряды отовсюду"
+frames = ExtResource("frames")
+icon = ExtResource("icon")
+attacks = Array[ExtResource("attack")]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9"), ExtResource("a10"), ExtResource("a11"), ExtResource("a12"), ExtResource("a13"), ExtResource("a14")])
+ground_light = &"light_1"
+ground_heavy = &"heavy"
+air_light = &"air_light"
+air_heavy = &"air_slam"
+dodge_heavy = &"dodge_thrust"
+parry_heavy = &"counter"
+launcher = &"launcher"
+technique = &"rain_1"
+block_damage = 0.12
+blocks_shots_around = true
+glide_speed = 70.0
+parry_ticks = 8

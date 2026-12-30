@@ -21,7 +21,7 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`), арену держит `BossArena`.
 - Общие правила против спама — в `Boss`: `_reads()` (третий одинаковый удар) и `is_steady()` (твёрд после оглушения). Наследник, который принимает удар в обход `super`, должен брать урон стойке из `_get_poise_damage()`. Проверяет `tests/test_spam.gd`.
 - Учебный двор: `training_yard` (`WorldGraph.intro_room`), таблички — `LessonBoard`, решётки — `LessonGate`. Подсказки о боссах — `LessonGuide.BOSS_LESSONS`.
 - Свет комнаты — `RoomLight` (лампы в `RoomDresser.LAMPS`), опоры фонарей и помостов — `Supports`: оба строятся сами при загрузке. Надписи в комнате ставить на `z_index` выше 1, иначе свет их затемнит.
@@ -43,6 +43,11 @@
 - Без цвета зал делает материал `gray.gdshader` на узлах `Tiles` и `Decor`.
 - Сначала все локации, потом исправления: замечания копить в `docs/ROADMAP.md`, раздел «Что исправлять после локаций».
 - `Lift` и `FallingCrystal` считают время тиками. Подъёмник — тонкая платформа (слой 2).
+- Разговор: `Npc` (список `DialogueData`, берётся первый, где `fits()`) → `Room.dialogue_requested` → `DialogueScreen` (пауза, портрет). Реплика — до 100 знаков, помещается в окно на обоих языках. Портреты — `tools/art/portraits.py`.
+- Задание: `QuestData` в `resources/quests/`, порядок — `QuestData.ORDER`; ход — флаги `WorldState` по порядку, отдельного сохранения нет. Новость показывает `QuestKeeper` → `RoomTitle`, список — `JournalScreen` (карта → «Журнал»). Предмет задания — `FlagItem`, украшение по флагу — `FlagDecor`. Награда кузнеца — `PlayerProgression._apply_blade()`.
+- Квартал красных фонарей мирный: враги только в `umbrella_yard` и `festival_square`. `FestivalHost`: маска показывает следующий приём, во второй фазе она пустая.
+- Погоня: `RideCart` (сама везёт тех, кто стоит) → `VeinChaser` (не убить, удар отталкивает; после конца пути — флаг `vein_run/reached`) → `RailBarrier`; потом бой `CrystalVein`, `SmithAlly` оглушает её молотом. Под полом она неуязвима.
+- Меч-зонт: `WeaponData.blocks_shots_around` и `glide_speed` → `MovementController.fall_cap`.
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
 - Хватка стены — в `MovementController._update_wall()`, работает и у Эхо. Потолок комнаты ставит `Room._add_lid()`.
 - Воспоминания: `MemoryData` в `resources/memories/` и список в `WorldGraph`. Осколок (`MemoryShard`) и свиток (`MemoryScroll`) просят показ через `Room.memory_requested`, показывает `MemoryScene` (игра на паузе). Осколок — находка: увеличить `secret_count` комнаты.
@@ -81,4 +86,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

@@ -68,6 +68,7 @@ func reset() -> void:
 	_air_attack_used = false
 	_parry_bonus_left = 0
 	_is_cup_ready = false
+	movement.fall_cap = 0.0
 	if duel != null:
 		duel.reset()
 	_update_movement_lock()
@@ -156,6 +157,7 @@ func tick(frame: InputFrame) -> void:
 		if frame.is_held(InputFrame.Btn.BLOCK) and _can_guard():
 			state = State.GUARD
 	_update_movement_lock()
+	movement.fall_cap = combo.weapon.glide_speed if _can_glide(frame) else 0.0
 
 
 func _update_timers() -> void:
@@ -261,6 +263,11 @@ func _pick_attack() -> StringName:
 	return weapon.ground_heavy if heavy else weapon.ground_light
 
 
+func _can_glide(frame: InputFrame) -> bool:
+	return combo.weapon.glide_speed > 0.0 and state == State.FREE and frame.is_held(InputFrame.Btn.BLOCK) \
+		and not player.is_on_floor() and not movement.is_dodging()
+
+
 func _update_movement_lock() -> void:
 	movement.locked = state != State.FREE
 	movement.drive_speed = 0.0
@@ -298,7 +305,8 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 		return HitInfo.Result.IGNORED
 
 	var from_front := (hit.attacker.global_position.x - player.global_position.x) * movement.facing >= 0.0
-	if state == State.GUARD and from_front:
+	var is_shot := not hit.attacker is Enemy and not hit.attacker is Fighter
+	if state == State.GUARD and (from_front or (is_shot and combo.weapon.blocks_shots_around)):
 		if guard.is_parrying():
 			guard.parry_succeeded()
 			concentration.add(PARRY_CONCENTRATION + (WeaponData.MASTERY_PARRY if combo.mastery >= 3 else 0))

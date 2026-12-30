@@ -11,6 +11,10 @@ const SOUL_BREAK := &"soul_break"
 const PHANTOM_GUARD := &"phantom_guard"
 const SHADOW_STEP := &"shadow_step"
 
+## Дзин вернулся к горну: так он благодарит за спасение.
+const SMITH := &"quest_smith/done"
+const SMITH_BONUS := 0.1
+
 @export var save_manager: SaveManager
 @export var player: Player
 @export var upgrades: Array[UpgradeData]
@@ -22,6 +26,7 @@ func _ready() -> void:
 	_base_health = player.health.maximum
 	save_manager.state.upgrades_changed.connect(_apply)
 	save_manager.state.ability_unlocked.connect(func(_id: StringName) -> void: _apply())
+	save_manager.state.changed.connect(_apply_blade) # кузнец появляется по флагу
 	_apply()
 
 
@@ -31,9 +36,14 @@ func _apply() -> void:
 	player.movement.can_air_jump = save_manager.state.has_ability(SHADOW_STEP)
 	player.echo.can_soul_break = save_manager.state.has_ability(SOUL_BREAK)
 	player.echo.can_shield = save_manager.state.has_ability(PHANTOM_GUARD)
-	player.combat.runner.damage_scale = 1.0 + _get_bonus(BLADE)
+	_apply_blade()
 	player.health.set_maximum(_base_health + roundi(_get_bonus(BODY)))
 	player.echo.max_energy = player.echo.stats.max_energy + _get_bonus(ECHO)
+
+
+func _apply_blade() -> void:
+	player.combat.runner.damage_scale = 1.0 + _get_bonus(BLADE) \
+		+ (SMITH_BONUS if save_manager.state.has_flag(SMITH) else 0.0)
 
 
 func _get_bonus(id: StringName) -> float:

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/host_spin.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/festival.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"festival_host"
+display_name = "Распорядитель праздника"
+max_health = 460
+poise = 95
+shards = 200
+attack = ExtResource("a")
+stagger_ticks = 60
+parried_ticks = 62
+knockback_scale = 0.2
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+chase_speed = 78.0
+sight = Vector2(900, 400)
+lose_distance = 2000.0
+attack_range = 66.0
+attack_cooldown_ticks = 40

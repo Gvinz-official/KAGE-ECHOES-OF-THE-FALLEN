@@ -52,6 +52,8 @@ func _pick_animation(on_floor: bool) -> StringName:
 		return &"dodge"
 	if player.movement.is_clinging():
 		return &"cling"
+	if player.movement.is_gliding(player):
+		return &"glide"
 	if not on_floor:
 		return &"jump" if player.velocity.y < 0.0 else &"fall"
 	if absf(player.velocity.x) > 10.0:

@@ -10,7 +10,7 @@ const ICON_SIZE := Vector2(60, 20)
 var _buttons: Array[Button] = []
 var _close_requested: bool = false
 
-@onready var _list: VBoxContainer = $Panel/List
+@onready var _rows: VBoxContainer = $Panel/List/Scroll/Rows ## длинный список прокручивается сам
 @onready var _mastery: Label = $Panel/List/Mastery
 @onready var _close: Button = $Panel/List/Close
 
@@ -23,9 +23,8 @@ func _ready() -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.custom_minimum_size = Vector2(560.0, 52.0)
 		button.pressed.connect(_equip.bind(id))
-		_list.add_child(button)
+		_rows.add_child(button)
 		_buttons.append(button)
-	_list.move_child(_close, -1)
 	room_manager.room_entered.connect(func(_data: RoomData) -> void: _watch_room())
 	_watch_room()
 

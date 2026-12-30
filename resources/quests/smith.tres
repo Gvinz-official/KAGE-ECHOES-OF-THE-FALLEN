@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"smith"
+title = "Он вышел на минуту"
+giver = "О-Рин, Дом Камелии"
+flags = Array[StringName]([&"quest_smith/started", &"quest_smith/lamplighter", &"quest_smith/bag", &"quest_smith/lamp", &"quest_smith/run", &"quest_smith/freed", &"quest_smith/met", &"quest_smith/done"])
+steps = Array[String](["Муж О-Рин вышел за углём и не вернулся. Расспросить фонарщика на Улице красных фонарей.", "Кузнеца увели вдоль канала. Поискать его сумку под Улицей фонарей.", "В сумке гребень и бумага: «Забытая кузня, до погашения лампы». Люк — на востоке Рудных ходов.", "Лампа погасла. Поговорить с Дзином.", "Проснулась Жила. Бежать по рельсам и не дать ей догнать Дзина.", "Дзин свободен. Он пошёл в Дом Камелии.", "Дзин ставит горн в додзё. Заглянуть к нему.", "Дзин закалил клинки: всё оружие бьёт сильнее на 10%."])

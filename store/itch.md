@@ -27,12 +27,13 @@ The Emperor wanted to defeat death and locked the souls of warriors inside their
 
 **Record yourself.** Record your attacks, jumps and blocks, and the Echo will repeat them at your side. Strike a foe from two directions, hold down two plates at once, swap places to slip away from a blow.
 
-- Six regions joined into one world
-- Seven bosses, each with rules of its own
-- Four weapons with their own combos and techniques
+- Seven regions joined into one world
+- Nine bosses, each with rules of its own
+- People to talk to and a first quest: find a smith who never came home
+- Five weapons with their own combos and techniques
 - Eight relics that change the way you fight
 - A separate co-op story for two devices on the same Wi-Fi: three chapters with bosses built for two
-- Duels for two, on one device or over Wi-Fi: three arenas, four weapons, one keyboard or gamepads
+- Duels for two, on one device or over Wi-Fi: three arenas, five weapons, one keyboard or gamepads
 - Three endings, one of them hidden
 - English and Russian, keyboard and gamepad, no internet needed
 
@@ -70,4 +71,4 @@ This is an early version. Please tell me in the comments what broke, where you g
 
 Император хотел победить смерть и запер души воинов в клинках. Империя погибла. Среди её руин просыпается **Рэй** — ронин, который не помнит себя. В его катане живёт Эхо, и оно знает об этом мире больше, чем он.
 
-Запишите свои удары, прыжки и блоки — и Эхо повторит их рядом с вами. Шесть регионов, семь боссов, четыре вида оружия, восемь реликвий и три концовки. Игра полностью на русском: **Settings → Language**.
+Запишите свои удары, прыжки и блоки — и Эхо повторит их рядом с вами. Семь регионов, девять боссов, пять видов оружия, восемь реликвий и три концовки. Игра полностью на русском: **Settings → Language**.

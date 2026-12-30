@@ -15,6 +15,8 @@ signal weapons_requested
 signal relics_requested
 ## Рэй у святилища хочет перейти к другому.
 signal travel_requested
+## Рэй заговорил с человеком.
+signal dialogue_requested(dialogue: DialogueData)
 ## Рэй коснулся осколка памяти или открыл свиток: point — место на полу.
 signal memory_requested(memory: MemoryData, point: Vector2)
 ## Рэй выбрал концовку в Сердце клинков.

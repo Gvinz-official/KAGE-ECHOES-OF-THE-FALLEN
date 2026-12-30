@@ -508,6 +508,91 @@ def heart_blades():
     part('empty_sheath', 48, 64, sheath, rim=(150, 150, 170)); part('nameless_blade', 48, 64, nameless, rim=(230, 230, 240)); part('still_blade', 48, 32, still)
 
 
+def quarter_props():
+    """Квартал красных фонарей, старая кузня и Жила."""
+    seed(131); WOOD = wood((52, 28, 34), (122, 70, 58), (180, 116, 82)); LAC = wood((78, 12, 26), (176, 38, 46), (232, 92, 74)); DARK = wood((26, 18, 28), (64, 44, 52), (104, 76, 74))
+    IRON = iron((38, 40, 56), (92, 98, 122), (164, 174, 200)); PAPER = ramp((150, 40, 32), (238, 104, 62), (255, 206, 132)); GOLD = iron((110, 72, 36), (222, 172, 88), (255, 232, 150)); FIRE = (255, 224, 150)
+    CR = ramp((58, 40, 130), (134, 112, 236), (214, 206, 255))
+    def glow_lamp(c, x, y, rx=5, ry=6):
+        c.line((x, y - ry - 3), (x, y - ry), (60, 34, 40)); c.ellipse((x, y), rx, ry, PAPER, shade=.25); c.rect(x - 2, y - ry - 1, x + 2, y - ry + .6, GOLD[1]); c.rect(x - 2, y + ry - .6, x + 2, y + ry + 1, GOLD[1])
+        c.line((x, y - ry * .45), (x, y + ry * .45), FIRE, width=2, glow=True)
+    def gate(c):  # ворота квартала
+        for x in (22, 138):
+            c.round_(x - 6, 34, x + 6, 112, LAC); c.box(x - 9, 104, x + 9, 112, stone_((40, 38, 52), (92, 88, 108), (144, 140, 162)))
+            c.box(x - 7, 60, x + 7, 63, GOLD)
+        c.poly([(2, 30), (10, 18), (150, 18), (158, 30)], DARK, base=1, folds=[((x, 18), (x + (x - 80) * .06, 30), 0) for x in range(14, 150, 8)]); c.poly([(20, 18), (30, 6), (130, 6), (140, 18)], DARK, base=2, folds=[((x, 6), (x + (x - 80) * .06, 18), 0) for x in range(34, 130, 8)])
+        c.capsule((0, 30), (160, 30), 1.8, 1.8, GOLD); c.capsule((28, 6), (132, 6), 1.8, 1.8, GOLD); c.box(8, 34, 152, 41, LAC); c.box(28, 46, 132, 50, LAC)
+        c.box(62, 32, 98, 52, DARK); c.box(65, 34, 95, 50, wood((120, 78, 40), (226, 178, 98), (255, 226, 150)))
+        for x in (72, 80, 88): c.line((x, 37), (x, 47), (70, 20, 30), width=2); c.line((x - 3, 40), (x + 3, 40), (70, 20, 30)); 
+        for x in (42, 118): glow_lamp(c, x, 62, 7, 9)
+    part('quarter_gate', 160, 112, gate, 'props')
+    def garland(c):
+        pts = [(i * 8, 3 + 9 * math.sin(math.pi * i / 16)) for i in range(17)]
+        for a, b in zip(pts, pts[1:]): c.line(a, b, (70, 40, 46))
+        for i in (2, 5, 8, 11, 14): glow_lamp(c, pts[i][0], pts[i][1] + 11, 4.4, 5.4)
+    part('lantern_garland', 128, 34, garland, 'props')
+    def tea(c):
+        c.box(2, 12, 46, 16, LAC); c.box(5, 16, 9, 24, LAC); c.box(39, 16, 43, 24, LAC); pot = stone_((40, 44, 60), (96, 108, 132), (160, 176, 200))
+        c.ellipse((17, 8), 5.4, 4.6, pot); c.capsule((22, 8), (26, 5), 1.2, .8, pot); c.line((13, 4), (21, 4), (60, 66, 84), width=2); c.ellipse((33, 10), 2.6, 2.2, stone_((120, 110, 110), (222, 212, 204), (255, 250, 240))); c.ellipse((40, 10), 2.2, 2.0, stone_((120, 110, 110), (222, 212, 204), (255, 250, 240)))
+    part('tea_table', 48, 24, tea, 'props')
+    def rack(c):  # мастерская зонтов
+        c.box(4, 50, 60, 55, WOOD); c.box(8, 8, 12, 50, WOOD); c.box(52, 8, 56, 50, WOOD); c.box(4, 10, 60, 13, WOOD)
+        for x, tone in ((17, ((80, 12, 30), (184, 44, 54), (240, 120, 96))), (28, ((40, 48, 86), (92, 112, 168), (160, 184, 224))), (39, ((100, 72, 36), (212, 168, 90), (250, 224, 150)))):
+            c.line((x + 4, 48), (x + 4, 12), (120, 84, 56), width=2, sep=True); c.poly([(x + 4, 13), (x + 8.4, 42), (x - .4, 42)], ramp(*tone), base=2, folds=[((x + 4, 14), (x + 2, 42), 0), ((x + 4, 14), (x + 6, 42), 3)])
+    part('umbrella_rack', 64, 56, rack, 'props')
+    def open_umbrella(c):  # раскрытый зонт сохнет на земле
+        MAT = ramp((80, 12, 30), (184, 44, 54), (240, 120, 96)); rim = [(32 + 29 * math.cos(math.radians(a)), 31 + 27 * math.sin(math.radians(a))) for a in range(180, 361, 20)]
+        c.poly(rim, MAT, base=2, folds=[((32, 5), r, 0 if i % 2 else 3) for i, r in enumerate(rim[1:-1])])
+        for a, b in zip(rim, rim[1:]): c.line(a, b, (250, 214, 150))
+        c.line((32, 1), (32, 6), (240, 230, 220), width=2)
+    part('open_umbrella', 64, 34, open_umbrella, 'props')
+    def forge(c):  # горн с мехами
+        BR = stone_((44, 32, 40), (100, 72, 72), (156, 116, 102)); c.poly([(4, 64), (52, 64), (48, 30), (8, 30)], BR, base=1); c.poly([(10, 30), (46, 30), (38, 6), (20, 6)], BR, base=1); c.box(18, 0, 40, 7, BR)
+        for y in (38, 47, 56): c.line((7, y), (49, y), (56, 40, 46))
+        c.poly([(16, 56), (40, 56), (38, 42), (28, 38), (18, 42)], ramp((30, 10, 16), (110, 28, 22)), base=0)
+        for x, h in ((20, 7), (25, 12), (30, 9), (35, 11)): c.poly([(x - 3, 56), (x, 56 - h), (x + 3, 56)], ramp((200, 60, 24), (255, 150, 60), (255, 236, 160)), base=2); c.line((x, 55), (x, 57 - h * .6), (255, 226, 140), width=2, glow=True)
+        c.poly([(54, 58), (78, 62), (78, 40), (54, 48)], WOOD, folds=[((60, 47), (60, 59), 0), ((67, 44), (67, 60), 0), ((73, 42), (73, 61), 0)]); c.line((78, 44), (78, 30), (120, 84, 56), width=2)
+    part('forge', 80, 64, forge, 'props')
+    def bag(c):  # потерянный мешок, из него видно гребень
+        SACK = Mat(ramp((66, 48, 46), (148, 114, 88), (204, 170, 126)), 'cloth'); c.poly([(3, 23), (21, 23), (22, 15), (16, 9), (8, 9), (2, 15)], SACK, base=1, folds=[((12, 9), (9, 22), 0), ((13, 9), (16, 22), 3)]); c.capsule((8, 9), (16, 9), 1.2, 1.2, LAC); c.poly([(8, 8), (16, 8), (18, 4), (6, 4)], SACK, base=2)
+        c.poly([(14, 7), (22, 3), (21, 0), (13, 4)], GOLD, base=2)
+    part('lost_bag', 24, 24, bag)
+    def ride(c):  # вагонетка-платформа: стоят на досках, верх на y = 4
+        for x in (20, 60): c.ellipse((x, 28), 6, 6, IRON); c.ellipse((x, 28), 2.2, 2.2, DARK, sep=False)
+        c.poly([(5, 8), (75, 8), (70, 24), (10, 24)], WOOD, folds=[((7, 13), (73, 13), 0), ((8, 18), (72, 18), 0)]); c.box(1, 3, 79, 8, WOOD); c.capsule((9, 24), (71, 24), 1.6, 1.6, IRON)
+        for x in (12, 40, 68): c.box(x - 1.6, 4, x + 1.6, 24, IRON)
+        for x in (4, 76): glow_lamp(c, x, 17, 3, 4)
+    part('ride_cart', 80, 34, ride)
+    def barrier(c):  # завал поперёк рельсов
+        c.capsule((3, 39), (21, 6), 2.4, 2.2, WOOD); c.capsule((21, 39), (3, 8), 2.4, 2.2, WOOD); c.capsule((1, 21), (23, 19), 2.2, 2.2, WOOD)
+        for q in ((12, 21), (6, 12), (18, 13)): c.dot(q, IRON[3], glow=False)
+        for x, h in ((9, 6), (15, 4)): c.poly([(x - 3, 39), (x, 39 - h * 2), (x + 3, 39)], CR, base=2)
+    part('rail_barrier', 24, 40, barrier)
+    SHELL = iron((34, 24, 58), (86, 66, 130), (160, 140, 214)); BONE = ramp((90, 76, 100), (200, 186, 206), (250, 242, 250)); CHAIN = (150, 156, 184)
+    def head(c):  # голова Жилы смотрит вправо
+        for a, b, e in (((44, 34), (58, 40), (62, 31)), ((44, 38), (55, 47), (62, 42))): c.capsule(a, b, 3.0, 2.2, BONE); c.capsule(b, e, 2.2, .7, BONE, sep=False)
+        c.poly([(2, 12), (16, 4), (34, 5), (50, 16), (54, 28), (46, 38), (26, 42), (6, 36), (0, 24)], SHELL, base=1, round_=7, folds=[((16, 5), (12, 39), 0), ((30, 5), (28, 41), 0)])
+        c.poly([(34, 26), (54, 28), (46, 38), (30, 38)], BONE, base=1)
+        for x, y, h, d in ((14, 7, 12, -4), (22, 5, 14, -5), (31, 6, 10, -3)): c.poly([(x - 4, y + 3), (x + d, y - h * .8), (x + 4, y + 3)], CR, base=2)
+        for x, y in ((40, 18), (45, 21), (36, 23)): c.ellipse((x, y), 2.4, 2.2, ramp((90, 20, 20), (220, 70, 40))); c.line((x - 1, y), (x + 1, y), (255, 214, 120), width=2, glow=True)
+        c.capsule((48, 14), (60, 4), 1.0, .5, SHELL); c.capsule((44, 11), (50, 1), 1.0, .5, SHELL)
+        for i in range(7): c.ellipse((4 + i * 5.4, 27 + math.sin(i) * 1.4), 2.0, 1.4, IRON, shade=.2 * (i % 2)); 
+    part('vein_head', 64, 48, head, power=.42)
+    def segment(c):  # кольцо туловища: панцирь, кристалл и цепь
+        c.poly([(3, 10), (12, 5), (26, 5), (33, 12), (33, 28), (25, 34), (11, 34), (3, 27)], SHELL, base=1, round_=6, folds=[((27, 6), (27, 33), 0)])
+        c.poly([(7, 9), (13, -1), (18, 8)], CR, base=2); c.poly([(16, 8), (23, 1), (25, 9)], CR, base=1); c.line((9, 14), (22, 13), SHELL[3])
+        for i in range(6): c.ellipse((4 + i * 5.6, 22 + (i % 2) * 1.2), 2.2, 1.5, IRON, shade=.25 * (i % 2))
+    part('vein_segment', 36, 36, segment, power=.42)
+    def tail(c):
+        c.poly([(44, 4), (44, 20), (30, 22), (2, 13), (30, 2)], SHELL, base=1, round_=5, folds=[((34, 3), (34, 21), 0), ((22, 6), (22, 19), 0)]); c.capsule((10, 11), (1, 3), 1.6, .5, BONE); c.capsule((10, 14), (1, 22), 1.6, .5, BONE); c.poly([(28, 4), (33, -2), (38, 4)], CR, base=2)
+    part('vein_tail', 44, 24, tail, power=.42)
+    def leg(c): c.capsule((3, 3), (12, 8), 1.8, 1.4, SHELL); c.capsule((12, 8), (9, 21), 1.4, .5, BONE)
+    part('vein_leg', 16, 24, leg)
+    def gasa(c):
+        PAP = ramp((96, 16, 34), (196, 46, 58), (246, 122, 98)); c.line((2, 6), (10, 6), (126, 86, 56), width=2, sep=True); c.capsule((11, 6), (27, 6), 2.6, 1.4, PAP); c.line((12, 6), (26, 6), PAP[0]); c.line((28, 6), (39, 6), (232, 246, 255), width=1 + c.fine, glow=True)
+    part('weapon_umbrella', 42, 12, gasa)
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -537,4 +622,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); save_fine()

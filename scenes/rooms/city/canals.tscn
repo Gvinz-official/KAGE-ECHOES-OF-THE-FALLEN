@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
+[ext_resource type="Texture2D" path="res://assets/objects/lost_bag.png" id="bag"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/light_wall.tscn" id="light_wall"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/cave.tscn" id="bg_cave"]
@@ -200,3 +202,9 @@ flag = &"light_canals"
 [node name="VeiledShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(1712, 320)
 amount = 30
+
+[node name="SmithBag" parent="Objects" instance=ExtResource("flag_item")]
+position = Vector2(328, 416)
+texture = ExtResource("bag")
+flag = &"quest_smith/bag"
+needs = &"quest_smith/lamplighter"

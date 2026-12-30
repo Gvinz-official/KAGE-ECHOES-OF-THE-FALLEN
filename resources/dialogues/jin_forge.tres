@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/smith.tres" id="smith"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("smith")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Горн тянет, вода холодная. Давно так хорошо не было.", "Дай клинки. Все, что найдёшь, — тоже неси. Железо помнит, кто его закалял.", "Готово. Будет резать глубже. Это не плата. Это чтобы ты вернулся на чай."])
+requires = Array[StringName]([&"quest_smith/met"])
+forbids = Array[StringName]([&"quest_smith/done"])
+sets = &"quest_smith/done"

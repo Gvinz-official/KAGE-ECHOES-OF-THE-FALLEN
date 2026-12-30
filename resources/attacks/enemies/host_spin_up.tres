@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"host_spin_up"
+animation = &"spin_up"
+startup = 16
+active = 6
+recovery = 30
+chain_delay = 30
+damage = 15
+poise_damage = 0
+knockback = Vector2(140, -80)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 120.0
+hitbox = Rect2(-14, -70, 66, 68)

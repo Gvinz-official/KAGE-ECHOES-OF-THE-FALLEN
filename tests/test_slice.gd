@@ -35,7 +35,7 @@ func test_every_enemy_attack_has_telegraph() -> void:
 		# Волна и крик видны издалека; продолжение серии предупреждает первый удар.
 		if attack.id in [&"guardian_wave", &"duelist_rise", &"master_cut_back", &"voice_orb", &"voice_orb_returned",
 				&"widow_fan_back", &"widow_needle", &"widow_needle_returned", &"lantern_hit", &"lantern_fire", &"crystal_fall",
-				&"novice_riposte", &"mirror_slash_up", &"mirror_riposte", &"executioner_riposte", &"guard_slash_up", &"palace_arrow", &"palace_arrow_returned", &"emperor_sweep_back", &"keeper_sweep_back"]:
+				&"novice_riposte", &"mirror_slash_up", &"mirror_riposte", &"executioner_riposte", &"guard_slash_up", &"palace_arrow", &"palace_arrow_returned", &"emperor_sweep_back", &"keeper_sweep_back", &"host_spin_up", &"rail_splinters"]:
 			continue
 		_check(attack.startup >= 20, "%s: замах слишком короткий" % attack.id)
 

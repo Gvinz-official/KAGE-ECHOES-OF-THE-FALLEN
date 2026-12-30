@@ -1659,3 +1659,291 @@ msgstr "Play on one device"
 
 msgid "Подробная графика"
 msgstr "Detailed art"
+
+msgid "О-Рин"
+msgstr "O-Rin"
+
+msgid "Дзин"
+msgstr "Jin"
+
+msgid "Гость праздника"
+msgstr "Festival guest"
+
+msgid "Гостья праздника"
+msgstr "Festival guest"
+
+msgid "Барабанщик"
+msgstr "Drummer"
+
+msgid "Меч оставьте у порога, господин. …Не хотите? Тогда хоть не капайте на циновку."
+msgstr "Leave the sword at the door, sir. …No? Then at least don't drip on the mat."
+
+msgid "Меня зовут О-Рин. Чай хороший, музыка плохая, вечер длинный."
+msgstr "My name is O-Rin. The tea is good, the music is bad, the evening is long."
+
+msgid "Муж вышел за углём. Сказал — на минуту. Чай ещё тёплый."
+msgstr "My husband stepped out for charcoal. Just a minute, he said. The tea is still warm."
+
+msgid "Он кузнец, Дзин. Увидите — скажите, что я не сержусь. Почти."
+msgstr "He is a smith. Jin. If you see him, tell him I'm not angry. Almost."
+
+msgid "Спросите фонарщика на улице. Он видит всех, кто уходит."
+msgstr "Ask the lamplighter on the street. He sees everyone who leaves."
+
+msgid "Странно. Я подливаю кипяток, а чайник всё не пустеет."
+msgstr "Strange. I keep pouring, and the kettle never runs dry."
+
+msgid "Это его сумка. А гребень… он обещал мне гребень. Ещё весной."
+msgstr "That is his bag. And the comb… he promised me a comb. Back in spring."
+
+msgid "Почему бумага такая старая? Он же только что вышел."
+msgstr "Why is the paper so old? He only just left."
+
+msgid "Приведите его домой. Пожалуйста. Я больше не буду шутить."
+msgstr "Bring him home. Please. I won't joke any more."
+
+msgid "Ты быстро."
+msgstr "That was quick."
+
+msgid "Уголь был… далеко."
+msgstr "The charcoal was… far away."
+
+msgid "У тебя седая борода."
+msgstr "Your beard is grey."
+
+msgid "Пепел. Отмоется."
+msgstr "Ash. It will wash off."
+
+msgid "Чай остыл. Я согрею."
+msgstr "The tea has gone cold. I'll warm it."
+
+msgid "…Не надо. Дай я просто посижу."
+msgstr "…Don't. Let me just sit here."
+
+msgid "Он думает, я не заметила. Двадцать лет — это же видно по рукам."
+msgstr "He thinks I didn't notice. Twenty years — you can see it in the hands."
+
+msgid "Не говорите ему, что я знаю. Он так старался."
+msgstr "Don't tell him I know. He tried so hard."
+
+msgid "Она ничего не заметила. Правда ведь?"
+msgstr "She didn't notice a thing. Right?"
+
+msgid "У вас в додзё есть место для горна? Приду, как только допью."
+msgstr "Is there room for a forge in your dojo? I'll come once I finish this cup."
+
+msgid "Не подходи к лампе, обожжёт. Она горит, пока я должен работать."
+msgstr "Stay away from the lamp, it burns. It is lit for as long as I have to work."
+
+msgid "«Пока не погаснет». Так в приказе. Двадцать лет не гаснет."
+msgstr "\"Until it goes out.\" So says the order. Twenty years, and it never has."
+
+msgid "Жена? Она, поди, замужем давно. И правильно."
+msgstr "My wife? Married again long ago, I suppose. And rightly so."
+
+msgid "Гребень… ты нашёл гребень. Значит, она ещё ждёт. Погаси её. Прошу."
+msgstr "The comb… you found the comb. So she is still waiting. Put it out. I beg you."
+
+msgid "Погасла. …Погасла?"
+msgstr "It's out. …It's out?"
+
+msgid "Я столько раз видел это во сне, что не знаю, куда теперь идти."
+msgstr "I have dreamed of this so often that now I don't know where to go."
+
+msgid "Тихо. Слышишь, под полом? Лампа держала не только меня."
+msgstr "Hush. Hear that, under the floor? The lamp was holding more than me."
+
+msgid "Жила. Они сажали её на цепь двадцать лет подряд. К вагонетке! Бегом!"
+msgstr "The Vein. They kept it chained for twenty years. To the cart! Run!"
+
+msgid "Рельсы за дверью! Прыгай через завалы, я догоню!"
+msgstr "The rails are past the door! Jump the barricades, I'll catch up!"
+
+msgid "Я надевал на неё цепи. Мне и снимать. Спасибо, что придержал."
+msgstr "I was the one who chained it. Mine to unchain. Thank you for holding it still."
+
+msgid "Покажи меч. …Это моя работа. Единственная, которую я просил не забирать."
+msgstr "Show me that sword. …This is my work. The only one I begged them not to take."
+
+msgid "Человек в белой маске тогда промолчал. Ты бы на него посмотрел. Плечи — как у тебя."
+msgstr "The man in the white mask said nothing. You should have seen him. Shoulders like yours."
+
+msgid "Я пойду к ней. Только не говорите ей, сколько прошло."
+msgstr "I'm going to her. Just don't tell her how long it has been."
+
+msgid "Горн тянет, вода холодная. Давно так хорошо не было."
+msgstr "The forge draws well, the water is cold. It hasn't been this good in a long time."
+
+msgid "Дай клинки. Все, что найдёшь, — тоже неси. Железо помнит, кто его закалял."
+msgstr "Give me your blades. Bring me every one you find. Iron remembers who tempered it."
+
+msgid "Готово. Будет резать глубже. Это не плата. Это чтобы ты вернулся на чай."
+msgstr "Done. They will cut deeper. This isn't payment. It's so you come back for tea."
+
+msgid "Ещё не затупил? Значит, мало ходишь."
+msgstr "Not blunt yet? Then you don't walk enough."
+
+msgid "По вечерам хожу к ней. Каждый раз говорю: «Я на минуту». Смеётся."
+msgstr "I visit her in the evenings. Every time I say, \"Just for a minute.\" She laughs."
+
+msgid "Не бойтесь, господин. Я фонари зажигаю, а не людей."
+msgstr "Don't be afraid, sir. I light lanterns, not people."
+
+msgid "Масло кончилось давно. А они горят."
+msgstr "The oil ran out long ago. Yet they burn."
+
+msgid "Кузнец? Помню. Вышел за углём, а у ворот уже ждали. С бумагой."
+msgstr "The smith? I remember. He went out for charcoal, and they were waiting at the gate. With a paper."
+
+msgid "Повели низом, вдоль канала. Сумку он бросил сам: чтобы нашли."
+msgstr "They took him the low way, along the canal. He dropped his bag on purpose, so someone would find it."
+
+msgid "А впереди шёл человек в белой маске. Тихо шёл. Как вы."
+msgstr "And ahead walked a man in a white mask. Quietly. Like you."
+
+msgid "Канал под Улицей фонарей. Сумка, если крысы не съели, на западном берегу."
+msgstr "The canal under Lantern Street. The bag, if the rats left it, is on the west bank."
+
+msgid "Видел их обоих на мосту. Он нёс уголь. Полную корзину, представляете?"
+msgstr "Saw the two of them on the bridge. He was carrying charcoal. A full basket, imagine that."
+
+msgid "Вы на праздник? Как раз вовремя! Вы всегда вовремя."
+msgstr "Here for the festival? Just in time! You are always just in time."
+
+msgid "Я пришёл час назад. Или… Вы не помните, какой сегодня день?"
+msgstr "I came an hour ago. Or… Do you remember what day it is?"
+
+msgid "Неважно. Маску не снимайте, и всё будет хорошо."
+msgstr "Never mind. Keep your mask on, and all will be well."
+
+msgid "Музыка смолкла, и я вспомнил: у меня дочь дома одна."
+msgstr "The music stopped, and I remembered: my daughter is home alone."
+
+msgid "Она, наверное, уже старше меня."
+msgstr "She must be older than me by now."
+
+msgid "Танцуйте, господин! Кто остановится, на того посмотрит Распорядитель."
+msgstr "Dance, sir! The Master of the Feast looks at whoever stops."
+
+msgid "Он добрый. Он так смеётся, что ноги сами идут."
+msgstr "He is kind. He laughs so well your feet move on their own."
+
+msgid "Ноги болят. Как хорошо, что они болят."
+msgstr "My feet hurt. How good it is that they hurt."
+
+msgid "Три удара — он весел. Два — он зол. Один, протяжный, — он плачет."
+msgstr "Three beats: he is merry. Two: he is angry. One, drawn out: he weeps."
+
+msgid "Смотрите на маску, а не на руки. Маска не врёт, врёт тот, кто под ней."
+msgstr "Watch the mask, not the hands. The mask never lies. The one beneath it does."
+
+msgid "Тишина. Я и забыл, что она тоже музыка."
+msgstr "Silence. I had forgotten that it is music too."
+
+msgid "Он вышел на минуту"
+msgstr "He Stepped Out for a Minute"
+
+msgid "О-Рин, Дом Камелии"
+msgstr "O-Rin, Camellia House"
+
+msgid "Муж О-Рин вышел за углём и не вернулся. Расспросить фонарщика на Улице красных фонарей."
+msgstr "O-Rin's husband went out for charcoal and never came back. Ask the lamplighter on Red Lantern Street."
+
+msgid "Кузнеца увели вдоль канала. Поискать его сумку под Улицей фонарей."
+msgstr "The smith was led along the canal. Look for his bag beneath Lantern Street."
+
+msgid "В сумке гребень и бумага: «Забытая кузня, до погашения лампы». Люк — на востоке Рудных ходов."
+msgstr "In the bag: a comb and a paper, \"Forgotten Smithy, until the lamp goes out.\" The hatch is in the east of the Ore Tunnels."
+
+msgid "Лампа погасла. Поговорить с Дзином."
+msgstr "The lamp is out. Talk to Jin."
+
+msgid "Проснулась Жила. Бежать по рельсам и не дать ей догнать Дзина."
+msgstr "The Vein has woken. Run along the rails and keep it from catching Jin."
+
+msgid "Дзин свободен. Он пошёл в Дом Камелии."
+msgstr "Jin is free. He has gone to Camellia House."
+
+msgid "Дзин ставит горн в додзё. Заглянуть к нему."
+msgstr "Jin is setting up his forge in the dojo. Pay him a visit."
+
+msgid "Дзин закалил клинки: всё оружие бьёт сильнее на 10%."
+msgstr "Jin tempered the blades: every weapon hits 10% harder."
+
+msgid "Журнал"
+msgstr "Journal"
+
+msgid "Смена началась. Смена кончится, когда погаснет лампа."
+msgstr "The shift has begun. The shift ends when the lamp goes out."
+
+msgid "Не останавливаться. Она слышит, как стоят."
+msgstr "Do not stop. It can hear you standing still."
+
+msgid "«Чай за счёт дома тому, кто ждёт»."
+msgstr "\"Tea is on the house for those who wait.\""
+
+msgid "Список гостей. Последняя строка оставлена пустой."
+msgstr "The guest list. The last line has been left blank."
+
+msgid "Маски не снимать. Время не спрашивать."
+msgstr "Keep your masks on. Do not ask the time."
+
+msgid "«Кто вышел за ворота, тот пропустил лучшую песню»."
+msgstr "\"Whoever leaves the gate misses the best song.\""
+
+msgid "Мастер делал зонты от дождя. Потом его попросили — от стрел."
+msgstr "The craftsman made umbrellas against rain. Then they asked for ones against arrows."
+
+msgid "Вверх — говорить"
+msgstr "Up — talk"
+
+msgid "Жила"
+msgstr "The Vein"
+
+msgid "Распорядитель праздника"
+msgstr "Master of the Feast"
+
+msgid "Квартал красных фонарей"
+msgstr "Red Lantern Quarter"
+
+msgid "Меч-зонт"
+msgstr "Umbrella Sword"
+
+msgid "Блок ловит снаряды отовсюду"
+msgstr "Its guard stops shots from any side"
+
+msgid "Блок почти не пропускает урон и ловит снаряды с любой стороны.\nБлок в воздухе: плавный спуск."
+msgstr "Its guard lets almost no damage through and stops missiles from\nany side. Guard in the air: slow descent."
+
+msgid "Красные ворота"
+msgstr "Red Gate"
+
+msgid "Улица красных фонарей"
+msgstr "Red Lantern Street"
+
+msgid "Дом Камелии"
+msgstr "Camellia House"
+
+msgid "Двор зонтов"
+msgstr "Umbrella Yard"
+
+msgid "Площадь праздника"
+msgstr "Festival Square"
+
+msgid "Забытая кузня"
+msgstr "Forgotten Smithy"
+
+msgid "Рельсы Жилы"
+msgstr "The Vein's Rails"
+
+msgid "Пока никто ни о чём не просил"
+msgstr "No one has asked for anything yet"
+
+msgid "Задание выполнено: %s"
+msgstr "Quest complete: %s"
+
+msgid "Новое задание: %s"
+msgstr "New quest: %s"
+
+msgid "Задание: %s"
+msgstr "Quest: %s"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/drummer.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(96, 64)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(2, 2, 56, 72, 80, 56, 60, 2, 54, 72, 80, 56, 116, 2, 54, 72, 80, 56, 172, 2, 50, 72, 80, 56, 224, 2, 50, 72, 80, 56, 276, 2, 56, 72, 80, 56, 334, 2, 56, 72, 80, 56, 392, 2, 52, 72, 80, 56, 446, 2, 54, 72, 80, 56, 502, 2, 56, 72, 80, 56, 560, 2, 56, 72, 80, 56, 618, 2, 56, 72, 80, 56),
+&"rest": PackedInt32Array(676, 2, 50, 72, 80, 56, 942, 2, 50, 70, 80, 58, 994, 2, 50, 70, 80, 58, 1046, 2, 50, 70, 80, 58, 728, 2, 50, 72, 80, 56, 780, 2, 52, 72, 78, 56, 834, 2, 52, 72, 78, 56, 888, 2, 52, 72, 78, 56)
+})

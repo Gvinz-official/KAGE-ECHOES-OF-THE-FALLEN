@@ -4,7 +4,7 @@
 если кадров стало больше, она растёт так, чтобы анимация длилась столько же."""
 import json, os, re, sys
 
-LOOP = {'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard'}
+LOOP = {'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'glide'}
 SPEED = {'idle': 7, 'walk': 10, 'run': 14, 'cling': 6, 'rest': 5, 'stagger': 8, 'roar': 10, 'death': 11}
 
 
@@ -23,7 +23,7 @@ def build(name, meta):
         for i in range(count):
             subs.append(f'[sub_resource type="AtlasTexture" id="f{k}"]\natlas = ExtResource("1")\nregion = Rect2({i * w}, {row * h}, {w}, {h})\n')
             frames.append('{\n"duration": 1.0,\n"texture": SubResource("f%d")\n}' % k); k += 1
-        base = anim.removesuffix('_2')
+        base = re.sub(r'_(2|anger|sorrow|empty)$', '', anim)
         loop, speed, was = keep.get(anim, (base in LOOP, f'{SPEED.get(base, 10)}.0', count))
         if was and was != count: speed = str(round(float(speed) * count / was, 1))  # кадров больше — длится столько же
         anims.append('{\n"frames": [%s],\n"loop": %s,\n"name": &"%s",\n"speed": %s\n}' % (', '.join(frames), int(loop), anim, speed))

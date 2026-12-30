@@ -5,7 +5,7 @@ extends RefCounted
 const HEALTH := 200
 ## Поправка урона, чтобы оружие было равным. Подобрана боями ботов.
 const DAMAGE: Dictionary[StringName, float] = {
-	&"katana": 1.0, &"twin_blades": 1.0, &"nodachi": 0.8, &"kusarigama": 1.12}
+	&"katana": 1.0, &"twin_blades": 1.0, &"nodachi": 0.8, &"kusarigama": 1.12, &"umbrella": 0.88}
 const HURTBOXES: Array[int] = [16, 32] ## слои player_hurtbox и enemy_hurtbox
 const COLORS: Array[Color] = [Color(0.5, 0.78, 1.0), Color(1.0, 0.42, 0.36)]
 const NAMES: Array[String] = ["Игрок 1", "Игрок 2"]

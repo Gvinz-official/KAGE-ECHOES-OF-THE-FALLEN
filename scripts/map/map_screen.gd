@@ -18,6 +18,7 @@ var _fingers: Dictionary[int, Vector2] = {}
 @onready var view: MapView = $View
 @onready var _settings: SettingsScreen = $SettingsScreen
 @onready var _moves: MovesScreen = $MovesScreen
+@onready var _journal: JournalScreen = $JournalScreen
 @onready var _region_label: Label = $Region
 @onready var _progress_label: Label = $Progress
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 	($Buttons/ZoomOut as Button).pressed.connect(func() -> void: view.zoom_at(1.0 / 1.3, view.size * 0.5))
 	($Buttons/Settings as Button).pressed.connect(_settings.open)
 	($Buttons/Moves as Button).pressed.connect(func() -> void: _moves.open(room_manager.state))
+	($Buttons/Journal as Button).pressed.connect(func() -> void: _journal.open(room_manager.state))
 	($Buttons/Exit as Button).pressed.connect(_exit_to_title)
 	($Buttons/Previous as Button).pressed.connect(_step_destination.bind(-1))
 	($Buttons/Next as Button).pressed.connect(_step_destination.bind(1))
@@ -79,7 +81,7 @@ func _set_travelling(value: bool) -> void:
 	is_travelling = value
 	for id: String in ["Previous", "Next", "Go"]:
 		($Buttons.get_node(id) as Button).visible = value
-	for id: String in ["Center", "Moves", "Settings", "Exit"]:
+	for id: String in ["Center", "Journal", "Moves", "Settings", "Exit"]:
 		($Buttons.get_node(id) as Button).visible = not value
 	if not value:
 		view.destination = &""
@@ -141,7 +143,7 @@ func _exit_to_title() -> void:
 
 
 func _is_covered() -> bool:
-	return _settings.visible or _moves.visible
+	return _settings.visible or _moves.visible or _journal.visible
 
 
 func _process(delta: float) -> void:

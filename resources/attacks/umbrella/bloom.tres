@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bloom"
+animation = &"slash_wide"
+startup = 7
+active = 6
+recovery = 24
+chain_delay = 10
+damage = 26
+poise_damage = 70
+knockback = Vector2(380, -110)
+hitstop = 12
+shake = 6.5
+concentration_gain = 0
+lunge_speed = 140.0
+hitbox = Rect2(-14, -50, 74, 50)

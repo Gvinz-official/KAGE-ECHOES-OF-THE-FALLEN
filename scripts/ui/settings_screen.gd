@@ -14,6 +14,7 @@ var _close_requested: bool = false
 @onready var _music: Slider = $Panel/List/Grid/Music
 @onready var _vibration: CheckButton = $Panel/List/Checks/Vibration
 @onready var _language: Button = $Panel/List/Grid/Language
+@onready var _fine: CheckButton = $Panel/List/Fine
 @onready var _fps: CheckButton = $Panel/List/Checks/Fps
 
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_volume.value_changed.connect(func(value: float) -> void: settings.volume = value)
 	_music.value_changed.connect(func(value: float) -> void: settings.music_volume = value)
 	_vibration.toggled.connect(func(on: bool) -> void: settings.vibration = on)
+	_fine.toggled.connect(func(on: bool) -> void: settings.fine_art = on)
 	_fps.toggled.connect(func(on: bool) -> void: settings.show_fps = on)
 	_language.pressed.connect(func() -> void:
 		settings.next_language()
@@ -44,6 +46,7 @@ func open() -> void:
 	_volume.set_value_no_signal(settings.volume)
 	_music.set_value_no_signal(settings.music_volume)
 	_vibration.set_pressed_no_signal(settings.vibration)
+	_fine.set_pressed_no_signal(settings.fine_art)
 	_fps.set_pressed_no_signal(settings.show_fps)
 	_show_language()
 	_show_editor(false)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/training_dummy.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(96, 64)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(2, 2, 60, 80, 66, 48),
+&"stagger": PackedInt32Array(192, 2, 60, 78, 60, 50, 254, 2, 60, 78, 70, 50, 64, 2, 62, 80, 62, 48, 128, 2, 62, 80, 66, 48)
+})

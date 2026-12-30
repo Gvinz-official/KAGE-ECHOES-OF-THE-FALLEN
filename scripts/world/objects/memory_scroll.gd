@@ -46,6 +46,7 @@ func _draw() -> void:
 ## Голова и плечи первого, кто есть в сцене.
 func _prepare_portrait() -> void:
 	var actor := memory.actors[0]
+	FineArt.refine(actor.frames)
 	_portrait = actor.frames.get_frame_texture(actor.idle, 0)
 	var used := _portrait.get_image().get_used_rect()
 	# У кого оружие длинное, лицо ищем не в середине рисунка, а над ногами.

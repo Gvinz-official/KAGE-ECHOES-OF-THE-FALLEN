@@ -44,6 +44,7 @@ func get_alpha(time: float) -> float:
 
 
 func get_texture(time: float) -> Texture2D:
+	FineArt.refine(frames)
 	if not action.is_empty() and time >= action_time:
 		var step := int((time - action_time) * 14.0)
 		var last := frames.get_frame_count(action) - 1

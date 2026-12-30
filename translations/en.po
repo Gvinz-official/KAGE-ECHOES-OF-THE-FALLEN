@@ -1656,3 +1656,6 @@ msgstr "Fight each other. Three arenas, four weapons"
 
 msgid "Играть на одном устройстве"
 msgstr "Play on one device"
+
+msgid "Подробная графика"
+msgstr "Detailed art"

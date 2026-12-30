@@ -152,3 +152,30 @@ func _song(music: MusicPlayer) -> String:
 func _any_exit(manager: RoomManager, room_id: StringName) -> StringName:
 	var link := manager.world.get_links(room_id)[0]
 	return link.exit_a if link.room_a == room_id else link.exit_b
+
+
+## У каждого бойца есть подробный лист с теми же анимациями, и подмена обратима.
+func test_fine_art_matches_plain() -> void:
+	var was := FineArt.is_on
+	var checked := 0
+	for folder: String in ["res://resources/player/", "res://resources/enemies/"]:
+		for file in ResourceLoader.list_directory(folder):
+			if not file.ends_with("_frames.tres"):
+				continue
+			checked += 1
+			FineArt.set_enabled(false)
+			var frames := (load(folder + file) as SpriteFrames)
+			var plain := frames.get_frame_texture(&"idle", 0) as AtlasTexture
+			var before := [plain.atlas, plain.region, plain.margin, plain.get_size()]
+			FineArt.set_enabled(true)
+			FineArt.refine(frames)
+			_check(plain.atlas != before[0], "%s: нет подробного листа" % file)
+			_check(plain.get_size() == before[3], "%s: размер кадра изменился" % file)
+			if plain.atlas != before[0]:
+				var sheet := load(FineArt.FOLDER + file.replace("_frames", "")) as FineSheet
+				for animation in frames.get_animation_names():
+					_check(sheet.cells[animation].size() == frames.get_frame_count(animation) * 6, "%s: другое число кадров %s" % [file, animation])
+			FineArt.set_enabled(false)
+			_check([plain.atlas, plain.region, plain.margin, plain.get_size()] == before, "%s: обычный вид не вернулся" % file)
+	_check(checked >= 32, "проверено листов: %d" % checked)
+	FineArt.set_enabled(was)

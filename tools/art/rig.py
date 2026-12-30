@@ -38,13 +38,17 @@ def blend(p, q, t):
 
 
 class Canvas:
+    """Координаты — в пикселях мира. zoom = 2 рисует то же самое вдвое подробнее."""
+    zoom = 1
+
     def __init__(self, w, h):
+        self.z = Canvas.zoom; w, h = w * self.z, h * self.z
         self.w, self.h = w, h
         self.rgb = np.zeros((h, w, 3), float)
         self.a = np.zeros((h, w), bool)
         self.glow = np.zeros((h, w), bool)  # светящиеся пиксели: без контура и бликов
         ys, xs = np.mgrid[0:h, 0:w]
-        self.x, self.y = xs + 0.5, ys + 0.5
+        self.x, self.y = (xs + 0.5) / self.z, (ys + 0.5) / self.z
         self.fall = np.zeros((h, w))  # насколько здесь темнее из-за высоты
 
     def light_from(self, top, bottom, power=0.5):
@@ -93,13 +97,13 @@ class Canvas:
 
     def _mask(self, points):
         im = Image.new('L', (self.w * 4, self.h * 4))
-        ImageDraw.Draw(im).polygon([(x * 4, y * 4) for x, y in points], fill=255)
+        ImageDraw.Draw(im).polygon([(x * 4 * self.z, y * 4 * self.z) for x, y in points], fill=255)
         return np.array(im.resize((self.w, self.h), Image.BOX)) > 118
 
     def poly(self, points, mat, sep=True, folds=(), base=1, round_=3.4, hem=None):
         """Ткань или пластина: объём от края к середине, складки и кайма.
         folds — (откуда, куда, тон 0..3), hem — цвет нижней каймы."""
-        m = self._mask(points)
+        m = self._mask(points); round_ = round_ * self.z
         if not m.any(): return
         dist = m.astype(float); cur = m
         for _ in range(int(round_ * 2)):  # расстояние до края
@@ -126,7 +130,8 @@ class Canvas:
 
     def _line(self, a, b, width=1):
         im = Image.new('L', (self.w, self.h))
-        ImageDraw.Draw(im).line([(a[0] - .5, a[1] - .5), (b[0] - .5, b[1] - .5)], fill=255, width=width)
+        z = self.z
+        ImageDraw.Draw(im).line([(a[0] * z - .5, a[1] * z - .5), (b[0] * z - .5, b[1] * z - .5)], fill=255, width=width if z == 1 else max(1, round(width * z * .65)))
         return np.array(im) > 0
 
     def line(self, a, b, color, width=1, sep=False, glow=False):
@@ -134,8 +139,9 @@ class Canvas:
 
     def dot(self, p, color, glow=True):
         x, y = int(p[0]), int(p[1])
-        if 0 <= x < self.w and 0 <= y < self.h:
-            self.rgb[y, x] = color; self.a[y, x] = True; self.glow[y, x] = glow
+        z = self.z; q = np.s_[y * z:(y + 1) * z, x * z:(x + 1) * z]
+        if x >= 0 and y >= 0:
+            self.rgb[q] = color; self.a[q] = True; self.glow[q] = glow
 
     def finish(self, rim=(120, 140, 200), rim_power=0.45):
         """Лунный свет по верхнему и переднему краю, цветная тёмная обводка снаружи."""
@@ -248,7 +254,7 @@ def draw(style, pose, size, foot):
     c.light_from(min(head[1] - 4 * s, gy - 20 * s), gy, style.get('fall', .62))
     w = style['width'] * s
     side = up + 90
-    small = s < 1.25  # на мелкой фигуре — крупные формы, без тонких линий
+    small = s * c.z < 1.25  # на мелкой фигуре — крупные формы, без тонких линий
     m = style['mat']
 
     shoulder_f = ang(ang(chest, side, w * .35), up + 180, 1.5 * s)
@@ -343,10 +349,11 @@ def blade(c, root, a, length, hi, lo, width=1, glow=True, curve=5):
     down = 1 if math.cos(math.radians(a)) >= 0 else -1
     mid = ang(root, a + curve * .5 * down, length * .5); tip = ang(mid, a - curve * down, length * .5)
     flat = abs(math.cos(math.radians(a))) > .7071
-    for i in range(width, 0, -1):  # сдвиг ровно на пиксель: край без зубцов
+    for n in range(width * c.z, 0, -1):  # сдвиг ровно на пиксель: край без зубцов
+        i = n / c.z
         o = (0, i) if flat else (-i * (1 if math.cos(math.radians(a)) * math.sin(math.radians(a)) > 0 else -1), 0)
         end = ang(mid, a - curve * down, length * (.5 - .07 * i))
-        for p, q in ((root, mid), (mid, end)): c.line((p[0] + o[0], p[1] + o[1]), (q[0] + o[0], q[1] + o[1]), lo if i == 1 or width < 3 else tuple(v * .72 for v in lo), glow=glow)
+        for p, q in ((root, mid), (mid, end)): c.line((p[0] + o[0], p[1] + o[1]), (q[0] + o[0], q[1] + o[1]), lo if i <= 1 or width < 3 else tuple(v * .72 for v in lo), glow=glow)
     c.line(root, mid, tuple(mix(hi, lo, .3)), glow=glow); c.line(mid, tip, hi, glow=glow)
     if glow: c.dot(ang(mid, a - curve * down, length * .3), (255, 255, 255))
 
@@ -404,3 +411,23 @@ def save_sheet(path, rows, w, h):
         for i, f in enumerate(frames): im.paste(f, (i * w, r * h))
     im.save(path, optimize=True)
     return {name: (r, len(f)) for r, (name, f) in enumerate(rows)}
+
+
+def save_packed(path, rows, z):
+    """Подробный лист: пустые края срезаны, кадры уложены плотно.
+    Возвращает для каждой анимации числа x, y, ширина, высота, отступ x, отступ y."""
+    items = []
+    for name, frames in rows:
+        for i, f in enumerate(frames):
+            x0, y0, x1, y1 = f.getbbox() or (0, 0, z, z)
+            box = (x0 // z * z, y0 // z * z, -(-x1 // z) * z, -(-y1 // z) * z)  # ровно по пикселям мира
+            items.append((name, i, box, f.crop(box)))
+    width, pad, x, y, tall = 2048, 2, 2, 2, 0; place = {}
+    for name, i, box, f in sorted(items, key=lambda e: -e[3].height):
+        if x + f.width + pad > width: x = pad; y += tall + pad; tall = 0
+        place[name, i] = (x, y, f.width, f.height, box[0], box[1]); x += f.width + pad; tall = max(tall, f.height)
+    height = -(-(y + tall + pad) // z) * z
+    im = Image.new('RGBA', (width, height))
+    for name, i, box, f in items: im.paste(f, place[name, i][:2])
+    im.save(path, optimize=True)
+    return {name: [v for i in range(len(frames)) for v in place[name, i]] for name, frames in rows}

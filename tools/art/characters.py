@@ -1046,14 +1046,37 @@ SHEETS = (('rei', rei, W, H), ('rei_twin', rei_twin, W, H), ('rei_nodachi', rei_
     ('shadow_guard', shadow_guard, 160, 96), ('palace_archer', archer, 112, 80), ('shadow_emperor', emperor, 208, 128),
     ('brother_ember', lambda: guardian(BROTHER_EMBER), GW, GH), ('brother_frost', lambda: guardian(BROTHER_FROST), GW, GH), ('jailer', lambda: monk(JAILER), MW, MH), ('seal_keeper', lambda: emperor(KEEPER), 208, 128))
 
-def make_sheet(entry):
-    name, make, w, h = SHEETS[entry]
-    return name, dict(w=w, h=h, rows=save_sheet(OUT + name + '.png', make(), w, h))
+FINE = 'assets/characters_fine/'  # те же бойцы вдвое подробнее, см. scripts/ui/fine_art.gd
 
 
-if __name__ == '__main__':  # python3 tools/art/characters.py [имя ...] — только эти бойцы
+def make_sheet(job):
+    entry, zoom = job; name, make, w, h = SHEETS[entry]; Canvas.zoom = zoom; rows = make()
+    if zoom == 1: return name, zoom, dict(w=w, h=h, rows=save_sheet(OUT + name + '.png', rows, w, h))
+    cells = save_packed(FINE + name + '.png', rows, zoom)
+    body = ',\n'.join('&"%s": PackedInt32Array(%s)' % (k, ', '.join(map(str, v))) for k, v in cells.items())
+    open(FINE + name + '.tres', 'w').write(f'''[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://{FINE}{name}.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = {zoom}
+frame_size = Vector2i({w}, {h})
+cells = Dictionary[StringName, PackedInt32Array]({{
+{body}
+}})
+''')
+    return name, zoom, None
+
+
+if __name__ == '__main__':  # python3 tools/art/characters.py [имя ...] — только эти бойцы, обычные и подробные
     from multiprocessing import Pool
-    os.makedirs(OUT, exist_ok=True); META.update(json.load(open('tools/art/frames.json')))
+    os.makedirs(OUT, exist_ok=True); os.makedirs(FINE, exist_ok=True); META.update(json.load(open('tools/art/frames.json')))
+    names = [a for a in sys.argv[1:] if not a.startswith('--')]; zooms = [2] if '--fine' in sys.argv else [1, 2]
+    jobs = [(i, z) for z in zooms for i, e in enumerate(SHEETS) if not names or e[0] in names]
     with Pool() as pool:
-        for name, meta in pool.imap_unordered(make_sheet, [i for i, e in enumerate(SHEETS) if not sys.argv[1:] or e[0] in sys.argv[1:]], 1): META[name] = meta
+        for name, zoom, meta in pool.imap_unordered(make_sheet, jobs, 1):
+            if meta: META[name] = meta
     json.dump(META, open('tools/art/frames.json', 'w'), indent=1)

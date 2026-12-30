@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/old_man.tres" id="old_man"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("old_man")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Сынок, ноги не идут. Отнеси мешок моему сыну, в амбар за мельницей.", "Тут риса на всю зиму. Сам собирал. По зёрнышку.", "Он голодный, поди. Он у меня всегда голодный."])
+forbids = Array[StringName]([&"quest_sack/started"])
+sets = &"quest_sack/started"

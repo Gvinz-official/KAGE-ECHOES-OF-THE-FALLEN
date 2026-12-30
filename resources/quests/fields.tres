@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fields"
+title = "Пустые мешки"
+giver = "Староста, Красная вода"
+flags = Array[StringName]([&"quest_fields/started", &"quest_fields/sluice", &"quest_fields/ledger", &"quest_fields/gate", &"mother_field/HarvestMother", &"quest_fields/blade", &"burnt_hill/Mask", &"quest_fields/done"])
+steps = Array[String](["Поля затоплены. Подняться через Водяную мельницу и открыть Шлюз.", "Вода пошла. Найти книгу сдачи в доме старосты, над Красной водой.", "В книге двадцать лет ни одной записи. Показать её старосте.", "Люди спрятались в большом пугале и не вышли. Дверь — за домом старосты, на западе.", "Мать урожая распалась. Поговорить со старостой на её поле.", "Маска сломала клинок старосты и ушла на запад, к Горелому холму.", "Маска отступила. Рассказать жителям на Красной воде.", "Поля остановились. Впервые за двадцать лет никто не жнёт."])

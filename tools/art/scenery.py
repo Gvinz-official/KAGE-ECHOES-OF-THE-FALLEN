@@ -123,8 +123,8 @@ def face(theme):
     if theme == 1: return boards()
     s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
     if theme in (0, 4, 7): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
-    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38}[theme])
-    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45}[theme])
+    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5}[theme])
     big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
     def spill(where, colors, soft=.2):
         """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
@@ -152,6 +152,12 @@ def face(theme):
     elif theme == 7:
         gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
         spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    elif theme == 8:  # земля: слои ила, корни риса, влажные пятна
+        layer = np.abs(np.sin((np.mgrid[0:s, 0:s][0] + fbm(s, s, 30, 2) * 14) / 128 * math.tau * 3)) < .12; out[layer & (b < .6)] *= .78
+        spill(big - .72, [(24, 20, 36), (36, 30, 50), (54, 46, 70)])
+        for _ in range(9):
+            x, y = random.randrange(s), random.randrange(s)
+            for q in range(random.randint(14, 40)): x += random.choice([-1, 0, 0, 1]); y += 1; out[y % s, x % s] = (124, 96, 72)
     return np.clip(out, 0, 255)
 
 
@@ -163,13 +169,14 @@ PALS = [  # тона камня от тени к свету и цвет шва
     ([(17, 14, 28), (30, 26, 46), (45, 40, 66), (66, 60, 94), (98, 90, 134)], (9, 7, 17)),
     ([(19, 26, 46), (34, 46, 72), (52, 70, 102), (78, 102, 138), (118, 146, 180)], (11, 15, 29)),
     ([(14, 10, 21), (25, 18, 33), (38, 28, 46), (56, 40, 60), (84, 60, 78)], (7, 5, 12)),
+    ([(22, 15, 26), (38, 26, 37), (56, 39, 48), (80, 57, 61), (112, 82, 78)], (15, 10, 20)),
 ]
 
 
 def blade(theme, kind):
     """Тёмная трава и камни ПЕРЕД героем: низкие, чтобы не прятать ноги целиком."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); th = THEMES[theme]; dark = tuple(int(c * .55) for c in th['top'][0]); mid = tuple(int(c * .8) for c in th['top'][1])
-    if theme in (0, 2, 3, 6):
+    if theme in (0, 2, 3, 6, 8):
         for _ in range(7 + kind * 3):
             x, h, b = random.randint(0, 15), random.randint(2, 6), random.choice([-2, -1, 1, 2])
             d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=random.choice([dark, dark, mid]))
@@ -689,7 +696,41 @@ def inside():
     d.rectangle([0, 366, 767, 383], fill=(11, 7, 15)); im.save(BG + 'palace.png')
 
 
-ALL = [tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+def fields():
+    """Затопленные поля на закате: небо лежит в воде."""
+    heaven('fields_sky.png', 151, [(26, 18, 44), (44, 26, 62), (76, 38, 78), (120, 56, 84), (172, 82, 82), (218, 122, 82), (238, 168, 104)], (300, 176, 30, [(255, 170, 96), (255, 206, 130), (255, 236, 180), (255, 250, 220)]), (236, 128, 84), dict(y=130, h=95, cut=.46, pal=[(58, 30, 70), (98, 46, 84), (158, 72, 88), (222, 120, 88), (255, 194, 128)]), 40, craters=False)
+    peaks('fields_hills.png', 152, 300, 120, 44, [(62, 34, 70), (84, 46, 82), (112, 62, 90), (150, 88, 98)], [(112, 62, 90), (150, 88, 98), (186, 112, 102)], (196, 106, 92), (110, 230, .7), [(190, 22, (74, 40, 72), (128, 72, 84)), (214, 28, (56, 31, 62), (112, 62, 78))], -1, 10, .6)
+    seed(153); w, h = 960, 300; y, x = np.mgrid[0:h, 0:w]; top = 40; t = np.clip((y - top) / (h - top), 0, 1)
+    rip = fbm(h, w, 14, 4, 6); rgb = tones(np.clip(1 - t * 1.05 + (rip - .5) * .34, 0, 1), more([(58, 34, 70), (92, 48, 82), (142, 72, 88), (206, 112, 88), (246, 176, 112)], 10), .8).astype(float)
+    d = np.abs((x - 300 + w / 2) % w - w / 2); gl = np.exp(-(d / (24 + t * 90)) ** 2) * (rip > .5); rgb = tint(rgb, (255, 220, 150), gl * .8, 6)
+    al = np.where(y >= top, 255., 0.); img = Image.fromarray(np.dstack([rgb, al]).astype(np.uint8)); dr = ImageDraw.Draw(img); rows = [top]; step = 9.0
+    while rows[-1] < h: rows.append(int(rows[-1] + step)); step *= 1.42
+    for r, y0 in enumerate(rows[:-1]):
+        y1 = rows[r + 1]; k = (y0 - top) / (h - top); dark = tuple(int(a + (b_ - a) * k) for a, b_ in zip((112, 60, 80), (34, 22, 44))); rim = tuple(int(a + (b_ - a) * k) for a, b_ in zip((214, 128, 92), (150, 92, 78))); th = 1 + int(k * 7)
+        for px in range(w):
+            wave = int(math.sin(px / w * math.tau * (3 + r)) * (1 + k * 3)); dr.line([px, y0 + wave, px, y0 + wave + th], fill=dark); dr.point((px, y0 + wave), fill=rim)
+            if random.random() < .5: dr.line([px, y0 + wave, px + random.randint(-1, 1), y0 + wave - random.randint(1, 2 + int(k * 6))], fill=random.choice([dark, rim]))
+        n = 9 - min(r, 5)
+        for q in range(n):  # межи поперёк
+            a = (q + .3 * (r % 2) + random.random() * .3) * w / n
+            for z in range(y0, y1): u = a + (z - y0) * .55; dr.line([u % w, z, (u % w) + th, z], fill=dark)
+        for q in np.arange(0, w, 7 + k * 16):  # всходы рядами
+            for z in np.linspace(y0 + th + 2, y1 - 1, max(1, int(2 + k * 2))):
+                hh = 2 + k * 9; u = q + (z - y0) * .5 + random.uniform(-1, 1)
+                for b_ in (-1, 0, 1): dr.line([u % w, z, (u % w) + b_ * hh * .35, z - hh], fill=random.choice([dark, rim]) if b_ else dark)
+    a = np.array(img); a[..., :3] = tint(a[..., :3].astype(float), (188, 100, 92), np.clip(1 - t * 3.4, 0, 1) * .5, 12); save('fields_far.png', a[..., :3].astype(float), a[..., 3].astype(float))
+    seed(154); s = Sheet(960, 300); body, rim = (30, 19, 36), (128, 76, 64); p = dict(wall=[(24, 15, 32), (36, 23, 44), (62, 40, 56)], roof=[(24, 16, 32), (42, 28, 46), (66, 44, 58), (164, 98, 76)], beam=[(18, 12, 26), (70, 44, 54)], lit=[(255, 178, 98)], paper=(46, 30, 50), ground=(26, 17, 33))
+    house(s, 180, 236, 92, 1, p, 1.0, .7); house(s, 705, 238, 78, 1, p, .9, .4, ruined=True); dry_tree(s, 262, 240, 34, (26, 17, 33))
+    for cx, k in ((430, 1.0), (560, .8), (890, 1.1)):  # пугала
+        y0 = 244; s.rect(cx - 1, y0 - 60 * k, cx + 1, y0, body); s.rect(cx - 20 * k, y0 - 45 * k, cx + 20 * k, y0 - 43 * k, body); s.poly([(cx - 16 * k, y0 - 47 * k), (cx + 16 * k, y0 - 47 * k), (cx + 15 * k, y0 - 36 * k), (cx + 7 * k, y0 - 35 * k), (cx + 9 * k, y0 - 14 * k), (cx - 8 * k, y0 - 16 * k), (cx - 6 * k, y0 - 35 * k), (cx - 15 * k, y0 - 36 * k)], (40, 25, 44)); s.d.ellipse([cx + s.m - 5 * k, y0 - 59 * k, cx + s.m + 5 * k, y0 - 48 * k], fill=(52, 34, 50)); s.poly([(cx - 12 * k, y0 - 57 * k), (cx, y0 - 66 * k), (cx + 12 * k, y0 - 57 * k)], body); s.line([(cx - 12 * k, y0 - 57 * k), (cx, y0 - 66 * k), (cx + 12 * k, y0 - 57 * k)], rim)
+    for _ in range(2600):
+        px = random.randrange(960); yy = random.uniform(238, 262); hh = random.uniform(10, 26); b_ = random.uniform(-5, 5); c = random.choice([body, body, (44, 28, 46), (70, 44, 54)]); s.line([(px, yy + 8), (px + b_ * .4, yy - hh * .6), (px + b_, yy - hh)], c)
+        if random.random() < .3: s.line([(px + b_, yy - hh), (px + b_ * 1.6, yy - hh + 3)], random.choice([rim, (188, 118, 78)]))
+    for px in range(960): s.line([(px, 254 + math.sin(px / 960 * math.tau * 4) * 4), (px, 300)], (22, 14, 29))
+    s.finish('fields_near.png', (70, 40, 62), (250, 300, .4), (226, 134, 88), .4, -1, (255, 160, 84), 1.0)
+
+
+ALL = [fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
 if __name__ == '__main__':
     wanted = sys.argv[1:]
     for f in ALL:

@@ -2,14 +2,29 @@ class_name RoomTitle
 extends Label
 ## Ненадолго показывает название комнаты или новую способность.
 
+const DETAILS_WIDTH := 480.0
+
 @export var room_manager: RoomManager
 @export var quests: QuestKeeper
+
+## Мелкая строка под названием: шаг задания бывает длинным и переносится.
+var details: Label
 
 var _tween: Tween
 
 
 func _ready() -> void:
 	modulate.a = 0.0
+	details = Label.new()
+	details.position = Vector2((size.x - DETAILS_WIDTH) * 0.5, 24.0)
+	details.size = Vector2(DETAILS_WIDTH, 32.0)
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	details.add_theme_font_size_override(&"font_size", 8)
+	details.add_theme_color_override(&"font_color", Color(1.0, 0.92, 0.75))
+	details.add_theme_color_override(&"font_outline_color", Color(0.04, 0.04, 0.09))
+	details.add_theme_constant_override(&"outline_size", 4)
+	add_child(details)
 	room_manager.room_entered.connect(func(data: RoomData) -> void: show_text(data.display_name, 1.4))
 	# Место под названием занимает полоса босса.
 	CombatEvents.boss_woke.connect(func(_boss: Enemy) -> void: hide())
@@ -25,7 +40,7 @@ func _ready() -> void:
 func _show_quest(quest: QuestData, progress: int) -> void:
 	var heading := "Задание выполнено: %s" if progress == quest.flags.size() \
 		else "Новое задание: %s" if progress == 1 else "Задание: %s"
-	show_text("%s\n%s" % [tr(heading) % tr(quest.title), tr(quest.steps[progress - 1])], 4.5)
+	show_text(tr(heading) % tr(quest.title), 4.5, tr(quest.steps[progress - 1]))
 
 
 func _show_ability(id: StringName) -> void:
@@ -42,8 +57,9 @@ func _show_relic(id: StringName) -> void:
 	show_text("%s\n%s" % [tr(RelicData.find(id).display_name), tr("Реликвия. Сменить: полка в додзё")], 5.0)
 
 
-func show_text(message: String, seconds: float) -> void:
+func show_text(message: String, seconds: float, note: String = "") -> void:
 	text = message
+	details.text = note
 	show()
 	if _tween != null:
 		_tween.kill()

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mother_leap"
+animation = &"leap"
+startup = 36
+active = 5
+recovery = 50
+chain_delay = 50
+damage = 20
+poise_damage = 0
+knockback = Vector2(180, -80)
+hitstop = 8
+shake = 6.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-38, -46, 76, 48)
+active_until_land = true
+self_velocity_y = -400.0

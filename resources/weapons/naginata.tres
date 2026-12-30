@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_naginata_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/objects/weapon_naginata.png" id="icon"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/light_1.tres" id="a0"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/light_2.tres" id="a1"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/light_3.tres" id="a2"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/finisher.tres" id="a3"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/flow_heavy.tres" id="a4"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/heavy.tres" id="a5"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/air_light.tres" id="a6"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/air_slam.tres" id="a7"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/dodge_thrust.tres" id="a8"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/counter.tres" id="a9"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/launcher.tres" id="a10"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/reap_1.tres" id="a11"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/reap_2.tres" id="a12"]
+[ext_resource type="Resource" path="res://resources/attacks/naginata/reap_3.tres" id="a13"]
+
+[resource]
+script = ExtResource("weapon")
+id = &"naginata"
+display_name = "Нагината"
+description = "Достаёт дальше всех и отталкивает врагов.
+Вплотную древко бьёт вдвое слабее: держите расстояние."
+hint = "Рисовые поля"
+summary = "Дальний удар держит врагов вдали"
+frames = ExtResource("frames")
+icon = ExtResource("icon")
+swing_heavy = &"swing_nodachi"
+attacks = Array[ExtResource("attack")]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9"), ExtResource("a10"), ExtResource("a11"), ExtResource("a12"), ExtResource("a13")])
+ground_light = &"light_1"
+ground_heavy = &"heavy"
+air_light = &"air_light"
+air_heavy = &"air_slam"
+dodge_heavy = &"dodge_thrust"
+parry_heavy = &"counter"
+launcher = &"launcher"
+technique = &"reap_1"
+close_range = 12.0
+close_damage = 0.5
+block_damage = 0.2
+parry_ticks = 8
+echo_call_scale = 1.1

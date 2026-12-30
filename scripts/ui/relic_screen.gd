@@ -9,7 +9,7 @@ extends Control
 var _buttons: Array[Button] = []
 var _close_requested: bool = false
 
-@onready var _grid: GridContainer = $Panel/List/Grid
+@onready var _grid: GridContainer = $Panel/List/Scroll/Grid
 @onready var _slots: Label = $Panel/List/Slots
 @onready var _close: Button = $Panel/List/Close
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 		var button := Button.new()
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.custom_minimum_size = Vector2(304.0, 56.0)
+		button.custom_minimum_size = Vector2(300.0, 56.0)
 		button.pressed.connect(_toggle.bind(id))
 		_grid.add_child(button)
 		_buttons.append(button)

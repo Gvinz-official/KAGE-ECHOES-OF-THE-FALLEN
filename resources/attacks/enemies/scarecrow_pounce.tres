@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scarecrow_pounce"
+animation = &"pounce"
+startup = 24
+active = 5
+recovery = 30
+chain_delay = 30
+damage = 15
+poise_damage = 0
+knockback = Vector2(130, -50)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-8, -40, 38, 40)
+active_until_land = true
+self_velocity_y = -270.0

@@ -28,6 +28,7 @@ const SUITES: Dictionary[String, GDScript] = {
 	"net": preload("res://tests/test_net.gd"),
 	"coop": preload("res://tests/test_coop.gd"),
 	"quests": preload("res://tests/test_quests.gd"),
+	"fields": preload("res://tests/test_fields.gd"),
 	"language": preload("res://tests/test_language.gd"),
 }
 

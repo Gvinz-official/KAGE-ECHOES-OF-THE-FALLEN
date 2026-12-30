@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"flow_heavy"
+animation = &"slash_wide"
+startup = 11
+active = 5
+recovery = 21
+chain_delay = 7
+damage = 22
+poise_damage = 38
+knockback = Vector2(240, 0)
+hitstop = 7
+shake = 3.0
+concentration_gain = 6
+lunge_speed = 60.0
+hitbox = Rect2(-20, -46, 98, 42)

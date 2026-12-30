@@ -59,7 +59,54 @@ def lamplighter(c):  # лица под шляпой не видно, тольк�
     c.poly([(2, 38), (36, 6), (52, 6), (86, 38), (66, 34), (44, 32), (22, 34)], m['hat'], base=2, folds=[((44, 6), (x, 35), 0) for x in (14, 28, 44, 60, 74)])
 
 
-DRAWN = {'o_rin': (orin, (255, 190, 180)), 'smith': (smith, (255, 186, 130)), 'lamplighter': (lamplighter, (255, 170, 120))}
+def peasant(look, hat=False, beard=False, band=False, stern=False, tired=0):
+    """Крестьянин анфас: шляпа, борода, повязка, суровые брови, усталость."""
+    def fn(c):
+        m = look['mat']; hair = m['hair']; beard_ = m['beard']; skin = ramp((104, 66, 56), (206, 152, 120), (242, 200, 164))
+        c.ellipse((43, 36), 23, 25, hair); c.poly([(4, 88), (9, 72), (30, 61), (56, 61), (78, 72), (84, 88)], m['torso'], base=2, round_=8); c.poly([(35, 50), (52, 50), (54, 66), (44, 78), (33, 66)], skin, base=1)
+        for a, b in (((30, 61), (45, 86)), ((57, 61), (43, 86))): c.capsule(a, b, 3.0, 3.0, m['torso'], shade=.3)
+        c.poly([(26, 26), (62, 26), (63, 42), (57, 54), (46, 60), (35, 55), (27, 44)], skin, base=2, round_=8)
+        if not hat: c.poly([(23, 34), (26, 16), (44, 9), (61, 16), (66, 34), (60, 26), (44, 23), (29, 27)], hair, base=1, round_=5)
+        if look is ch.HEADMAN: c.ellipse((44, 7), 8, 6, hair); c.line((36, 11), (52, 11), (150, 60, 62), width=2)
+        if band: c.poly([(23, 24), (65, 22), (66, 29), (23, 31)], ramp((120, 114, 118), (216, 210, 206), (250, 248, 244)), base=2)
+        brow = beard_ if beard else hair; low = 3 if stern else -1
+        for x, side in ((36, 1), (54, -1)):
+            c.capsule((x - 5 * side, 35 - low * .4), (x + 5 * side, 35 + low), 1.7, 1.3, brow); c.line((x - 4, 40), (x + 4, 40), INK, width=2); c.rect(x - 1, 40, x + 1, 43 if not tired else 42, (58, 36, 40)); 
+            if tired: c.line((x - 4, 46), (x + 3, 47), skin[0]); c.line((x - 8 * side, 38), (x - 10 * side, 36), skin[0])
+        c.poly([(43, 38), (48, 38), (50, 48), (42, 48)], skin, base=2, round_=2)
+        if beard: c.poly([(29, 47), (39, 50), (45, 49), (52, 50), (61, 47), (59, 62), (51, 76), (44, 84), (37, 74), (31, 62)], beard_, base=1, round_=6, folds=[((40, 54), (42, 80), 0), ((49, 54), (47, 78), 0)]); c.line((40, 54), (50, 54), (120, 66, 60), width=2)
+        else: c.line((40, 53), (50, 53 if tired else 52), (140, 72, 64), width=2)
+        if hat: c.poly([(1, 34), (34, 5), (54, 5), (87, 34), (66, 29), (44, 27), (22, 29)], ch.STRAW, base=2, folds=[((44, 6), (x, 31), 0) for x in (14, 28, 44, 60, 74)])
+    return fn
+
+
+def mask(c):  # белая маска палача: алые щели глаз, трещина, под ней — живой взгляд
+    m = ch.YUKARI['mat']; hair = m['hair']; M = ramp((128, 118, 128), (232, 228, 226), (255, 254, 252))
+    c.capsule((64, 22), (82, 40), 7, 4, hair); c.capsule((82, 40), (80, 66), 4, 2, hair); c.ellipse((43, 34), 25, 27, hair); c.ellipse((58, 10), 9, 7, hair); c.line((51, 14), (64, 16), (206, 48, 60), width=3)
+    c.poly([(4, 88), (9, 72), (30, 62), (56, 62), (78, 72), (84, 88)], m['torso'], base=2, round_=8); c.capsule((26, 66), (62, 66), 5, 5, YUKARI_SCARF); c.poly([(35, 54), (52, 54), (52, 64), (36, 64)], SKIN, base=1)
+    c.poly([(24, 22), (62, 22), (65, 38), (59, 54), (44, 65), (30, 55), (22, 38)], M, base=2, round_=9)
+    for x, side in ((34, 1), (53, -1)):
+        c.poly([(x - 7 * side, 34), (x + 6 * side, 39), (x + 5 * side, 42), (x - 6 * side, 39)], ramp((20, 8, 16), (52, 16, 26)), base=1); c.line((x - 4 * side, 37), (x + 3 * side, 40), (236, 54, 52), width=2, glow=True); c.line((x - 8 * side, 29), (x + 4 * side, 33), (120, 104, 116), width=2)
+    c.poly([(43, 40), (46, 40), (48, 49), (41, 49)], M, base=2); c.line((38, 55), (50, 55), (150, 44, 54), width=2); c.line((33, 43), (32, 53), (196, 40, 50), width=2)
+    for a, b in (((60, 22), (55, 29)), ((55, 29), (58, 34)), ((55, 29), (49, 31))): c.line(a, b, (70, 56, 72), width=1)
+    c.poly([(23, 24), (28, 13), (46, 9), (60, 14), (64, 26), (52, 20), (36, 20)], hair, base=1, round_=5)
+
+
+YUKARI_SCARF = ramp((40, 24, 40), (110, 66, 92), (170, 116, 136))
+def rei(c):  # Рэй: синеватые волосы, белая полумаска, холодный глаз, алый шарф
+    hair = ramp((14, 16, 34), (44, 54, 92), (96, 116, 176)); cloth = ramp((20, 22, 44), (54, 62, 104), (112, 126, 180)); scarf = ramp((92, 16, 32), (190, 42, 52), (240, 104, 92)); M = ramp((120, 126, 150), (214, 222, 236), (252, 254, 255)); skin = ramp((92, 62, 62), (184, 140, 122), (228, 190, 166))
+    c.capsule((62, 18), (80, 14), 6, 3, hair); c.capsule((64, 22), (84, 28), 5, 2, hair); c.ellipse((43, 33), 25, 26, hair)
+    c.poly([(4, 88), (8, 74), (28, 64), (58, 64), (80, 74), (85, 88)], cloth, base=2, round_=8); c.poly([(64, 68), (82, 74), (84, 84), (66, 80)], ramp((60, 56, 92), (120, 118, 166), (176, 178, 216)), base=2, round_=4)
+    c.poly([(26, 24), (62, 24), (64, 40), (58, 54), (44, 62), (31, 54), (25, 40)], skin, base=2, round_=8)
+    c.poly([(23, 40), (43, 45), (65, 38), (62, 54), (45, 66), (28, 56)], M, base=2, round_=5); c.line((43, 46), (44, 63), M[0], width=1)
+    for x, side in ((35, 1), (53, -1)): c.capsule((x - 6 * side, 30), (x + 5 * side, 33), 1.8, 1.4, hair); c.line((x - 4, 37), (x + 4, 37), INK, width=2)
+    c.rect(34, 37, 36, 39, (70, 90, 130)); c.rect(52, 36, 55, 39, (120, 214, 255), glow=True)
+    for a in ([(20, 36), (22, 14), (42, 6), (62, 13), (67, 34), (60, 22), (54, 30), (47, 20), (38, 31), (32, 21), (27, 34)],): c.poly(a, hair, base=1, round_=4)
+    c.capsule((22, 68), (64, 67), 6.5, 6.5, scarf); c.capsule((62, 68), (84, 60), 5, 3, scarf); c.line((26, 66), (60, 65), scarf[-1], width=1)
+
+
+DRAWN = {'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
+    'o_rin': (orin, (255, 190, 180)), 'smith': (smith, (255, 186, 130)), 'lamplighter': (lamplighter, (255, 170, 120))}
 
 
 if __name__ == '__main__':

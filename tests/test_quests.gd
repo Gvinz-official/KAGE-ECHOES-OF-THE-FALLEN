@@ -53,38 +53,6 @@ func test_lines_fit_the_window() -> void:
 
 # --- Разговоры и журнал -----------------------------------------------------
 
-func _get_dialogue_screen() -> DialogueScreen:
-	return _stage.find_children("*", "DialogueScreen", true, false)[0] as DialogueScreen
-
-
-func _get_npc(manager: RoomManager, npc_name: String) -> Npc:
-	return manager.current_room.get_node("Objects/" + npc_name) as Npc
-
-
-## Подойти, нажать «вверх» и дослушать до конца.
-func _talk(manager: RoomManager, npc_name: String) -> DialogueData:
-	var npc := _get_npc(manager, npc_name)
-	_player.place_at(npc.global_position + Vector2(-26, 0), 1)
-	_idle()
-	await _ticks(6)
-	var screen := _get_dialogue_screen()
-	_input.play(func(t: int, f: InputFrame) -> void: f.move_y = -1 if t < 3 else 0)
-	await _until(func() -> bool: return screen.data != null, 30)
-	var dialogue := screen.data
-	_check(dialogue != null, "%s: разговор не начался" % npc_name)
-	if dialogue == null:
-		return null
-	_check(get_tree().paused, "%s: игра идёт во время разговора" % npc_name)
-	for i in dialogue.lines.size() * 2 + 2:
-		if screen.data == null:
-			break
-		screen.advance()
-		await get_tree().process_frame
-		await get_tree().process_frame
-	_check(screen.data == null and not get_tree().paused, "%s: разговор не закрылся" % npc_name)
-	await _ticks(2)
-	return dialogue
-
 
 ## Всё задание от просьбы до награды, по дороге — что и когда открывается.
 func test_smith_quest_from_start_to_reward() -> void:
@@ -504,13 +472,3 @@ func test_quarter_can_be_walked() -> void:
 	await _leave(manager, &"quarter_gate", &"red_street", 900)
 	_input.play(_run_bot(-1))
 	await _leave(manager, &"red_street", &"festival_square", 1500)
-
-
-func _any_exit(manager: RoomManager, room_id: StringName) -> StringName:
-	for link in manager.world.connections:
-		if link.room_a == room_id:
-			return link.exit_a
-		if link.room_b == room_id:
-			return link.exit_b
-	return &""
-

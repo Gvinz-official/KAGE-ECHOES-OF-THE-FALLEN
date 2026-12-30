@@ -82,6 +82,8 @@ func equip(weapon: WeaponData, mastery: int) -> void:
 	combo.weapon = weapon
 	guard.parry_ticks = weapon.parry_ticks
 	guard.block_damage = weapon.block_damage
+	runner.close_range = weapon.close_range
+	runner.close_scale = weapon.close_damage
 	if state == State.ATTACK:
 		_stop_attack()
 	combo.reset()
@@ -315,6 +317,9 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 			_stun_left = 0
 			player.freeze(PARRY_HITSTOP)
 			parried.emit()
+			var grain := get_relic(RelicData.GRAIN)
+			if grain != null:
+				health.heal(roundi(grain.value))
 			return HitInfo.Result.PARRIED
 		_stun_left = BLOCK_STUN_TICKS
 		player.velocity.x = hit.get_knockback().x * 0.6
@@ -362,6 +367,15 @@ func _stagger(ticks: int) -> void:
 func bind(ticks: int) -> void:
 	if state != State.DEAD:
 		_stagger(ticks)
+
+
+## Глубокая вода: боец сбит и теряет немного здоровья, но не тонет насмерть.
+func drown(amount: int) -> void:
+	if state == State.DEAD:
+		return
+	_stagger(HURT_TICKS)
+	_invulnerable_left = HURT_INVULNERABLE_TICKS
+	health.damage(mini(amount, health.current - 1))
 
 
 func release() -> void:

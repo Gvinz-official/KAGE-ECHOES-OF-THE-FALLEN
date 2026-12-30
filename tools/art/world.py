@@ -66,6 +66,7 @@ THEMES = [
     dict(top=[(42, 36, 64), (78, 68, 114), (116, 102, 164), (172, 156, 224)], side=[(23, 19, 35), (62, 54, 94)], plat=[(38, 28, 36), (82, 60, 58), (128, 96, 78), (178, 140, 104)]),
     dict(top=[(96, 122, 164), (164, 192, 222), (212, 230, 246), (246, 252, 255)], side=[(26, 34, 56), (82, 110, 150)], plat=[(56, 82, 128), (110, 152, 196), (170, 210, 236), (232, 248, 255)]),
     dict(top=[(62, 34, 38), (122, 72, 50), (182, 122, 66), (236, 186, 104)], side=[(20, 15, 28), (72, 40, 56)], plat=[(40, 14, 28), (98, 28, 42), (150, 46, 52), (226, 164, 92)]),
+    dict(top=[(58, 42, 44), (118, 88, 58), (172, 134, 74), (226, 188, 108)], side=[(30, 21, 32), (84, 58, 58)], plat=[(46, 30, 36), (96, 66, 58), (146, 106, 78), (204, 160, 112)]),
 ]
 
 
@@ -128,7 +129,14 @@ def tuft(theme, kind):
     """Мелочь на земле (низ у нижнего края) и под потолком (kind 7-9, верх у верхнего)."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); r = random
     hang = kind >= 7
-    if theme == 0 and not hang:
+    if theme == 8 and not hang:  # жнивьё, колосья, пустой мешок
+        if kind < 5:
+            for _ in range(5 + kind):
+                x = r.randint(1, 14); h = r.randint(4, 6 + kind); b = r.choice([-2, -1, 1, 2]); d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=r.choice([(120, 90, 56), (168, 130, 74), (84, 62, 48)]))
+                if kind > 2: d.line([x + b, 15 - h, x + b * 2, 17 - h], fill=(230, 194, 116))
+        elif kind == 5: d.polygon([(3, 15), (4, 10), (7, 8), (11, 9), (13, 15)], fill=(140, 112, 86)); d.line([4, 10, 7, 8, 11, 9], fill=(196, 166, 128)); d.line([7, 8, 6, 6, 9, 6, 9, 8], fill=(112, 86, 68))
+        else: d.line([4, 15, 9, 7], fill=(112, 78, 58)); d.arc([6, 2, 14, 10], 180, 20, fill=(206, 202, 214))
+    elif theme == 0 and not hang:
         if kind < 4:
             for _ in range(5 + kind * 2):
                 x = r.randint(1, 14); h = r.randint(3, 5 + kind * 2); b = r.choice([-2, -1, 1, 2])
@@ -593,6 +601,66 @@ def quarter_props():
     part('weapon_umbrella', 42, 12, gasa)
 
 
+def field_props():
+    """Рисовые поля Красной воды."""
+    seed(141); WOOD = wood((54, 32, 36), (128, 84, 62), (188, 136, 92)); OLD = wood((40, 30, 38), (94, 76, 78), (146, 122, 112)); STRAW = Mat(ramp((78, 56, 44), (176, 138, 82), (236, 204, 138)), 'cloth'); SACK = Mat(ramp((66, 48, 46), (152, 120, 92), (212, 180, 138)), 'cloth'); STONE = stone_((44, 42, 56), (98, 94, 108), (152, 146, 156)); IRON = iron((38, 40, 56), (92, 98, 122), (164, 174, 200))
+    def stalks(c, w, h, n):
+        for i in range(n):
+            x = 2 + random.random() * (w - 4); l = h * random.uniform(.62, .96); b = random.uniform(-4, 4); tone = random.choice([(104, 78, 54), (150, 114, 66), (184, 144, 82)])
+            c.line((x, h - 1), (x + b * .4, h - l * .6), tone); c.line((x + b * .4, h - l * .6), (x + b, h - l), tone)
+            for q in range(3): c.line((x + b + q * (1 if b > 0 else -1), h - l + q * 1.4), (x + b + (q + 1) * (1 if b > 0 else -1), h - l + q * 1.4 + 2), (232, 194, 112))
+    part('rice', 64, 30, lambda c: stalks(c, 64, 30, 34), 'props')
+    def sheaf(c):
+        c.poly([(8, 39), (30, 39), (24, 20), (14, 20)], STRAW, base=1, folds=[((19, 21), (12, 39), 0), ((19, 21), (26, 39), 3), ((19, 21), (19, 39), 1)]); c.poly([(14, 19), (24, 19), (33, 4), (19, 0), (5, 5)], STRAW, base=2, folds=[((19, 18), (10, 4), 0), ((19, 18), (28, 4), 3), ((19, 18), (19, 2), 1)]); c.box(12, 18, 26, 21, WOOD)
+    part('rice_sheaf', 38, 40, sheaf, 'props')
+    def sacks(c):
+        for x, y in ((14, 34), (36, 34), (25, 17)): c.poly([(x - 11, y), (x + 11, y), (x + 10, y - 9), (x + 5, y - 15), (x - 5, y - 15), (x - 10, y - 9)], SACK, base=1, folds=[((x, y - 14), (x - 4, y - 1), 0), ((x, y - 14), (x + 5, y - 2), 3)]); c.capsule((x - 4, y - 15), (x + 4, y - 15), 1.3, 1.3, WOOD)
+    part('rice_sacks', 50, 35, sacks, 'props')
+    def scare(c):  # пугало-украшение: просто крест в старом кимоно
+        c.line((24, 63), (24, 8), (110, 78, 58), width=3, sep=True); c.capsule((3, 23), (45, 23), 1.6, 1.6, WOOD); CL = Mat(ramp((52, 36, 54), (118, 82, 100), (170, 128, 134)), 'cloth')
+        c.poly([(8, 19), (40, 19), (41, 30), (34, 32), (36, 52), (28, 49), (22, 54), (12, 50), (14, 32), (7, 30)], CL, base=1, folds=[((24, 20), (20, 50), 0), ((24, 20), (30, 48), 3)]); c.ellipse((24, 12), 6, 6.4, SACK); c.poly([(11, 11), (22, 1), (26, 1), (37, 11), (24, 9)], STRAW, base=2)
+    part('field_scarecrow', 48, 64, scare, 'props')
+    def hut(c):  # крытая соломой хижина
+        for x in (20, 46, 98, 124): c.box(x - 3, 48, x + 3, 95, WOOD)
+        c.box(17, 52, 127, 90, OLD); 
+        for x in range(26, 122, 9): c.line((x, 53), (x, 89), (54, 42, 50))
+        c.box(56, 56, 86, 92, wood((22, 16, 26), (46, 34, 44))); c.poly([(56, 56), (86, 56), (84, 74), (76, 71), (71, 76), (64, 71), (58, 74)], Mat(ramp((36, 48, 74), (84, 108, 146), (136, 164, 196)), 'cloth'), base=1)
+        c.box(98, 60, 116, 76, wood((120, 60, 40), (232, 150, 82), (255, 212, 130))); c.line((107, 60), (107, 76), (92, 50, 44)); c.line((98, 68), (116, 68), (92, 50, 44))
+        c.poly([(2, 56), (26, 18), (48, 4), (96, 4), (118, 18), (142, 56), (124, 52), (72, 54), (20, 52)], STRAW, base=1, folds=[((44 + i * 8, 6), (10 + i * 18, 54), (0, 3, 1)[i % 3]) for i in range(8)]); c.box(44, 1, 100, 6, WOOD)
+        for x in (52, 72, 92): c.capsule((x - 5, 0), (x + 5, 9), 1.4, 1.4, WOOD)
+        c.box(10, 90, 134, 96, STONE)
+    part('field_hut', 144, 96, hut, 'props')
+    def wheel(c):  # водяное колесо 128x128
+        m = 64
+        for r in (57, 40): 
+            pts = [(m + r * math.cos(math.radians(a)), m + r * math.sin(math.radians(a))) for a in range(0, 361, 15)]
+            for a, b in zip(pts, pts[1:]): c.capsule(a, b, 2.4, 2.4, WOOD)
+        for a in range(0, 360, 45): c.capsule((m, m), (m + 57 * math.cos(math.radians(a)), m + 57 * math.sin(math.radians(a))), 2.2, 2.0, WOOD)
+        for a in range(0, 360, 30): q = math.radians(a); c.capsule((m + 50 * math.cos(q) - 5 * math.sin(q), m + 50 * math.sin(q) + 5 * math.cos(q)), (m + 62 * math.cos(q) + 5 * math.sin(q), m + 62 * math.sin(q) - 5 * math.cos(q)), 1.8, 1.8, OLD)
+        c.ellipse((m, m), 7, 7, IRON); c.ellipse((m, m), 3, 3, WOOD, sep=False)
+    part('mill_wheel', 128, 128, wheel, 'props')
+    def millstone(c): c.box(2, 14, 46, 23, STONE); c.box(8, 5, 40, 14, STONE); c.capsule((24, 5), (24, 0), 1.6, 1.6, WOOD); c.line((36, 5), (44, 0), (140, 96, 70), width=2); c.capsule((3, 14), (45, 14), 1, 1, STONE)
+    part('millstone', 48, 24, millstone, 'props')
+    def burnt(c):  # обгорелый дом: столбы и половина крыши
+        K = wood((14, 11, 20), (40, 32, 42), (78, 66, 74))
+        for x, y in ((12, 34), (48, 12), (84, 18), (116, 52)): c.capsule((x, 95), (x + (x - 60) * .04, y), 3.4, 2.6, K)
+        c.capsule((10, 38), (86, 16), 2.6, 2.4, K); c.capsule((48, 14), (118, 58), 2.4, 2.2, K); c.capsule((14, 66), (80, 62), 2.0, 1.8, K)
+        c.poly([(34, 24), (52, 6), (90, 12), (104, 34), (88, 30), (80, 36), (66, 26), (54, 34), (46, 28)], Mat(ramp((18, 14, 22), (50, 40, 46), (96, 78, 72)), 'cloth'), base=1, folds=[((58, 8), (50, 30), 0), ((74, 10), (76, 32), 3)])
+        for x, h in ((24, 8), (62, 12), (96, 9)): c.poly([(x - 10, 96), (x - 4, 96 - h), (x + 5, 97 - h), (x + 11, 96)], K, base=1)
+        for x, y in ((26, 92), (64, 87), (98, 90)): c.dot((x, y), (255, 130, 60))
+    part('burnt_house', 128, 96, burnt, 'props')
+    def sacks_one(c): c.poly([(3, 27), (25, 27), (23, 16), (18, 9), (9, 9), (4, 16)], SACK, base=1, folds=[((13, 9), (9, 26), 0), ((14, 9), (19, 26), 3)]); c.capsule((9, 9), (18, 9), 1.4, 1.4, WOOD); c.poly([(9, 8), (18, 8), (21, 3), (6, 3)], SACK, base=2)
+    part('rice_sack', 28, 28, sacks_one)
+    def ledger(c):  # книга учёта старосты
+        P_ = Mat(ramp((130, 112, 100), (222, 204, 176), (250, 240, 216)), 'cloth'); c.box(2, 14, 26, 19, WOOD); c.box(4, 19, 7, 23, WOOD); c.box(21, 19, 24, 23, WOOD); c.poly([(3, 12), (14, 10), (25, 12), (25, 4), (14, 2), (3, 4)], P_, base=2, folds=[((14, 2), (14, 11), 0)])
+        for y in (5, 7, 9): c.line((5, y), (12, y - 1), (70, 50, 60)); c.line((16, y - 1), (23, y), (70, 50, 60))
+    part('ledger', 28, 24, ledger)
+    def nagi(c): c.line((1, 9), (28, 6), (104, 38, 48), width=2, sep=True); c.line((24, 5), (25, 8), (224, 184, 104), width=2); c.line((28, 6), (36, 4), (232, 248, 255), width=2, glow=True); c.line((36, 4), (41, 0), (232, 248, 255), width=1 + c.fine, glow=True)
+    part('weapon_naginata', 42, 12, nagi)
+    def grain(c): c.ellipse((8, 8), 6.6, 6.6, Mat(ramp((120, 84, 44), (214, 170, 92), (255, 236, 170)), 'cloth')); c.ellipse((8, 8), 3, 3, ramp((70, 46, 40), (130, 92, 62)));  c.capsule((6, 11), (11, 4), 1.4, .8, ramp((150, 130, 110), (246, 236, 214), (255, 255, 250)))
+    part('relic_grain', 16, 16, grain)
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -622,4 +690,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); save_fine()

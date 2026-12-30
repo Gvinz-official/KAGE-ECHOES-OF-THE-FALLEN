@@ -28,6 +28,7 @@ var _edges: Dictionary[String, Dictionary] = {}
 var _queue: Array[Array] = []
 var _exits: Dictionary[String, Rect2] = {}
 var _goals: Dictionary[String, Rect2] = {}
+var _deep: Array[Rect2] = []
 var _size: Vector2
 var _file: FileAccess
 
@@ -148,6 +149,7 @@ func _run_room(data: RoomData, set_name: String, closed: bool) -> void:
 func _prepare(room: Room, closed: bool) -> bool:
 	var has_barriers := false
 	_goals.clear()
+	_deep.clear()
 	for id: String in ["Enemies", "Decor"]:
 		if room.has_node(id):
 			room.get_node(id).free()
@@ -165,6 +167,16 @@ func _prepare(room: Room, closed: bool) -> bool:
 			var count := ceili(lift.travel.length() / 40.0)
 			for i in count + 1:
 				_add_platform(room, lift.position + lift.travel * (float(i) / count))
+			node.free()
+		elif node is WaterWheel:
+			var wheel := node as WaterWheel
+			for i in 12:
+				_add_platform(room, wheel.position + Vector2.from_angle(TAU * i / 12.0) * wheel.radius)
+			node.free()
+		elif node is WaterZone:
+			var water := node as WaterZone
+			if water.is_deep: # глубина возвращает туда, откуда прыгнули
+				_deep.append(Rect2(water.position + Vector2(0.0, WaterZone.DROWN_DEPTH), water.size))
 			node.free()
 		elif node is IceLedge:
 			node.set_script(null)
@@ -270,7 +282,7 @@ func _tick(slot: Dictionary, delta: float) -> void:
 			_edges[slot.last]["exit:" + id] = true
 			slot.task = null
 			return
-	if point.y > _size.y + 60.0:
+	if point.y > _size.y + 60.0 or _deep.any(func(area: Rect2) -> bool: return area.has_point(point)):
 		slot.task = null
 		return
 	if t > 3 and (body.is_on_floor() or movement.is_clinging()):

@@ -15,12 +15,13 @@ const PAUSE := 0.7
 const PATIENCE := 25.0
 ## Эти ждут сколько угодно: без них не сыграть.
 ## Эти говорят о самом бое с боссом, поэтому нужны и опытным.
-const BOSS_LESSONS: Array[StringName] = [&"spools", &"habit"]
+const BOSS_LESSONS: Array[StringName] = [&"spools", &"embrace", &"habit"]
 const BOSS_LESSON_TIME := 4.0
 const BASICS: Array[StringName] = [&"move", &"jump", &"light", &"series", &"dodge"]
 ## Порядок важен: показывается первая, для которой пришло время.
 const TEXTS: Dictionary[StringName, String] = {
 	&"spools": "Вдову держат две нити. Перерубите обе катушки на полу",
+	&"embrace": "Она тянет к себе. {heavy_attack} разорвёт объятие",
 	&"habit": "Он прочёл ваш удар. Чередуйте {light_attack} и {heavy_attack}",
 	&"swap": "{echo} ещё раз — поменяться местами с Эхо",
 	&"guard": "Держать {block} — блок. Нажать в миг удара — парирование",
@@ -36,7 +37,7 @@ const TEXTS: Dictionary[StringName, String] = {
 }
 ## Какую кнопку подсветить на экране телефона.
 const BUTTONS: Dictionary[StringName, StringName] = {
-	&"spools": &"light_attack", &"habit": &"heavy_attack",
+	&"spools": &"light_attack", &"embrace": &"heavy_attack", &"habit": &"heavy_attack",
 	&"swap": &"echo", &"guard": &"block", &"technique": &"heavy_attack", &"move": &"move", &"jump": &"jump",
 	&"light": &"light_attack", &"series": &"light_attack", &"dodge": &"dodge", &"map": &"map",
 	&"call": &"echo", &"record": &"echo_record",
@@ -148,6 +149,12 @@ func _choose_for_boss(boss: Boss) -> StringName:
 			return &"spools"
 		if widow.is_fallen:
 			finish(&"spools")
+	var mother := boss as HarvestMother
+	if mother != null and not is_done(&"embrace"):
+		if mother.is_embracing():
+			return &"embrace"
+		if _shown.get(&"embrace", 0.0) > BOSS_LESSON_TIME:
+			finish(&"embrace")
 	if not is_done(&"habit"):
 		var shown: float = _shown.get(&"habit", 0.0)
 		if shown > BOSS_LESSON_TIME:

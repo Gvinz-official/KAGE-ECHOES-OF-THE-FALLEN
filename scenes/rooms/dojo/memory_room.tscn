@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/memories/scarecrow.tres" id="mem_scarecrow"]
+[ext_resource type="Resource" path="res://resources/memories/footsteps.tres" id="mem_footsteps"]
+[ext_resource type="Resource" path="res://resources/memories/supper.tres" id="mem_supper"]
 [ext_resource type="Resource" path="res://resources/memories/refusal.tres" id="mem_refusal"]
 [ext_resource type="Resource" path="res://resources/memories/body.tres" id="mem_body"]
 [ext_resource type="Resource" path="res://resources/memories/burial.tres" id="mem_burial"]
@@ -106,63 +109,75 @@ position = Vector2(1728, 288)
 memory = ExtResource("mem_gate")
 
 [node name="ScrollNames" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(1648, 288)
+position = Vector2(1664, 288)
 memory = ExtResource("mem_names")
 
 [node name="ScrollBlade" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(1568, 288)
+position = Vector2(1600, 288)
 memory = ExtResource("mem_blade")
 
-[node name="ScrollLesson" parent="Objects" instance=ExtResource("memory_scroll")]
+[node name="ScrollScarecrow" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(1488, 288)
+memory = ExtResource("mem_scarecrow")
+
+[node name="ScrollFootsteps" parent="Objects" instance=ExtResource("memory_scroll")]
 position = Vector2(1424, 288)
+memory = ExtResource("mem_footsteps")
+
+[node name="ScrollSupper" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(1360, 288)
+memory = ExtResource("mem_supper")
+
+[node name="ScrollLesson" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(1248, 288)
 memory = ExtResource("mem_lesson")
 
 [node name="ScrollBlindfold" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(1344, 288)
+position = Vector2(1184, 288)
 memory = ExtResource("mem_blindfold")
 
 [node name="ScrollVoices" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(1264, 288)
+position = Vector2(1120, 288)
 memory = ExtResource("mem_voices")
 
 [node name="ScrollWedding" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(1120, 288)
+position = Vector2(1008, 288)
 memory = ExtResource("mem_wedding")
 
 [node name="ScrollThread" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(1040, 288)
+position = Vector2(944, 288)
 memory = ExtResource("mem_thread")
 
 [node name="ScrollBow" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(960, 288)
+position = Vector2(880, 288)
 memory = ExtResource("mem_bow")
 
 [node name="ScrollOre" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(848, 288)
+position = Vector2(768, 288)
 memory = ExtResource("mem_ore")
 
 [node name="ScrollHollow" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(768, 288)
+position = Vector2(704, 288)
 memory = ExtResource("mem_hollow")
 
 [node name="ScrollNameless" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(688, 288)
+position = Vector2(640, 288)
 memory = ExtResource("mem_nameless")
 
 [node name="ScrollRefusal" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(576, 288)
+position = Vector2(528, 288)
 memory = ExtResource("mem_refusal")
 
 [node name="ScrollBody" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(496, 288)
+position = Vector2(464, 288)
 memory = ExtResource("mem_body")
 
 [node name="ScrollBurial" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(416, 288)
+position = Vector2(400, 288)
 memory = ExtResource("mem_burial")
 
 [node name="ScrollVow" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(304, 288)
+position = Vector2(288, 288)
 memory = ExtResource("mem_vow")
 
 [node name="ScrollSentence" parent="Objects" instance=ExtResource("memory_scroll")]
@@ -170,5 +185,5 @@ position = Vector2(224, 288)
 memory = ExtResource("mem_sentence")
 
 [node name="ScrollEcho" parent="Objects" instance=ExtResource("memory_scroll")]
-position = Vector2(144, 288)
+position = Vector2(160, 288)
 memory = ExtResource("mem_echo")

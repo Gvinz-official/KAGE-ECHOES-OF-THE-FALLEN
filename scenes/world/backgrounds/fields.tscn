@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fields_sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fields_hills.png" id="hills"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fields_far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fields_near.png" id="near"]
+[ext_resource type="Shader" path="res://resources/world/backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="lamps"]
+shader = ExtResource("backdrop")
+shader_parameter/flicker = 0.4
+
+[node name="FieldsBackground" type="Node2D"]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+texture = ExtResource("sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 10)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-3, 0)
+modulate = Color(1, 0.66, 0.6, 0.45)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
+centered = false
+
+[node name="Hills" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.08, 0.04)
+scroll_offset = Vector2(0, 70)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Hills"]
+texture = ExtResource("hills")
+centered = false
+
+[node name="Paddies" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.2, 0.1)
+scroll_offset = Vector2(0, 170)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Paddies"]
+texture = ExtResource("far")
+centered = false
+
+[node name="Fog" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.17)
+scroll_offset = Vector2(0, 205)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-6, 0)
+modulate = Color(1, 0.72, 0.62, 0.6)
+
+[node name="Sprite" type="Sprite2D" parent="Fog"]
+texture = ExtResource("fog")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.45, 0.25)
+scroll_offset = Vector2(0, 130)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+material = SubResource("lamps")
+texture = ExtResource("near")
+centered = false
+
+[node name="Husks" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Husks"]
+position = Vector2(450, 180)
+amount = 26
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 260)
+direction = Vector2(-1, 0.3)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8
+initial_velocity_max = 24
+scale_amount_max = 2.0
+color = Color(1, 0.84, 0.52, 0.7)

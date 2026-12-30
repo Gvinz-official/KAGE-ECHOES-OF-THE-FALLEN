@@ -40,6 +40,10 @@ const MASTERY_PARRY := 10
 ## Вниз + тяжёлый, тратит концентрацию.
 @export var technique: StringName
 
+@export_group("Вплотную")
+## Ближе этого (от Рэя до края цели, в пикселях) удар слабее: древко длинное. 0 — нет.
+@export var close_range: float = 0.0
+@export_range(0.0, 1.0) var close_damage: float = 1.0
 @export_group("Защита")
 ## Доля урона, проходящая через блок.
 @export_range(0.0, 1.0) var block_damage: float = 0.25

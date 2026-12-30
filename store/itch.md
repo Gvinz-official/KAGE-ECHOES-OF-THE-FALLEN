@@ -27,13 +27,13 @@ The Emperor wanted to defeat death and locked the souls of warriors inside their
 
 **Record yourself.** Record your attacks, jumps and blocks, and the Echo will repeat them at your side. Strike a foe from two directions, hold down two plates at once, swap places to slip away from a blow.
 
-- Seven regions joined into one world
-- Nine bosses, each with rules of its own
-- People to talk to and a first quest: find a smith who never came home
-- Five weapons with their own combos and techniques
-- Eight relics that change the way you fight
+- Eight regions joined into one world
+- Eleven bosses, each with rules of its own
+- People to talk to and quests to follow: a smith who never came home, a village that cannot stop reaping
+- Six weapons with their own combos and techniques
+- Nine relics that change the way you fight
 - A separate co-op story for two devices on the same Wi-Fi: three chapters with bosses built for two
-- Duels for two, on one device or over Wi-Fi: three arenas, five weapons, one keyboard or gamepads
+- Duels for two, on one device or over Wi-Fi: three arenas, six weapons, one keyboard or gamepads
 - Three endings, one of them hidden
 - English and Russian, keyboard and gamepad, no internet needed
 

@@ -5,6 +5,8 @@ extends Area2D
 const PEDESTAL := preload("res://assets/objects/ability_pedestal.png")
 
 @export var relic: RelicData
+## Пока этого флага нет, подставка пуста: реликвию ещё не подарили.
+@export var needs: StringName
 
 @onready var _room := owner as Room
 
@@ -17,8 +19,12 @@ func is_taken() -> bool:
 	return _room.state.has_flag(_room.get_key(self))
 
 
+func is_given() -> bool:
+	return needs.is_empty() or _room.state.has_flag(needs)
+
+
 func _on_body_entered(_body: Node2D) -> void:
-	if is_taken():
+	if is_taken() or not is_given():
 		return
 	_room.state.set_flag(_room.get_key(self))
 	_room.state.unlock_relic(relic.id)
@@ -32,7 +38,7 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	draw_texture(PEDESTAL, Vector2(-20, -22))
-	if is_taken():
+	if is_taken() or not is_given():
 		return
 	var time := Time.get_ticks_msec() * 0.002
 	var center := Vector2(0, -38 + roundf(sin(time) * 2.0))

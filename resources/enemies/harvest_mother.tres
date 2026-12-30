@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/mother_sweep.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/mother.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"harvest_mother"
+display_name = "Мать урожая"
+max_health = 430
+poise = 100
+shards = 150
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+knockback_scale = 0.0
+chase_speed = 62.0
+attack_range = 80.0
+attack_cooldown_ticks = 42

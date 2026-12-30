@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sack"
+title = "Последний мешок"
+giver = "Старик Току, Дорога через поля"
+flags = Array[StringName]([&"quest_sack/started", &"quest_sack/given", &"quest_sack/done"])
+steps = Array[String](["Отнести мешок риса сыну старика, в Амбар за Водяной мельницей.", "Мешок был пуст, и сын это знает. Вернуться к старику Току.", "Току отдыхает. Он отдал последнее настоящее зерно."])

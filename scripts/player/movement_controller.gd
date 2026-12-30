@@ -33,6 +33,8 @@ var can_wall_cling: bool = false
 var can_air_jump: bool = false
 ## Ветер: на сколько сносит в этом тике, пикселей в секунду. Ставит WindZone.
 var drift: float = 0.0
+## Во сколько раз вода замедляет бег в этом тике. Рывок и прыжок не вязнут. Ставит WaterZone.
+var wade: float = 1.0
 ## Быстрее этого не падать: раскрытый меч-зонт. 0 — обычное падение. Ставит бой.
 var fall_cap: float = 0.0
 
@@ -106,6 +108,7 @@ func reset(body: CharacterBody2D) -> void:
 	_air_dodge_ready = true
 	_air_jump_ready = true
 	drift = 0.0
+	wade = 1.0
 	_dodge_buffer = 0
 	_dodge_cooldown = 0
 	_drop_left = 0
@@ -121,7 +124,9 @@ func reset(body: CharacterBody2D) -> void:
 func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	var on_floor := body.is_on_floor()
 	var wind := drift
+	var slowed := wade
 	drift = 0.0
+	wade = 1.0
 	_update_timers(body, frame, on_floor)
 	_wall_side = 0
 	if locked:
@@ -137,7 +142,7 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 		_dodge_left -= 1
 		body.velocity.x = facing * stats.dodge_speed
 	else:
-		_apply_run(body, frame, on_floor, delta)
+		_apply_run(body, frame, on_floor, delta, slowed)
 
 	_apply_gravity(body, on_floor, delta)
 	_try_jump(body, frame, on_floor)
@@ -224,13 +229,13 @@ func end_dodge(body: CharacterBody2D) -> void:
 	body.velocity.x = clampf(body.velocity.x, -stats.run_speed, stats.run_speed)
 
 
-func _apply_run(body: CharacterBody2D, frame: InputFrame, on_floor: bool, delta: float) -> void:
+func _apply_run(body: CharacterBody2D, frame: InputFrame, on_floor: bool, delta: float, slowed: float) -> void:
 	if _wall_lock > 0:
 		return
 	var rate := stats.air_acceleration
 	if on_floor:
 		rate = stats.ground_friction if frame.move_x == 0 else stats.ground_acceleration
-	body.velocity.x = move_toward(body.velocity.x, frame.move_x * stats.run_speed, rate * delta)
+	body.velocity.x = move_toward(body.velocity.x, frame.move_x * stats.run_speed * slowed, rate * delta)
 
 
 func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void:

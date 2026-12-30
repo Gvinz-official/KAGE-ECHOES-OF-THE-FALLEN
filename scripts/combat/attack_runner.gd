@@ -17,6 +17,9 @@ const WALL_LAYER := 1
 var damage_scale: float = 1.0
 ## Множитель реликвий для текущего удара, его ставит PlayerCombat.
 var relic_scale: float = 1.0
+## Длинное древко вплотную бьёт слабее (WeaponData.close_range). Ставит PlayerCombat.
+var close_range: float = 0.0
+var close_scale: float = 1.0
 var attack: AttackData
 var facing: int = 1
 var phase: Phase = Phase.NONE
@@ -135,7 +138,8 @@ func _find_targets(body: CharacterBody2D) -> void:
 		hit.target = hurtbox
 		hit.attack = attack
 		hit.facing = facing
-		hit.damage = roundi(attack.damage * damage_scale * relic_scale)
+		var reach := close_scale if _get_gap(body, hurtbox) < close_range else 1.0
+		hit.damage = roundi(attack.damage * damage_scale * relic_scale * reach)
 		var result := hurtbox.receive(hit)
 		if result == HitInfo.Result.IGNORED:
 			continue
@@ -144,6 +148,14 @@ func _find_targets(body: CharacterBody2D) -> void:
 		connected.emit(hit, result)
 		if phase != Phase.ACTIVE:
 			return
+
+
+## Сколько пикселей по горизонтали от бойца до ближнего края цели.
+func _get_gap(body: CharacterBody2D, hurtbox: Hurtbox) -> float:
+	var shape := (hurtbox.get_child(0) if hurtbox.get_child_count() > 0 else null) as CollisionShape2D
+	if shape == null:
+		return INF
+	return absf(shape.global_position.x - body.global_position.x) - shape.shape.get_rect().size.x * 0.5
 
 
 ## Стена закрывает цель, только если перекрыты обе линии: у груди и у ног.

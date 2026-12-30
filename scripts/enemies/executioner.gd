@@ -144,10 +144,10 @@ func _move(speed: float, delta: float) -> void:
 ## Общая для Палача и его Эхо.
 static func get_forced_speed(from: AttackRunner, leap_speed: float) -> float:
 	var is_active := from.phase == AttackRunner.Phase.ACTIVE
-	match from.attack.id:
-		&"executioner_dash": return from.attack.lunge_speed if is_active else 0.0
-		&"executioner_hop": return leap_speed if is_active else 0.0
-		&"executioner_slam": return leap_speed if from.phase != AttackRunner.Phase.RECOVERY else 0.0
+	match String(from.attack.id).get_slice("_", 1):
+		"dash": return from.attack.lunge_speed if is_active else 0.0
+		"hop": return leap_speed if is_active else 0.0
+		"slam": return leap_speed if from.phase != AttackRunner.Phase.RECOVERY else 0.0
 	return -1.0
 
 

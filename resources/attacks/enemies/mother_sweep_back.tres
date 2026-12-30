@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mother_sweep_back"
+animation = &"sweep_back"
+startup = 26
+active = 6
+recovery = 44
+chain_delay = 44
+damage = 16
+poise_damage = 0
+knockback = Vector2(200, -60)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 40.0
+hitbox = Rect2(-40, -36, 120, 34)

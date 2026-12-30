@@ -13,6 +13,7 @@ const CUP := &"empty_cup"
 const FEATHER := &"raven_feather"
 const BEADS := &"pilgrim_beads"
 const MASK := &"mask_shard"
+const GRAIN := &"last_grain"
 
 @export var id: StringName
 @export var display_name: String

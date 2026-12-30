@@ -8,7 +8,8 @@ const FINDS: Array[Array] = [
 	[&"forgotten_chasm", "CrackedTsuba", &"cracked_tsuba"], [&"silent_archive", "HomeAsh", &"home_ash"],
 	[&"bell_temple", "MuteBell", &"mute_bell"], [&"rooftops", "RedThread", &"red_thread"],
 	[&"ore_tunnels", "EmptyCup", &"empty_cup"], [&"wind_pass", "RavenFeather", &"raven_feather"],
-	[&"avalanche_shrine", "PilgrimBeads", &"pilgrim_beads"], [&"executioner_room", "MaskShard", &"mask_shard"]]
+	[&"avalanche_shrine", "PilgrimBeads", &"pilgrim_beads"], [&"executioner_room", "MaskShard", &"mask_shard"],
+	[&"field_road", "LastGrain", &"last_grain"]]
 
 
 func test_relic_data_is_complete() -> void:
@@ -175,6 +176,7 @@ func test_beads_reward_clean_room() -> void:
 func test_relics_are_found_worn_and_saved() -> void:
 	var manager := await _setup_game()
 	_skip_memories(manager)
+	manager.state.set_flag(&"quest_sack/done") # зерно дарит старик Току
 	for find in FINDS:
 		await manager.change_room(find[0], _first_exit(manager, find[0]))
 		var stand := manager.current_room.get_node("Objects/%s" % find[1]) as RelicStand
@@ -187,7 +189,7 @@ func test_relics_are_found_worn_and_saved() -> void:
 	manager.save_manager.save_if_needed()
 	_clear_stage()
 	manager = await _setup_game(false, true)
-	_check(manager.state.relics.size() == 8 and manager.state.worn_relics.size() == 3, "реликвии не сохранились")
+	_check(manager.state.relics.size() == 9 and manager.state.worn_relics.size() == 3, "реликвии не сохранились")
 	_check(_player.combat.relics.size() == 3 and _player.combat.get_relic(RelicData.ASH) != null, "Рэй проснулся без реликвий")
 
 

@@ -1940,10 +1940,367 @@ msgid "Пока никто ни о чём не просил"
 msgstr "No one has asked for anything yet"
 
 msgid "Задание выполнено: %s"
-msgstr "Quest complete: %s"
+msgstr "Quest done: %s"
 
 msgid "Новое задание: %s"
 msgstr "New quest: %s"
 
 msgid "Задание: %s"
 msgstr "Quest: %s"
+
+msgid "Староста"
+msgstr "Headman"
+
+msgid "Старик Току"
+msgstr "Old Toku"
+
+msgid "Мельник Сота"
+msgstr "Sota the Miller"
+
+msgid "Житель полей"
+msgstr "Field Villager"
+
+msgid "Маска"
+msgstr "The Mask"
+
+msgid "Рэй"
+msgstr "Rei"
+
+msgid "Не стой столбом! До сдачи три дня. Бери серп, рук не хватает."
+msgstr "Don't just stand there! Three days to delivery. Grab a sickle, we are short of hands."
+
+msgid "Вода не уходит, рис гниёт на корню. Шлюз наверху, за мельницей, заклинило."
+msgstr "The water won't drain, the rice is rotting. The sluice above the mill is stuck."
+
+msgid "Откроешь — заплачу рисом. Рис у нас будет. Всегда был."
+msgstr "Open it and I'll pay you in rice. We will have rice. We always did."
+
+msgid "Мельница на востоке. Подымайся на колесе, а там через ворота."
+msgstr "The mill is to the east. Ride the wheel up, then go through the gates."
+
+msgid "Мешки пустые? Значит, плохо жнём. Жать!"
+msgstr "Empty sacks? Then we are reaping badly. Reap!"
+
+msgid "Пошла вода! Пошла!.. А рис всё не спеет."
+msgstr "The water's moving! It's moving!.. And still the rice won't ripen."
+
+msgid "Книга сдачи у меня дома, над полем. Глянь, сколько дней осталось."
+msgstr "The delivery book is in my house, above the field. See how many days are left."
+
+msgid "Нашёл книгу? Читай. Сколько дней?"
+msgstr "Found the book? Read it. How many days?"
+
+msgid "Последняя запись — двадцать лет назад."
+msgstr "The last entry is twenty years old."
+
+msgid "…В тот день к нам шёл человек в белой маске. Я велел всем спрятаться."
+msgstr "…That day a man in a white mask was coming. I told everyone to hide."
+
+msgid "Мы сшили пугало из старой одежды. Большое. Пугала ведь никто не трогает."
+msgstr "We sewed a scarecrow out of old clothes. A big one. No one ever touches a scarecrow."
+
+msgid "Они залезли внутрь, а я зашил. Он постоял, посмотрел и пошёл к моему дому."
+msgstr "They climbed inside and I stitched it shut. He stood, looked, and went to my house."
+
+msgid "И я их не выпустил. Забыл. Понимаешь? Дверь за домом открыта. Иди."
+msgstr "And I never let them out. I forgot. Do you understand? The door behind the house is open. Go."
+
+msgid "Слышишь, поют? Это они. Двадцать лет одну и ту же колыбельную."
+msgstr "Hear the singing? That's them. The same lullaby for twenty years."
+
+msgid "Она за моим домом, на западе. Не бей по лицам. Там внутри люди."
+msgstr "She is behind my house, to the west. Mind the faces. There are people in there."
+
+msgid "Все вышли. Я всех сосчитал. А меня… меня кто сосчитает?"
+msgstr "They are all out. I counted every one. And me… who will count me?"
+
+msgid "Я."
+msgstr "I will."
+
+msgid "Белая маска… Опять? Нет. Ты ростом ниже."
+msgstr "The white mask… Again? No. You are shorter."
+
+msgid "Отдай клинок, дедушка. Тебе больше не нужно никем командовать."
+msgstr "Give me the blade, grandfather. You don't have to order anyone around any more."
+
+msgid "Стой!"
+msgstr "Stop!"
+
+msgid "Ты убил старика."
+msgstr "You killed the old man."
+
+msgid "Он умер двадцать лет назад. Я его отпустила. Тебе ли не знать разницу."
+msgstr "He died twenty years ago. I let him go. You of all people should know the difference."
+
+msgid "Кто ты?"
+msgstr "Who are you?"
+
+msgid "Сначала покажи, как ты держишь меч."
+msgstr "First show me how you hold a sword."
+
+msgid "Стой. Этот звук… В твоём клинке кто-то есть."
+msgstr "Wait. That sound… There is someone in your blade."
+
+msgid "Ты даже дышишь, как он."
+msgstr "You even breathe like him."
+
+msgid "Как кто?"
+msgstr "Like whom?"
+
+msgid "…Ты не помнишь. Как удобно."
+msgstr "…You don't remember. How convenient."
+
+msgid "Живи пока. Я хочу, чтобы сначала ты вспомнил."
+msgstr "Live, for now. I want you to remember first."
+
+msgid "Останавливаться нельзя: староста увидит."
+msgstr "We can't stop: the headman will see."
+
+msgid "Вода красная? Так ведь закат. У нас всегда закат."
+msgstr "The water is red? It's the sunset. It is always sunset here."
+
+msgid "Я всё слышал оттуда. Двадцать лет. И шаги ваши слышал. Только не помню когда."
+msgstr "I heard everything from in there. Twenty years. Your steps, too. I just can't recall when."
+
+msgid "Та, в маске, ушла на запад, к Горелому холму. И старосту забрала… или отпустила."
+msgstr "The one in the mask went west, to Burnt Hill. She took the headman… or let him go."
+
+msgid "Мы вышли! А староста остался там, у пугала. Сходите к нему, он один."
+msgstr "We're out! But the headman stayed there, by the scarecrow. Go to him, he is alone."
+
+msgid "Мы сложили серпы. Странно: руки всё ещё ищут рис."
+msgstr "We have laid down the sickles. Strange: my hands still search for rice."
+
+msgid "Староста ушёл первым. Кто-то ведь должен посмотреть, какая там дорога."
+msgstr "The headman went first. Someone has to see what the road is like."
+
+msgid "Спасибо, что остановили нас. Сами бы мы не решились."
+msgstr "Thank you for stopping us. We would never have dared on our own."
+
+msgid "Посидим до утра и пойдём. Тут, говорят, бывает утро."
+msgstr "We'll sit until morning, then go. They say there is such a thing as morning here."
+
+msgid "Сынок, ноги не идут. Отнеси мешок моему сыну, в амбар за мельницей."
+msgstr "Son, my legs won't carry me. Take this sack to my boy, in the granary past the mill."
+
+msgid "Тут риса на всю зиму. Сам собирал. По зёрнышку."
+msgstr "There's rice for the whole winter. I gathered it myself. Grain by grain."
+
+msgid "Он голодный, поди. Он у меня всегда голодный."
+msgstr "He must be hungry. He always is, my boy."
+
+msgid "Амбар на самом верху, за мельницей. Скажи: отец передал."
+msgstr "The granary is at the very top, past the mill. Tell him: from Father."
+
+msgid "Не тяжело? Ты уж донеси."
+msgstr "Not too heavy? Do carry it all the way."
+
+msgid "Он сказал: хватило на всю зиму."
+msgstr "He said it was enough for the whole winter."
+
+msgid "Хватило… Ну вот. Ну вот и хорошо."
+msgstr "Enough… There now. There, that's good."
+
+msgid "Возьми зёрнышко, оно последнее настоящее. А я посижу. Закат нынче красивый."
+msgstr "Take this grain, it's the last real one. And I'll sit a while. Lovely sunset today."
+
+msgid "Смотри, солнце село на палец ниже. Или кажется?"
+msgstr "Look, the sun is a finger lower. Or am I imagining it?"
+
+msgid "Амбар полон. Триста мешков. Только не развязывайте."
+msgstr "The granary is full. Three hundred sacks. Just don't untie them."
+
+msgid "От отца? Дай сюда. …Тяжёлый. Он, наверное, долго собирал."
+msgstr "From Father? Give it here. …Heavy. He must have gathered it for a long time."
+
+msgid "Мешок пустой."
+msgstr "The sack is empty."
+
+msgid "Знаю. Они все пустые. Я каждый раз говорю ему «спасибо»."
+msgstr "I know. They are all empty. Every time I tell him \"thank you\"."
+
+msgid "Передай, что нам хватило. На всю зиму хватило."
+msgstr "Tell him it was enough. Enough for the whole winter."
+
+msgid "Он ждёт там, внизу. Скажи ему. Он без этого не отдохнёт."
+msgstr "He is waiting down there. Tell him. He won't rest without it."
+
+msgid "Спасибо. Он впервые за двадцать лет сел."
+msgstr "Thank you. It's the first time in twenty years that he has sat down."
+
+msgid "Пустые мешки"
+msgstr "Empty Sacks"
+
+msgid "Староста, Красная вода"
+msgstr "Headman, Red Water"
+
+msgid "Поля затоплены. Подняться через Водяную мельницу и открыть Шлюз."
+msgstr "The fields are flooded. Climb through the Water Mill and open the Sluice."
+
+msgid "Вода пошла. Найти книгу сдачи в доме старосты, над Красной водой."
+msgstr "The water is moving. Find the delivery book in the headman's house above Red Water."
+
+msgid "В книге двадцать лет ни одной записи. Показать её старосте."
+msgstr "The book has had no entries for twenty years. Show it to the headman."
+
+msgid "Люди спрятались в большом пугале и не вышли. Дверь — за домом старосты, на западе."
+msgstr "The people hid in a great scarecrow and were never let out. The door is behind the headman's house, to the west."
+
+msgid "Мать урожая распалась. Поговорить со старостой на её поле."
+msgstr "The Harvest Mother has come apart. Talk to the headman in her field."
+
+msgid "Маска сломала клинок старосты и ушла на запад, к Горелому холму."
+msgstr "The Mask broke the headman's blade and went west, to Burnt Hill."
+
+msgid "Маска отступила. Рассказать жителям на Красной воде."
+msgstr "The Mask withdrew. Tell the villagers at Red Water."
+
+msgid "Поля остановились. Впервые за двадцать лет никто не жнёт."
+msgstr "The fields have stopped. For the first time in twenty years, no one is reaping."
+
+msgid "Последний мешок"
+msgstr "The Last Sack"
+
+msgid "Старик Току, Дорога через поля"
+msgstr "Old Toku, Field Road"
+
+msgid "Отнести мешок риса сыну старика, в Амбар за Водяной мельницей."
+msgstr "Carry the sack of rice to the old man's son, in the Granary past the Water Mill."
+
+msgid "Мешок был пуст, и сын это знает. Вернуться к старику Току."
+msgstr "The sack was empty, and the son knows it. Return to old Toku."
+
+msgid "Току отдыхает. Он отдал последнее настоящее зерно."
+msgstr "Toku is resting. He gave away the last real grain."
+
+msgid "Большое пугало"
+msgstr "The Great Scarecrow"
+
+msgid "— Зачем такое большое пугало?"
+msgstr "\"Why such a big scarecrow?\""
+
+msgid "— Чтобы боялись птицы, господин."
+msgstr "\"To frighten the birds, sir.\""
+
+msgid "— Здесь нет птиц."
+msgstr "\"There are no birds here.\""
+
+msgid "Ужин на двоих"
+msgstr "Supper for Two"
+
+msgid "— Отец, ешь сам."
+msgstr "\"Father, eat it yourself.\""
+
+msgid "— Я поел у соседей."
+msgstr "\"I ate at the neighbours'.\""
+
+msgid "— Соседей забрали весной."
+msgstr "\"The neighbours were taken in spring.\""
+
+msgid "Маленькие шаги"
+msgstr "Small Footsteps"
+
+msgid "— За нами идут от самой деревни."
+msgstr "\"We've been followed since the village.\""
+
+msgid "— Не оборачивайся."
+msgstr "\"Don't look back.\""
+
+msgid "— Шаги совсем маленькие."
+msgstr "\"The steps are so small.\""
+
+msgid "Рисовые поля"
+msgstr "Rice Fields"
+
+msgid "Дорога через поля"
+msgstr "Road Through the Fields"
+
+msgid "Красная вода"
+msgstr "Red Water"
+
+msgid "Дом старосты"
+msgstr "Headman's House"
+
+msgid "Поле Матери урожая"
+msgstr "Field of the Harvest Mother"
+
+msgid "Горелый холм"
+msgstr "Burnt Hill"
+
+msgid "Водяная мельница"
+msgstr "Water Mill"
+
+msgid "Шлюз"
+msgstr "Sluice"
+
+msgid "Амбар"
+msgstr "Granary"
+
+msgid "Вода пришла за одну ночь. Никто не спросил откуда."
+msgstr "The water came in a single night. No one asked from where."
+
+msgid "Кто остановится, пусть скажет, для кого он жал."
+msgstr "Whoever stops, let them say for whom they reaped."
+
+msgid "Гостя в белой маске принимать стоя."
+msgstr "Receive the guest in the white mask standing."
+
+msgid "Шили всем селом. Внутри тепло."
+msgstr "The whole village sewed it. It is warm inside."
+
+msgid "Дом сгорел до прихода воды. Или после."
+msgstr "The house burned before the water came. Or after."
+
+msgid "Колесо крутит вода, воду крутит колесо."
+msgstr "The water turns the wheel, the wheel turns the water."
+
+msgid "Двое держат ворота. Третий проходит."
+msgstr "Two hold the gate. The third walks through."
+
+msgid "Мешков: триста. Зерна: —"
+msgstr "Sacks: three hundred. Grain: none"
+
+msgid "Нагината"
+msgstr "Naginata"
+
+msgid "Дальний удар держит врагов вдали"
+msgstr "Long reach keeps enemies at bay"
+
+msgid "Живое пугало"
+msgstr "Living Scarecrow"
+
+msgid "Жнец"
+msgstr "Reaper"
+
+msgid "Мать урожая"
+msgstr "Harvest Mother"
+
+msgid "Спасибо!"
+msgstr "Thank you!"
+
+msgid "Я дома?"
+msgstr "Am I home?"
+
+msgid "Светло…"
+msgstr "So bright…"
+
+msgid "Можно отдохнуть?"
+msgstr "May we rest now?"
+
+msgid "Спасибо, господин."
+msgstr "Thank you, sir."
+
+msgid "Уходите из неё!"
+msgstr "Get out of her!"
+
+msgid "Достаёт дальше всех и отталкивает врагов.\nВплотную древко бьёт вдвое слабее: держите расстояние."
+msgstr "The longest reach, and it pushes enemies back.\nUp close the shaft hits half as hard."
+
+msgid "Последнее зерно"
+msgstr "The Last Grain"
+
+msgid "Парирование возвращает 6 здоровья."
+msgstr "A parry restores 6 health."
+
+msgid "Она тянет к себе. {heavy_attack} разорвёт объятие"
+msgstr "She pulls you in. {heavy_attack} tears the embrace"

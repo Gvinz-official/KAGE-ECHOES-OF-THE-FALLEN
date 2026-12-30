@@ -24,7 +24,7 @@ func open() -> void:
 func _build_text() -> String:
 	var parts: PackedStringArray = [
 		tr("KAGE: Echoes of the Fallen, версия %s") % ProjectSettings.get_setting("application/config/version"),
-		tr("Игра работает без интернета и не собирает никаких данных."),
+		tr("Игра не собирает никаких данных. Сеть нужна только для игры вдвоём по Wi-Fi."),
 		tr("Сделано на Godot Engine — godotengine.org"),
 		_unwrap(Engine.get_license_text()),
 		tr("Шрифт Press Start 2P"),

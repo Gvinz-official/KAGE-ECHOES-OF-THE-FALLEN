@@ -29,11 +29,14 @@ var _current: EchoRecording ## запись, которая идёт сейча�
 var _cooldown_left: int = 0
 var _burst_cooldown: int = 0
 var _thread_cooldown: int = 0
+## Свои часы, а не номер кадра: в игре по сети часть кадров — ожидание.
+var _clock: int = 0
 var _player_hit_at: int = -1000
 var _echo_hit_at: int = -1000
 
 
 func _ready() -> void:
+	process_physics_priority = -100 # раньше бойцов: у всех ударов тика одно время
 	max_energy = stats.max_energy
 	restore_energy()
 	echo = echo_scene.instantiate()
@@ -44,6 +47,10 @@ func _ready() -> void:
 		echo.combat.runner.connected.connect(_on_echo_hit), CONNECT_ONE_SHOT)
 	player.ready.connect(func() -> void:
 		player.combat.runner.connected.connect(_on_player_hit), CONNECT_ONE_SHOT)
+
+
+func _physics_process(_delta: float) -> void:
+	_clock += 1
 
 
 ## Рэй и Эхо живут вместе: сцену Рэя удалили — удаляем и Эхо.
@@ -229,13 +236,13 @@ func _on_echo_dissolved() -> void:
 func _on_player_hit(_hit: HitInfo, result: HitInfo.Result) -> void:
 	if result == HitInfo.Result.HIT:
 		_set_energy(energy + stats.energy_per_hit)
-		_player_hit_at = Engine.get_physics_frames()
+		_player_hit_at = _clock
 		_check_sync()
 
 
 func _on_echo_hit(_hit: HitInfo, result: HitInfo.Result) -> void:
 	if result == HitInfo.Result.HIT:
-		_echo_hit_at = Engine.get_physics_frames()
+		_echo_hit_at = _clock
 		_check_sync()
 
 

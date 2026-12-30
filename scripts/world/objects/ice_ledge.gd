@@ -42,10 +42,10 @@ func _physics_process(_delta: float) -> void:
 
 ## Лёд держит одинаково и Рэя, и Эхо.
 func _is_stood_on() -> bool:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return false
-	return _carries(player) or (player.echo.echo.is_present() and _carries(player.echo.echo))
+	for player: Player in get_tree().get_nodes_in_group(&"player"):
+		if _carries(player) or (player.echo.echo.is_present() and _carries(player.echo.echo)):
+			return true
+	return false
 
 
 func _carries(fighter: Fighter) -> bool:

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jailer_swing_back"
+animation = &"swing_back"
+startup = 24
+active = 5
+recovery = 34
+chain_delay = 34
+damage = 16
+poise_damage = 0
+knockback = Vector2(150, -90)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 90.0
+hitbox = Rect2(-6, -72, 72, 66)

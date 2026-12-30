@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/coop/jailer.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/jailer.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/jailer_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/coop/coop_boss_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/jailer_swing.tres" id="monk_swing"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/jailer_swing_back.tres" id="monk_swing_back"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/jailer_slam.tres" id="monk_slam"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/jailer_leap.tres" id="monk_leap"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/jailer_throw.tres" id="monk_toll"]
+[ext_resource type="PackedScene" path="res://scenes/combat/shockwave.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://scenes/combat/soul_chain.tscn" id="crystal"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(20, 52)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(30, 60)
+
+[node name="Jailer" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+swing = ExtResource("monk_swing")
+swing_back = ExtResource("monk_swing_back")
+slam = ExtResource("monk_slam")
+leap = ExtResource("monk_leap")
+throw = ExtResource("monk_toll")
+wave_scene = ExtResource("wave")
+chain_scene = ExtResource("crystal")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -30)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -64)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(0.85, 0.88, 1, 1)
+color_heavy = Color(1, 0.62, 0.32, 1)

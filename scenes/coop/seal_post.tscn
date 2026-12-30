@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/coop/seal_post.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="a"]
+size = Vector2(28, 40)
+
+[node name="SealPost" type="Area2D"]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("a")

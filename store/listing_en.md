@@ -27,7 +27,8 @@ Katana, twin blades, nodachi and kusarigama: each weapon has its own combos and 
 REMEMBER
 Gather the shards of memory and learn who Rei used to be. The game has three endings, and one of them is hidden.
 
-• Plays offline
+• Three chapters for two and duels over Wi-Fi
+• No internet needed
 • No ads and no purchases
 • On-screen buttons can be moved, resized and faded
 • Gamepad support

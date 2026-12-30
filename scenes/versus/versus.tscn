@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/audio/ui_sounds.gd" id="uis"]
 [ext_resource type="Script" path="res://scripts/ui/haptics.gd" id="hap"]
 [ext_resource type="Script" path="res://scripts/ui/fps_counter.gd" id="fps"]
+[ext_resource type="PackedScene" path="res://scenes/net/net_screen.tscn" id="net"]
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="theme"]
 [ext_resource type="Texture2D" path="res://assets/effects/vignette.png" id="vig"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/title.ogg" id="song"]
@@ -246,6 +247,8 @@ text = "Сменить бойцов"
 
 [node name="Exit" type="Button" parent="UI/Panel/Center/List"]
 text = "В главное меню"
+
+[node name="NetScreen" parent="UI" instance=ExtResource("net")]
 
 [node name="UiSounds" type="Node" parent="UI"]
 script = ExtResource("uis")

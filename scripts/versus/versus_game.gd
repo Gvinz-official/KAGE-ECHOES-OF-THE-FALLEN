@@ -1,12 +1,15 @@
 class_name VersusGame
 extends Node
-## Бой двух игроков на одном устройстве: выбор → бой → итог.
+## Бой двух игроков: выбор → бой → итог. На одном устройстве или по сети:
+## тогда выбирают в LanLobby, а пауза и итог — в NetScreen.
 ## Сохранение прогресса не читает и не меняет.
 
 const TITLE := "res://scenes/title.tscn"
 
 var _config: VersusConfig
 var _arena: Room
+## null — играют на одном устройстве.
+var _session: NetSession
 
 @onready var _match: VersusMatch = $Match
 @onready var _holder: Node2D = $ArenaHolder
@@ -19,6 +22,7 @@ var _arena: Room
 @onready var _resume: Button = $UI/Panel/Center/List/Resume
 @onready var _again: Button = $UI/Panel/Center/List/Again
 @onready var _music: MusicPlayer = $MusicPlayer
+@onready var _net: NetScreen = $UI/NetScreen
 
 
 func _ready() -> void:
@@ -29,7 +33,33 @@ func _ready() -> void:
 	_again.pressed.connect(func() -> void: start(_config))
 	($UI/Panel/Center/List/Change as Button).pressed.connect(open_menu)
 	($UI/Panel/Center/List/Exit as Button).pressed.connect(_go_to_title)
-	open_menu()
+	if LanSetup.playing != null and is_instance_valid(LanLink.current) and LanLink.current.is_joined:
+		_start_by_net(LanSetup.playing)
+	else:
+		open_menu()
+
+
+func _start_by_net(setup: LanSetup) -> void:
+	var simulation := NetSimulation.new()
+	simulation.base = self
+	simulation.get_roots = func() -> Array[Node]:
+		var roots: Array[Node] = [_match]
+		for player in _match.players:
+			roots.append(player)
+			if player.echo.echo.is_inside_tree():
+				roots.append(player.echo.echo)
+		return roots
+	simulation.get_extra = func() -> Array:
+		return [_match.phase, _match.ticks_left, _match.round_number, _match.wins[0], _match.wins[1]]
+	_session = _net.open(simulation)
+	for side in 2:
+		var source := NetInputSource.new()
+		source.session = _session
+		source.side = side
+		_match.players[side].add_child(source)
+		_match.players[side].input_source = source
+	_music.play(null, 0.1)
+	start(setup.to_versus())
 
 
 func open_menu() -> void:
@@ -46,7 +76,7 @@ func open_menu() -> void:
 
 func start(config: VersusConfig) -> void:
 	_config = config
-	get_tree().paused = false
+	get_tree().paused = _session != null # по сети первый тик начнут оба вместе
 	_menu.hide()
 	_panel.hide()
 	get_viewport().gui_release_focus()
@@ -56,7 +86,7 @@ func start(config: VersusConfig) -> void:
 		var source := _match.players[side].input_source as VersusInputSource
 		if source != null: # в тестах команды даёт сценарий
 			source.scheme = config.schemes[side]
-	var has_touch := VersusInputSource.Scheme.TOUCH in config.schemes
+	var has_touch := TouchControls.is_shown() if _session != null else VersusInputSource.Scheme.TOUCH in config.schemes
 	_touch.visible = has_touch
 	_touch.set_process_input(has_touch)
 	_hud.has_touch = has_touch
@@ -79,6 +109,10 @@ func _show_arena(data: ArenaData) -> void:
 func _on_match_ended(winner: int) -> void:
 	_touch.release_all()
 	_touch.hide()
+	if _session != null:
+		var is_mine := winner == _session.side
+		_net.show_result(tr("Победа!") if is_mine else tr("Поражение"), "%d : %d" % [_match.wins[0], _match.wins[1]], VersusSide.COLORS[winner])
+		return
 	_open_panel(tr("Победа: %s") % tr(VersusSide.NAMES[winner]), VersusSide.COLORS[winner], false)
 
 
@@ -108,7 +142,9 @@ func _go_to_title() -> void:
 
 ## Шаг назад: из боя — на паузу, с паузы — в бой, из меню — на начальный экран.
 func go_back() -> void:
-	if _menu.visible:
+	if _session != null:
+		_net.go_back()
+	elif _menu.visible:
 		_go_to_title()
 	elif _match.phase != VersusMatch.Phase.DONE:
 		_set_paused(not get_tree().paused)
@@ -135,6 +171,9 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			go_back()
 		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
-			if is_node_ready() and _match.phase != VersusMatch.Phase.IDLE \
+			if _session != null:
+				if what == NOTIFICATION_APPLICATION_PAUSED and _session.is_running:
+					_session.set_hold(true)
+			elif is_node_ready() and _match.phase != VersusMatch.Phase.IDLE \
 					and _match.phase != VersusMatch.Phase.DONE and not get_tree().paused:
 				_set_paused(true)

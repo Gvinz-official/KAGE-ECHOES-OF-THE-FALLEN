@@ -86,9 +86,6 @@ msgstr "%d FPS   worst frame %.0f ms   draw calls %d   memory %.0f MB"
 msgid "KAGE: Echoes of the Fallen, версия %s"
 msgstr "KAGE: Echoes of the Fallen, version %s"
 
-msgid "Игра работает без интернета и не собирает никаких данных."
-msgstr "The game works offline and collects no data."
-
 msgid "Сделано на Godot Engine — godotengine.org"
 msgstr "Made with Godot Engine — godotengine.org"
 
@@ -1392,3 +1389,243 @@ msgstr "Change fighters"
 
 msgid "В главное меню"
 msgstr "Main menu"
+
+msgid "Игра по сети"
+msgstr "Play over Wi-Fi"
+
+msgid "Внизу темно. Держитесь рядом: цепи любят одиночек."
+msgstr "It is dark below. Stay close: chains love loners."
+
+msgid "Один держит плиту, другой проходит. Потом наоборот."
+msgstr "One holds the plate, the other walks through. Then swap."
+
+msgid "Две плиты. Нажать их нужно вместе."
+msgstr "Two plates. Press them together."
+
+msgid "Разделитесь: рычаг наверху открывает путь внизу, рычаг внизу — наверху."
+msgstr "Split up: a lever above opens the way below, a lever below opens the way above."
+
+msgid "Печать держится на двоих. Сломать её одному нельзя."
+msgstr "The seal is held by two. One alone cannot break it."
+
+msgid "Оба устройства должны быть в одной сети Wi-Fi. Один создаёт игру, второй её находит"
+msgstr "Both devices must be on the same Wi-Fi. One creates a game, the other finds it"
+
+msgid "Создать игру"
+msgstr "Create a game"
+
+msgid "Игры рядом"
+msgstr "Games nearby"
+
+msgid "Ищем…"
+msgstr "Searching…"
+
+msgid "Не находится? Введите адрес"
+msgstr "Not there? Type an address"
+
+msgid "Войти"
+msgstr "Join"
+
+msgid "Ждём второго игрока…"
+msgstr "Waiting for the other player…"
+
+msgid "Вернуться в комнату"
+msgstr "Back to the lobby"
+
+msgid "Цепи под горой"
+msgstr "Chains under the Mountain"
+
+msgid "Тюремщик хватает одного. Спасти может только второй."
+msgstr "The Jailer grabs one of you. Only the other can save them."
+
+msgid "Под горой держали тех, кого не успели казнить."
+msgstr "Under the mountain they kept those they had no time to execute."
+
+msgid "Откуда ты знаешь?"
+msgstr "How do you know?"
+
+msgid "Я был в самом конце списка. Тысячное имя."
+msgstr "I was at the very end of the list. The thousandth name."
+
+msgid "И кто тебя вывел?"
+msgstr "And who led you out?"
+
+msgid "Тот, кто пришёл за мной."
+msgstr "The one who came for me."
+
+msgid "Ключи Тюремщика падают на камень. Где-то внизу одна за другой открываются двери."
+msgstr "The Jailer's keys fall on the stone. Somewhere below, one after another, doors open."
+
+msgid "Тот, кто пришёл за тобой. Что с ним стало?"
+msgstr "The one who came for you. What became of him?"
+
+msgid "Он вернулся и сказал, что тысячного не нашёл. Тогда тысячным сделали его."
+msgstr "He went back and said he had not found the thousandth. So they made him the thousandth."
+
+msgid "Врата без сторожа"
+msgstr "The Unguarded Gate"
+
+msgid "Два брата-привратника падают только вместе."
+msgstr "Two gatekeeper brothers fall only together."
+
+msgid "Снег заносит дорогу к старым воротам. У обочины ждёт человек в плаще цвета кости."
+msgstr "Snow covers the road to the old gate. A man in a bone-white cloak waits by the roadside."
+
+msgid "Ты долго шёл."
+msgstr "You took a long time."
+
+msgid "Мы знакомы?"
+msgstr "Do we know each other?"
+
+msgid "Ты однажды оставил дверь открытой. Для меня этого хватило."
+msgstr "You once left a door open. For me, that was enough."
+
+msgid "Не помню."
+msgstr "I do not remember."
+
+msgid "Знаю. Ворота впереди заперты на двоих. Мне нужен второй клинок."
+msgstr "I know. The gate ahead is locked for two. I need a second blade."
+
+msgid "Братья опускаются в снег плечом к плечу. Впервые их ворота стоят открытыми."
+msgstr "The brothers sink into the snow, shoulder to shoulder. For the first time their gate stands open."
+
+msgid "Они ждали, пока мы ударим вместе."
+msgstr "They were waiting for us to strike together."
+
+msgid "Они ждали, пока их отпустят. Это не одно и то же."
+msgstr "They were waiting to be let go. It is not the same thing."
+
+msgid "Две печати"
+msgstr "Two Seals"
+
+msgid "Печати нужно разбить почти одновременно."
+msgstr "The seals must be broken almost at once."
+
+msgid "За последней дверью горят две печати. На каждой — половина одного имени."
+msgstr "Behind the last door two seals burn. On each is half of one name."
+
+msgid "Моё имя так и не вычеркнули. Пока печати целы, я всё ещё приговорён."
+msgstr "My name was never crossed out. While the seals hold, I am still condemned."
+
+msgid "Зачем ты ждал? Мог уйти далеко."
+msgstr "Why did you wait? You could have gone far."
+
+msgid "Я ушёл. А потом услышал, что ты снова идёшь по дороге. Один."
+msgstr "I did. Then I heard you were walking the road again. Alone."
+
+msgid "Печати гаснут. Лист с именем сгорает, и пепел ложится на снег."
+msgstr "The seals go dark. The sheet with the name burns, and the ash settles on the snow."
+
+msgid "Вот и всё. Теперь меня нет ни в одном списке."
+msgstr "That is all. Now I am on no list."
+
+msgid "Как тебя звали?"
+msgstr "What was your name?"
+
+msgid "Спроси, когда вспомнишь своё. Я подожду у ворот."
+msgstr "Ask me when you remember yours. I will wait at the gate."
+
+msgid "Он уходит, не оборачиваясь. На снегу остаются две цепочки следов."
+msgstr "He leaves without looking back. Two lines of footprints remain in the snow."
+
+msgid "Привратник Уголь"
+msgstr "Gatekeeper Ember"
+
+msgid "Привратник Иней"
+msgstr "Gatekeeper Frost"
+
+msgid "Тюремщик"
+msgstr "The Jailer"
+
+msgid "Хранитель печатей"
+msgstr "Keeper of the Seals"
+
+msgid "Глава пройдена"
+msgstr "Chapter complete"
+
+msgid "Напарник"
+msgstr "Partner"
+
+msgid "Напарник упал: встаньте рядом"
+msgstr "Your partner is down: stand close"
+
+msgid "Вы упали: ждите напарника"
+msgstr "You are down: wait for your partner"
+
+msgid "Рэй"
+msgstr "Rei"
+
+msgid "Светлый ронин"
+msgstr "The Pale Ronin"
+
+msgid "Удар — дальше"
+msgstr "Attack — next"
+
+msgid "Связь потеряна"
+msgstr "Connection lost"
+
+msgid "Игра не отвечает. Проверьте, что оба в одной сети Wi-Fi"
+msgstr "The game does not answer. Check that both are on the same Wi-Fi"
+
+msgid "У вас разные версии игры. Обновите обе"
+msgstr "Your game versions differ. Update both"
+
+msgid "Второй игрок вышел"
+msgstr "The other player left"
+
+msgid "Не получилось создать игру. Закройте другие копии игры"
+msgstr "Could not create a game. Close other copies of the game"
+
+msgid "Введите адрес с экрана второго игрока, например 192.168.0.5"
+msgstr "Enter the address from the other player's screen, e.g. 192.168.0.5"
+
+msgid "Подключаемся…"
+msgstr "Connecting…"
+
+msgid "Не получилось подключиться"
+msgstr "Could not connect"
+
+msgid "Главы на двоих"
+msgstr "Chapters for two"
+
+msgid "Бой друг против друга"
+msgstr "Duel each other"
+
+msgid "Глава %d: %s"
+msgstr "Chapter %d: %s"
+
+msgid "пройдена"
+msgstr "complete"
+
+msgid "Кто первым выиграет два раунда"
+msgstr "First to win two rounds"
+
+msgid "Вы"
+msgstr "You"
+
+msgid "Ждём…"
+msgstr "Waiting…"
+
+msgid "Начать"
+msgstr "Start"
+
+msgid "Начинает хозяин игры"
+msgstr "The host starts the game"
+
+msgid "Ждём второго игрока. Адрес этого устройства: %s"
+msgstr "Waiting for the other player. Address of this device: %s"
+
+msgid "Нет сети. Включите Wi-Fi или раздайте его с телефона"
+msgstr "No network. Turn on Wi-Fi or share it from a phone"
+
+msgid "Паузу открыл второй игрок"
+msgstr "The other player paused the game"
+
+msgid "Победа!"
+msgstr "Victory!"
+
+msgid "Поражение"
+msgstr "Defeat"
+
+msgid "Игра не собирает никаких данных. Сеть нужна только для игры вдвоём по Wi-Fi."
+msgstr "The game collects no data. The network is used only to play together over Wi-Fi."

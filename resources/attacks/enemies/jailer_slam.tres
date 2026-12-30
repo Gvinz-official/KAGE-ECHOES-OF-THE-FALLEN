@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jailer_slam"
+animation = &"slam"
+startup = 40
+active = 5
+recovery = 48
+chain_delay = 48
+damage = 22
+poise_damage = 0
+knockback = Vector2(180, -80)
+hitstop = 8
+shake = 6.0
+concentration_gain = 0
+lunge_speed = 40.0
+hitbox = Rect2(6, -64, 60, 64)

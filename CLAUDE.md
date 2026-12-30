@@ -37,6 +37,8 @@
 - Концовки: `EndingAltar` → `Room.ending_requested` → `EndingScreen`, тексты в `resources/endings/`.
 - Настоящий финал: `NamelessBlade` (все воспоминания) → комната `last_heart` → `Executioner` + `ExecutionerEcho` → `LastWord` → `ending_free`. После него в додзё стоит `StillBlade`.
 - Бой на двоих: `scenes/versus/versus.tscn` — `VersusGame` (экраны) → `VersusMatch` (раунды) → два `Player`; стороны и цвета раздаёт `VersusSide`. Прогресс не трогает. Честные правила — `DuelRules` в `PlayerCombat.duel`, в обычной игре там null. Ввод — `VersusInputSource`, у каждого своё устройство. Арена симметрична, видимая часть — `ArenaData.VIEW`.
+- Игра по сети: `LanLobby` → `LanLink` (связь ENet) и `LanFinder` (поиск) → сцена → `NetScreen` → `NetSession`. Оба устройства считают игру сами, ходят только `InputFrame`; пока нет чужих команд, дерево на паузе. Хозяин шлёт сводку, при расхождении гость берёт слепок `NetSimulation`. Поэтому в логике боя, врагов и комнат нельзя `randf`, `Time`, `_process`, таймеры и порядок, зависящий от устройства.
+- Главы на двоих: `CoopChapter` (`resources/coop/`) → `CoopRun` (ход главы, павшие) → `CoopGame`. Враг выбирает игрока в `Enemy._choose_prey()`; не искать игрока через `get_first_node_in_group`. Боссы — `scripts/coop/`. Загадка не должна запирать одного игрока без возврата.
 - Без цвета зал делает материал `gray.gdshader` на узлах `Tiles` и `Decor`.
 - Сначала все локации, потом исправления: замечания копить в `docs/ROADMAP.md`, раздел «Что исправлять после локаций».
 - `Lift` и `FallingCrystal` считают время тиками. Подъёмник — тонкая платформа (слой 2).
@@ -75,4 +77,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

@@ -818,12 +818,12 @@ EMPEROR = dict(scale=1.72, leg=8.4, torso=10.0, width=10.6, arm=6.4, arm_w=2.8, 
     weapon=katana(27, (255, 232, 226), (226, 60, 78), guard=(222, 172, 86), width=3), rim=(255, 130, 130), rim_power=.36)
 
 
-def emperor():
+def emperor(style=EMPEROR):
     size, foot = (208, 128), (104, 127); w = dict(back=(-9, 0), front=(9, 0)); st = dict(back=(-4, 0), front=(5, 0)); air = lambda **k: P(**{**dict(back=(-4, 8), front=(4, 10), bob=-2), **k})
     idle = P(lean=2, arm=(84, 50), off=(100, 60), blade=66, bob=.4, wind=.8, **st)
     rest = P(lean=-4, head=8, arm=(80, 82), off=(80, 80), blade=90, bob=.2, wind=.4, eye=(120, 40, 56), **st)
     low = P(lean=14, head=14, arm=(100, 96), off=(80, 80), blade=100, bob=5, wind=1.4, **w)
-    return rows_for(EMPEROR, [('idle', breathe(idle, 6, .8)), ('walk', cycle(8, 6, 2, P(lean=8, arm=(86, 54), off=(104, 60), blade=70, bob=.6, wind=2), .8, .8, 6)), ('rest', breathe(rest, 6, .3, 0)),
+    return rows_for(style, [('idle', breathe(idle, 6, .8)), ('walk', cycle(8, 6, 2, P(lean=8, arm=(86, 54), off=(104, 60), blade=70, bob=.6, wind=2), .8, .8, 6)), ('rest', breathe(rest, 6, .3, 0)),
       ('sweep', strike(idle, P(lean=-12, arm=(-130, -160), off=(-60, -90), blade=-168, bob=1.8, **w), P(lean=26, arm=(10, 6), off=(150, 170), blade=8, bob=3, wind=5, head=-10, back=(-12, 0), front=(11, 0)), P(lean=22, arm=(60, 70), off=(140, 160), blade=76, bob=3, wind=2, **w))),
       ('sweep_back', strike(P(lean=24, arm=(62, 66), blade=72, two=True, bob=3.4, **w), P(lean=20, arm=(108, 116), blade=150, two=True, bob=4, wind=1, **w), P(lean=2, arm=(-26, -38), blade=-40, two=True, bob=0, wind=5, **w), P(lean=-4, arm=(-70, -84), blade=-96, two=True, bob=0, wind=2, **st))),
       ('slam', strike(idle, P(lean=-12, arm=(-102, -96), blade=-112, two=True, bob=-1, head=10, wind=.6, **st), P(lean=36, arm=(46, 44), blade=36, two=True, bob=5.4, wind=4, head=-16, back=(-12, 0), front=(10, 0)), P(lean=34, arm=(50, 48), blade=40, two=True, bob=5.6, wind=2, **w))),
@@ -834,7 +834,7 @@ def emperor():
       ('death', keys([P(lean=-14, head=14, arm=(-20, -40), off=(150, 170), blade=-20, bob=1, wind=-1, **st), P(lean=18, head=24, arm=(80, 84), off=(70, 80), blade=88, bob=7, eye=(120, 30, 50), **w), P(lean=60, head=20, arm=(70, 50), off=(80, 60), blade=30, bob=8, weapon=False, eye=(70, 20, 40)), P(lean=84, head=4, arm=(30, 8), off=(60, 20), weapon=False, blade=4, bob=8.4, eye=(40, 20, 34))], 9))], size, foot)
 
 
-def guardian():
+def guardian(style=BOSS):
     S = lambda **k: P(**{**dict(has_shield=True, shield=(10, -12.5, 3)), **k}); N = lambda **k: P(**{**dict(has_shield=False, eye=(255, 190, 90)), **k})
     wide = dict(back=(-8, 0), front=(8, 0)); st = dict(back=(-6, 0), front=(6, 0))
     idle = S(lean=5, arm=(100, 60), off=(40, 20), blade=62, **st); idle2 = N(lean=12, arm=(60, -10), off=(110, 60), blade=-48, bob=1.6, wind=.8, **wide)
@@ -855,7 +855,7 @@ def guardian():
       ('stagger_2', keys([N(lean=-24, head=18, arm=(130, 100), off=(150, 120), blade=100, bob=2, wind=-2, back=(-8, 0), front=(4, 2)), N(lean=16, head=24, arm=(80, 84), off=(70, 70), blade=88, bob=5, back=(-9, 0), front=(5, 0)), N(lean=18, head=28, arm=(80, 84), off=(70, 70), blade=88, bob=5.6, back=(-9, 0), front=(5, 0))], 4)),
       ('roar', [N(lean=-14 - 4 * math.sin(i * 1.57), head=20, arm=(150 + i % 2 * 5, 170), off=(20 - i % 2 * 5, -30), blade=150, bob=2 + i % 2 * .5, wind=2 + i % 2, phase=i * 1.6, **wide) for i in range(4)]),
       ('death', down)]
-    return rows_for(BOSS, t, (GW, GH), GF)
+    return rows_for(style, t, (GW, GH), GF)
 
 
 def dummy():
@@ -937,13 +937,58 @@ def rei_kusarigama():
     return armed(change, weapon=sickle, front=[bandage, chain_coil])
 
 
+# --- Главы на двоих --------------------------------------------------------------
+def brother(cloth, metal, light, cape_colors):  # братья-привратники: один уголь, другой лёд
+    return dict(BOSS, mat=dict(BOSS['mat'], torso=ramp(*cloth), skirt=ramp(*cloth), sleeve=ramp(*cloth), plate=ramp(*metal), helm=ramp(*metal), shin=ramp(*metal), kneepad=ramp(*metal), shield=ramp(*metal), mask=ramp(*light)),
+        behind=[cape(ramp(*cape_colors), 22, 1.1), pauldron(1.15, 'shoulder_b')], body=[armour(4, light[1])], face=[skull_helm(1.25, light[2])], rim=light[2])
+
+
+BROTHER_EMBER = brother(((40, 22, 22), (92, 48, 38)), ((52, 34, 32), (138, 84, 60), (206, 146, 100)), ((120, 40, 14), (230, 104, 36), (255, 186, 96)), ((70, 22, 10), (170, 64, 24), (224, 122, 52)))
+BROTHER_FROST = brother(((22, 28, 48), (50, 66, 100)), ((36, 46, 70), (90, 112, 150), (156, 182, 214)), ((26, 72, 110), (76, 168, 222), (186, 236, 255)), ((18, 40, 78), (44, 92, 150), (96, 150, 206)))
+
+
+def keyring(k):  # связка ключей и цепь поперёк груди
+    m, s = k['m'], k['s']; a, b = k['shoulder_b'], k['hip']
+    for i in range(7): c = mix(a, b, i / 6 + .02); k['c'].ellipse(c, 1.1 * s, .8 * s, m['club'], shade=.1 if i % 2 else 0)
+    c = (b[0] + 4 * s, b[1] + 2 * s)
+    for i in (-1, 0, 1): k['c'].line(c, (c[0] + i * 2.2 * s, c[1] + 4.6 * s), m['gold'][1], width=2)
+
+
+def cage_helm(k):  # железная клетка вместо лица, внутри огонёк
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.ellipse(pt(0, .8), 4.8 * s, 5.0 * s, m['boot']); e = k['P'].get('eye', (120, 220, 200)); c.dot(pt(1.6, .2), e)
+    c.line(pt(.6, .2), pt(2.8, .2), e, width=3, glow=True)
+    for a in (-3.2, -.8, 1.6, 4.0): c.line(pt(a, 4.6), pt(a, -4.0), m['mask'][1], width=2)
+    for b in (4.4, .2, -4.0): c.line(pt(-4.4, b), pt(4.8, b), m['mask'][0], width=2)
+
+
+RUST = ramp((38, 34, 40), (92, 84, 88), (160, 148, 140))
+JAILER = dict(MONK, mat=dict(MONK['mat'], torso=ramp((24, 34, 38), (58, 80, 82), (104, 134, 128)), skirt=ramp((24, 30, 36), (54, 70, 74), (92, 114, 112)), sleeve=ramp((30, 40, 44), (72, 94, 94), (120, 150, 142)), shin=RUST, helm=RUST, skin=ramp((60, 66, 62), (134, 146, 130), (184, 196, 176)),
+    mask=ramp((52, 50, 58), (134, 130, 134), (206, 200, 192)), robe=ramp((22, 48, 48), (48, 104, 98), (96, 164, 148)), club=RUST, sash=ramp((62, 44, 30), (142, 104, 62), (206, 164, 104))), body=[kesa, keyring], face=[cage_helm], rim=(150, 230, 210), rim_power=.34)
+
+
+def seal_mask(k):  # белая шапка жреца и лист с печатью на всё лицо
+    c, s, h, u, f, m = k['c'], k['s'], k['head'], k['up'], k['side'], k['m']
+    pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.ellipse(pt(0, .6), 4.0 * s, 4.2 * s, m['hair']); c.poly([pt(-3.4, 3.0), pt(3.4, 3.0), pt(1.6, 10.6), pt(-3.0, 9.6)], m['robe'], base=2); c.line(pt(-3.6, 3.2), pt(3.8, 3.2), m['gold'][1], width=2)
+    c.poly([pt(-.4, 3.2), pt(4.6, 3.0), pt(4.4, -5.4), pt(.2, -5.0)], m['mask'], base=2)
+    e = k['P'].get('eye', (232, 60, 44)); c.line(pt(2.1, 1.4), pt(2.1, -3.6), e, width=2); c.line(pt(.8, .6), pt(3.4, .4), e, width=2); c.line(pt(.8, -1.6), pt(3.4, -1.8), e, width=2)
+
+
+WHITE = ramp((84, 76, 96), (196, 186, 194), (250, 242, 236))
+KEEPER = dict(EMPEROR, mat=dict(EMPEROR['mat'], torso=ramp((70, 62, 84), (164, 152, 168), (232, 222, 224)), robe=WHITE, skirt=ramp((66, 58, 80), (156, 144, 162), (222, 212, 216)), sleeve=WHITE, leg=ramp((60, 52, 72), (130, 118, 138)), hair=ramp((24, 20, 34), (62, 54, 76), (110, 98, 124)), plate=ramp((92, 58, 34), (196, 138, 70), (248, 208, 130))),
+    behind=[cape(ramp((86, 22, 22), (186, 58, 44), (236, 120, 82)), 22, 1.2), pauldron(1.0, 'shoulder_b')], face=[seal_mask], weapon=katana(27, (255, 244, 214), (240, 170, 70), guard=(236, 190, 100), width=3), rim=(255, 226, 170), rim_power=.3)
+
+
 SHEETS = (('rei', rei, W, H), ('rei_twin', rei_twin, W, H), ('rei_nodachi', rei_nodachi, 160, 112), ('rei_kusarigama', rei_kusarigama, W, H), ('fallen_warrior', warrior, W, H), ('duelist', duelist, W, H), ('echo_hunter', hunter, W, H), ('fallen_guardian', guardian, GW, GH), ('training_dummy', dummy, W, H),
     ('faceless_spearman', spearman, 176, 64), ('voice_spirit', spirit, 64, 64), ('blind_master', master, 144, 80), ('master_before', teacher, 144, 80),
     ('lamplighter', lamplighter, 144, 80), ('roof_shade', shade, W, H), ('red_widow', widow, 176, 112),
     ('cursed_miner', miner, 144, 80), ('cursed_miner_bare', lambda: miner(MINER_BARE), 144, 80), ('crystal_lens', lens, 64, 64),
     ('iron_monk', monk, MW, MH), ('iron_monk_cracked', lambda: monk(MONK_CRACKED), MW, MH),
     ('mirror_ronin', ronin, 128, 80), ('executioner', executioner, 128, 80), ('frozen_novice', novice, 112, 80), ('snow_raven', raven, 80, 80),
-    ('shadow_guard', shadow_guard, 160, 96), ('palace_archer', archer, 112, 80), ('shadow_emperor', emperor, 208, 128))
+    ('shadow_guard', shadow_guard, 160, 96), ('palace_archer', archer, 112, 80), ('shadow_emperor', emperor, 208, 128),
+    ('brother_ember', lambda: guardian(BROTHER_EMBER), GW, GH), ('brother_frost', lambda: guardian(BROTHER_FROST), GW, GH), ('jailer', lambda: monk(JAILER), MW, MH), ('seal_keeper', lambda: emperor(KEEPER), 208, 128))
 
 if __name__ == '__main__':  # python3 tools/art/characters.py [имя ...] — только эти бойцы
     os.makedirs(OUT, exist_ok=True); META.update(json.load(open('tools/art/frames.json')))

@@ -8,6 +8,9 @@ const MAIN_SCENE := preload("res://scenes/main.tscn")
 const J := InputFrame.Btn.JUMP
 const D := InputFrame.Btn.DODGE
 
+## Запустить только этот тест. Пусто — все.
+var only: String = ""
+
 var _failures: int = 0
 var _checks: int = 0
 var _stage: Node2D
@@ -19,7 +22,7 @@ var _input: ScriptedInputSource
 func run_all() -> int:
 	for method in get_method_list():
 		var test_name: String = method.name
-		if not test_name.begins_with("test_"):
+		if not test_name.begins_with("test_") or not only.is_empty() and test_name != only:
 			continue
 		var before := _failures
 		_checks = 0

@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/coop/gate_brother.gd" id="1_m87bn"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_sweep.tres" id="2_xdj07"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_bash.tres" id="3_5kgq3"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_charge.tres" id="4_fekmj"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_cleave.tres" id="5_063jn"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_cleave_up.tres" id="6_gj1ob"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_slam.tres" id="7_j0dl2"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_charge_fury.tres" id="8_t4ohv"]
+[ext_resource type="PackedScene" path="res://scenes/combat/shockwave.tscn" id="9_00mig"]
+[ext_resource type="Resource" path="res://resources/enemies/brother_frost.tres" id="10_83d3j"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="11_p8gyp"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="12_ymlrh"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="13_xok6d"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/brother_frost_frames.tres" id="14_alef8"]
+[ext_resource type="Script" path="res://scripts/coop/coop_boss_visual.gd" id="15_ys6ra"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="16_te4ro"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtxex"]
+size = Vector2(24, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85fs5"]
+size = Vector2(28, 56)
+
+[node name="BrotherFrost" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_m87bn")
+sweep = ExtResource("2_xdj07")
+bash = ExtResource("3_5kgq3")
+charge = ExtResource("4_fekmj")
+cleave = ExtResource("5_063jn")
+cleave_up = ExtResource("6_gj1ob")
+slam = ExtResource("7_j0dl2")
+charge_fury = ExtResource("8_t4ohv")
+wave_scene = ExtResource("9_00mig")
+data = ExtResource("10_83d3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_gtxex")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -28)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_p8gyp")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_85fs5")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("12_ymlrh")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("13_xok6d")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -55)
+sprite_frames = ExtResource("14_alef8")
+animation = &"idle"
+script = ExtResource("15_ys6ra")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("16_te4ro")
+runner = NodePath("../AttackRunner")
+color_light = Color(1, 0.62, 0.5, 1)
+color_heavy = Color(0.9, 0.25, 0.25, 1)

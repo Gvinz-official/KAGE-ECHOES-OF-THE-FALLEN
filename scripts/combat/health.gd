@@ -26,6 +26,12 @@ func set_maximum(value: int) -> void:
 	changed.emit(current, maximum)
 
 
+## Поднять павшего с частью здоровья.
+func raise(amount: int) -> void:
+	current = clampi(amount, 1, maximum)
+	changed.emit(current, maximum)
+
+
 func heal(amount: int) -> void:
 	if current > 0:
 		current = mini(current + amount, maximum)

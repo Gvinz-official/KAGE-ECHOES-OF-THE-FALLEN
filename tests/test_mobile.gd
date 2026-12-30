@@ -161,7 +161,9 @@ func test_android_preset() -> void:
 	_check(preset.load("res://export_presets.cfg") == OK, "нет настроек экспорта")
 	_check(preset.get_value("preset.0", "platform") == "Android", "первый экспорт не Android")
 	_check(preset.get_value("preset.0.options", "permissions/vibrate") == true, "нет разрешения на вибрацию")
-	_check(preset.get_value("preset.0.options", "permissions/internet") == false, "офлайн-игра просит интернет")
+	# Без этих разрешений Android не даст ни найти, ни услышать второго игрока.
+	for permission in ["internet", "access_network_state", "access_wifi_state", "change_wifi_multicast_state"]:
+		_check(preset.get_value("preset.0.options", "permissions/" + permission, false), "игре по сети нужно разрешение " + permission)
 	for key: String in ["keystore/release_password", "keystore/debug_password"]:
 		_check(str(preset.get_value("preset.0.options", key, "")).is_empty(), "пароль попал в репозиторий")
 

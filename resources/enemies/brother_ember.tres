@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/attacks/enemies/guardian_sweep.tres" id="1_4qjxs"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2_0s3po"]
+
+[resource]
+script = ExtResource("2_0s3po")
+id = &"brother_ember"
+display_name = "Привратник Уголь"
+max_health = 540
+poise = 95
+poise_recovery_ticks = 160
+stagger_ticks = 75
+parried_ticks = 58
+knockback_scale = 0.12
+unique = true
+patrol_speed = 0.0
+chase_speed = 52.0
+sight = Vector2(2000, 400)
+lose_distance = 5000.0
+attack = ExtResource("1_4qjxs")
+attack_range = 58.0
+attack_cooldown_ticks = 62

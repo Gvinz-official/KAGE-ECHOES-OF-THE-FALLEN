@@ -15,6 +15,7 @@ const GRAVITY := 1100.0
 const FRICTION := 700.0
 const FLINCH_TICKS := 9
 const DEATH_TICKS := 45
+const PREY_TICKS := 150
 const SOLID_MASK := 3 ## world + platforms
 
 @export var data: EnemyData
@@ -30,6 +31,9 @@ var _cooldown_left: int = 0
 var _poise_damage: int = 0
 var _since_hit: int = 0
 var _player: Player
+## В главах на двоих игроков двое: враг выбирает ближнего живого.
+var _players: Array[Player] = []
+var _prey_left: int = 0
 var _target: Fighter
 
 @onready var runner: AttackRunner = $AttackRunner
@@ -43,6 +47,7 @@ func _ready() -> void:
 	hurtbox.handler = _receive_hit
 	runner.connected.connect(_on_attack_connected)
 	_player = get_tree().get_first_node_in_group(&"player") as Player
+	_players.assign(get_tree().get_nodes_in_group(&"player"))
 	_target = _player
 
 
@@ -56,6 +61,8 @@ func _physics_process(delta: float) -> void:
 		_freeze_left -= 1
 		return
 	_update_timers()
+	if _players.size() > 1:
+		_choose_prey()
 	_target = _select_target()
 
 	var speed := 0.0
@@ -221,9 +228,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	health.damage(amount)
 
 	if health.current == 0:
-		_stagger(hit, DEATH_TICKS)
-		state = State.DEAD
-		defeated.emit()
+		_die(hit)
 	elif _poise_damage >= data.poise:
 		_stagger(hit, data.stagger_ticks)
 	elif state != State.ATTACK:
@@ -233,6 +238,32 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 			facing = -hit.facing
 			state = State.CHASE
 	return HitInfo.Result.HIT
+
+
+func _die(hit: HitInfo) -> void:
+	_stagger(hit, DEATH_TICKS)
+	state = State.DEAD
+	defeated.emit()
+
+
+## Цель меняется не чаще, чем раз в PREY_TICKS, и не посреди удара:
+## враг, который мечется между двумя, никого бы не ударил.
+func _choose_prey() -> void:
+	_prey_left = maxi(_prey_left - 1, 0)
+	var is_lost := _player.health.current == 0
+	if (_prey_left > 0 or state == State.ATTACK) and not is_lost:
+		return
+	var best: Player = null
+	for player in _players:
+		if player.health.current > 0 and (best == null or _get_prey_distance(player) < _get_prey_distance(best)):
+			best = player
+	if best != null and best != _player:
+		_player = best
+		_prey_left = PREY_TICKS
+
+
+func _get_prey_distance(player: Player) -> float:
+	return global_position.distance_to(player.global_position)
 
 
 func _stagger(hit: HitInfo, ticks: int) -> void:

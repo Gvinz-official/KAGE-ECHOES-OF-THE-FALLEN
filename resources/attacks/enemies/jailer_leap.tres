@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jailer_leap"
+animation = &"leap"
+startup = 38
+active = 5
+recovery = 50
+chain_delay = 50
+damage = 22
+poise_damage = 0
+knockback = Vector2(170, -90)
+hitstop = 8
+shake = 6.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-26, -48, 56, 50)
+active_until_land = true
+self_velocity_y = -390.0

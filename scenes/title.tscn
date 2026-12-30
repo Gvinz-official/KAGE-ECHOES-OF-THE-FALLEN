@@ -105,6 +105,10 @@ text = "Новая игра"
 layout_mode = 2
 text = "Бой на двоих"
 
+[node name="Lan" type="Button" parent="Menu"]
+layout_mode = 2
+text = "Игра по сети"
+
 [node name="Settings" type="Button" parent="Menu"]
 layout_mode = 2
 text = "Настройки"

@@ -47,12 +47,17 @@ var _button_fingers: Dictionary[int, StringName] = {}
 var _settings := GameSettings.get_current()
 
 
+## Играют пальцами: справа вверху стоит кнопка карты или паузы.
+static func is_shown() -> bool:
+	return DisplayServer.is_touchscreen_available() or "--touch" in OS.get_cmdline_user_args()
+
+
 func _ready() -> void:
 	_settings.changed.connect(_apply_settings)
 	_apply_settings()
 	if editing:
 		return
-	visible = DisplayServer.is_touchscreen_available() or "--touch" in OS.get_cmdline_user_args()
+	visible = is_shown()
 	set_process_input(visible)
 
 

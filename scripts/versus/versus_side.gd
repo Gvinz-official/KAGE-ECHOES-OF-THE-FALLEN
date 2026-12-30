@@ -26,8 +26,13 @@ static func apply(player: Player, side: int) -> void:
 	for fighter: Fighter in [player, echo]:
 		(fighter.get_node(^"Hurtbox") as Hurtbox).collision_layer = HURTBOXES[side]
 		(fighter.get_node(^"AttackRunner") as AttackRunner).target_mask = HURTBOXES[1 - side]
-	if side == 0:
-		return
+	if side == 1:
+		paint(player)
+
+
+## Светлый ронин: так второй игрок выглядит и в бою, и в главах.
+static func paint(player: Player) -> void:
+	var echo := player.echo.echo
 	(player.get_node(^"Visual") as CanvasItem).material = RIVAL
 	(echo.get_node(^"Visual") as CanvasItem).material = RIVAL_GHOST
 	for fighter: Fighter in [player, echo]:

@@ -2,6 +2,7 @@ extends Node
 ## Автотесты. Запуск:
 ##   godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ## Один набор:  ... res://tests/test_runner.tscn -- world
+## Один тест:   ... res://tests/test_runner.tscn -- coop:test_seals_must_break_together
 ## Код выхода 0 — всё прошло.
 
 const SUITES: Dictionary[String, GDScript] = {
@@ -24,6 +25,8 @@ const SUITES: Dictionary[String, GDScript] = {
 	"guide": preload("res://tests/test_guide.gd"),
 	"spam": preload("res://tests/test_spam.gd"),
 	"versus": preload("res://tests/test_versus.gd"),
+	"net": preload("res://tests/test_net.gd"),
+	"coop": preload("res://tests/test_coop.gd"),
 	"language": preload("res://tests/test_language.gd"),
 }
 
@@ -36,12 +39,14 @@ func _ready() -> void:
 	if names.is_empty():
 		names = PackedStringArray(SUITES.keys())
 	var failures := 0
-	for suite_name in names:
+	for full_name in names:
+		var suite_name := full_name.get_slice(":", 0)
 		if not SUITES.has(suite_name):
 			print("Нет набора тестов: %s" % suite_name)
 			failures += 1
 			continue
 		var suite := SUITES[suite_name].new() as TestSuite
+		suite.only = full_name.trim_prefix(suite_name).trim_prefix(":")
 		add_child(suite)
 		failures += await suite.run_all()
 		suite.free()

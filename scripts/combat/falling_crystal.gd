@@ -65,11 +65,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _is_someone_below() -> bool:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return false
-	var offset := player.global_position - global_position
-	return absf(offset.x) < SENSE_X and offset.y > 0.0 and offset.y < SENSE_Y
+	for player: Player in get_tree().get_nodes_in_group(&"player"):
+		var offset := player.global_position - global_position
+		if absf(offset.x) < SENSE_X and offset.y > 0.0 and offset.y < SENSE_Y:
+			return true
+	return false
 
 
 func _draw() -> void:

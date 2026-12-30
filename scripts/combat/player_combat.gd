@@ -350,6 +350,18 @@ func _stagger(ticks: int) -> void:
 	_stun_left = ticks
 
 
+## Цепи Тюремщика: боец схвачен и ничего не может, пока их не разобьют.
+func bind(ticks: int) -> void:
+	if state != State.DEAD:
+		_stagger(ticks)
+
+
+func release() -> void:
+	if state == State.HURT:
+		state = State.FREE
+		_stun_left = 0
+
+
 func _take_damage(amount: int) -> void:
 	if amount >= health.current and not is_ash_spent and get_relic(RelicData.ASH) != null:
 		is_ash_spent = true

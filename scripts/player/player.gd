@@ -37,6 +37,13 @@ func revive() -> void:
 	echo.restore_energy()
 
 
+## Напарник поднял: встать на том же месте с частью здоровья.
+func raise(part: float, invulnerable_ticks: int) -> void:
+	health.raise(roundi(health.maximum * part))
+	combat.reset()
+	combat.grant_invulnerability(invulnerable_ticks)
+
+
 ## Заморозить на время перехода между комнатами.
 func set_active(active: bool) -> void:
 	set_physics_process(active)

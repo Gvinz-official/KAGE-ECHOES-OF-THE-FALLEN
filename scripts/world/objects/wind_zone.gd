@@ -34,12 +34,10 @@ func _physics_process(_delta: float) -> void:
 		CombatEvents.sound_requested.emit(&"gust", global_position + size * 0.5)
 	if not is_blowing():
 		return
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return
-	_push(player)
-	if player.echo.echo.is_present():
-		_push(player.echo.echo)
+	for player: Player in get_tree().get_nodes_in_group(&"player"):
+		_push(player)
+		if player.echo.echo.is_present():
+			_push(player.echo.echo)
 
 
 func is_blowing() -> bool:

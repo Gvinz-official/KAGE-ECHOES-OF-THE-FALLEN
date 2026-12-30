@@ -12,7 +12,7 @@
 | Release status | In development — пока игру не проверили другие люди |
 | Pricing | решаете вы; для первого выпуска советую No payments или $0 or donate |
 | Genre | Platformer |
-| Tags | metroidvania, pixel-art, action-platformer, samurai, 2d, dark-fantasy, local-multiplayer, singleplayer, story-rich, godot, boss-battle |
+| Tags | metroidvania, pixel-art, action-platformer, samurai, 2d, dark-fantasy, local-multiplayer, co-op, lan, singleplayer, story-rich, godot, boss-battle |
 | Generative AI | Yes: Code, Graphics, Sound, Text |
 | Languages | English, Russian |
 | Inputs | Keyboard, Gamepad |
@@ -31,9 +31,10 @@ The Emperor wanted to defeat death and locked the souls of warriors inside their
 - Seven bosses, each with rules of its own
 - Four weapons with their own combos and techniques
 - Eight relics that change the way you fight
-- A local two-player duel: three arenas, four weapons, one keyboard or gamepads
+- Three co-op chapters for two devices on the same Wi-Fi, with bosses built for two
+- Duels for two, on one device or over Wi-Fi: three arenas, four weapons, one keyboard or gamepads
 - Three endings, one of them hidden
-- English and Russian, keyboard and gamepad, fully offline
+- English and Russian, keyboard and gamepad, no internet needed
 
 ### Controls
 
@@ -48,6 +49,10 @@ The Emperor wanted to defeat death and locked the souls of warriors inside their
 - Map and pause: M — Back
 
 The full list of moves is in the game: Map → Moves.
+
+### Playing together
+
+Both devices need the same version of the game and the same Wi-Fi (or one phone's hotspot). Choose Play over Wi-Fi: one player creates a game, the other picks it from the list. If Windows asks about the network, allow access.
 
 ### How to run
 

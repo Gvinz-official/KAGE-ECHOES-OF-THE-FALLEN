@@ -41,6 +41,8 @@ func _draw() -> void:
 	_draw_echo(player.echo)
 	_draw_relics(Vector2(80, 46))
 	draw_texture(EMBLEM, Vector2(3, 9))
+	if save_manager == null: # в главах на двоих осколков нет
+		return
 	draw_colored_polygon(PackedVector2Array([SHARD_ICON + Vector2(0, -6), SHARD_ICON + Vector2(3, 0),
 		SHARD_ICON + Vector2(0, 5), SHARD_ICON + Vector2(-3, 0)]), Color(1.0, 0.82, 0.45))
 	draw_string(get_theme_default_font(), SHARD_ICON + Vector2(8, 4), str(save_manager.state.shards),

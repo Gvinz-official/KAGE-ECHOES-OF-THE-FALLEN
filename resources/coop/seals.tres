@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CoopChapter" format=3]
+
+[ext_resource type="Script" path="res://scripts/coop/coop_chapter.gd" id="s"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/empire.ogg" id="m"]
+[ext_resource type="PackedScene" path="res://scenes/coop/rooms/seal_hall.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://scenes/coop/rooms/seal_bridge.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/coop/rooms/seal_arena.tscn" id="r2"]
+
+[resource]
+script = ExtResource("s")
+id = &"seals"
+title = "Две печати"
+about = "Печати нужно разбить почти одновременно."
+rooms = Array[PackedScene]([ExtResource("r0"), ExtResource("r1"), ExtResource("r2")])
+music = ExtResource("m")
+intro = Array[String](["За последней дверью горят две печати. На каждой — половина одного имени.", "Моё имя так и не вычеркнули. Пока печати целы, я всё ещё приговорён.", "Зачем ты ждал? Мог уйти далеко.", "Я ушёл. А потом услышал, что ты снова идёшь по дороге. Один."])
+intro_who = PackedInt32Array(-1, 1, 0, 1)
+outro = Array[String](["Печати гаснут. Лист с именем сгорает, и пепел ложится на снег.", "Вот и всё. Теперь меня нет ни в одном списке.", "Как тебя звали?", "Спроси, когда вспомнишь своё. Я подожду у ворот.", "Он уходит, не оборачиваясь. На снегу остаются две цепочки следов."])
+outro_who = PackedInt32Array(-1, 1, 0, 1, -1)

@@ -3,6 +3,8 @@ extends Resource
 ## Весь мир как данные: комнаты и связи. Из этого же позже строится карта.
 
 @export var start_room: StringName
+## Учебная комната: с неё начинается новая игра, если игрок не ушёл дальше.
+@export var intro_room: StringName
 @export var regions: Array[RegionData]
 @export var rooms: Array[RoomData]
 @export var connections: Array[ConnectionData]

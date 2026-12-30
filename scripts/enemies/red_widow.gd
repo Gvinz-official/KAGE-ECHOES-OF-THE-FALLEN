@@ -19,6 +19,10 @@ const RISE_SPEED := 230.0
 const SPOOL_DISTANCE := 136.0
 const ALOFT_LIMIT := 640
 const CAST_PAUSE := 58
+## Сколько она висит до первого удара. В первый подъём — дольше, чтобы Рэй
+## успел заметить катушки и нити.
+const LOOK_TICKS := 40
+const FIRST_LOOK_TICKS := 170
 const FALL_TICKS := 150
 const DIVE_SPEED := 270.0
 const NEEDLE_SPREAD := 40.0
@@ -49,6 +53,7 @@ var _approach: int = 0
 var _hits_taken: int = 0
 var _aloft_ticks: int = 0
 var _casts: int = 0
+var _rises: int = 0
 
 
 func _ready() -> void:
@@ -78,7 +83,7 @@ func _tick_chase() -> float:
 	if absf(offset) > 4.0 and _flinch_left == 0:
 		_face(1 if offset > 0.0 else -1)
 	if is_aloft:
-		if _cooldown_left == 0 and _aloft_ticks > 40:
+		if _cooldown_left == 0 and _aloft_ticks > (FIRST_LOOK_TICKS if _rises == 1 else LOOK_TICKS):
 			_begin(_choose_aloft())
 		return 0.0
 	_approach += 1
@@ -169,6 +174,7 @@ func _drop_threads(sides: int) -> void:
 
 func _rise() -> void:
 	is_aloft = true
+	_rises += 1
 	_aloft_ticks = 0
 	_casts = 0
 	_cooldown_left = 0
@@ -177,6 +183,7 @@ func _rise() -> void:
 		var spool := spool_scene.instantiate() as WidowSpool
 		spool.widow = self
 		add_sibling(spool)
+		spool.is_marked = _rises == 1
 		spool.global_position = _home + Vector2(side * SPOOL_DISTANCE, 0.0)
 		spools.append(spool)
 	CombatEvents.sound_requested.emit(&"thread", global_position)

@@ -100,7 +100,7 @@ text = "Люк в додзё заперт снизу.
 Старый рычаг ещё помнит удар клинка."
 
 [node name="Pots_1" type="Sprite2D" parent="Decor"]
-position = Vector2(600, 340.5)
+position = Vector2(552, 340.5)
 texture = ExtResource("d_pots")
 
 [node name="Grave_2" type="Sprite2D" parent="Decor"]

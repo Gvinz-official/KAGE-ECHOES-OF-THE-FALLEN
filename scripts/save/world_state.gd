@@ -16,6 +16,9 @@ signal relic_found(id: StringName)
 signal relics_changed
 
 ## Порядок важен: состояние комнаты только растёт.
+## Новая игра из главного меню начинается с обучения.
+const TRAINING := &"training/started"
+
 enum RoomStatus { UNKNOWN, DISCOVERED, VISITED, COMPLETED }
 
 ## Какая доля осколков теряется при смерти.

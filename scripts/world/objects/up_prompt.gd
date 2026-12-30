@@ -11,6 +11,7 @@ var _was_up: bool = true
 
 func _ready() -> void:
 	_hint.hide()
+	_hint.z_index = 3 # выше света комнаты
 	body_entered.connect(func(body: Node2D) -> void:
 		_player = body as Player
 		_was_up = true

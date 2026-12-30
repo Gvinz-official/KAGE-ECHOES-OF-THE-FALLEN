@@ -1257,3 +1257,42 @@ msgstr "He who had locked them in was the last to leave."
 
 msgid "Наутро над деревней впервые не было пепла."
 msgstr "By morning, for the first time, no ash fell on the village."
+
+msgid "Учебный двор"
+msgstr "Training Yard"
+
+msgid "Учебный страж"
+msgstr "Training Guard"
+
+msgid "Вверх — пропустить обучение"
+msgstr "Up — skip training"
+
+msgid "Идти — {move}. Прыжок — {jump}"
+msgstr "Move — {move}. Jump — {jump}"
+
+msgid "Держите {jump} дольше, и прыжок будет выше"
+msgstr "Hold {jump} longer to jump higher"
+
+msgid "Рывок — {dodge}. Прыгните и сделайте рывок в воздухе"
+msgstr "Dash — {dodge}. Jump, then dash in mid-air"
+
+msgid "Быстрый удар — {light_attack}, тяжёлый — {heavy_attack}\nСерия: {light_attack}, {light_attack}, {heavy_attack}"
+msgstr "Light attack — {light_attack}, heavy — {heavy_attack}\nCombo: {light_attack}, {light_attack}, {heavy_attack}"
+
+msgid "Держать {block} — блок\nНажать перед самым ударом — парирование, оно открывает врага"
+msgstr "Hold {block} to block\nPress it just before a hit to parry and open the enemy up"
+
+msgid "Сильный враг читает одинаковые удары\nЧередуйте быстрые и тяжёлые"
+msgstr "Strong foes read repeated attacks\nMix light and heavy ones"
+
+msgid "{echo_record} — запись. Ударьте манекен и снова нажмите {echo_record}\nПотом {echo}: Эхо повторит удар"
+msgstr "{echo_record} — record. Hit the dummy, then press {echo_record} again\nThen {echo}: the Echo repeats your strike"
+
+msgid "Карта, все приёмы и настройки — {map}"
+msgstr "Map, all moves and settings — {map}"
+
+msgid "Вдову держат две нити. Перерубите обе катушки на полу"
+msgstr "Two threads hold the Widow. Cut both spools on the floor"
+
+msgid "Он прочёл ваш удар. Чередуйте {light_attack} и {heavy_attack}"
+msgstr "Your attack was read. Mix {light_attack} and {heavy_attack}"

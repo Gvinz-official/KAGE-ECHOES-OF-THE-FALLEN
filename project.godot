@@ -16,7 +16,7 @@ config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
 config/icon="res://assets/icon/icon.png"
-config/version="0.19.1"
+config/version="0.20.0"
 boot_splash/bg_color=Color(0.04, 0.04, 0.08, 1)
 
 [autoload]

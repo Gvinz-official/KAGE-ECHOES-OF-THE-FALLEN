@@ -4,7 +4,9 @@ extends Enemy
 ## На земле быстрая: рубит вблизи и прыгает издалека — под прыжок можно проскочить.
 
 const DROP_WIDTH := 38.0
-const DROP_DEPTH := 230.0
+const DROP_DEPTH := 260.0
+## Бегущего Рэя Тень замечает заранее: на столько секунд его пути вперёд.
+const DROP_LEAD := 0.3
 const LEAP_FROM := 74.0
 const LEAP_TO := 170.0
 const LEAP_COOLDOWN := 130
@@ -15,6 +17,7 @@ const LEAP_COOLDOWN := 130
 @export var is_perched: bool = true
 
 var _leap_cooldown: int = 0
+var _last_side: float = 0.0
 
 
 func _update_timers() -> void:
@@ -26,7 +29,12 @@ func _tick_patrol() -> float:
 	if not is_perched:
 		return super()
 	var to_target := _target.global_position - global_position
-	if _target.health.current > 0 and absf(to_target.x) < DROP_WIDTH and to_target.y > 20.0 and to_target.y < DROP_DEPTH:
+	var is_below := _target.health.current > 0 and to_target.y > 0.0 and to_target.y < DROP_DEPTH
+	var ahead := to_target.x + _target.velocity.x * DROP_LEAD
+	# Между тиками Рэй мог проскочить всю полосу: рывком или обменом с Эхо.
+	var has_crossed := _last_side * to_target.x < 0.0 and absf(to_target.x) < DROP_DEPTH
+	_last_side = to_target.x if is_below else 0.0
+	if is_below and (absf(to_target.x) < DROP_WIDTH or absf(ahead) < DROP_WIDTH or has_crossed):
 		_face(1 if to_target.x >= 0.0 else -1)
 		state = State.ATTACK
 		runner.start(drop, facing)

@@ -255,7 +255,7 @@ func _bot_for(room: StringName, state: WorldState) -> Callable:
 	# Бежать вправо, перепрыгивая препятствия, но в колодец упасть, а не перелететь.
 	return func(t: int, f: InputFrame) -> void:
 		f.move_x = 1
-		if room != &"market_street" or _player.global_position.x < 80 * 16:
+		if room != &"dojo_hall" and (room != &"market_street" or _player.global_position.x < 80 * 16):
 			_button(f, J, t % 45, 0, 30)
 
 

@@ -148,9 +148,12 @@ func _update_discovery() -> void:
 ## Комната последнего святилища. Если в новой версии игры его убрали — начало.
 func _get_respawn_room() -> StringName:
 	var data := world.get_room(state.checkpoint_room)
-	return data.id if data != null and data.has_checkpoint else world.start_room
-
-
+	if data != null and data.has_checkpoint:
+		return data.id
+	# Новичок остаётся в учебном дворе, пока не дошёл до додзё.
+	if state.has_flag(WorldState.TRAINING) and state.get_room_status(world.start_room) < WorldState.RoomStatus.VISITED:
+		return world.intro_room
+	return world.start_room
 func _place_player(point: Vector2, facing: int) -> void:
 	player.place_at(point, facing)
 	_last_ground = point

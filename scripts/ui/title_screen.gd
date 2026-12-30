@@ -30,9 +30,10 @@ func _on_new_game_pressed() -> void:
 		_new_game.text = "Стереть прогресс? Нажмите ещё раз"
 		return
 	SaveStorage.delete(save_path)
+	var fresh := WorldState.new()
+	fresh.set_flag(WorldState.TRAINING)
+	SaveStorage.write(save_path, fresh.to_dict())
 	_start()
-
-
 func _start() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 

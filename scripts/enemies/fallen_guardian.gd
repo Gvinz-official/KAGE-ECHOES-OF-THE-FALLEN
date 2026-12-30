@@ -156,7 +156,7 @@ func _block(hit: HitInfo) -> HitInfo.Result:
 	_since_hit = 0
 	health.damage(mini(maxi(roundi(hit.damage * SHIELD_DAMAGE), 1), health.current - 1))
 	# Тяжёлые удары постепенно пробивают и щит.
-	_poise_damage += hit.attack.poise_damage / 2
+	_poise_damage += _get_poise_damage(hit) / 2
 	if _poise_damage >= data.poise:
 		_stagger(hit, data.stagger_ticks)
 	_check_phase()

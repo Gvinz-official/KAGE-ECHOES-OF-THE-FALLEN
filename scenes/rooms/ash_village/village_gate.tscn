@@ -109,7 +109,7 @@ position = Vector2(70, 264)
 texture = ExtResource("d_stone_lantern")
 
 [node name="StoneLantern_5" type="Sprite2D" parent="Decor"]
-position = Vector2(560, 264)
+position = Vector2(592, 264)
 texture = ExtResource("d_stone_lantern")
 
 [node name="Cart_6" type="Sprite2D" parent="Decor"]

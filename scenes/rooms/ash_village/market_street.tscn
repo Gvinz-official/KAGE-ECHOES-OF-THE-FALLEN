@@ -57,7 +57,7 @@ texture = ExtResource("3_p3hb0")
 centered = false
 
 [node name="Torii4" type="Sprite2D" parent="Decor" unique_id=1229101942]
-position = Vector2(1344, 320)
+position = Vector2(1160, 320)
 texture = ExtResource("4_tubmd")
 centered = false
 

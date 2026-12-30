@@ -145,7 +145,8 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	var result := HitInfo.Result.BLOCKED
 	if is_cracked:
 		result = _hit_flesh(hit)
-	else:
+	else: # железо и нужно ломать тяжёлыми, поэтому привычка тут не мешает
+
 		_freeze_left = maxi(_freeze_left, hit.attack.hitstop / 2)
 		flash_left = 2
 		health.damage(mini(maxi(roundi(hit.damage * IRON_DAMAGE), 1), health.current - 1))

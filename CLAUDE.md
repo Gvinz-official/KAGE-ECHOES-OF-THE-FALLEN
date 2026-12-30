@@ -22,6 +22,9 @@
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
 - Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`), арену держит `BossArena`.
+- Общие правила против спама — в `Boss`: `_reads()` (третий одинаковый удар) и `is_steady()` (твёрд после оглушения). Наследник, который принимает удар в обход `super`, должен брать урон стойке из `_get_poise_damage()`. Проверяет `tests/test_spam.gd`.
+- Учебный двор: `training_yard` (`WorldGraph.intro_room`), таблички — `LessonBoard`, решётки — `LessonGate`. Подсказки о боссах — `LessonGuide.BOSS_LESSONS`.
+- Свет комнаты — `RoomLight` (лампы в `RoomDresser.LAMPS`), опоры фонарей и помостов — `Supports`: оба строятся сами при загрузке. Надписи в комнате ставить на `z_index` выше 1, иначе свет их затемнит.
 - У атаки врага замах не короче 20 тиков (кроме продолжения серии), это проверяет тест. Босс должен проходиться без Эхо и улучшений.
 - `BlindMaster` слышит, а не видит: решает по `_listen()`. Новое шумное действие бойца добавить в `_get_noise()`.
 - «Разлом души» — `EchoController._try_soul_break()` → `SoulBurst`; `CrackedWall` ломается только ударами Рэя и Эхо подряд.
@@ -70,4 +73,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`.

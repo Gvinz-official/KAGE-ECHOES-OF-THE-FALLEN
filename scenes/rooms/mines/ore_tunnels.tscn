@@ -87,7 +87,7 @@ position = Vector2(1696, 420)
 texture = ExtResource("p_crystal_cluster")
 
 [node name="CrystalCluster_13" type="Sprite2D" parent="Decor"]
-position = Vector2(184, 420)
+position = Vector2(208, 420)
 texture = ExtResource("p_crystal_cluster")
 
 [node name="MineCart_14" type="Sprite2D" parent="Decor"]

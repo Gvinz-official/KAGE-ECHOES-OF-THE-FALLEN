@@ -1,7 +1,7 @@
 class_name RoomDresser
 extends RefCounted
-## Украшает комнату при загрузке: камни вместо одинаковых плиток, тень в толще
-## стен, траву и мелочи на земле, свет фонарей.
+## Украшает комнату при загрузке: камни вместо одинаковых плиток, трава и мелочи
+## на земле, опоры (Supports) и свет (RoomLight).
 ##
 ## В редакторе комнаты рисуются простыми плитками из tiles.tres, а красота
 ## добавляется здесь сама. На столкновения это не влияет.
@@ -24,48 +24,77 @@ const WOOD_THEME := 1
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 
+## Лампы: насколько светят (клеток), каким цветом и где на картинке огонь.
+static var LAMPS: Dictionary[Texture2D, Array] = {
+	LANTERN: [8.0, Color(1.0, 0.5, 0.24, 0.34), Vector2.ZERO],
+	STREET_LAMP: [9.0, Color(1.0, 0.46, 0.22, 0.36), Vector2(0.0, -19.0)],
+	CRYSTALS: [7.0, Color(0.5, 0.42, 1.0, 0.36), Vector2(0.0, 8.0)],
+	BRAZIER: [9.0, Color(1.0, 0.4, 0.24, 0.38), Vector2(0.0, -12.0)],
+	FURNACE: [12.0, Color(1.0, 0.46, 0.2, 0.42), Vector2(0.0, 22.0)],
+}
+const SHRINE_LIGHT := Color(0.34, 0.62, 1.0, 0.28)
+## Сколько света без ламп: под небом светит луна, под землёй темно.
+const OPEN_AMBIENT := 1.0
+const CLOSED_AMBIENT := 0.78
+const CLOSED: Array[String] = ["cave", "mines", "dojo", "palace"]
+
+
 static func dress(room: Room) -> void:
-	var tiles := room.get_node_or_null(^"Tiles") as TileMapLayer
-	if tiles != null:
-		_dress_tiles(tiles)
+	var lamps: Array[RoomLight.Lamp] = []
+	var hanging: Array[Rect2] = []
 	var decor := room.get_node_or_null(^"Decor")
 	if decor != null:
 		for child in decor.get_children():
-			if child is Sprite2D and (child as Sprite2D).texture == LANTERN:
-				child.add_child(Glow.create(52.0, Color(1.0, 0.45, 0.22, 0.34)))
-			elif child is Sprite2D and (child as Sprite2D).texture == STREET_LAMP:
-				var glow := Glow.create(64.0, Color(1.0, 0.42, 0.2, 0.4))
-				glow.position = Vector2(0.0, -19.0) # фонарь на верхушке столба
-				child.add_child(glow)
-			elif child is Sprite2D and (child as Sprite2D).texture == CRYSTALS:
-				child.add_child(Glow.create(60.0, Color(0.56, 0.44, 1.0, 0.36)))
-			elif child is Sprite2D and (child as Sprite2D).texture == BRAZIER:
-				var fire := Glow.create(66.0, Color(1.0, 0.36, 0.26, 0.42))
-				fire.position = Vector2(0.0, -12.0)
-				child.add_child(fire)
-			elif child is Sprite2D and (child as Sprite2D).texture == FURNACE:
-				var heat := Glow.create(92.0, Color(1.0, 0.45, 0.2, 0.42))
-				heat.position = Vector2(0.0, 22.0)
-				child.add_child(heat)
-
-
-static func _dress_tiles(tiles: TileMapLayer) -> void:
+			var sprite := child as Sprite2D
+			if sprite == null or not LAMPS.has(sprite.texture):
+				continue
+			var lamp: Array = LAMPS[sprite.texture]
+			var middle := sprite.get_rect().get_center()
+			var fire: Vector2 = middle + lamp[2]
+			lamps.append(RoomLight.Lamp.new(sprite.position + fire, lamp[1], lamp[0]))
+			var glow := Glow.create(26.0, Color(lamp[1], 0.4)) # сам огонь
+			glow.position = fire
+			glow.z_index = 2
+			sprite.add_child(glow)
+			if sprite.texture == LANTERN:
+				hanging.append(Rect2(sprite.position + sprite.get_rect().position, sprite.get_rect().size))
+	for node in room.find_children("*", "Area2D", true, true):
+		if node is Checkpoint or node is AbilityShrine:
+			lamps.append(RoomLight.Lamp.new((node as Node2D).position + Vector2(0.0, -30.0), SHRINE_LIGHT, 7.0))
+	var tiles := room.get_node_or_null(^"Tiles") as TileMapLayer
+	if tiles == null:
+		return
+	var all: Dictionary[Vector2i, Vector2i] = {}
 	var solid: Dictionary[Vector2i, Vector2i] = {}
 	for cell in tiles.get_used_cells():
-		var tile := tiles.get_cell_atlas_coords(cell)
-		if tile.x < SOLID_COLUMNS:
-			solid[cell] = tile
+		all[cell] = tiles.get_cell_atlas_coords(cell)
+		if all[cell].x < SOLID_COLUMNS:
+			solid[cell] = all[cell]
+	_dress_tiles(tiles, solid)
+	var supports := Supports.create(all, SOLID_COLUMNS, hanging)
+	supports.use_parent_material = decor != null
+	(decor if decor != null else room).add_child(supports)
+	if decor != null:
+		decor.move_child(supports, 0)
+	room.add_child(RoomLight.create(room.size, _measure_depths(solid), lamps, _get_ambient(room)))
+
+
+static func _get_ambient(room: Room) -> float:
+	var background := room.get_node_or_null(^"Background")
+	if background == null:
+		return OPEN_AMBIENT
+	return CLOSED_AMBIENT if background.scene_file_path.get_file().get_basename() in CLOSED else OPEN_AMBIENT
+
+
+static func _dress_tiles(tiles: TileMapLayer, solid: Dictionary[Vector2i, Vector2i]) -> void:
 	var texture := _add_layer(tiles, "Texture")
 	var details := _add_layer(tiles, "Details")
-	var depths := _measure_depths(solid)
 	for cell in solid:
 		var mask := solid[cell].x
 		var theme := solid[cell].y
 		texture.set_cell(cell, 0, Vector2i(posmod(cell.x, 4), theme * 4 + posmod(cell.y, 4)))
 		if mask > 0:
 			details.set_cell(cell, 0, Vector2i(4 + mask, theme * 4 + _hash(cell) % 3))
-		elif depths[cell] >= 2:
-			details.set_cell(cell, 0, Vector2i(4 + mini(depths[cell] - 2, 2), theme * 4 + 3))
 		if theme != WOOD_THEME:
 			_add_small_thing(tiles, details, cell, mask, theme)
 

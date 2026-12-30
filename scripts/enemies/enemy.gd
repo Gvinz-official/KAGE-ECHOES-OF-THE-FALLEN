@@ -165,6 +165,11 @@ func _move(speed: float, delta: float) -> void:
 	move_and_slide()
 
 
+## Насколько удар расшатывает стойку.
+func _get_poise_damage(hit: HitInfo) -> int:
+	return hit.attack.poise_damage
+
+
 ## Можно ли прийти в себя после оглушения.
 func _can_recover() -> bool:
 	return is_on_floor()
@@ -209,8 +214,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	_freeze_left = maxi(_freeze_left, hit.attack.hitstop)
 	flash_left = hit.attack.hitstop + 3
 	_since_hit = 0
-	_poise_damage += hit.attack.poise_damage
-
+	_poise_damage += _get_poise_damage(hit)
 	var amount := hit.damage
 	if data.immortal:
 		amount = mini(amount, health.current - 1)

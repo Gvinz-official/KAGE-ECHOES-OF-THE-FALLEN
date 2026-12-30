@@ -14,9 +14,14 @@ const FADE_SPEED := 4.0
 const PAUSE := 0.7
 const PATIENCE := 25.0
 ## Эти ждут сколько угодно: без них не сыграть.
+## Эти говорят о самом бое с боссом, поэтому нужны и опытным.
+const BOSS_LESSONS: Array[StringName] = [&"spools", &"habit"]
+const BOSS_LESSON_TIME := 4.0
 const BASICS: Array[StringName] = [&"move", &"jump", &"light", &"series", &"dodge"]
 ## Порядок важен: показывается первая, для которой пришло время.
 const TEXTS: Dictionary[StringName, String] = {
+	&"spools": "Вдову держат две нити. Перерубите обе катушки на полу",
+	&"habit": "Он прочёл ваш удар. Чередуйте {light_attack} и {heavy_attack}",
 	&"swap": "{echo} ещё раз — поменяться местами с Эхо",
 	&"guard": "Держать {block} — блок. Нажать в миг удара — парирование",
 	&"technique": "Концентрации хватает на приём: {down} + {heavy_attack}",
@@ -31,6 +36,7 @@ const TEXTS: Dictionary[StringName, String] = {
 }
 ## Какую кнопку подсветить на экране телефона.
 const BUTTONS: Dictionary[StringName, StringName] = {
+	&"spools": &"light_attack", &"habit": &"heavy_attack",
 	&"swap": &"echo", &"guard": &"block", &"technique": &"heavy_attack", &"move": &"move", &"jump": &"jump",
 	&"light": &"light_attack", &"series": &"light_attack", &"dodge": &"dodge", &"map": &"map",
 	&"call": &"echo", &"record": &"echo_record",
@@ -74,7 +80,7 @@ func is_done(id: StringName) -> bool:
 
 
 func finish(id: StringName) -> void:
-	if not _state.has_flag(VETERAN):
+	if id in BOSS_LESSONS or not _state.has_flag(VETERAN):
 		_state.set_flag(StringName(FLAG + id))
 
 
@@ -109,25 +115,45 @@ func _process(delta: float) -> void:
 		text = InputNames.fill(TEXTS[current])
 		modulate.a = move_toward(modulate.a, 1.0, FADE_SPEED * delta)
 		_shown[current] = _shown.get(current, 0.0) + delta
-		if _shown[current] > PATIENCE and not current in BASICS:
+		if _shown[current] > PATIENCE and not current in BASICS and not current in BOSS_LESSONS:
 			finish(current)
 	touch_controls.highlight(BUTTONS[current] if next == current and not current.is_empty() else &"")
 
 
 func _choose() -> StringName:
-	if _state.has_flag(VETERAN) or room_manager.is_changing() or room_manager.current_room == null \
-			or player.health.current == 0:
+	if room_manager.is_changing() or room_manager.current_room == null or player.health.current == 0:
+		return &""
+	for enemy in room_manager.current_room.get_enemies():
+		if enemy is Boss and (enemy as Boss).is_awake:
+			return _choose_for_boss(enemy as Boss)
+	# В учебном дворе говорят таблички.
+	if _state.has_flag(VETERAN) or room_manager.current_data.id == room_manager.world.intro_room:
 		return &""
 	var distance := INF
 	for enemy in room_manager.current_room.get_enemies():
 		if enemy.data.immortal or enemy.health.current == 0:
 			continue
-		if enemy is Boss and (enemy as Boss).is_awake:
-			return &"" # здесь уже не до подсказок
 		distance = minf(distance, enemy.global_position.distance_to(player.global_position))
 	for id in TEXTS:
-		if not is_done(id) and _is_time(id, distance):
+		if not is_done(id) and not id in BOSS_LESSONS and _is_time(id, distance):
 			return id
+	return &""
+
+
+## Посреди боя с боссом — только о том, что иначе не понять.
+func _choose_for_boss(boss: Boss) -> StringName:
+	var widow := boss as RedWidow
+	if widow != null and not is_done(&"spools"):
+		if widow.is_aloft:
+			return &"spools"
+		if widow.is_fallen:
+			finish(&"spools")
+	if not is_done(&"habit"):
+		var shown: float = _shown.get(&"habit", 0.0)
+		if shown > BOSS_LESSON_TIME:
+			finish(&"habit")
+		elif shown > 0.0 or boss.is_reading():
+			return &"habit"
 	return &""
 
 

@@ -133,7 +133,7 @@ func test_decor_never_collides() -> void:
 		var room := (load(data.scene_path) as PackedScene).instantiate()
 		var tiles := room.get_node("Tiles") as TileMapLayer
 		var before := tiles.get_used_cells().size()
-		RoomDresser._dress_tiles(tiles)
+		RoomDresser.dress(room as Room)
 		_check(tiles.get_used_cells().size() == before, "%s: изменились стены" % data.id)
 		_check(tiles.get_child_count() == 2, "%s: нет украшений" % data.id)
 		for layer: TileMapLayer in tiles.get_children():

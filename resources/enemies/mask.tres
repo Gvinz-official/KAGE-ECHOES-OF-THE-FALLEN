@@ -23,3 +23,4 @@ knockback_scale = 0.4
 chase_speed = 108.0
 attack_range = 44.0
 attack_cooldown_ticks = 34
+leaves_alive = true

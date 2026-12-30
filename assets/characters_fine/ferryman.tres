@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/ferryman.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(96, 80)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(2, 2, 52, 72, 80, 88, 56, 2, 52, 72, 80, 88, 600, 2, 54, 70, 80, 90, 110, 2, 52, 72, 80, 88, 164, 2, 52, 72, 80, 88, 218, 2, 52, 72, 80, 88, 272, 2, 52, 72, 80, 88, 326, 2, 52, 72, 80, 88),
+&"bow": PackedInt32Array(380, 2, 52, 72, 80, 88, 434, 2, 54, 72, 80, 88, 656, 2, 54, 70, 82, 90, 768, 2, 56, 66, 82, 94, 826, 2, 56, 66, 82, 94, 884, 2, 56, 66, 82, 94, 942, 2, 56, 66, 82, 94, 1000, 2, 56, 66, 82, 94, 1058, 2, 56, 66, 82, 94, 712, 2, 54, 70, 82, 90, 490, 2, 54, 72, 80, 88, 546, 2, 52, 72, 80, 88)
+})

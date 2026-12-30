@@ -10,6 +10,7 @@ const WALL_CLING := &"wall_cling"
 const SOUL_BREAK := &"soul_break"
 const PHANTOM_GUARD := &"phantom_guard"
 const SHADOW_STEP := &"shadow_step"
+const DEEP_BREATH := &"deep_breath"
 
 ## Дзин вернулся к горну: так он благодарит за спасение.
 const SMITH := &"quest_smith/done"
@@ -34,6 +35,7 @@ func _apply() -> void:
 	player.movement.can_air_dodge = save_manager.state.has_ability(SHADOW_DASH)
 	player.movement.can_wall_cling = save_manager.state.has_ability(WALL_CLING)
 	player.movement.can_air_jump = save_manager.state.has_ability(SHADOW_STEP)
+	player.movement.can_dive = save_manager.state.has_ability(DEEP_BREATH)
 	player.echo.can_soul_break = save_manager.state.has_ability(SOUL_BREAK)
 	player.echo.can_shield = save_manager.state.has_ability(PHANTOM_GUARD)
 	_apply_blade()

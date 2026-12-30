@@ -40,6 +40,10 @@ const MASTERY_PARRY := 10
 ## Вниз + тяжёлый, тратит концентрацию.
 @export var technique: StringName
 
+@export_group("Со стены")
+## Удары, пока Рэй держится за стену: лёгкий с неё не срывает, тяжёлый — прыжок от неё.
+@export var wall_light: StringName
+@export var wall_heavy: StringName
 @export_group("Вплотную")
 ## Ближе этого (от Рэя до края цели, в пикселях) удар слабее: древко длинное. 0 — нет.
 @export var close_range: float = 0.0

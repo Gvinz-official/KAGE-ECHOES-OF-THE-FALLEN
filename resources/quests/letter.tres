@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"letter"
+title = "Письмо в один конец"
+giver = "О-Тами, Пристань"
+flags = Array[StringName]([&"quest_letter/started", &"quest_letter/lamp", &"quest_letter/done"])
+steps = Array[String](["Зажечь Маяк на востоке и оставить там письмо О-Тами.", "Маяк горит. Рассказать О-Тами на Пристани.", "Письмо для Дзиро у Рэя. Ответа пока нет."])

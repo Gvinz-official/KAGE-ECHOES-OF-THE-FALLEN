@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Нить, падающая сверху: сначала тонкая линия показывает место, потом удар.
 
 @export var attack: AttackData
+@export var strike_sound: StringName = &"thread"
 
 @onready var _runner: AttackRunner = $AttackRunner
 
@@ -15,7 +16,7 @@ func _physics_process(_delta: float) -> void:
 	var before := _runner.phase
 	_runner.tick(self)
 	if _runner.phase == AttackRunner.Phase.ACTIVE and before == AttackRunner.Phase.STARTUP:
-		CombatEvents.sound_requested.emit(&"thread", global_position)
+		CombatEvents.sound_requested.emit(strike_sound, global_position)
 	if not _runner.is_running():
 		queue_free()
 	queue_redraw()

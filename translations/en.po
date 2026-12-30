@@ -419,6 +419,9 @@ msgstr "Change it at the rack in the dojo"
 msgid "Реликвия. Сменить: полка в додзё"
 msgstr "Relic. Change it at the shelf in the dojo"
 
+msgid "Дуэль окончена"
+msgstr "The duel is over"
+
 msgid "%s повержен"
 msgstr "Defeated: %s"
 
@@ -1651,8 +1654,8 @@ msgstr "PvP arena"
 msgid "Акира и Сэн идут на зов учителя. Проходите три главы вместе"
 msgstr "Akira and Sen seek their teacher. Three chapters together"
 
-msgid "Дерётесь друг против друга. Три арены, шесть видов оружия"
-msgstr "Fight each other. Three arenas, six weapons"
+msgid "Дерётесь друг против друга. Три арены, семь видов оружия"
+msgstr "Fight each other. Three arenas, seven weapons"
 
 msgid "Играть на одном устройстве"
 msgstr "Play on one device"
@@ -2304,3 +2307,303 @@ msgstr "A parry restores 6 health."
 
 msgid "Она тянет к себе. {heavy_attack} разорвёт объятие"
 msgstr "She pulls you in. {heavy_attack} tears the embrace"
+
+msgid "Паромщик"
+msgstr "Ferryman"
+
+msgid "О-Тами"
+msgstr "O-Tami"
+
+msgid "Садись. Денег не беру: мёртвым они ни к чему. Плата другая — одна правда."
+msgstr "Get in. I take no money: the dead have no use for it. My fare is one truth."
+
+msgid "Я не помню, кто я."
+msgstr "I don't remember who I am."
+
+msgid "Это правда. Но это правда мёртвого. А я однажды перевёз живую."
+msgstr "That is a truth. But a dead man's truth. And once I carried someone living."
+
+msgid "Одну. Маленькую. Обронила у меня сандалию, и её унесло в трюм, под воду."
+msgstr "Just one. A little one. She dropped a sandal, and the tide took it down into the hold."
+
+msgid "Найди — расскажу, чем она заплатила. В трюме научишься дышать, как мы."
+msgstr "Find it and I'll tell you what she paid. Down there you'll learn to breathe as we do."
+
+msgid "Трюм — на западе, за сушильней сетей. Вода там стоит с той самой ночи."
+msgstr "The hold is to the west, past the net loft. The water has stood there since that night."
+
+msgid "Прилива не бойся: он только поднимает. Топит здесь не он."
+msgstr "Don't fear the tide. It only lifts you up. It is not what drowns people here."
+
+msgid "Её сандалия… Красный шнурок. Да. Погоди, рано ещё рассказывать."
+msgstr "Her sandal… The red cord. Yes. Wait, it's too soon to tell you."
+
+msgid "Слышишь колокол? Капитан Без Берега. Обещал увезти всех, а увёз себя одного."
+msgstr "Hear the bell? The Captain Without a Shore. He promised to take everyone and took only himself."
+
+msgid "Каждый прилив он возвращается за ними. И каждый прилив они тонут снова."
+msgstr "Every tide he comes back for them. And every tide they drown again."
+
+msgid "Его палуба за Кладбищем лодок, под маяком. Нырни. Останови колокол."
+msgstr "His deck lies past the Boat Graveyard, beneath the lighthouse. Dive. Stop the bell."
+
+msgid "Ход на его палубу под водой, внизу маяка. Дыши глубже."
+msgstr "The way to his deck is underwater, at the foot of the lighthouse. Breathe deep."
+
+msgid "Тихо… Колокол молчит. Двадцать лет я не слышал, как тут плещет вода."
+msgstr "Quiet… The bell is silent. For twenty years I haven't heard the water lap here."
+
+msgid "Ты заработал ответ. Вот чем она заплатила. Она сказала:"
+msgstr "You've earned your answer. This is what she paid me with. She said:"
+
+msgid "«Меня спас тот, кто убил всех остальных»."
+msgstr "\"I was saved by the one who killed everybody else.\""
+
+msgid "…Кто он был?"
+msgstr "…Who was he?"
+
+msgid "Имени она не знала. Только маску. Белую. Вёз я её через туман и думал: лучше бы соврала."
+msgstr "She knew no name. Only a mask. A white one. I rowed her through the fog and wished she had lied."
+
+msgid "Теперь вожу всех, кто дождался. Последним возьму капитана. Он сам так просил."
+msgstr "Now I ferry everyone who waited. The Captain goes last. He asked for that himself."
+
+msgid "Над городом дождь. Кто-то стоит там на крышах, один. Который день уже."
+msgstr "It is raining over the city. Someone stands on the roofs there, alone. For days now."
+
+msgid "Вы не в море? Жаль. Сын мой там, Дзиро. Уехал за море и всё не пишет."
+msgstr "You're not bound for the sea? A pity. My son Jiro is out there. He never writes."
+
+msgid "А я пишу. Двадцать лет, каждый вечер. Только корабли не ходят: маяк погас."
+msgstr "But I write. Every evening, for twenty years. Only no ships sail: the lighthouse is dark."
+
+msgid "Зажгите его, а? И письмо положите там, на полку. Ветер донесёт."
+msgstr "Light it for me, would you? And leave this letter on the shelf there. The wind will carry it."
+
+msgid "Маяк вон там, на востоке, за рынком. Ступеньки высокие, я уже не могу."
+msgstr "The lighthouse is over there, east past the market. The steps are too high for me now."
+
+msgid "Горит!.. Смотрите, горит. Теперь он увидит, куда плыть."
+msgstr "It's lit!.. Look, it's lit. Now he'll see where to sail."
+
+msgid "Там на полке сотни писем. Их никто не забирал."
+msgstr "There are hundreds of letters on that shelf. No one ever took them."
+
+msgid "Я знаю, милый. Я их сама туда носила. Пока ноги ходили."
+msgstr "I know, dear. I carried them there myself. While my legs could."
+
+msgid "Письмо ведь не для того, чтобы дошло. А чтобы было кому."
+msgstr "A letter isn't for arriving. It's for having someone to write to."
+
+msgid "Возьмите последнее. Вдруг вы будете за морем раньше кораблей."
+msgstr "Take the last one. What if you get across the sea before the ships do."
+
+msgid "Сегодня напишу короткое. «Маяк горит. Ужин на столе»."
+msgstr "I'll write a short one today. \"The light is on. Supper is on the table.\""
+
+msgid "Ты нашёл гавань. И сандалию. И всё равно молчишь."
+msgstr "You found the harbor. And the sandal. And still you say nothing."
+
+msgid "Мне нечего сказать. Я не помню."
+msgstr "I have nothing to say. I don't remember."
+
+msgid "Тогда я напомню."
+msgstr "Then I will remind you."
+
+msgid "Дождь смывает кровь. С крыш, с клинков. С рук — нет."
+msgstr "Rain washes blood away. From roofs, from blades. Not from hands."
+
+msgid "Ты сказала: сначала вспомни. Я пока не вспомнил."
+msgstr "You told me to remember first. I haven't yet."
+
+msgid "Я устала ждать."
+msgstr "I am tired of waiting."
+
+msgid "…Почему?"
+msgstr "…Why?"
+
+msgid "Не знаю."
+msgstr "I don't know."
+
+msgid "Меня однажды тоже держали за руку. Над темнотой. И не отпустили."
+msgstr "Someone held me by the hand once, too. Above the dark. And did not let go."
+
+msgid "Кто?"
+msgstr "Who?"
+
+msgid "…Там внизу крыша. Не разбейся, палач."
+msgstr "…There's a roof below. Don't break your neck, executioner."
+
+msgid "Одна живая"
+msgstr "One Living Soul"
+
+msgid "Паромщик, Пристань"
+msgstr "Ferryman, the Pier"
+
+msgid "Найти детскую сандалию в Трюме: он на западе, за Сушильней сетей."
+msgstr "Find a child's sandal in the Hold: west, past the Net Loft."
+
+msgid "Сандалия нашлась. Вернуться к паромщику на Пристань."
+msgstr "The sandal is found. Return to the ferryman at the Pier."
+
+msgid "Капитан Без Берега звонит в колокол. Ход на его палубу — под водой, внизу Маяка."
+msgstr "The Captain Without a Shore tolls his bell. The way to his deck is underwater, at the foot of the Lighthouse."
+
+msgid "Колокол замолчал. Паромщик на Пристани должен ответ."
+msgstr "The bell is silent. The ferryman at the Pier owes an answer."
+
+msgid "«Меня спас тот, кто убил всех остальных». Так сказала девочка."
+msgstr "\"I was saved by the one who killed everybody else.\" So said the girl."
+
+msgid "Письмо в один конец"
+msgstr "One-Way Letter"
+
+msgid "О-Тами, Пристань"
+msgstr "O-Tami, the Pier"
+
+msgid "Зажечь Маяк на востоке и оставить там письмо О-Тами."
+msgstr "Light the Lighthouse in the east and leave O-Tami's letter there."
+
+msgid "Маяк горит. Рассказать О-Тами на Пристани."
+msgstr "The lighthouse is lit. Tell O-Tami at the Pier."
+
+msgid "Письмо для Дзиро у Рэя. Ответа пока нет."
+msgstr "Rei carries the letter for Jiro. No answer yet."
+
+msgid "Последний корабль"
+msgstr "The Last Ship"
+
+msgid "— Капитан, на пирсе ещё люди!"
+msgstr "\"Captain, there are still people!\""
+
+msgid "— Отлив не ждёт."
+msgstr "\"The tide won't wait.\""
+
+msgid "— Вы обещали им."
+msgstr "\"You promised them.\""
+
+msgid "Груз"
+msgstr "Cargo"
+
+msgid "— Сколько душ в трюме?"
+msgstr "\"How many souls in the hold?\""
+
+msgid "— Сорок. По списку сорок одна."
+msgstr "\"Forty. The list says forty-one.\""
+
+msgid "— Значит, список неверный."
+msgstr "\"Then the list is wrong.\""
+
+msgid "До весны"
+msgstr "Until Spring"
+
+msgid "— Вернусь к весне, мама."
+msgstr "\"I'll be back by spring, Mother.\""
+
+msgid "— К которой, Дзиро?"
+msgstr "\"Which spring, Jiro?\""
+
+msgid "— К первой же."
+msgstr "\"The very first one.\""
+
+msgid "Гавань утонувших лодок"
+msgstr "Harbor of Sunken Boats"
+
+msgid "Спуск к пристани"
+msgstr "Descent to the Pier"
+
+msgid "Пристань паромщика"
+msgstr "Ferryman's Pier"
+
+msgid "Затонувший рынок"
+msgstr "Sunken Market"
+
+msgid "Кладбище лодок"
+msgstr "Boat Graveyard"
+
+msgid "Сушильня сетей"
+msgstr "Net Loft"
+
+msgid "Трюм"
+msgstr "The Hold"
+
+msgid "Маяк"
+msgstr "Lighthouse"
+
+msgid "Палуба без берега"
+msgstr "Deck Without a Shore"
+
+msgid "Крыши под дождём"
+msgstr "Roofs in the Rain"
+
+msgid "Кто пришёл с берега, пусть не зовёт тех, кто в воде."
+msgstr "Let those who come from the shore not call to those in the water."
+
+msgid "Живым — деньги. Мёртвым — правда."
+msgstr "From the living, coin. From the dead, truth."
+
+msgid "Рыба свежая. Рыба ещё не знает, что утонула."
+msgstr "Fresh fish. The fish does not yet know it has drowned."
+
+msgid "Имён на бортах нет. Их смыло первыми."
+msgstr "No names on the hulls. They were the first to wash away."
+
+msgid "Сеть сохнет двадцать лет. В ней до сих пор один узел тёплый."
+msgstr "The net has been drying for twenty years. One knot in it is still warm."
+
+msgid "Сорок мест. Сорок одно имя."
+msgstr "Forty berths. Forty-one names."
+
+msgid "Огонь держать до последнего корабля. Последний ушёл без огня."
+msgstr "Keep the fire until the last ship. The last one left without it."
+
+msgid "Мест хватит всем. Капитан."
+msgstr "There is room for everyone. The Captain."
+
+msgid "С крыши видно все крыши. И никого под ними."
+msgstr "From the roof you can see every roof. And no one beneath them."
+
+msgid "Железные когти"
+msgstr "Iron Claws"
+
+msgid "Раны кровоточат, можно бить со стены"
+msgstr "Wounds bleed, and you can strike from walls"
+
+msgid "Утопленник"
+msgstr "Drowned One"
+
+msgid "Гарпунщик"
+msgstr "Harpooner"
+
+msgid "Капитан Без Берега"
+msgstr "Captain Without a Shore"
+
+msgid "Маска под дождём"
+msgstr "The Mask in the Rain"
+
+msgid "Дыхание глубины"
+msgstr "Breath of the Deep"
+
+msgid "В воде: вниз — нырнуть, прыжок — гребок"
+msgstr "In water: down to dive, jump to swim up"
+
+msgid "Неотправленное письмо"
+msgstr "Unsent Letter"
+
+msgid "Эхо, уходя, возвращает 15 энергии."
+msgstr "When the Echo fades, it returns 15 energy."
+
+msgid "Нырнуть"
+msgstr "Dive"
+
+msgid "{down} в воде, {jump} — гребок"
+msgstr "{down} in water, {jump} to swim up"
+
+msgid "Колокол зовёт прилив. {heavy_attack} оборвёт звон"
+msgstr "The bell calls the tide. {heavy_attack} cuts it short"
+
+msgid "Нырнуть — {down}, гребок вверх — {jump}"
+msgstr "Dive — {down}, swim up — {jump}"
+
+msgid "Короткие и быстрые. Раны кровоточат ещё пару секунд.\nСо стены: лёгкий бьёт, не срываясь, тяжёлый — прыжок с ударом."
+msgstr "Short and fast. Wounds keep bleeding for a couple of seconds.\nOn a wall: light strikes without letting go, heavy leaps off."

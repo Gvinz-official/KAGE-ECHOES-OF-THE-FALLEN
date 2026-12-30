@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/harbor.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"harbor"
+display_name = "Гавань утонувших лодок"
+map_color = Color(0.36, 0.76, 0.78, 1)
+music = ExtResource("2")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/ferryman.tres" id="ferryman"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("ferryman")])
+voices = PackedInt32Array(0, 0, 0, 0)
+lines = Array[String](["Её сандалия… Красный шнурок. Да. Погоди, рано ещё рассказывать.", "Слышишь колокол? Капитан Без Берега. Обещал увезти всех, а увёз себя одного.", "Каждый прилив он возвращается за ними. И каждый прилив они тонут снова.", "Его палуба за Кладбищем лодок, под маяком. Нырни. Останови колокол."])
+requires = Array[StringName]([&"quest_alive/sandal"])
+forbids = Array[StringName]([&"quest_alive/bell", &"captain_deck/DrownedCaptain"])
+sets = &"quest_alive/bell"

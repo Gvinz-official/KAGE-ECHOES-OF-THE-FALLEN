@@ -6,6 +6,7 @@ extends Node2D
 ##
 ##   godot --headless --fixed-fps 60 --path . res://tools/qa/reach.tscn -- файл.jsonl [часть] [частей] [комната]
 ##
+## Море проверяется на обоих уровнях прилива, нырять умеют наборы dive и step.
 ## Приближения: врагов, ветра и опасностей нет, лёд не ломается, подъёмник —
 ## лесенка платформ, Эхо не участвует.
 
@@ -13,8 +14,8 @@ const BODIES := 260
 const MAX_NODES := 1500
 const BODY := Vector2(12, 30)
 const SETS: Dictionary[String, Array] = {
-	"none": [false, false, false], "dash": [true, false, false],
-	"cling": [true, true, false], "step": [true, true, true]}
+	"none": [false, false, false, false], "dash": [true, false, false, false],
+	"cling": [true, true, false, false], "dive": [true, true, false, true], "step": [true, true, true, true]}
 const STATS := preload("res://resources/player/rei_movement.tres")
 const J := InputFrame.Btn.JUMP
 const D := InputFrame.Btn.DODGE
@@ -22,6 +23,7 @@ const D := InputFrame.Btn.DODGE
 ## Приём: направление, тик начала бега, тики прыжка [нажал, отпустил], рывок, вниз, длина.
 var _macros: Array[Dictionary] = []
 var _wall_macros: Array[Dictionary] = []
+var _water_macros: Array[Dictionary] = []
 var _bodies: Array[Dictionary] = []
 var _nodes: Dictionary[String, Dictionary] = {}
 var _edges: Dictionary[String, Dictionary] = {}
@@ -29,6 +31,9 @@ var _queue: Array[Array] = []
 var _exits: Dictionary[String, Rect2] = {}
 var _goals: Dictionary[String, Rect2] = {}
 var _deep: Array[Rect2] = []
+## Моря комнаты и на сколько их поверхность опущена в каждом из уровней.
+var _seas: Array[Dictionary] = []
+var _levels: int = 1
 var _size: Vector2
 var _file: FileAccess
 
@@ -86,6 +91,14 @@ func _make_macros() -> void:
 	_wall_macros.append({"x": -1, "from": 3, "jumps": [[3, 25], [27, 60]], "dash": 48, "len": 130})
 	_wall_macros.append({"x": -1, "from": 3, "dash": 5, "len": 90})
 	_wall_macros.append({"x": 1, "len": 60})
+	# В воде: плыть, нырять, всплывать, выпрыгивать.
+	for side: int in [-1, 0, 1]:
+		for y: int in [-1, 0, 1]:
+			_water_macros.append({"x": side, "y": y, "len": 40})
+		_water_macros.append({"x": side, "jumps": [[2, 26]], "len": 90})
+		_water_macros.append({"x": side, "from": 12, "jumps": [[2, 26]], "len": 90})
+		_water_macros.append({"x": side, "jumps": [[2, 26]], "dash": 24, "len": 90})
+	_macros.append({"x": 0, "len": 90}) # ждать: прилив поднимет или отпустит
 
 
 func _run_all() -> void:
@@ -133,6 +146,7 @@ func _run_room(data: RoomData, set_name: String, closed: bool) -> void:
 		movement.can_air_dodge = SETS[set_name][0]
 		movement.can_wall_cling = SETS[set_name][1]
 		movement.can_air_jump = SETS[set_name][2]
+		movement.can_dive = SETS[set_name][3]
 	var starts := {}
 	for room_exit in room.get_exits():
 		starts[String(room_exit.exit_id)] = _add_node("f", room_exit.arrival.global_position)
@@ -150,6 +164,8 @@ func _prepare(room: Room, closed: bool) -> bool:
 	var has_barriers := false
 	_goals.clear()
 	_deep.clear()
+	_seas.clear()
+	_levels = 1
 	for id: String in ["Enemies", "Decor"]:
 		if room.has_node(id):
 			room.get_node(id).free()
@@ -178,11 +194,17 @@ func _prepare(room: Room, closed: bool) -> bool:
 			if water.is_deep: # глубина возвращает туда, откуда прыгнули
 				_deep.append(Rect2(water.position + Vector2(0.0, WaterZone.DROWN_DEPTH), water.size))
 			node.free()
+		elif node is SeaWater:
+			var sea := node as SeaWater
+			if sea.mode != SeaWater.Mode.CALLED:
+				_seas.append({"area": Rect2(sea.position, sea.size), "drop": sea.drop})
+				_levels = maxi(_levels, 1 if sea.drop == 0.0 else 2)
+			node.free()
 		elif node is IceLedge:
 			node.set_script(null)
 		elif node is ShardCluster or node is AbilityShrine or node is FlagLever or node is Checkpoint \
 				or node is MemoryShard or node is PressurePlate or node is EndingAltar or node is UpgradeAltar \
-				or node is WeaponStand or node is RelicStand:
+				or node is WeaponStand or node is RelicStand or node is FlagItem:
 			var point := (node as Node2D).position
 			_goals[String(node.name)] = Rect2(point - Vector2(14.0, 34.0), Vector2(28.0, 36.0))
 			node.free()
@@ -208,14 +230,15 @@ func _add_platform(room: Room, point: Vector2) -> void:
 # --- Поиск ------------------------------------------------------------------
 
 func _add_node(kind: String, point: Vector2) -> String:
-	var key := "%s:%d:%d" % [kind, floori(point.x / (16.0 if kind == "f" else 8.0)), roundi(point.y / (8.0 if kind == "f" else 20.0))]
+	var key := "w:%d:%d" % [floori(point.x / 40.0), floori(point.y / 32.0)] if kind == "w" else "%s:%d:%d" % [kind, floori(point.x / (16.0 if kind == "f" else 8.0)), roundi(point.y / (8.0 if kind == "f" else 20.0))]
 	if not _nodes.has(key):
 		if _nodes.size() >= MAX_NODES:
 			return key
 		_nodes[key] = {"kind": kind, "at": point}
 		_edges[key] = {}
-		for macro in (_macros if kind == "f" else _wall_macros):
-			_queue.append([key, macro])
+		for macro in (_macros if kind == "f" else _water_macros if kind == "w" else _wall_macros):
+			for level in _levels:
+				_queue.append([key, macro, level])
 	return key
 
 
@@ -239,7 +262,7 @@ func _start(slot: Dictionary, task: Array) -> void:
 	slot.task = task
 	slot.tick = 0
 	slot.last = task[0]
-	slot.wall = 0 if node.kind == "f" else (1 if node.kind == "r" else -1)
+	slot.wall = 0 if node.kind in ["f", "w"] else (1 if node.kind == "r" else -1)
 	slot.skip = (macro.has("dash") and not movement.can_air_dodge) \
 		or (macro.get("jumps", []).size() == 2 and not movement.can_air_jump) \
 		or (macro.get("jumps", []).size() == 4 and not movement.can_wall_cling)
@@ -267,10 +290,14 @@ func _tick(slot: Dictionary, delta: float) -> void:
 			frame.held |= J
 	if macro.get("dash", -1) == t:
 		frame.pressed |= D
+	if macro.has("y") and t < macro.len:
+		frame.move_y = macro.y
+	movement.water_depth = _get_depth(body.global_position, slot.task[2])
 	if macro.has("down") and t < 6:
 		frame.move_y = 1
 		if t == 2:
 			frame.pressed |= J
+	movement.read_direction(frame)
 	movement.tick(body, frame, delta)
 	var point := body.global_position
 	var rect := Rect2(point - Vector2(6.0, 30.0), BODY)
@@ -295,8 +322,29 @@ func _tick(slot: Dictionary, delta: float) -> void:
 					slot.task = null
 					return
 				slot.last = key
+	if t > 3 and movement.is_swimming() and not body.is_on_floor():
+		var key := _add_node("w", point)
+		if key != slot.last:
+			_edges[slot.last][key] = true
+			if not _nodes.has(key):
+				slot.task = null
+				return
+			slot.last = key
+		if t >= macro.len:
+			slot.task = null
+			return
 	if t >= macro.len and (body.is_on_floor() or t > macro.len + 200):
 		slot.task = null
+
+
+func _get_depth(point: Vector2, level: int) -> float:
+	var depth := 0.0
+	for sea in _seas:
+		var area: Rect2 = sea.area
+		var top: float = area.position.y + (sea.drop if level == 1 else 0.0)
+		if point.x >= area.position.x and point.x <= area.end.x and point.y <= area.end.y + 4.0:
+			depth = maxf(depth, point.y - top)
+	return depth
 
 
 # --- Отчёт ------------------------------------------------------------------

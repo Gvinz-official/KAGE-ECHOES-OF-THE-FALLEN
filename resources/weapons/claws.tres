@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_claws_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/objects/weapon_claws.png" id="icon"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/light_1.tres" id="a0"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/light_2.tres" id="a1"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/light_3.tres" id="a2"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/light_4.tres" id="a3"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/finisher.tres" id="a4"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/flow_heavy.tres" id="a5"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/heavy.tres" id="a6"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/air_light.tres" id="a7"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/air_slam.tres" id="a8"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/dodge_thrust.tres" id="a9"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/counter.tres" id="a10"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/launcher.tres" id="a11"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/wall_cut.tres" id="a12"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/wall_leap.tres" id="a13"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/storm_1.tres" id="a14"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/storm_2.tres" id="a15"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/storm_3.tres" id="a16"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/storm_4.tres" id="a17"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/storm_5.tres" id="a18"]
+[ext_resource type="Resource" path="res://resources/attacks/claws/storm_6.tres" id="a19"]
+
+[resource]
+script = ExtResource("weapon")
+id = &"claws"
+display_name = "Железные когти"
+description = "Короткие и быстрые. Раны кровоточат ещё пару секунд.
+Со стены: лёгкий бьёт, не срываясь, тяжёлый — прыжок с ударом."
+hint = "Гавань утонувших лодок"
+summary = "Раны кровоточат, можно бить со стены"
+frames = ExtResource("frames")
+icon = ExtResource("icon")
+swing_light = &"swing_claws"
+swing_heavy = &"swing_twin"
+attacks = Array[ExtResource("attack")]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9"), ExtResource("a10"), ExtResource("a11"), ExtResource("a12"), ExtResource("a13"), ExtResource("a14"), ExtResource("a15"), ExtResource("a16"), ExtResource("a17"), ExtResource("a18"), ExtResource("a19")])
+ground_light = &"light_1"
+ground_heavy = &"heavy"
+air_light = &"air_light"
+air_heavy = &"air_slam"
+dodge_heavy = &"dodge_thrust"
+parry_heavy = &"counter"
+launcher = &"launcher"
+technique = &"storm_1"
+wall_light = &"wall_cut"
+wall_heavy = &"wall_leap"
+block_damage = 0.45
+parry_ticks = 8
+dodge_link_ticks = 14
+echo_call_scale = 0.8

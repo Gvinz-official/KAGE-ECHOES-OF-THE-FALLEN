@@ -23,6 +23,7 @@ const MOVES: Array[Array] = [
 	["Разлом души", "ударить вместе с Эхо", &"soul_break"],
 	["Призрачная стража", "записать {block}, встать рядом с Эхо", &"phantom_guard"],
 	["Шаг тени", "{jump} ещё раз в воздухе", &"shadow_step"],
+	["Нырнуть", "{down} в воде, {jump} — гребок", &"deep_breath"],
 ]
 
 var _close_requested: bool = false

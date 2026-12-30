@@ -171,11 +171,13 @@ func _update_timers() -> void:
 	_dodge_link_left = maxi(_dodge_link_left - 1, 0)
 	if movement.is_dodging():
 		_dodge_link_left = combo.weapon.dodge_link_ticks
-	if player.is_on_floor():
+	if _is_steady():
 		_air_attack_used = false
 
 
 func _tick_attack(frame: InputFrame) -> void:
+	if movement.is_swimming():
+		runner.land()
 	runner.tick(player)
 	if state != State.ATTACK:
 		return # удар парировали
@@ -205,8 +207,13 @@ func _tick_guard(frame: InputFrame) -> void:
 		state = State.FREE
 
 
+## На воде Рэй дерётся и защищается так же, как на земле.
+func _is_steady() -> bool:
+	return player.is_on_floor() or movement.is_swimming()
+
+
 func _can_guard() -> bool:
-	return player.is_on_floor() and not movement.is_dodging() \
+	return _is_steady() and not movement.is_dodging() \
 		and not movement.has_buffered_action(player)
 
 
@@ -225,6 +232,8 @@ func _try_attack() -> bool:
 		movement.end_dodge(player)
 	concentration.spend(get_cost(attack))
 	movement.face_input()
+	if movement.is_clinging() and attack.id in [combo.weapon.wall_light, combo.weapon.wall_heavy]:
+		movement.facing = -movement.get_wall_side() # бить от стены
 	combo.commit(attack)
 	runner.relic_scale = _take_relic_scale()
 	_is_cup_ready = attack.concentration_cost > 0
@@ -234,7 +243,7 @@ func _try_attack() -> bool:
 		_invulnerable_left = 0 # нельзя бить, пока ты неуязвим
 	_counter_left = 0
 	_dodge_link_left = 0
-	if not player.is_on_floor():
+	if not _is_steady() and attack.id != combo.weapon.wall_light:
 		_air_attack_used = true
 	return true
 
@@ -243,7 +252,9 @@ func _try_attack() -> bool:
 func _pick_attack() -> StringName:
 	var weapon := combo.weapon
 	var heavy := combo.wants_heavy()
-	if not player.is_on_floor():
+	if movement.is_clinging() and not weapon.wall_light.is_empty():
+		return weapon.wall_heavy if heavy else weapon.wall_light
+	if not _is_steady():
 		if heavy:
 			return weapon.air_heavy
 		return &"" if _air_attack_used else weapon.air_light
@@ -267,13 +278,15 @@ func _pick_attack() -> StringName:
 
 func _can_glide(frame: InputFrame) -> bool:
 	return combo.weapon.glide_speed > 0.0 and state == State.FREE and frame.is_held(InputFrame.Btn.BLOCK) \
-		and not player.is_on_floor() and not movement.is_dodging()
+		and not _is_steady() and not movement.is_dodging()
 
 
 func _update_movement_lock() -> void:
 	movement.locked = state != State.FREE
 	movement.drive_speed = 0.0
 	movement.gravity_scale = 1.0
+	movement.hold_wall = state == State.ATTACK and not combo.weapon.wall_light.is_empty() \
+		and runner.attack.id == combo.weapon.wall_light
 	if state != State.ATTACK:
 		return
 	if runner.phase != AttackRunner.Phase.RECOVERY:

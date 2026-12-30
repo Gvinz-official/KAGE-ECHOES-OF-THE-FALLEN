@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/harpoon_shoot.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"harpooner"
+display_name = "Гарпунщик"
+max_health = 62
+poise = 28
+shards = 15
+attack = ExtResource("a")
+patrol_speed = 22.0
+chase_speed = 52.0
+sight = Vector2(270, 90)
+lose_distance = 400.0
+attack_range = 230.0
+attack_cooldown_ticks = 78

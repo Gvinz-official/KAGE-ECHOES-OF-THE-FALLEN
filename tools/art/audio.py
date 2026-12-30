@@ -418,6 +418,47 @@ def field_sounds():
     save('water_wheel', pad_to((0, rim(.1, 240)), (.05, band(int(.5 * R), 300, 2600) * np.exp(-np.arange(int(.5 * R)) / R * 7) * .5)), .5, .3)
 
 
+def harbor():
+    """Гавань: прилив дышит, а в тумане кто-то всё ещё поёт отплытие."""
+    tr = Track(63, 96)
+    for i, ch in enumerate((('E2', 'B2', 'F#3'), ('C2', 'G2', 'E3'), ('G1', 'D2', 'B2'), ('D2', 'A2', 'F#3'), ('A1', 'E2', 'C3'), ('B1', 'F#2', 'D3'))):
+        for r in (0, 48): tr.add(r + i * 8, pad([hz(x) for x in ch], 9.4 * tr.spb, 1.6, 2.2), 1.3, send=.6)
+    song = 'B3:3 G4:1 F#4:2 E4:2 D4:3 E4:1 B3:4 E4:2 G4:2 A4:2 B4:2 F#4:6 -:2 B4:3 A4:1 G4:2 F#4:2 E4:3 D4:1 E4:4 C4:2 D4:2 E4:2 F#4:2 B3:6 -:2'
+    line(tr, shaku, 0, song, .6, -.15, .75); line(tr, soft, 48, song, .3, .3, .7); line(tr, shaku, 49.5, song, .2, .6, .95)
+    for i, ar in enumerate(('E3 B3 F#4 G4', 'C3 G3 D4 E4', 'G2 D3 A3 B3', 'D3 A3 E4 F#4', 'A2 E3 B3 C4', 'B2 F#3 C#4 D4') * 2):
+        for k, n in enumerate(ar.split()): tr.add(i * 8 + k * 2 + .5, koto(hz(n), 1), .28, -.4 + k * .25, .5)
+    for b in range(0, 96, 12):  # волна накатывает и уходит
+        n = int(6.0 * R); t = np.arange(n) / n; tr.add(b, band(n, 160, 1500) * np.sin(np.pi * t) ** 2.2, .34, -.3 if b % 24 else .3, .4)
+    for b in (6, 38, 70): tr.add(b, bell(hz('B4')), .22, .5, .9)
+    wind(tr, .05, 220, 900); return tr.finish('harbor', 3.0, -21, 3800)
+
+
+def captain():
+    """Капитан Без Берега: гребцы бьют в такт, а колокол зовёт море."""
+    tr = Track(116, 128); roots = ['E2', 'E2', 'C2', 'D2', 'E2', 'G2', 'A1', 'B1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); hot = i % 16 >= 6
+        for k, g in ((0, .9), (1.5, .4), (2, .7), (3.5, .45)): tr.add(b + k, taiko(46 if k in (0, 2) else 70, .9, 1.0), g, (k - 2) * .15, .3)
+        n = int(.5 * R); tr.add(b + 1, band(n, 400, 2600) * np.sin(np.pi * np.arange(n) / n) ** 2, .16, -.5, .3); tr.add(b + 3, band(n, 400, 2600) * np.sin(np.pi * np.arange(n) / n) ** 2, .16, .5, .3)
+        if hot: [tr.add(b + k * .5, shamisen(r * 2 * m, .4), .34, -.3, .2) for k, m in enumerate((1, 1.5, 1, 2, 1.5, 1, 1.78, 1.5))]
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (1, 2, 3)], 8.8 * tr.spb, .5, .6), 1.2, send=.45)
+    song = 'B3:1.5 E4:.5 G4:2 F#4:1 E4:1 D4:2 E4:3 B3:1 C4:2 D4:2 E4:1.5 G4:.5 A4:2 B4:3 A4:1 G4:2 F#4:2 E4:3 D4:1 E4:4'
+    for b, g in ((0, .5), (32, .62), (64, .62), (96, .68)): line(tr, shaku, b, song, g, .1, .45); line(tr, sham, b + 32 if b < 96 else b, song, .4, -.3, .3)
+    for b in range(0, 128, 16): tr.add(b, bell(hz('E4')), .4, .3, .7)
+    for b in (0, 32, 64, 96): tr.add(b, gong(4.4, 66), .5, 0, .5)
+    return tr.finish('captain', 1.8, -18, 5200)
+
+
+def harbor_sounds():
+    n = int(2.4 * R); t = np.arange(n) / R; save('tide', band(n, 90, 1500) * np.sin(np.pi * np.minimum(t / 2.4, 1)) ** 1.6 + .4 * np.sin(2 * np.pi * 48 * t) * np.sin(np.pi * t / 2.4), .7, .6)
+    save('ship_bell', pad_to((0, metal((392, 791, 1180, 1640, 2210), 2.0, 2.2, .8)), (.34, metal((392, 791, 1180, 1640), 1.6, 2.6, .6) * .6)), .75, 1.0)
+    n = int(.7 * R); t = np.arange(n) / R; save('spout', band(n, 260, 3600) * np.minimum(t / .03, 1) * np.exp(-t * 5) + .5 * np.sin(2 * np.pi * (70 + 260 * t) * t) * np.exp(-t * 7), .7, .3)
+    save('roof_crack', pad_to((0, rim(.1, 320)), (.16, rim(.08, 260) * .8), (.3, rim(.12, 210)), (.52, rim(.1, 300) * .9)), .6, .3)
+    n = int(1.2 * R); t = np.arange(n) / R; save('roof_break', pad_to((0, taiko(52, 1.0, 1.1)), (0, band(n, 200, 4200) * np.exp(-t * 4.5) * (1 + .6 * np.sin(t * 90)))), .85, .5)
+    save('grab', pad_to((0, rim(.05, 900) * .5), (.01, taiko(120, .2, .5))), .6, .2)
+    save('swing_claws', pad_to((0, metal((3300, 5200), .16, 26, .3) * .4), (.0, band(int(.16 * R), 2600, 9000) * np.exp(-np.arange(int(.16 * R)) / R * 26))), .5, .1)
+
+
 def city_sounds():
     t = tm(.6); save('fire', pad_to((0, whoosh(.34, 240, 1900) * 1.2), (.05, band(len(t), 500, 5200) * np.exp(-t * 7) * (.5 + .5 * (rng.random(len(t)) > .6)))), .6, .3)
     save('thread', pad_to((0, pluck(hz('A5'), .5, 1.8, .25, .1, .05)), (.03, metal((2600, 3900, 5300), .4, 12, .3) * .5)), .5, .5)
@@ -650,5 +691,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'fields', 'mother', 'mask', 'field_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'fields', 'mother', 'mask', 'field_sounds', 'harbor', 'captain', 'harbor_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
     for n in todo: globals()[n]()

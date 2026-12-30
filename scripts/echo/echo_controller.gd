@@ -194,6 +194,7 @@ func _summon() -> void:
 	echo.movement.can_air_dodge = player.movement.can_air_dodge
 	echo.movement.can_wall_cling = player.movement.can_wall_cling
 	echo.movement.can_air_jump = player.movement.can_air_jump
+	echo.movement.can_dive = player.movement.can_dive
 	echo.can_shield = can_shield
 	echo.shield_radius = stats.shield_radius
 	echo.start(recording, player.global_position, player.movement.facing, stats)
@@ -230,6 +231,9 @@ func _set_energy(value: float) -> void:
 func _on_echo_dissolved() -> void:
 	var bell := player.combat.get_relic(RelicData.BELL)
 	_cooldown_left = roundi(stats.cooldown_ticks * (bell.value if bell != null else 1.0))
+	var letter := player.combat.get_relic(RelicData.LETTER)
+	if letter != null:
+		_set_energy(energy + letter.value)
 	CombatEvents.echo_vanished.emit(echo.global_position)
 
 

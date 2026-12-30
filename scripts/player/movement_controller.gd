@@ -14,6 +14,15 @@ const WORLD_MASK := 1
 ## Стену ищем на высоте груди: за край в одну плитку не уцепиться.
 const GRIP_HEIGHT := 20.0
 const GRIP_REACH := 11.0
+## Вода: на какой глубине ступни у того, кто держится на поверхности, и с какой он плывёт.
+const FLOAT_DEPTH := 22.0
+const SWIM_FROM := 14.0
+const SWIM_SPEED := 125.0 ## вверх и вниз, пикселей в секунду
+const SWIM_RATE := 900.0
+const SWIM_SCALE := 0.74 ## во сколько раз плыть медленнее, чем бежать
+const DRIFT_UP := 26.0 ## под водой без нажатий медленно всплывает
+const STROKE := 235.0
+const LEAP_TICKS := 14 ## столько после прыжка из воды она не держит
 
 @export var stats: MovementStats
 
@@ -37,6 +46,14 @@ var drift: float = 0.0
 var wade: float = 1.0
 ## Быстрее этого не падать: раскрытый меч-зонт. 0 — обычное падение. Ставит бой.
 var fall_cap: float = 0.0
+## «Дыхание глубины»: вниз — нырнуть, прыжок под водой — гребок.
+var can_dive: bool = false
+## На сколько ступни ниже поверхности моря в этом тике. Ставит SeaWater.
+var water_depth: float = 0.0
+## Удар со стены: висеть на ней, пока он идёт. Ставит бой.
+var hold_wall: bool = false
+## Рэя держат за руку над пропастью (RoofFall): только для вида.
+var is_hanging: bool = false
 
 var _air_dodge_ready: bool = true
 var _air_jump_ready: bool = true
@@ -52,10 +69,27 @@ var _wall_side: int = 0 ## за какую стену держимся: -1, 1 и
 var _last_wall: int = 0
 var _wall_coyote: int = 0
 var _wall_lock: int = 0
+var _depth: float = 0.0
+var _is_swimming: bool = false
+var _leap_left: int = 0
 
 
 func is_clinging() -> bool:
 	return _wall_side != 0
+
+
+## Держится на воде или плывёт под ней.
+func is_swimming() -> bool:
+	return _is_swimming
+
+
+func is_under_water() -> bool:
+	return _is_swimming and _depth > FLOAT_DEPTH + 12.0
+
+
+## За какую стену держится: -1, 1 или 0.
+func get_wall_side() -> int:
+	return _wall_side
 
 
 func is_gliding(body: CharacterBody2D) -> bool:
@@ -109,6 +143,12 @@ func reset(body: CharacterBody2D) -> void:
 	_air_jump_ready = true
 	drift = 0.0
 	wade = 1.0
+	water_depth = 0.0
+	hold_wall = false
+	is_hanging = false
+	_depth = 0.0
+	_is_swimming = false
+	_leap_left = 0
 	_dodge_buffer = 0
 	_dodge_cooldown = 0
 	_drop_left = 0
@@ -127,8 +167,12 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 	var slowed := wade
 	drift = 0.0
 	wade = 1.0
+	_update_water(on_floor)
+	if _is_swimming:
+		slowed = minf(slowed, SWIM_SCALE)
 	_update_timers(body, frame, on_floor)
-	_wall_side = 0
+	if not hold_wall:
+		_wall_side = 0
 	if locked:
 		_apply_locked(body, on_floor, delta)
 		return
@@ -152,16 +196,24 @@ func tick(body: CharacterBody2D, frame: InputFrame, delta: float) -> void:
 		body.move_and_collide(Vector2(wind * delta, 0.0))
 
 	# Без Shadow Dash рывок обрывается у края: пропасти им не пересечь.
-	if is_dodging() and not body.is_on_floor():
+	if is_dodging() and not body.is_on_floor() and not _is_swimming:
 		if can_air_dodge:
 			_air_dodge_ready = false
 		else:
 			end_dodge(body)
 
 
+## Стоя по грудь в воде, Рэй ещё идёт; глубже — плывёт.
+func _update_water(on_floor: bool) -> void:
+	_depth = water_depth
+	water_depth = 0.0
+	_leap_left = maxi(_leap_left - 1, 0)
+	_is_swimming = _leap_left == 0 and _depth > (FLOAT_DEPTH + 3.0 if on_floor else SWIM_FROM)
+
+
 ## Держаться можно, пока игрок жмёт в сторону стены.
 func _update_wall(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void:
-	if not can_wall_cling or on_floor or is_dodging() or _wall_lock > 0 or frame.move_x == 0:
+	if not can_wall_cling or on_floor or _is_swimming or is_dodging() or _wall_lock > 0 or frame.move_x == 0:
 		return
 	var chest := body.global_position + Vector2(0.0, -GRIP_HEIGHT)
 	var ray := PhysicsRayQueryParameters2D.create(
@@ -177,7 +229,7 @@ func _update_wall(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> v
 
 
 func _is_dodge_allowed(on_floor: bool) -> bool:
-	return on_floor or (can_air_dodge and _air_dodge_ready)
+	return on_floor or _is_swimming or (can_air_dodge and _air_dodge_ready)
 
 
 ## Запомнить направление. Вызывается до боя, чтобы удар начался в нужную сторону.
@@ -187,6 +239,9 @@ func read_direction(frame: InputFrame) -> void:
 
 
 func _apply_locked(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
+	if hold_wall:
+		body.velocity = Vector2.ZERO
+		return
 	body.velocity.x = move_toward(body.velocity.x, drive_speed, stats.locked_friction * delta)
 	_apply_gravity(body, on_floor, delta)
 	body.move_and_slide()
@@ -194,9 +249,11 @@ func _apply_locked(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
 
 func _update_timers(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void:
 	_coyote = stats.coyote_ticks if on_floor else maxi(_coyote - 1, 0)
-	if on_floor:
+	if on_floor or _is_swimming:
 		_air_dodge_ready = true
 		_air_jump_ready = true
+	if _is_swimming and not is_under_water():
+		_coyote = stats.coyote_ticks # с поверхности прыгают, как с земли
 	_wall_coyote = 0 if on_floor else maxi(_wall_coyote - 1, 0)
 	_wall_lock = 0 if on_floor else maxi(_wall_lock - 1, 0)
 	_jump_buffer = maxi(_jump_buffer - 1, 0)
@@ -239,6 +296,9 @@ func _apply_run(body: CharacterBody2D, frame: InputFrame, on_floor: bool, delta:
 
 
 func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void:
+	if _is_swimming:
+		_apply_water(body, delta)
+		return
 	if on_floor and body.velocity.y >= 0.0:
 		return
 	if is_dodging() and can_air_dodge:
@@ -254,8 +314,25 @@ func _apply_gravity(body: CharacterBody2D, on_floor: bool, delta: float) -> void
 		body.velocity.y = minf(body.velocity.y, stats.wall_slide_speed)
 
 
+## Вода выталкивает к поверхности. Нырять умеет только тот, кто дышит глубиной.
+func _apply_water(body: CharacterBody2D, delta: float) -> void:
+	if is_dodging():
+		body.velocity.y = 0.0
+		return
+	var goal := clampf((FLOAT_DEPTH - _depth) * 7.0, -SWIM_SPEED, SWIM_SPEED)
+	if can_dive and input_y > 0:
+		goal = SWIM_SPEED
+	elif can_dive and input_y == 0 and is_under_water():
+		goal = -DRIFT_UP
+	body.velocity.y = move_toward(body.velocity.y, goal, SWIM_RATE * delta)
+
+
 func _try_jump(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void:
-	if _jump_buffer > 0 and _coyote > 0:
+	if _jump_buffer > 0 and is_under_water():
+		_jump_buffer = 0
+		body.velocity.y = -STROKE
+		air_jumped.emit()
+	elif _jump_buffer > 0 and _coyote > 0:
 		_jump_buffer = 0
 		_coyote = 0
 		if on_floor and frame.move_y > 0 and _start_drop(body):
@@ -264,6 +341,8 @@ func _try_jump(body: CharacterBody2D, frame: InputFrame, on_floor: bool) -> void
 			end_dodge(body)
 		body.velocity.y = stats.get_jump_velocity()
 		_can_cut_jump = true
+		if _is_swimming:
+			_leap_left = LEAP_TICKS
 		jumped.emit()
 	elif _jump_buffer > 0 and _wall_coyote > 0 and not is_dodging():
 		_jump_wall(body)

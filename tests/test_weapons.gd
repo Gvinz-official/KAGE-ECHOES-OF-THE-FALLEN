@@ -15,6 +15,7 @@ const CHAINS: Dictionary[StringName, Array] = {
 	&"kusarigama": [&"light_1", &"light_2", &"light_3", &"finisher"],
 	&"umbrella": [&"light_1", &"light_2", &"light_3", &"finisher"],
 	&"naginata": [&"light_1", &"light_2", &"light_3", &"finisher"],
+	&"claws": [&"light_1", &"light_2", &"light_3", &"light_4", &"finisher"],
 }
 
 

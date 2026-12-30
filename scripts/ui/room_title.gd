@@ -29,7 +29,9 @@ func _ready() -> void:
 	# Место под названием занимает полоса босса.
 	CombatEvents.boss_woke.connect(func(_boss: Enemy) -> void: hide())
 	room_manager.boss_defeated.connect(func(data: EnemyData) -> void:
-		show_text(tr("%s повержен") % tr(data.display_name), 3.5))
+		# Маска не бывает повержена: она останавливается сама.
+		var text := tr("Дуэль окончена") if data.leaves_alive else tr("%s повержен") % tr(data.display_name)
+		show_text(text, 3.5))
 	room_manager.save_manager.state.ability_unlocked.connect(_show_ability)
 	room_manager.save_manager.state.weapon_found.connect(_show_weapon)
 	quests.advanced.connect(_show_quest)

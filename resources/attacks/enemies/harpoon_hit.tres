@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"harpoon_hit"
+animation = &"voice"
+startup = 1
+active = 260
+recovery = 1
+chain_delay = 1
+damage = 13
+poise_damage = 0
+knockback = Vector2(140, -50)
+hitstop = 4
+shake = 2.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-8, -5, 16, 10)

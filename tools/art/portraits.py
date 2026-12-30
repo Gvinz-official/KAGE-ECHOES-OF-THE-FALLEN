@@ -105,7 +105,18 @@ def rei(c):  # Рэй: синеватые волосы, белая полума�
     c.capsule((22, 68), (64, 67), 6.5, 6.5, scarf); c.capsule((62, 68), (84, 60), 5, 3, scarf); c.line((26, 66), (60, 65), scarf[-1], width=1)
 
 
-DRAWN = {'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
+def ferryman(c):  # глаза под шляпой светятся зеленью, лицо водой не тронуто
+    peasant(ch.FERRYMAN, hat=True, beard=True, tired=1)(c)
+    for x in (36, 54): c.line((x - 3, 41), (x + 3, 41), (150, 246, 226), width=2, glow=True)
+    G = ramp((40, 110, 116), (150, 236, 224), (236, 255, 246)); c.line((79, 88), (74, 18), (116, 86, 64), width=4, sep=True); c.ellipse((73, 26), 6, 8, G); c.line((70, 26), (76, 26), (244, 255, 250), width=4, glow=True)
+
+
+def tami(c):  # мать: седая, в платке, письмо в руках
+    peasant(ch.TAMI, band=True, tired=1)(c)
+    P = ramp((122, 112, 116), (222, 210, 188), (254, 248, 232)); c.poly([(26, 74), (56, 70), (59, 87), (29, 88)], P, base=2, folds=[((26, 74), (43, 82), 0), ((56, 70), (43, 82), 0)]); c.ellipse((43, 82), 3, 3, ramp((80, 16, 28), (196, 48, 58), (246, 118, 108)))
+
+
+DRAWN = {'ferryman': (ferryman, (150, 230, 236)), 'tami': (tami, (180, 200, 236)), 'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
     'o_rin': (orin, (255, 190, 180)), 'smith': (smith, (255, 186, 130)), 'lamplighter': (lamplighter, (255, 170, 120))}
 
 

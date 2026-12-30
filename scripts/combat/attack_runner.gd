@@ -74,6 +74,12 @@ func stop() -> void:
 	phase = Phase.NONE
 
 
+## Удар в падении закончился: боец упал в воду.
+func land() -> void:
+	if phase == Phase.ACTIVE and attack.active_until_land:
+		_enter(Phase.RECOVERY)
+
+
 func tick(body: CharacterBody2D) -> void:
 	if not is_running():
 		return

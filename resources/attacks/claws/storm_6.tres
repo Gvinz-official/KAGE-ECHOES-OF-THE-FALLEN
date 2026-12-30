@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"storm_6"
+animation = &"slash_wide"
+startup = 7
+active = 6
+recovery = 24
+chain_delay = 10
+damage = 24
+poise_damage = 66
+knockback = Vector2(340, -110)
+hitstop = 12
+shake = 6.0
+concentration_gain = 0
+lunge_speed = 60.0
+hitbox = Rect2(-14, -50, 66, 50)
+bleed = 15

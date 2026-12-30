@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wall_leap"
+animation = &"slash_wide"
+startup = 5
+active = 12
+recovery = 14
+chain_delay = 4
+damage = 20
+poise_damage = 34
+knockback = Vector2(220, -60)
+hitstop = 7
+shake = 3.4
+concentration_gain = 7
+lunge_speed = 330.0
+hitbox = Rect2(-6, -44, 52, 46)
+self_velocity_y = -190.0
+bleed = 8

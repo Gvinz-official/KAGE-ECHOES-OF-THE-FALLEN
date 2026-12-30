@@ -123,8 +123,8 @@ def face(theme):
     if theme == 1: return boards()
     s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
     if theme in (0, 4, 7): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
-    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30}[theme])
-    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5}[theme])
+    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30, 9: 42}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2}[theme])
     big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
     def spill(where, colors, soft=.2):
         """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
@@ -152,6 +152,10 @@ def face(theme):
     elif theme == 7:
         gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
         spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    elif theme == 9:  # мокрый камень: водоросли, соль, ракушки в швах
+        spill(big - .66, [(16, 34, 38), (28, 56, 54), (48, 84, 72)])
+        for _ in range(26):
+            x, y = random.randrange(s), random.randrange(s); out[y % s, x % s] = (150, 156, 150); out[y % s, (x + 1) % s] = (110, 118, 122); out[(y + 1) % s, x % s] = (84, 92, 104)
     elif theme == 8:  # земля: слои ила, корни риса, влажные пятна
         layer = np.abs(np.sin((np.mgrid[0:s, 0:s][0] + fbm(s, s, 30, 2) * 14) / 128 * math.tau * 3)) < .12; out[layer & (b < .6)] *= .78
         spill(big - .72, [(24, 20, 36), (36, 30, 50), (54, 46, 70)])
@@ -170,13 +174,14 @@ PALS = [  # тона камня от тени к свету и цвет шва
     ([(19, 26, 46), (34, 46, 72), (52, 70, 102), (78, 102, 138), (118, 146, 180)], (11, 15, 29)),
     ([(14, 10, 21), (25, 18, 33), (38, 28, 46), (56, 40, 60), (84, 60, 78)], (7, 5, 12)),
     ([(22, 15, 26), (38, 26, 37), (56, 39, 48), (80, 57, 61), (112, 82, 78)], (15, 10, 20)),
+    ([(10, 16, 27), (18, 28, 42), (30, 45, 60), (48, 68, 82), (80, 104, 112)], (5, 9, 18)),
 ]
 
 
 def blade(theme, kind):
     """Тёмная трава и камни ПЕРЕД героем: низкие, чтобы не прятать ноги целиком."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); th = THEMES[theme]; dark = tuple(int(c * .55) for c in th['top'][0]); mid = tuple(int(c * .8) for c in th['top'][1])
-    if theme in (0, 2, 3, 6, 8):
+    if theme in (0, 2, 3, 6, 8, 9):
         for _ in range(7 + kind * 3):
             x, h, b = random.randint(0, 15), random.randint(2, 6), random.choice([-2, -1, 1, 2])
             d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=random.choice([dark, dark, mid]))
@@ -730,7 +735,34 @@ def fields():
     s.finish('fields_near.png', (70, 40, 62), (250, 300, .4), (226, 134, 88), .4, -1, (255, 160, 84), 1.0)
 
 
-ALL = [fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+def boat(s, cx, y, l, k, body, rim, lean=0.0, sail=None):
+    """Силуэт лодки с мачтой."""
+    s.poly([(cx - l, y - 12 * k), (cx - l * .7, y - 4 * k), (cx + l * .7, y - 5 * k), (cx + l * 1.1, y - 17 * k), (cx + l * .8, y + 6 * k), (cx - l * .7, y + 6 * k)], body)
+    s.line([(cx - l, y - 12 * k), (cx - l * .7, y - 4 * k), (cx + l * .7, y - 5 * k), (cx + l * 1.1, y - 17 * k)], rim)
+    top = (cx + lean * 70 * k, y - 88 * k); s.line([(cx - 1, y - 4 * k), top], body); s.line([(cx, y - 4 * k), (top[0] + 1, top[1])], body); s.line([(cx + 1, y - 4 * k), (top[0] + 2, top[1])], body)
+    a = (cx + lean * 58 * k, y - 74 * k); s.line([(a[0] - 26 * k, a[1] + 5 * k), (a[0] + 26 * k, a[1] - 4 * k)], body); s.line([top, (cx - l * .9, y - 9 * k)], body); s.line([top, (cx + l, y - 14 * k)], body)
+    if sail: s.poly([(a[0] - 24 * k, a[1] + 6 * k), (a[0] + 24 * k, a[1] - 2 * k), (a[0] + 20 * k, a[1] + 34 * k), (a[0] + 9 * k, a[1] + 26 * k), (a[0] + 2 * k, a[1] + 48 * k), (a[0] - 8 * k, a[1] + 30 * k), (a[0] - 20 * k, a[1] + 42 * k)], sail)
+
+
+def harbor():
+    """Гавань: море до края, луна в тумане и флот, который никуда не отплыл."""
+    heaven('harbor_sky.png', 171, [(8, 14, 30), (14, 26, 48), (24, 44, 70), (40, 70, 94), (66, 104, 118), (104, 144, 146)], (640, 120, 34, [(120, 164, 176), (170, 206, 206), (214, 236, 226), (244, 252, 240)]), (120, 176, 184), dict(y=150, h=110, cut=.5, pal=[(18, 32, 54), (30, 52, 78), (54, 84, 106), (92, 128, 138), (146, 180, 176)]), 90)
+    seed(172); w, h = 960, 300; y, x = np.mgrid[0:h, 0:w]; top = 70; t = np.clip((y - top) / (h - top), 0, 1); rip = fbm(h, w, 16, 4, 8)
+    rgb = tones(np.clip(1 - t * 1.1 + (rip - .5) * .5, 0, 1), more([(10, 20, 38), (18, 36, 58), (32, 60, 82), (58, 96, 110), (98, 142, 144)], 10), .8).astype(float)
+    d = np.abs((x - 640 + w / 2) % w - w / 2); gl = np.exp(-(d / (30 + t * 110)) ** 2) * (rip > .52); rgb = tint(rgb, (206, 236, 226), gl * .75, 6); al = np.where(y >= top, 255., 0.); save('harbor_sea.png', rgb, al)
+    seed(173); s = Sheet(960, 300); body, rim = (24, 44, 64), (72, 112, 124)
+    for i, cx in enumerate((60, 150, 262, 350, 470, 560, 690, 800, 900)): boat(s, cx, 176 + (i * 37 % 19), 26 + i % 3 * 7, .8 + (i % 4) * .14, body, rim, (-.16, .1, .24, -.05)[i % 4], (34, 58, 78) if i % 2 else None)
+    for i in range(30): px = random.randrange(960); s.line([(px, 206 + random.randint(-14, 10)), (px + random.randint(-3, 3), 150 + random.randint(-24, 20))], body)
+    s.finish('harbor_fleet.png', (40, 70, 92), (150, 230, .75), (130, 180, 186), .4, 1, (170, 220, 214), .5)
+    seed(174); s = Sheet(960, 300); body, rim = (13, 23, 37), (60, 96, 108)
+    boat(s, 170, 236, 74, 1.6, body, rim, .22, (22, 38, 54)); boat(s, 520, 246, 60, 1.3, body, rim, -.3); boat(s, 815, 238, 84, 1.7, body, rim, .08, (22, 38, 54))
+    for px in list(range(300, 410, 18)) + list(range(630, 730, 20)): s.rect(px, 206 + px % 7, px + 4, 270, body); s.line([(px, 206 + px % 7), (px + 4, 206 + px % 7)], rim)
+    s.rect(290, 222, 420, 226, body); s.line([(290, 221), (420, 221)], rim); s.rect(620, 226, 736, 230, body); s.line([(620, 225), (736, 225)], rim)
+    for px in range(960): s.line([(px, 256 + math.sin(px / 960 * math.tau * 5) * 3 + math.sin(px / 960 * math.tau * 13) * 2), (px, 300)], (10, 19, 33))
+    s.finish('harbor_near.png', (30, 56, 76), (240, 300, .45), (110, 170, 180), .4, 1, (160, 230, 220), 1.0)
+
+
+ALL = [harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
 if __name__ == '__main__':
     wanted = sys.argv[1:]
     for f in ALL:

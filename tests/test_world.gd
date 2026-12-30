@@ -519,8 +519,13 @@ func _find_way_around(room: Room, tiles: TileMapLayer, barrier: Rect2) -> Array[
 	var middle := Vector2i((barrier.get_center() / 16.0).floor())
 	var is_door := barrier.size.y >= barrier.size.x
 	var side := Vector2i(1, 0) if is_door else Vector2i(0, 1)
+	# Крыша, которая рухнет только в конце дуэли, пока держит.
+	var roofs: Array[Rect2] = []
+	for node in room.find_children("*", "Node2D", true, true):
+		if node is RoofFall:
+			roofs.append(Rect2(node.position, node.size))
 	var blocked := func(cell: Vector2i) -> bool:
-		if not bounds.has_point(cell):
+		if not bounds.has_point(cell) or roofs.any(func(roof: Rect2) -> bool: return roof.has_point(Vector2(cell) * 16.0 + Vector2(8, 8))):
 			return true
 		var atlas := tiles.get_cell_atlas_coords(cell)
 		# Тонкие платформы (столбцы 16–18) пропускают снизу.

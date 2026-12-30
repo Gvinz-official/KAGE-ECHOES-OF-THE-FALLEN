@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"alive"
+title = "Одна живая"
+giver = "Паромщик, Пристань"
+flags = Array[StringName]([&"quest_alive/started", &"quest_alive/sandal", &"quest_alive/bell", &"captain_deck/DrownedCaptain", &"quest_alive/done"])
+steps = Array[String](["Найти детскую сандалию в Трюме: он на западе, за Сушильней сетей.", "Сандалия нашлась. Вернуться к паромщику на Пристань.", "Капитан Без Берега звонит в колокол. Ход на его палубу — под водой, внизу Маяка.", "Колокол замолчал. Паромщик на Пристани должен ответ.", "«Меня спас тот, кто убил всех остальных». Так сказала девочка."])

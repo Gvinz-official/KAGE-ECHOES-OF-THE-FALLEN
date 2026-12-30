@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/tami.tres" id="tami"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("tami")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Вы не в море? Жаль. Сын мой там, Дзиро. Уехал за море и всё не пишет.", "А я пишу. Двадцать лет, каждый вечер. Только корабли не ходят: маяк погас.", "Зажгите его, а? И письмо положите там, на полку. Ветер донесёт."])
+forbids = Array[StringName]([&"quest_letter/started"])
+sets = &"quest_letter/started"

@@ -41,6 +41,16 @@ func _physics_process(_delta: float) -> void:
 	queue_redraw()
 
 
+## Капли падают, пока рана кровоточит: чем их больше, тем дольше.
+func _draw_blood() -> void:
+	var time := Time.get_ticks_msec() * 0.001
+	var middle := sprite_frames.get_frame_texture(animation, 0).get_size().y * 0.5
+	for i in 2 + int(enemy.bleed_left * 0.1):
+		var part := fposmod(time * 1.4 + i * 0.41, 1.0)
+		var at := Vector2(sin(i * 2.4) * 7.0, middle - 26.0 + part * 24.0)
+		draw_rect(Rect2(at, Vector2(1.5, 3.0)), Color(0.86, 0.1, 0.18, 1.0 - part * 0.6))
+
+
 func _pick_animation() -> StringName:
 	match enemy.state:
 		Enemy.State.STAGGER: return &"stagger"
@@ -49,6 +59,8 @@ func _pick_animation() -> StringName:
 
 
 func _draw() -> void:
+	if enemy.bleed_left > 0 and enemy.state != Enemy.State.DEAD:
+		_draw_blood()
 	var health := enemy.health
 	if not show_bar or health.current == health.maximum or enemy.state == Enemy.State.DEAD:
 		return

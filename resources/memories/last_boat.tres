@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/drowned_captain_frames.tres" id="c"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/miller_frames.tres" id="m"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("c")
+x = -46.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("m")
+x = 50.0
+looks_left = true
+action = &"bow"
+action_time = 3.0
+holds_action = true
+
+[resource]
+script = ExtResource("data")
+title = "Последний корабль"
+place = "Гавань утонувших лодок"
+flag = &"ship_graveyard/MemoryLastBoat"
+lines = Array[String](["— Капитан, на пирсе ещё люди!", "— Отлив не ждёт.", "— Вы обещали им."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

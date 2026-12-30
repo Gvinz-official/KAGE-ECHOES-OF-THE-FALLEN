@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/ferryman.tres" id="ferryman"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("ferryman"), ExtResource("rei")])
+voices = PackedInt32Array(0, 0, 0, 1, 0)
+lines = Array[String](["Тихо… Колокол молчит. Двадцать лет я не слышал, как тут плещет вода.", "Ты заработал ответ. Вот чем она заплатила. Она сказала:", "«Меня спас тот, кто убил всех остальных».", "…Кто он был?", "Имени она не знала. Только маску. Белую. Вёз я её через туман и думал: лучше бы соврала."])
+requires = Array[StringName]([&"quest_alive/sandal", &"captain_deck/DrownedCaptain"])
+forbids = Array[StringName]([&"quest_alive/done"])
+sets = &"quest_alive/done"

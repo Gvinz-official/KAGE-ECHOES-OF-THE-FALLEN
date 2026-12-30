@@ -185,7 +185,7 @@ func test_every_transition_lands_safely() -> void:
 			await _ticks(60)
 			var where := "%s/%s" % [end[0], end[1]]
 			_check(manager.current_data.id == end[0], "%s: игрока выбросило из комнаты" % where)
-			_check(_player.is_on_floor(), "%s: игрок не стоит на полу" % where)
+			_check(_player.is_on_floor() or _player.movement.is_swimming(), "%s: игрок не стоит на полу" % where)
 			_check(manager.room_container.get_child_count() == 1, "%s: старая комната не удалена" % where)
 
 

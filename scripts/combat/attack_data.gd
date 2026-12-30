@@ -30,6 +30,8 @@ enum Trail { BLADE, CHAIN, CHAIN_RING }
 @export var shake: float = 0.0
 @export var concentration_gain: int = 3
 @export var concentration_cost: int = 0
+## Рана кровоточит: столько здоровья враг потеряет потом, по капле.
+@export var bleed: int = 0
 ## Рассеивает Эхо при попадании (удары особых врагов).
 @export var breaks_echo: bool = false
 ## Замах и удар нельзя сбить: урон проходит, но боец не вздрагивает.

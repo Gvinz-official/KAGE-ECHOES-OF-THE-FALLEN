@@ -4,8 +4,8 @@
 если кадров стало больше, она растёт так, чтобы анимация длилась столько же."""
 import json, os, re, sys
 
-LOOP = {'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'glide'}
-SPEED = {'idle': 7, 'walk': 10, 'run': 14, 'cling': 6, 'rest': 5, 'stagger': 8, 'roar': 10, 'death': 11}
+LOOP = {'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'glide', 'swim', 'reach'}
+SPEED = {'idle': 7, 'walk': 10, 'run': 14, 'cling': 6, 'swim': 9, 'reach': 5, 'rest': 5, 'stagger': 8, 'roar': 10, 'death': 11}
 
 
 def old_values(path):

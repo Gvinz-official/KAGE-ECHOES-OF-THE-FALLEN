@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"captain_throw"
+animation = &"throw"
+startup = 44
+active = 8
+recovery = 42
+chain_delay = 42
+damage = 18
+poise_damage = 0
+knockback = Vector2(260, -50)
+hitstop = 7
+shake = 5.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(8, -52, 196, 24)
+trail = 1

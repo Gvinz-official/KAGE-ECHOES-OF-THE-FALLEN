@@ -21,7 +21,7 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `HarvestMother`, `MaskDuelist`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`), арену держит `BossArena`.
 - Общие правила против спама — в `Boss`: `_reads()` (третий одинаковый удар) и `is_steady()` (твёрд после оглушения). Наследник, который принимает удар в обход `super`, должен брать урон стойке из `_get_poise_damage()`. Проверяет `tests/test_spam.gd`.
 - Учебный двор: `training_yard` (`WorldGraph.intro_room`), таблички — `LessonBoard`, решётки — `LessonGate`. Подсказки о боссах — `LessonGuide.BOSS_LESSONS`.
 - Свет комнаты — `RoomLight` (лампы в `RoomDresser.LAMPS`), опоры фонарей и помостов — `Supports`: оба строятся сами при загрузке. Надписи в комнате ставить на `z_index` выше 1, иначе свет их затемнит.
@@ -50,6 +50,9 @@
 - Меч-зонт: `WeaponData.blocks_shots_around` и `glide_speed` → `MovementController.fall_cap`.
 - Рисовые поля (`scenes/rooms/fields/`): `WaterZone` (мелкая вода замедляет бег через `MovementController.wade`, глубокая возвращает на землю), `WaterWheel` (лопасти — тонкие платформы, угол по тикам), `TalkZone` (разговор начинается сам, у него обязан быть флаг `sets`). `Reaper.leaves_with` — флаг, после которого врага нет.
 - `Scarecrow` стоит, пока Рэй на него смотрит. `MaskDuelist` наследует `Executioner`: убить её нельзя, на половине здоровья она говорит и уходит, это засчитывается как победа.
+- Гавань (`scenes/rooms/harbor/`): `SeaWater` (море: стоит, ходит приливом по тикам или его зовёт босс — `Mode`) каждый тик ставит `MovementController.water_depth`. Держаться на воде умеют все бойцы, нырять — `can_dive` («Дыхание глубины»). `Raft` плавает на поверхности. `DrownedCaptain`: колокол (`is_ringing()`) зовёт прилив, тяжёлый удар его обрывает.
+- `RainMask` + `RoofFall`: в конце дуэли крыша рушится, Рэй висит (`MovementController.is_hanging`), пока идёт разговор. У босса, который уходит живым, — `EnemyData.leaves_alive`.
+- Когти: `AttackData.bleed` (кровь считает `Enemy`), `WeaponData.wall_light` и `wall_heavy` — удары со стены.
 - Нагината: `WeaponData.close_range` и `close_damage` — вплотную бьёт слабее.
 - Новым связям и комнатам в `world_graph.tres` давать свои id: при совпадении Godot молча берёт последнюю.
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
@@ -64,7 +67,7 @@
 - Бойцов рисует `tools/art/rig.py`: `CLOTH` помнит ткань прошлого кадра по порядку рисования, поэтому число лент внутри анимации не менять. На мелких фигурах (`small`) — без тонких линий. Удар — 12 кадров по 4 на фазу, раскладывает `AttackRunner.get_frame()`.
 - «Подробная графика»: `FineArt` подменяет картинки внутри общих `SpriteFrames` листами `FineSheet` из `assets/characters_fine/` и включает родное разрешение экрана. Обычный и подробный лист рисует один запуск `characters.py` (около 5 минут на всех, `--fine` — только подробные): число кадров у них обязано совпадать. Кто берёт кадр без `AnimatedSprite2D`, зовёт `FineArt.refine()`.
 - Предметы: `tools/art/world.py` (мелкие) и `buildings.py` (крупные) на холсте `thing.py`, запуск один — `world.py`, 6 секунд. Он пишет и обычные картинки, и общий подробный лист `assets/props_fine/props.png`: `FineArt` подменяет им картинки в видеопамяти, поэтому новый предмет рисовать только через `make()`. Если разработчик заменил картинку своей, убрать её из `props.tres`.
-- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты, снег, дворец, поля. На тему 8 рядов, раскладка — в начале `RoomDresser`; `tiles_detail.tres` пишет `scenery.py`.
+- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты, снег, дворец, поля, гавань. На тему 8 рядов, раскладка — в начале `RoomDresser`; `tiles_detail.tres` пишет `scenery.py`.
 - Фоны — `scenes/world/backgrounds/`, ветер и мерцание огней — `backdrop.gdshader`. Фон держать темнее и бледнее переднего плана, чтобы враги и платформы читались.
 - Импорт в одном потоке (`editor/import/use_multiple_threads`): в фоновом первый импорт изредка падал на шрифте проекта.
 - Язык: русский текст — он же ключ перевода, английский — `translations/en.po`. Новый или изменённый текст сразу перевести: `tests/test_language.gd` ищет пропуски и лишнее. Готовую надпись Godot переводит сам, собранную из частей — через `tr()` каждой части, рисованную (`draw_string`) — тоже. Выбор языка — `GameSettings.language`.
@@ -90,4 +93,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

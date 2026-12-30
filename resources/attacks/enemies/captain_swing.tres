@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"captain_swing"
+animation = &"swing"
+startup = 36
+active = 6
+recovery = 36
+chain_delay = 6
+damage = 17
+poise_damage = 0
+knockback = Vector2(220, -40)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 50.0
+hitbox = Rect2(-8, -46, 104, 34)

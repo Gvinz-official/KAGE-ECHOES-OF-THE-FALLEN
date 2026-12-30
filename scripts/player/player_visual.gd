@@ -50,10 +50,12 @@ func _pick_animation(on_floor: bool) -> StringName:
 		PlayerCombat.State.DEAD: return &"death"
 	if player.movement.is_dodging():
 		return &"dodge"
-	if player.movement.is_clinging():
+	if player.movement.is_clinging() or player.movement.is_hanging:
 		return &"cling"
 	if player.movement.is_gliding(player):
 		return &"glide"
+	if player.movement.is_swimming():
+		return &"swim"
 	if not on_floor:
 		return &"jump" if player.velocity.y < 0.0 else &"fall"
 	if absf(player.velocity.x) > 10.0:

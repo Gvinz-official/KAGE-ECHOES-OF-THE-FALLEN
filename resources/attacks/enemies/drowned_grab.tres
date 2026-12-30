@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"drowned_grab"
+animation = &"slash"
+startup = 24
+active = 4
+recovery = 20
+chain_delay = 6
+damage = 12
+poise_damage = 0
+knockback = Vector2(90, 0)
+hitstop = 4
+shake = 2.0
+concentration_gain = 0
+lunge_speed = 80.0
+hitbox = Rect2(0, -38, 42, 30)

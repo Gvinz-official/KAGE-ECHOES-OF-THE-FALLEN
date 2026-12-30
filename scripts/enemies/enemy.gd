@@ -16,6 +16,9 @@ const FRICTION := 700.0
 const FLINCH_TICKS := 9
 const DEATH_TICKS := 45
 const PREY_TICKS := 150
+## Рана от когтей: раз в столько тиков уходит единица здоровья. Не убивает.
+const BLEED_STEP := 18
+const BLEED_MAX := 30
 const SOLID_MASK := 3 ## world + platforms
 
 @export var data: EnemyData
@@ -24,6 +27,9 @@ const SOLID_MASK := 3 ## world + platforms
 var state: State = State.PATROL
 var flash_left: int = 0 ## тики белой вспышки после попадания
 
+var bleed_left: int = 0 ## сколько здоровья ещё вытечет
+
+var _bleed_tick: int = 0
 var _freeze_left: int = 0
 var _stun_left: int = 0
 var _flinch_left: int = 0
@@ -85,10 +91,23 @@ func _update_timers() -> void:
 	_cooldown_left = maxi(_cooldown_left - 1, 0)
 	_flinch_left = maxi(_flinch_left - 1, 0)
 	_since_hit += 1
+	_bleed()
 	if _since_hit >= data.poise_recovery_ticks:
 		_poise_damage = 0
 		if data.immortal and health.current < health.maximum:
 			health.restore()
+
+
+func _bleed() -> void:
+	if bleed_left == 0 or state == State.DEAD:
+		return
+	_bleed_tick += 1
+	if _bleed_tick < BLEED_STEP:
+		return
+	_bleed_tick = 0
+	bleed_left -= 1
+	if health.current > 1:
+		health.damage(1)
 
 
 func _tick_patrol() -> float:
@@ -226,6 +245,8 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	if data.immortal:
 		amount = mini(amount, health.current - 1)
 	health.damage(amount)
+	if hit.attack.bleed > 0:
+		bleed_left = mini(bleed_left + hit.attack.bleed, BLEED_MAX)
 
 	if health.current == 0:
 		_die(hit)

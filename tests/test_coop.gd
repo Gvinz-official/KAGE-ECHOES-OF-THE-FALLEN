@@ -102,6 +102,23 @@ func test_third_chapter_rooms_are_passable() -> void:
 		[0, 82, 18], [0, 87, 14], [0, 95, 18], [1, 87, 14], [1, 95, 18], [0, 106, 18], [1, 106, 18]])
 
 
+## Реплики помещаются в окно на обоих языках.
+func test_talk_fits() -> void:
+	var label := Label.new()
+	add_child(label)
+	for index in CoopChapter.PATHS.size():
+		var chapter := CoopChapter.find(index)
+		_check(chapter.intro.size() == chapter.intro_who.size() and chapter.outro.size() == chapter.outro_who.size(),
+			"%s: не у каждой реплики указано, кто говорит" % chapter.id)
+		for locale: String in GameSettings.LANGUAGES:
+			TranslationServer.set_locale(locale)
+			for line: String in chapter.intro + chapter.outro:
+				var rows := CoopHud.wrap(tr(line), label.get_theme_default_font(), CoopHud.TALK.size.x - 28.0)
+				_check(rows.size() <= 3, "не помещается: «%s»" % tr(line))
+	TranslationServer.set_locale("ru")
+	label.free()
+
+
 ## Один игрок не должен пройти загадку без второго.
 func test_puzzles_need_both() -> void:
 	await _setup_chapter(0, 0, false)

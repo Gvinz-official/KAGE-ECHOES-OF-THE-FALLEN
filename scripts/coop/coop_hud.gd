@@ -8,7 +8,8 @@ const MARGIN := 14.0
 const TOUCH_MARGIN := 62.0 ## справа место кнопки паузы
 const BOSS_WIDTH := 220.0 ## уже, чем в истории: по бокам полосы двух игроков
 const EDGE := 26.0
-const TALK := Rect2(70, 262, 500, 70)
+const TALK := Rect2(70, 34, 500, 76) ## вверху: внизу стоят сами герои
+const LINE_HEIGHT := 12.0
 
 @export var run: CoopRun
 
@@ -104,7 +105,6 @@ func _draw_talk() -> void:
 	var text := tr(run.get_line())
 	var box := TALK
 	box.position.x = roundf((size.x - box.size.x) * 0.5)
-	box.position.y = size.y - 98.0
 	draw_rect(box, Color(0.03, 0.03, 0.07, 0.86))
 	draw_rect(box, Color(0.42, 0.44, 0.66, 0.8), false, 1.0)
 	var font := get_theme_default_font()
@@ -115,10 +115,24 @@ func _draw_talk() -> void:
 		CoopChapter.Who.PALE:
 			draw_string(font, top, tr("Светлый ронин"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.86, 0.72))
 	var shown := mini(int(_line_age * 45.0), text.length())
-	# Строки разбиваются по полному тексту, иначе слова прыгали бы.
-	draw_multiline_string(font, top + Vector2(0.0, 18.0), text.left(shown), HORIZONTAL_ALIGNMENT_LEFT,
-		box.size.x - 28.0, 8, 3, Color(0.93, 0.94, 1.0))
+	var point := top + Vector2(0.0, 18.0)
+	for row in wrap(text, font, box.size.x - 28.0):
+		draw_string(font, point, row.left(shown), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.93, 0.94, 1.0))
+		shown = maxi(shown - row.length(), 0)
+		point.y += LINE_HEIGHT
 	draw_string(font, box.end - Vector2(150.0, 8.0), tr("Удар — дальше"), HORIZONTAL_ALIGNMENT_RIGHT, 138.0, 8, Color(0.6, 0.66, 0.85))
+
+
+## Делит реплику на строки по словам. Сразу всю, чтобы слова не прыгали при печати.
+static func wrap(text: String, font: Font, width: float) -> PackedStringArray:
+	var rows: PackedStringArray = [""]
+	for word in text.split(" "):
+		var longer := word if rows[-1].is_empty() else rows[-1] + " " + word
+		if font.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x > width:
+			rows.append(word)
+		else:
+			rows[-1] = longer
+	return rows
 
 
 func _draw_centered(text: String, y: float, color: Color) -> void:

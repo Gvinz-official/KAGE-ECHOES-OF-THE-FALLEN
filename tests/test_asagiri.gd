@@ -177,6 +177,16 @@ func _reach_face(sea: Umibozu, t: int, f: InputFrame, goal: Dictionary) -> void:
 			f.pressed |= J
 
 
+func test_sea_stays_behind_the_deck() -> void:
+	var manager := await _enter(&"drowning_deck", &"west", [N + "fifth"], true)
+	var room := manager.current_room
+	var visual := room.get_node("Enemies/Umibozu/Visual") as UmibozuVisual
+	await _ticks(2)
+	_check(visual._wave.get_parent() == room, "волна не в комнате")
+	_check(visual._wave.get_index() < room.get_node("Tiles").get_index(), "волна рисуется поверх палубы")
+	_check(visual._wave.get_index() > room.get_node("Background").get_index(), "волна спряталась за небом")
+
+
 func test_bot_names_the_sea() -> void:
 	var manager := await _enter(&"drowning_deck", &"west", [N + "fifth"], true)
 	var sea := manager.current_room.get_node("Enemies/Umibozu") as Umibozu

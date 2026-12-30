@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw
 from buildings import draw
 from rig import ang, ramp
 from thing import BAYER, Mat, make, save_fine, wood, iron, stone as stone_
+from umibozu import umibozu
 
 T = 16
 for d in ('tilesets', 'backgrounds', 'props', 'objects', 'effects', 'props_fine'): os.makedirs('assets/' + d, exist_ok=True)
@@ -810,24 +811,6 @@ def ribbon(c, p, length, n, a, wave, phase, w0, w1, mat):
 def sea_props():
     """Море без берега и Асагири, порт живых."""
     seed(191); WOOD = wood((40, 28, 36), (108, 76, 64), (168, 122, 92)); OLD = wood((28, 26, 38), (74, 66, 74), (126, 112, 112)); FRESH = wood((66, 42, 40), (160, 108, 76), (222, 170, 120)); PAPER = Mat(ramp((126, 120, 130), (226, 220, 210), (255, 252, 244)), 'cloth'); IRON = iron((30, 34, 50), (88, 96, 120), (164, 178, 204)); ROPE = Mat(ramp((70, 56, 48), (150, 124, 90), (210, 184, 138)), 'cloth'); STONE = stone_((50, 48, 62), (124, 118, 128), (190, 182, 178)); BLUEC = Mat(ramp((26, 48, 84), (62, 112, 164), (134, 186, 220)), 'cloth'); SEA = ramp((10, 22, 38), (24, 50, 70), (72, 122, 136)); FOAM = ramp((60, 110, 124), (150, 206, 206), (232, 252, 248))
-    def head(c):  # голова-волна: горб воды, пена вместо волос
-        c.poly([(8, 119), (14, 84), (24, 52), (44, 26), (72, 13), (92, 13), (118, 24), (138, 50), (148, 84), (154, 119)], SEA, base=1, folds=[((30, 50), (20, 118), 0), ((56, 24), (44, 118), 3), ((80, 14), (80, 118), 0), ((108, 22), (118, 118), 3), ((132, 50), (142, 118), 0)])
-        for i in range(17):
-            x = 20 + i * 7.4; y = 116 - 98 * math.sin((i + .6) / 17.4 * math.pi) ** .7; ribbon(c, (x, y + 4), 20 + i * 7 % 16, 5, 96 + (i - 8) * 3, 22, i * 1.3, 3.0, .6, FOAM)
-        for i in range(24): c.dot((random.randint(16, 146), random.randint(20, 114)), random.choice([(120, 176, 184), (70, 120, 136)]), glow=False)
-        for s_ in (-1, 1): c.ellipse((81 + s_ * 19, 45), 9, 7, ramp((4, 9, 18), (8, 16, 30), (20, 40, 56)))
-    part('umibozu_head', 162, 120, head, rim=(150, 220, 220), power=.6)
-    def hand(c):
-        c.capsule((60, 6), (60, 34), 13, 20, SEA); c.ellipse((60, 36), 34, 15, SEA)
-        for x, y, w_ in ((14, 45, 7), (36, 49, 8), (60, 50, 8.4), (84, 49, 8), (106, 44, 7)): c.capsule((60 + (x - 60) * .55, 34), (x, y), w_ + 2, w_ * .8, SEA); c.line((x - 4, y + w_ * .5), (x + 5, y + w_ * .5), (220, 250, 246), glow=True)
-        for i in range(9): ribbon(c, (28 + i * 8, 27 + i % 2 * 3), 8, 3, 100 + i * 4, 18, i, 2.2, .5, FOAM)
-    part('umibozu_hand', 120, 60, hand, rim=(150, 220, 220), power=.6)
-    def face(c):  # лицо утонувшего: спокойное, глаза закрыты
-        F = ramp((70, 116, 136), (164, 214, 220), (238, 254, 250)); c.ellipse((26, 30), 19, 25, F)
-        for s_ in (-1, 1): c.line((26 + s_ * 11, 27), (26 + s_ * 4, 28), (40, 76, 98), width=2); c.line((26 + s_ * 12, 20), (26 + s_ * 5, 19), (96, 150, 166))
-        c.line((26, 29), (25, 37), (116, 170, 182)); c.line((22, 44), (30, 44), (60, 104, 124), width=2)
-        for i in range(9): ribbon(c, (8 + i * 4.5, 10 - 5 * math.sin(i / 8 * math.pi)), 20 - abs(i - 4) * 2 if i in (0, 1, 7, 8) else 8, 4, 100 + (4 - i) * 5, 18, i, 2.6, .6, SEA)
-    part('umibozu_face', 52, 60, face, rim=(200, 250, 250), power=.5)
     def mast(c):  # корабельная мачта с реей и спущенным парусом
         c.capsule((60, 239), (60, 4), 5.0, 3.2, WOOD); c.capsule((8, 46), (112, 46), 3, 3, WOOD); c.capsule((20, 116), (100, 116), 2.6, 2.6, WOOD); SAIL = Mat(ramp((58, 62, 80), (150, 154, 164), (222, 218, 208)), 'cloth')
         for i in range(8): c.ellipse((17 + i * 12, 51), 7, 4.6, SAIL); c.line((17 + i * 12, 46), (17 + i * 12, 56), (110, 92, 74))
@@ -933,4 +916,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); part_one_props(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); umibozu(); part_one_props(); save_fine()

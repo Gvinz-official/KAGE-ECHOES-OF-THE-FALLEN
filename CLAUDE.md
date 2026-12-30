@@ -60,7 +60,7 @@
 - Когти: `AttackData.bleed` (кровь считает `Enemy`), `WeaponData.wall_light` и `wall_heavy` — удары со стены.
 - Нагината: `WeaponData.close_range` и `close_damage` — вплотную бьёт слабее.
 - Море (`scenes/rooms/sea/`): `SwingDeck` (доски качаются по тикам), `HandsCaller` → `SeaHands`, `DeckBreak` (палуба ломается, реи падают ступенями). После флага `drowning_deck/Umibozu` шторм кончается: `SkyByFlag`, `Rain.calm_flag`, `RegionData.calm_music`.
-- `Umibozu`: узел — это рука, лицо открывается, когда сбит кусок покрова (`get_shell_floor()`), имя называет «вверх». `Hayao`: полоса — хватка, ниже `get_grip_floor()` её опускает только парирование. Надпись победы — `EnemyData.victory`.
+- `Umibozu`: узел — это рука, лицо открывается, когда сбит кусок покрова (`get_shell_floor()`), имя называет «вверх». Рисует его `UmibozuVisual`: волну кладёт в комнату перед `Tiles`, чтобы доски её закрывали, картинки — `tools/art/umibozu.py`. `Hayao`: полоса — хватка, ниже `get_grip_floor()` её опускает только парирование. Надпись победы — `EnemyData.victory`.
 - Порт (`scenes/rooms/asagiri/`): ночь — между флагами `asagiri/night` и `night_pier/Hayao`, людей прячут `Npc.away_from` и `away_until`. `RoofHunter` идёт по следу Рэя. `StillTrial` — стоять и не шевелиться. Кику — ребёнок, хозяйка чайной — Михару.
 - «Чай в дорогу» — `Player.has_tea`, пьётся сам, святилище возвращает через `Player.refill()`. Канабо: `AttackData.breaks_guard`.
 - Новым связям и комнатам в `world_graph.tres` давать свои id: при совпадении Godot молча берёт последнюю.

@@ -190,3 +190,21 @@ func test_room_light() -> void:
 	var deep := image.get_pixel(int(lamp.position.x / 16.0) + 1, image.get_height() - 1)
 	_check(near.r > 0.15 and near.a < 0.05, "фонарь не светит: %s" % near)
 	_check(deep.a > 0.5, "в толще камня светло: %s" % deep)
+
+
+## Середина пятна света там же, где огонь, даже если он на границе клеток.
+func test_light_is_centered_on_its_lamp() -> void:
+	for x: float in [160.0, 164.0, 168.0, 175.0]:
+		var point := Vector2(x, x)
+		var lamps: Array[RoomLight.Lamp] = [RoomLight.Lamp.new(point, Color(1.0, 0.5, 0.2, 0.5), 8.0)]
+		var light := RoomLight.create(Vector2i(336, 336), {}, lamps, 0.5)
+		var image := light.texture.get_image()
+		var sum := Vector2.ZERO
+		var weight := 0.0
+		for py in image.get_height():
+			for px in image.get_width():
+				var power := image.get_pixel(px, py).r
+				sum += (light.position + (Vector2(px, py) + Vector2(0.5, 0.5)) * RoomLight.CELL) * power
+				weight += power
+		_check((sum / weight).distance_to(point) < 1.5, "огонь в %s, а свет в %s" % [point, sum / weight])
+		light.free()

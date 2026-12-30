@@ -68,9 +68,16 @@ func _bake(lamps: Array[Lamp], ambient: float) -> Image:
 
 
 func _spread(lamp: Lamp, lit: Dictionary[Vector2i, Color]) -> void:
-	var start := Vector2i((lamp.point / CELL).floor())
-	var far: Dictionary[Vector2i, float] = {start: 0.0}
-	var queue: Array[Vector2i] = [start]
+	# Огонь редко стоит ровно в середине клетки. Начинаем с четырёх ближайших
+	# клеток и настоящего расстояния до них, иначе пятно света съедет вбок.
+	var place := lamp.point / CELL - Vector2(0.5, 0.5)
+	var corner := Vector2i(place.floor())
+	var far: Dictionary[Vector2i, float] = {}
+	var queue: Array[Vector2i] = []
+	for shift: Vector2i in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+		var cell := corner + shift
+		far[cell] = place.distance_to(cell) + (STONE_COST if _depths.has(cell) else 0.0)
+		queue.append(cell)
 	var next := 0
 	while next < queue.size():
 		var cell := queue[next]

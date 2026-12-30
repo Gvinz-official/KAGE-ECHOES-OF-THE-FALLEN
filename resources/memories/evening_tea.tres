@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/sayo_frames.tres" id="s"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="e"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("s")
+x = -40.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("e")
+x = 36.0
+looks_left = true
+
+[resource]
+script = ExtResource("data")
+title = "Вечерний чай"
+place = "Асагири, порт живых"
+flag = &"fish_market/MemorySayo"
+lines = Array[String](["— Ты поздно. Служба?", "— Служба.", "— Руки ледяные. Садись, остынет."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/avenger.tres" id="avenger"]
+[ext_resource type="Resource" path="res://resources/dialogues/avenger_knelt.tres" id="n_avenger_knelt"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("avenger")])
+voices = PackedInt32Array(0)
+lines = Array[String](["Чего тебе? Ты уже второй раз смотришь на эту могилу."])
+requires = Array[StringName]([&"quest_waiter/started"])
+forbids = Array[StringName]([&"quest_waiter/knelt"])
+answers = Array[String](["Сказать правду и положить меч", "Промолчать"])
+answer_flags = Array[StringName]([&"quest_waiter/knelt", &""])
+answer_next = Array[ExtResource("1")]([ExtResource("n_avenger_knelt"), null])

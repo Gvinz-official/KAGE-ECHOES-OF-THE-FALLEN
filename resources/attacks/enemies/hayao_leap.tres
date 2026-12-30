@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hayao_leap"
+animation = &"slam"
+startup = 30
+active = 6
+recovery = 44
+chain_delay = 44
+damage = 20
+poise_damage = 0
+knockback = Vector2(210, -90)
+hitstop = 6
+shake = 5.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-12, -54, 70, 56)
+active_until_land = true
+self_velocity_y = -330.0

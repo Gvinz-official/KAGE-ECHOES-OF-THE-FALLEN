@@ -1,5 +1,5 @@
 """Портреты для разговоров. Те же бойцы, что и в игре, только близко: python3 tools/art/portraits.py"""
-import os
+import math, os
 import characters as ch
 from rig import Canvas, draw, ramp
 from thing import Thing
@@ -137,7 +137,48 @@ def bard(c):  # музыкантша без песни: веки опущены,
     c.line((40, 53), (50, 53), (206, 54, 70), width=2); D = ch.CAMELLIA; c.ellipse((25, 20), 5, 5, D); c.ellipse((25, 20), 1.6, 1.6, ramp((180, 130, 60), (250, 220, 130)))
 
 
-DRAWN = {'scribe': (scribe, (190, 190, 255)), 'bard': (bard, (255, 180, 190)), 'teru': (peasant(ch.TERU), (190, 220, 255)), 'puppeteer': (peasant(ch.MILLER, stern=True, tired=1), (255, 170, 150)), 'ferryman': (ferryman, (150, 230, 236)), 'tami': (tami, (180, 200, 236)), 'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
+def lady(look, kerchief=False, tired=0):  # женщина с убранными волосами и шпилькой
+    def fn(c):
+        peasant({**look, 'mat': dict(look['mat'], beard=look['mat']['hair'])}, tired=tired)(c); hair = look['mat']['hair']; skin = ramp((112, 72, 64), (220, 168, 138), (252, 216, 184))
+        c.ellipse((44, 6), 11, 8, hair); c.line((28, 11), (60, 1), (240, 206, 120), width=2); c.ellipse((27, 11), 3, 3, ramp((110, 30, 40), (226, 96, 96), (255, 190, 170)))
+        c.poly([(24, 30), (28, 14), (44, 8), (60, 14), (65, 32), (57, 24), (46, 20), (36, 25), (29, 40)], hair, base=1, round_=5, folds=[((44, 9), (34, 24), 3), ((46, 9), (58, 22), 3)])
+        if kerchief: c.poly([(23, 22), (30, 9), (45, 4), (60, 9), (66, 22), (44, 14)], ramp((120, 124, 140), (214, 218, 226), (250, 250, 252)), base=2, round_=4)
+        c.line((41, 53), (49, 53), (200, 72, 74), width=2); c.dot((31, 48), (232, 150, 128), glow=False); c.dot((58, 48), (232, 150, 128), glow=False)
+    return fn
+
+
+def saya(c):  # Саё видна как сквозь пар: лицо, которое почти забыто
+    lady(ch.SAYO)(c)
+    for i in range(3): c.line((14 + i * 5, 80 - i * 4), (18 + i * 5, 60 - i * 5), (220, 232, 250), glow=True)
+
+
+def bare(c):  # Юкари без маски: шрам на щеке, маска на плече
+    lady(ch.YUKARI, tired=0)(c); c.line((58, 42), (54, 53), (176, 92, 88), width=2); MASK_ = ramp((136, 128, 134), (230, 226, 224), (254, 252, 250))
+    c.poly([(8, 60), (22, 56), (28, 66), (24, 82), (12, 84), (5, 72)], MASK_, base=2, round_=4); c.line((10, 68), (15, 67), (226, 44, 48), width=2); c.line((19, 66), (24, 65), (226, 44, 48), width=2)
+
+
+def hunter(c):  # Хаяо: широкая шляпа, шрам через глаз, краска ветра на щеках
+    peasant(ch.HAYAO_FACE, stern=True)(c); H = ch.HAYAO['mat']['hat']; c.line((54, 28), (51, 52), (190, 86, 80), width=2)
+    c.poly([(0, 30), (30, 6), (57, 6), (87, 30), (64, 25), (44, 23), (23, 25)], H, base=2, folds=[((44, 7), (x, 27), 0) for x in (12, 28, 44, 60, 76)]); c.line((26, 20), (62, 20), (206, 72, 56), width=3)
+    c.poly([(26, 62), (60, 62), (66, 72), (44, 80), (22, 72)], ramp((86, 28, 34), (196, 66, 56), (240, 128, 96)), base=2, round_=6)
+
+
+def paper_boy(c):  # ребёнок в бумажной маске палача
+    peasant(ch.BOY)(c); c.poly([(25, 25), (64, 24), (66, 42), (57, 58), (46, 62), (34, 58), (25, 44)], ramp((150, 146, 150), (236, 232, 224), (255, 254, 250)), base=2, round_=3)
+    for x in (36, 54): c.ellipse((x, 39), 4, 3, ramp((20, 16, 28), (40, 30, 44), (70, 56, 74)))
+    c.line((38, 52), (52, 50), (206, 60, 62), width=2); c.line((44, 25), (45, 60), (190, 184, 180))
+
+
+def wave(c):  # море, у которого проступило лицо
+    SEA = ramp((10, 22, 38), (24, 54, 76), (84, 140, 152)); F = ramp((60, 104, 124), (150, 204, 212), (232, 252, 248)); FOAM = ramp((70, 120, 134), (166, 216, 214), (238, 254, 250))
+    c.poly([(0, 88), (6, 52), (20, 22), (44, 8), (68, 20), (82, 50), (88, 88)], SEA, base=1, round_=8); c.ellipse((44, 48), 21, 27, F)
+    for x, sd in ((35, 1), (54, -1)): c.line((x - 5, 44), (x + 5, 45), (30, 70, 92), width=2); c.line((x - 5, 35), (x + 4, 34), (96, 150, 166))
+    c.line((40, 62), (49, 62), (54, 96, 116), width=2)
+    for i in range(9): x = 12 + i * 8; c.capsule((x, 32 - 18 * math.sin((i + .5) / 9 * math.pi)), (x - 3, 48 - 12 * math.sin((i + .5) / 9 * math.pi)), 3.6, 1.4, FOAM)
+
+
+DRAWN = {'miharu': (lady(ch.MIHARU, kerchief=True), (255, 214, 170)), 'sayo': (saya, (200, 220, 255)), 'yukari': (bare, (255, 206, 180)), 'hayao': (hunter, (255, 214, 160)), 'boy': (paper_boy, (255, 226, 190)), 'kiku': (peasant(ch.KIKU), (255, 214, 180)), 'sea': (wave, (180, 240, 240)),
+    'avenger': (peasant(ch.AVENGER, beard=True, stern=True, tired=1), (255, 214, 180)), 'tami_son': (peasant(ch.TAMI_SON, beard=True, band=True), (255, 226, 190)), 'fisher': (peasant(ch.FISHER, hat=True), (255, 226, 190)), 'trader': (peasant(ch.TRADER, band=True), (255, 226, 190)), 'scribe': (scribe, (190, 190, 255)), 'bard': (bard, (255, 180, 190)), 'teru': (peasant(ch.TERU), (190, 220, 255)), 'puppeteer': (peasant(ch.MILLER, stern=True, tired=1), (255, 170, 150)), 'ferryman': (ferryman, (150, 230, 236)), 'tami': (tami, (180, 200, 236)), 'rei': (rei, (150, 200, 255)), 'headman': (peasant(ch.HEADMAN, beard=True, stern=True), (255, 190, 140)), 'old_man': (peasant(ch.OLD_MAN, hat=True, beard=True, tired=1), (255, 200, 150)), 'miller': (peasant(ch.MILLER, band=True, tired=1), (255, 200, 150)), 'villager': (peasant(ch.VILLAGER, band=True), (255, 200, 150)), 'mask': (mask, (255, 170, 150)),
     'o_rin': (orin, (255, 190, 180)), 'smith': (smith, (255, 186, 130)), 'lamplighter': (lamplighter, (255, 170, 120))}
 
 

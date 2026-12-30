@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/asagiri.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"asagiri"
+display_name = "Асагири, порт живых"
+map_color = Color(0.94, 0.62, 0.55, 1)
+music = ExtResource("2")

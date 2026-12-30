@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari.tres" id="yukari"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 0, 0)
+lines = Array[String](["Садись. Рис горячий.", "Ты сняла маску.", "В ней есть неудобно.", "Писарь был тут неделю назад. Ушёл в холмы, за чаем.", "Утром пойдём. А пока ешь. Или делай вид."])
+requires = Array[StringName]([&"asagiri/arrived"])
+forbids = Array[StringName]([&"asagiri/table"])
+sets = &"asagiri/table"

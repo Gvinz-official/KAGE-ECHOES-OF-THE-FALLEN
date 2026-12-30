@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/ferryman.tres" id="ferryman"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+[ext_resource type="Resource" path="res://resources/speakers/mask.tres" id="mask"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("ferryman"), ExtResource("rei"), ExtResource("mask")])
+voices = PackedInt32Array(0, 1, 2, 0, 0)
+lines = Array[String](["Три имени. Хорошо. Теперь плата: с каждого по одной правде.", "Я не помню, скольких убил.", "Я помню, скольких он не убил. Одну.", "…Дорого платите. Садитесь оба.", "Корабль у западного края. Остальные имена море скажет само."])
+requires = Array[StringName]([&"quest_names/started", &"quest_names/kosuke", &"quest_names/fumi", &"quest_names/brothers"])
+forbids = Array[StringName]([&"quest_names/sail"])
+sets = &"quest_names/sail"

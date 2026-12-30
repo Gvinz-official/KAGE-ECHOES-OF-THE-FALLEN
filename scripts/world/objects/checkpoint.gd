@@ -22,7 +22,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	player.health.restore()
 	player.echo.restore_energy()
-	player.combat.is_ash_spent = false
+	player.refill()
 	if not _is_active:
 		_is_active = true
 		CombatEvents.pickup_collected.emit(global_position + Vector2(0, -20))

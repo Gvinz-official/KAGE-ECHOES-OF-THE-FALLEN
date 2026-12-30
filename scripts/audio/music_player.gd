@@ -68,4 +68,7 @@ func _on_room_entered(data: RoomData) -> void:
 func _get_room_music(data: RoomData) -> AudioStream:
 	if data.music != null:
 		return data.music
-	return room_manager.world.get_region(data.region_id).music
+	var region := room_manager.world.get_region(data.region_id)
+	if region.calm_music != null and room_manager.state.has_flag(region.calm_flag):
+		return region.calm_music
+	return region.music

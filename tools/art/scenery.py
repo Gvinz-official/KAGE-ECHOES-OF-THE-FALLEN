@@ -100,8 +100,8 @@ def masonry(edge, own, pal, crack, bevel=5.0, rough=1.0):
     return out, height, seam
 
 
-def boards():
-    s = SIZE; pal = more([(24, 16, 25), (40, 27, 34), (56, 38, 42), (78, 53, 53)], 7); v = np.zeros((s, s)); seam = np.zeros((s, s), bool); nail = seam.copy()
+def boards(pal=((24, 16, 25), (40, 27, 34), (56, 38, 42), (78, 53, 53))):
+    s = SIZE; pal = more(list(pal), 7); v = np.zeros((s, s)); seam = np.zeros((s, s), bool); nail = seam.copy()
     y = 0
     while y < s:
         h = random.choice([7, 8, 9, 10]); h = s - y if s - y - h < 7 else h
@@ -121,10 +121,11 @@ def boards():
 def face(theme):
     """Фактура толщи для темы: общая кладка и своя примета места."""
     if theme == 1: return boards()
+    if theme == 10: return boards(((20, 19, 30), (36, 32, 44), (54, 47, 58), (82, 70, 74)))  # борт корабля
     s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
-    if theme in (0, 4, 7): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
+    if theme in (0, 4, 7, 11): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
     else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30, 9: 42}[theme])
-    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7}[theme])
     big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
     def spill(where, colors, soft=.2):
         """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
@@ -152,6 +153,7 @@ def face(theme):
     elif theme == 7:
         gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
         spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    elif theme == 11: spill(big - .76, [(52, 72, 66), (84, 108, 82), (128, 150, 104)])  # тёплый камень и мох
     elif theme == 9:  # мокрый камень: водоросли, соль, ракушки в швах
         spill(big - .66, [(16, 34, 38), (28, 56, 54), (48, 84, 72)])
         for _ in range(26):
@@ -175,13 +177,15 @@ PALS = [  # тона камня от тени к свету и цвет шва
     ([(14, 10, 21), (25, 18, 33), (38, 28, 46), (56, 40, 60), (84, 60, 78)], (7, 5, 12)),
     ([(22, 15, 26), (38, 26, 37), (56, 39, 48), (80, 57, 61), (112, 82, 78)], (15, 10, 20)),
     ([(10, 16, 27), (18, 28, 42), (30, 45, 60), (48, 68, 82), (80, 104, 112)], (5, 9, 18)),
+    None,
+    ([(40, 38, 56), (62, 58, 76), (88, 82, 96), (120, 110, 116), (160, 146, 140)], (28, 26, 42)),
 ]
 
 
 def blade(theme, kind):
     """Тёмная трава и камни ПЕРЕД героем: низкие, чтобы не прятать ноги целиком."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); th = THEMES[theme]; dark = tuple(int(c * .55) for c in th['top'][0]); mid = tuple(int(c * .8) for c in th['top'][1])
-    if theme in (0, 2, 3, 6, 8, 9):
+    if theme in (0, 2, 3, 6, 8, 9, 11):
         for _ in range(7 + kind * 3):
             x, h, b = random.randint(0, 15), random.randint(2, 6), random.choice([-2, -1, 1, 2])
             d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=random.choice([dark, dark, mid]))
@@ -762,7 +766,38 @@ def harbor():
     s.finish('harbor_near.png', (30, 56, 76), (240, 300, .45), (110, 170, 180), .4, 1, (160, 230, 220), 1.0)
 
 
-ALL = [harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+def surge(name, sd, top, height, waves, pal, foam):
+    """Ряд штормовых волн: гребни с пеной, склоны в рывках ветра."""
+    seed(sd); w, h = 960, 300; y, x = np.mgrid[0:h, 0:w]; a = x / w * math.tau
+    crest = top + sum(np.sin(a * n + p) * k for n, p, k in waves) * height; crest = crest - np.abs(np.sin(a * waves[0][0] * .5 + .7)) * height * .9
+    d = y - crest; rip = fbm(h, w, 14, 4, 6); v = np.clip(.82 - d / (height * 5.5) + (rip - .5) * .8 + np.gradient(crest, axis=1) * .22, 0, 1)
+    rgb = tones(v, more(pal, 9), .8).astype(float); spray = (d < 3 + rip * 9) & (rip > .44); rgb[spray] = foam; rgb = tint(rgb, foam, np.clip((rip - .66) * 4, 0, .6) * np.clip(1 - d / 90, 0, 1), 5)
+    save(name, rgb, np.where(d >= 0, 255., 0.))
+
+
+def open_sea():
+    """Море без берега: шторм, потом рассвет."""
+    heaven('storm_sky.png', 201, [(7, 10, 20), (13, 19, 34), (22, 33, 50), (34, 50, 66), (52, 72, 84)], (300, 90, 20, [(60, 82, 98), (84, 108, 120), (110, 134, 140), (130, 150, 150)]), (60, 84, 100), dict(y=130, h=170, cut=.36, pal=[(12, 17, 30), (22, 31, 47), (36, 50, 67), (58, 77, 92), (92, 112, 122)]), 0)
+    surge('storm_far.png', 202, 128, 7, [(5, .3, .6), (13, 2, .5), (21, 1, .3)], [(13, 25, 40), (22, 40, 56), (34, 58, 74), (56, 86, 98)], (98, 132, 140))
+    surge('storm_near.png', 203, 196, 13, [(4, 1.3, .7), (9, .4, .5), (17, 2, .3)], [(8, 16, 28), (14, 28, 42), (24, 44, 58), (42, 70, 82)], (120, 160, 164))
+    heaven('dawn_sky.png', 204, [(38, 44, 84), (84, 74, 118), (154, 104, 130), (222, 148, 128), (250, 196, 146)], (480, 206, 30, [(255, 206, 140), (255, 226, 168), (255, 240, 200), (255, 250, 226)]), (255, 196, 140), dict(y=150, h=90, cut=.52, pal=[(110, 82, 122), (170, 110, 134), (226, 146, 134), (250, 190, 150), (255, 226, 186)]), 26, craters=False)
+    surge('dawn_sea.png', 205, 150, 3, [(5, .3, .6), (13, 2, .5)], [(58, 58, 98), (96, 84, 122), (150, 112, 134), (212, 154, 144)], (250, 206, 168))
+
+
+def asagiri():
+    """Асагири: утро, крыши до самых холмов, паруса. Живой город."""
+    heaven('asagiri_sky.png', 211, [(70, 104, 150), (104, 142, 178), (146, 178, 198), (190, 206, 206), (226, 218, 200)], (700, 96, 22, [(244, 230, 196), (252, 240, 210), (255, 248, 226), (255, 252, 240)]), (250, 232, 200), dict(y=130, h=100, cut=.5, pal=[(136, 164, 190), (170, 192, 208), (204, 216, 220), (232, 234, 226), (250, 246, 234)]), 0, craters=False)
+    seed(212); w, h = 960, 300; y, x = np.mgrid[0:h, 0:w]; a = x / w * math.tau; hill = 140 - 34 * np.sin(a * 2 + .5) - 14 * np.sin(a * 5 + 2) - fbm(h, w, 30, 3)[0][None, :] * 16; v = np.clip(.75 - (y - hill) / 150 + (fbm(h, w, 12, 4) - .5) * .7, 0, 1)
+    save('asagiri_hills.png', tones(v, more([(86, 118, 134), (106, 140, 146), (132, 164, 156), (166, 190, 170)], 8), .8), np.where(y > hill, 255., 0.))
+    seed(213); s = Sheet(960, 300); p = dict(wall=[(112, 122, 144), (136, 142, 158), (166, 166, 172)], roof=[(82, 98, 128), (104, 120, 148), (128, 142, 164), (178, 186, 194)], beam=[(96, 100, 124), (150, 146, 154)], lit=[(232, 208, 164)], paper=(178, 176, 176), ground=(98, 116, 128)); yard(s, 226, p, 300)
+    for i in range(13): house(s, i * 74 + 36 + random.uniform(-8, 8), 228 - i % 3 * 9, random.uniform(60, 82), random.choice([1, 2, 2]), p, .78, .25, spire=i == 6)
+    s.finish('asagiri_far.png', (140, 160, 178), (170, 280, .7), (230, 226, 212), .4, glow=.3)
+    seed(214); s = Sheet(960, 300); p = dict(wall=[(62, 60, 84), (82, 78, 100), (112, 104, 120)], roof=[(48, 58, 88), (66, 78, 110), (88, 100, 130), (142, 152, 172)], beam=[(58, 50, 70), (108, 88, 96)], lit=[(240, 196, 132)], paper=(126, 120, 134), ground=(60, 64, 84)); yard(s, 238, p, 300)
+    for i in range(5): cx = i * 192 + 60 + random.uniform(-10, 10); house(s, cx, 241, random.uniform(112, 138), random.choice([1, 2]), p, 1.15, .2); boat(s, cx + 98, 246, 26, 1.0, (58, 56, 78), (150, 140, 146), .04 * (i % 3 - 1), (150, 150, 162) if i % 2 else None)
+    s.finish('asagiri_near.png', (110, 126, 148), (225, 300, .6), (226, 218, 204), .4, glow=.3)
+
+
+ALL = [open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
 if __name__ == '__main__':
     wanted = sys.argv[1:]
     for f in ALL:

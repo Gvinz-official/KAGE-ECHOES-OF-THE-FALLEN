@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/objects/still_trial.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="a"]
+size = Vector2(72, 48)
+
+[node name="StillTrial" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("a")
+
+[node name="Hint" type="Label" parent="."]
+visible = false
+offset_left = -160.0
+offset_top = -92.0
+offset_right = 160.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+text = "Стойте. Ни шага, ни удара."
+horizontal_alignment = 1

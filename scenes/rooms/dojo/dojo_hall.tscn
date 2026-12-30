@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/props/paper_cranes.png" id="d_paper_cranes"]
 [ext_resource type="Resource" path="res://resources/dialogues/part_list.tres" id="d_part_list"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/ink_journal.tscn" id="ink_journal"]
 [ext_resource type="Script" path="res://scripts/world/objects/story_trigger.gd" id="story_trigger"]
@@ -297,3 +298,9 @@ sets = &"part_one/empty"
 position = Vector2(482, 272)
 needs = Array[StringName]([&"part_one/empty"])
 dialogue = ExtResource("d_part_list")
+
+[node name="Cranes" type="Sprite2D" parent="Decor"]
+position = Vector2(336, 104.0)
+texture = ExtResource("d_paper_cranes")
+script = ExtResource("fdecor")
+flag = &"asagiri/crane"

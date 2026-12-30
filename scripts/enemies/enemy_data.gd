@@ -16,6 +16,8 @@ extends Resource
 @export var immortal: bool = false
 ## Босс не погибает, а останавливает бой и уходит.
 @export var leaves_alive: bool = false
+## Надпись после победы. Пусто — «… повержен» или «Дуэль окончена».
+@export var victory: String
 ## Побеждённый уникальный враг больше не возвращается.
 @export var unique: bool = false
 @export var shards: int = 0

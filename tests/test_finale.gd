@@ -130,7 +130,7 @@ func test_blade_waits_for_all_memories() -> void:
 	var manager := await _start_finale(false)
 	_player.place_at(_get_blade(manager).global_position, 1)
 	await _ticks(10)
-	_check("25 из 26" in _get_blade(manager)._hint.text, "подсказка: %s" % _get_blade(manager)._hint.text)
+	_check("28 из 29" in _get_blade(manager)._hint.text, "подсказка: %s" % _get_blade(manager)._hint.text)
 	for i in 2:
 		_press_up()
 		await _ticks(12)

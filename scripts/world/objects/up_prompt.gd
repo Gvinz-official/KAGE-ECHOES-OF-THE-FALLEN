@@ -12,6 +12,9 @@ var _was_up: bool = true
 func _ready() -> void:
 	_hint.hide()
 	_hint.z_index = 3 # выше света комнаты
+	# На светлом небе порта без обводки не прочесть.
+	_hint.add_theme_color_override(&"font_outline_color", Color(0.04, 0.04, 0.09))
+	_hint.add_theme_constant_override(&"outline_size", 6)
 	body_entered.connect(func(body: Node2D) -> void:
 		_player = body as Player
 		_was_up = true

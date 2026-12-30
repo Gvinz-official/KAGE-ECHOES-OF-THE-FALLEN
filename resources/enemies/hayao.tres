@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hayao_slash.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/hayao.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"hayao"
+display_name = "Хаяо, охотник на мёртвых"
+max_health = 400
+poise = 150
+shards = 240
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+leaves_alive = true
+victory = "Охотник опустил меч"
+knockback_scale = 0.25
+chase_speed = 124.0
+attack_range = 50.0
+attack_cooldown_ticks = 40

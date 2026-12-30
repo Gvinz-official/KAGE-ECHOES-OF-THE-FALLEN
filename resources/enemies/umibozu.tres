@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/umibozu_palm.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/umibozu.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"umibozu"
+display_name = "Умибодзу"
+max_health = 450
+poise = 9999
+shards = 300
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+leaves_alive = true
+victory = "Море названо"
+knockback_scale = 0.0
+chase_speed = 0.0
+attack_range = 2000.0
+attack_cooldown_ticks = 40

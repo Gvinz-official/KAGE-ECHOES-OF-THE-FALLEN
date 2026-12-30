@@ -143,7 +143,7 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 		return HitInfo.Result.IGNORED
 	if hit.get_fighter() is Echo:
 		_distract_left = DISTRACT_TICKS
-	if is_shielded() and (hit.attacker.global_position.x - global_position.x) * facing >= 0.0:
+	if is_shielded() and not hit.attack.breaks_guard and (hit.attacker.global_position.x - global_position.x) * facing >= 0.0:
 		return _block(hit)
 	var result := super(hit)
 	_flinch_left = 0 # страж слишком тяжёл, чтобы вздрагивать

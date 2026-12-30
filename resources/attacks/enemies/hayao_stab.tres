@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hayao_stab"
+animation = &"stab"
+startup = 24
+active = 4
+recovery = 22
+chain_delay = 4
+damage = 13
+poise_damage = 0
+knockback = Vector2(120, -20)
+hitstop = 4
+shake = 2.0
+concentration_gain = 0
+lunge_speed = 110.0
+hitbox = Rect2(0, -36, 54, 22)

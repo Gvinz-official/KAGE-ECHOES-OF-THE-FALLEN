@@ -18,6 +18,7 @@ const CHAINS: Dictionary[StringName, Array] = {
 	&"claws": [&"light_1", &"light_2", &"light_3", &"light_4", &"finisher"],
 	&"fans": [&"light_1", &"light_2", &"light_3", &"light_4", &"finisher"],
 	&"bow": [&"light_1", &"light_2", &"light_3", &"finisher"],
+	&"kanabo": [&"light_1", &"light_2", &"finisher"],
 }
 
 

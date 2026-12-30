@@ -7,5 +7,5 @@ script = ExtResource("1")
 id = &"letter"
 title = "Письмо в один конец"
 giver = "О-Тами, Пристань"
-flags = Array[StringName]([&"quest_letter/started", &"quest_letter/lamp", &"quest_letter/done"])
-steps = Array[String](["Зажечь Маяк на востоке и оставить там письмо О-Тами.", "Маяк горит. Рассказать О-Тами на Пристани.", "Письмо для Дзиро у Рэя. Ответа пока нет."])
+flags = Array[StringName]([&"quest_letter/started", &"quest_letter/lamp", &"quest_letter/done", &"quest_letter/reply", &"quest_letter/answered"])
+steps = Array[String](["Зажечь Маяк на востоке и оставить там письмо О-Тами.", "Маяк горит. Рассказать О-Тами на Пристани.", "Письмо для Дзиро у Рэя. Искать его за морем.", "Дзиро ответил. Отнести письмо О-Тами на Пристань паромщика.", "О-Тами получила ответ."])

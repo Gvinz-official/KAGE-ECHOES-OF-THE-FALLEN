@@ -37,6 +37,8 @@ enum Trail { BLADE, CHAIN, CHAIN_RING, NONE }
 ## Замах и удар нельзя сбить: урон проходит, но боец не вздрагивает.
 @export var armored: bool = false
 
+## Проламывает блок: щит и глухая защита не держат, чужой блок ломается сразу.
+@export var breaks_guard: bool = false
 ## Снаряд, попавший под удар, летит обратно во врага, а не гаснет (боевые веера).
 @export var returns_shots: bool = false
 @export_group("Выстрел")

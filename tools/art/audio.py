@@ -487,6 +487,85 @@ def part_one_sounds():
     n = int(1.9 * R); t = np.arange(n) / R; f = 210 + 190 * np.minimum(t / .5, 1) - 120 * np.clip((t - 1.2) / .7, 0, 1) + 5 * np.sin(2 * np.pi * 5.5 * t); ph = 2 * np.pi * np.cumsum(f) / R; save('howl', (np.sin(ph) + .45 * np.sin(ph * 2) + .25 * np.sin(ph * 3) + .25 * band(n, 400, 2600)) * np.sin(np.pi * np.minimum(t / 1.9, 1)) ** .7, .7, .9)
 
 
+def sea():
+    """Море без берега: ветер, скрип и песня, которую гребцы не допели."""
+    tr = Track(74, 96); roots = (('D2', 'A2', 'F3'), ('Bb1', 'F2', 'D3'), ('G1', 'D2', 'Bb2'), ('A1', 'E2', 'C#3'))
+    for i in range(12): tr.add(i * 8, pad([hz(x) for x in roots[i % 4]], 9.0 * tr.spb, 1.0, 1.6), 1.25, send=.5)
+    for i in range(24):
+        b = i * 4; r = hz(roots[(i // 2) % 4][0])
+        for k, g in ((0, .62), (2.5, .3), (3, .42)): tr.add(b + k, taiko(44 if k < 1 else 64, 1.0, .9), g, (k - 1.5) * .2, .4)
+        if i % 8 > 1: [tr.add(b + k * .5, shamisen(r * 2 * m, .4), .2, -.3, .3) for k, m in enumerate((1, 1.5, 2, 1.5, 1, 1.5, 2.4, 2))]
+    song = 'D4:3 F4:1 E4:2 D4:2 C4:3 D4:1 A3:4 Bb3:2 D4:2 F4:3 E4:1 E4:4 C#4:4 D4:3 F4:1 G4:2 A4:2 Bb4:3 A4:1 F4:4 G4:2 F4:2 E4:2 C#4:2 D4:8'
+    line(tr, shaku, 0, song, .5, -.1, .6); line(tr, soft, 32, song, .3, .3, .7); line(tr, shaku, 33, song, .2, .5, .9)
+    for b in range(0, 96, 8): n = int(5.0 * R); t = np.arange(n) / n; tr.add(b, band(n, 120, 1700) * np.sin(np.pi * t) ** 1.8, .42, -.4 if b % 16 else .4, .4)
+    wind(tr, .1, 200, 1300); return tr.finish('sea', 2.6, -20, 4200)
+
+
+def umibozu():
+    """Умибодзу: море дышит, барабаны гребцов, а сверху — колыбельная тех, кого не дождались."""
+    tr = Track(128, 128); roots = ['D2', 'D2', 'Bb1', 'C2', 'G1', 'G1', 'A1', 'A1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); hot = i % 16 >= 4
+        for k, g in ((0, 1.0), (.75, .4), (1.5, .55), (2.5, .7), (3.25, .4), (3.5, .5)): tr.add(b + k, taiko(42 if k in (0, 2.5) else 68, .9, 1.1), g * .9, (k - 2) * .18, .3)
+        if hot: [tr.add(b + k * .5, shamisen(r * 2 * m, .3), .34, -.3, .2) for k, m in enumerate((1, 1, 1.5, 1, 1.78, 1.5, 1.2, 1))]
+        n = int(1.8 * R); tr.add(b + 2, band(n, 200, 2600) * np.sin(np.pi * np.arange(n) / n) ** 2, .16, -.5 if i % 2 else .5, .3)
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (1, 2, 3, 4.76)], 8.8 * tr.spb, .4, .6), 1.15, send=.45)
+    song = 'A4:4 F4:2 G4:2 A4:3 Bb4:1 A4:4 G4:2 F4:2 D4:4 E4:2 F4:2 E4:4 D4:4 F4:2 A4:2 D5:3 C5:1 Bb4:4 A4:2 G4:2 F4:2 E4:2 D4:8'
+    for b, g in ((0, .46), (64, .56)): line(tr, shaku, b, song, g, .1, .5); line(tr, soft, b, song, .3, -.3, .8)
+    for b in range(0, 128, 32): tr.add(b, gong(4.6, 58), .55, 0, .5); tr.add(b + 16, bell(hz('D4')), .4, .4, .8)
+    return tr.finish('umibozu', 1.8, -18, 5200)
+
+
+def dawn():
+    """Рассвет: впервые в мажоре."""
+    tr = Track(66, 64)
+    for i, ch in enumerate((('D2', 'A2', 'F#3'), ('G2', 'D3', 'B3'), ('B1', 'F#2', 'D3'), ('A1', 'E2', 'C#3')) * 2): tr.add(i * 8, pad([hz(x) for x in ch], 9.4 * tr.spb, 1.6, 2.0), 1.3, send=.6)
+    for i, ar in enumerate(('D3 A3 D4 F#4 A4 F#4', 'G3 B3 D4 G4 B4 G4', 'B2 F#3 B3 D4 F#4 D4', 'A2 E3 A3 C#4 E4 C#4') * 2): [tr.add(i * 8 + k + .5, koto(hz(n), 1), .32, -.4 + k * .16, .5) for k, n in enumerate(ar.split())]
+    song = 'F#4:3 A4:1 B4:2 A4:2 G4:3 F#4:1 D4:4 E4:2 F#4:2 B3:4 C#4:2 E4:2 E4:4 F#4:3 A4:1 D5:4 B4:3 A4:1 G4:4 F#4:2 D4:2 E4:4 D4:8'
+    line(tr, shaku, 0, song, .5, -.1, .7); line(tr, soft, 0, song, .24, .3, .8)
+    for b in range(0, 64, 16): n = int(6 * R); t = np.arange(n) / n; tr.add(b, band(n, 160, 1100) * np.sin(np.pi * t) ** 2, .2, .3, .4)
+    return tr.finish('dawn', 3.0, -21, 4600)
+
+
+def asagiri():
+    """Асагири: рынок просыпается. Здесь никто никого не хоронит."""
+    tr = Track(96, 96); roots = ('G2', 'E2', 'C2', 'D2')
+    for i in range(24):
+        b = i * 4; r = hz(roots[(i // 2) % 4]); tr.add(b, taiko(76, .5, .6), .3, 0, .2); tr.add(b + 2, rim(.05, 700), .16, .4, .2); tr.add(b + 3.5, rim(.05, 900), .1, -.4, .2)
+        for k, m in enumerate((1, 1.5, 2, 1.5, 2.5, 2, 1.5, 2)): tr.add(b + k * .5, shamisen(r * 2 * m, .35), .2, -.35, .25)
+    for i in range(12): tr.add(i * 8, pad([hz(roots[i % 4]) * k for k in (1, 2, 3)], 8.6 * tr.spb, .8, 1.0), .8, send=.5)
+    song = 'D4:1 E4:1 G4:2 A4:1 G4:1 E4:2 G4:1 A4:1 B4:2 A4:4 B4:1 D5:1 B4:2 A4:1 G4:1 E4:2 D4:2 E4:1 D4:1 D4:4 E4:1 G4:1 A4:2 B4:2 A4:2 G4:1 E4:1 D4:2 E4:4 G4:2 A4:1 B4:1 A4:2 E4:2 G4:8'
+    line(tr, shaku, 0, song, .42, .1, .45); line(tr, sham, 48, song, .34, -.2, .35); line(tr, shaku, 48, song, .24, .3, .6)
+    for i in range(24): tr.add(i * 4 + 1, koto(hz(('B3', 'G3', 'E4', 'F#4')[(i // 2) % 4]), 1), .26, .4, .5); tr.add(i * 4 + 2.5, koto(hz(('D4', 'B3', 'G4', 'A4')[(i // 2) % 4]), 1), .22, .5, .5)
+    return tr.finish('asagiri', 2.2, -20, 6000)
+
+
+def hayao():
+    """Хаяо: он живой, поэтому сердце слышно громче барабанов."""
+    tr = Track(138, 128); roots = ['E2', 'E2', 'G2', 'A2', 'E2', 'D2', 'C2', 'B1']
+    for i in range(32):
+        b = i * 4; r = hz(roots[(i // 2) % 8]); hot = i % 16 >= 4
+        for k, g in ((0, .9), (.5, .5), (2, .8), (2.5, .45)): tr.add(b + k, taiko(48, .6, 1.0), g, 0, .2)
+        if hot:
+            for k in (1, 3): tr.add(b + k, rim(.06, 600), .4, .3, .2)
+            [tr.add(b + k * .5, shamisen(r * 2 * m, .28), .4, -.3 + (k % 2) * .2, .2) for k, m in enumerate((1, 1.5, 2, 1, 1.78, 1.5, 2.4, 2))]
+    for i in range(16): tr.add(i * 8, pad([hz(roots[i % 8]) * k for k in (1, 1.5, 2)], 8.6 * tr.spb, .3, .5), .95, send=.35)
+    song = 'E4:1.5 G4:.5 A4:2 B4:1 A4:1 G4:2 A4:1.5 B4:.5 D5:2 B4:4 A4:1 G4:1 E4:2 D4:1.5 E4:.5 G4:2 E4:2 D4:1 B3:1 C4:2 B3:2 E4:4 G4:1 A4:1 B4:2 E5:3 D5:1 B4:2 A4:2 G4:1 F#4:1 E4:2 F#4:2 D#4:2 E4:8'
+    for b, g in ((0, .4), (64, .5)): line(tr, sham, b, song, g, .2, .3); line(tr, shaku, b, song, g, -.1, .35)
+    for b in (0, 32, 64, 96): tr.add(b, gong(3.4, 82), .35, 0, .4)
+    return tr.finish('hayao', 1.4, -18, 6000)
+
+
+def sea_sounds():
+    n = int(2.6 * R); t = np.arange(n) / R; e = np.sin(np.pi * np.minimum(t / 2.6, 1)) ** .8; save('sea_roar', (band(n, 60, 900) + .9 * np.sin(2 * np.pi * (52 + 9 * np.sin(t * 5)) * t) + .5 * np.sin(2 * np.pi * (79 + 12 * np.sin(t * 3.4)) * t)) * e, .9, .8)
+    n = int(2.2 * R); t = np.arange(n) / R; save('sea_sigh', band(n, 300, 1900) * np.sin(np.pi * t / 2.2) ** 2 + .35 * np.sin(2 * np.pi * (440 - 60 * t) * t) * np.sin(np.pi * t / 2.2) ** 2, .6, 1.0)
+    save('name_bell', pad_to((0, metal((587, 1174, 1762, 2640), 2.6, 1.6, .9)), (.5, metal((880, 1760, 2637), 2.4, 1.8, .6) * .6), (1.0, metal((1174, 2349), 2.2, 2.0, .5) * .5)), .7, 1.4)
+    save('disarm', pad_to((0, metal((1240, 2710, 4100, 6200), 1.0, 5, .9)), (.02, rim(.05, 800)), (.55, metal((1800, 3900, 5600), .5, 12, .5) * .45), (.72, metal((1700, 3700), .4, 14, .4) * .3)), .8, .5)
+    save('swing_kanabo', band(int(.42 * R), 120, 1500) * np.sin(np.pi * np.arange(int(.42 * R)) / (.42 * R)) ** 2 + .5 * np.sin(2 * np.pi * 62 * np.arange(int(.42 * R)) / R) * np.sin(np.pi * np.arange(int(.42 * R)) / (.42 * R)), .7, .1)
+    save('tea', pad_to((0, metal((1560, 3120), .5, 9, .4) * .5), (.16, bell(hz('G5')) * .4), (.34, bell(hz('B5')) * .35), (.52, bell(hz('D6')) * .3)), .6, .8)
+    n = int(.9 * R); t = np.arange(n) / R; save('mast_crack', pad_to((0, rim(.12, 240)), (.1, band(n, 160, 3000) * np.exp(-t * 6) * (1 + .7 * np.sin(t * 70))), (.55, taiko(50, .9, 1.0))), .85, .5)
+
+
 def city_sounds():
     t = tm(.6); save('fire', pad_to((0, whoosh(.34, 240, 1900) * 1.2), (.05, band(len(t), 500, 5200) * np.exp(-t * 7) * (.5 + .5 * (rng.random(len(t)) > .6)))), .6, .3)
     save('thread', pad_to((0, pluck(hz('A5'), .5, 1.8, .25, .1, .05)), (.03, metal((2600, 3900, 5300), .4, 12, .3) * .5)), .5, .5)
@@ -719,5 +798,5 @@ def report():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'fields', 'mother', 'mask', 'field_sounds', 'harbor', 'captain', 'harbor_sounds', 'inkhound', 'part_one_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
+    todo = sys.argv[1:] or ['title', 'village', 'dojo', 'cave', 'boss', 'forest', 'master', 'sounds', 'forest_sounds', 'memory_sound', 'city', 'widow', 'city_sounds', 'quarter', 'festival', 'vein', 'quarter_sounds', 'fields', 'mother', 'mask', 'field_sounds', 'harbor', 'captain', 'harbor_sounds', 'sea', 'umibozu', 'dawn', 'asagiri', 'hayao', 'sea_sounds', 'inkhound', 'part_one_sounds', 'mines', 'monk', 'mines_sounds', 'snow', 'mirror', 'empire', 'emperor', 'executioner', 'ending', 'finale_sounds', 'weapon_sounds', 'report']
     for n in todo: globals()[n]()

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/hayao.tres" id="hayao"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("hayao"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1, 0)
+lines = Array[String](["Ни следов, ни дыхания. Так я тебя и нашёл.", "Ты живой.", "А ты нет. Стой ровно, это быстро.", "Я не стану тебя убивать.", "Тогда ты проиграешь."])
+requires = Array[StringName]([&"asagiri/night"])
+forbids = Array[StringName]([&"asagiri/met"])
+sets = &"asagiri/met"

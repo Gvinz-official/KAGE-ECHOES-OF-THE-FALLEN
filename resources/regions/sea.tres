@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/sea.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/dawn.ogg" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"sea"
+display_name = "Море без берега"
+map_color = Color(0.42, 0.55, 0.86, 1)
+music = ExtResource("2")
+calm_flag = &"drowning_deck/Umibozu"
+calm_music = ExtResource("3")

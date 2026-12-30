@@ -1,5 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/name_brothers.tres" id="d_name_brothers"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
+[ext_resource type="Texture2D" path="res://assets/objects/name_tablet.png" id="t_name_tablet"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/harbor.tscn" id="bg_harbor"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -126,3 +130,11 @@ text = "Сорок мест. Сорок одно имя."
 [node name="HoldShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(112, 144)
 amount = 20
+
+[node name="NameBrothersTablet" type="Sprite2D" parent="Decor"]
+position = Vector2(416, 151)
+texture = ExtResource("t_name_tablet")
+
+[node name="NameBrothers" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(416, 160)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_name_brothers")])

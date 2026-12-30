@@ -5,11 +5,12 @@ extends Node2D
 ##
 ## Прилив: поверхность ходит между уровнем узла (полная вода) и `drop` ниже.
 ## Время считается тиками. Точка узла — левый верхний угол полной воды.
-enum Mode { STILL, TIDE, CALLED } ## стоит, ходит сама, поднимается по зову
+enum Mode { STILL, TIDE, CALLED, LED } ## стоит, ходит сама, поднимается по зову, уходит вниз по именам
 
 const HOLD_TICKS := 300
 const MOVE_TICKS := 170
 const CALL_RATE := 1.0 / 80.0
+const LEAD_RATE := 1.0 / 420.0
 const SPLASH_SPEED := 90.0
 const GROUP := &"sea"
 
@@ -19,9 +20,12 @@ const GROUP := &"sea"
 @export var drop: float = 0.0
 ## Сдвиг прилива, тики: с какого места он начинается.
 @export var shift: int = 0
+## С этим флагом вода уже ушла (Mode.LED).
+@export var calm_flag: StringName
 
 var _tick: int = 0
 var _called_left: int = 0
+var _led: float = 0.0
 var _ebb: float = 0.0 ## 0 — полная вода, 1 — отлив
 var _wet: Dictionary[Fighter, bool] = {}
 
@@ -31,6 +35,9 @@ func _ready() -> void:
 	z_index = 2 # перед бойцами и поверх света комнаты
 	_tick = shift
 	_ebb = 1.0 if mode == Mode.CALLED else 0.0
+	if mode == Mode.LED and owner is Room and (owner as Room).state.has_flag(calm_flag):
+		_led = 1.0
+		_ebb = 1.0
 	_update_level()
 
 
@@ -42,6 +49,12 @@ func get_surface() -> float:
 ## Колокол Капитана: вода придёт и простоит столько тиков.
 func call_tide(ticks: int) -> void:
 	_called_left = ticks
+	CombatEvents.sound_requested.emit(&"tide", global_position + Vector2(size.x * 0.5, 0.0))
+
+
+## Море уходит вниз: 0 — полная вода, 1 — самый низ.
+func lead(part: float) -> void:
+	_led = part
 	CombatEvents.sound_requested.emit(&"tide", global_position + Vector2(size.x * 0.5, 0.0))
 
 
@@ -77,6 +90,8 @@ func _update_level() -> void:
 				CombatEvents.sound_requested.emit(&"tide", global_position + Vector2(size.x * 0.5, 0.0))
 		Mode.CALLED:
 			_ebb = move_toward(_ebb, 0.0 if _called_left > 0 else 1.0, CALL_RATE)
+		Mode.LED:
+			_ebb = move_toward(_ebb, _led, LEAD_RATE)
 
 
 func _get_tide(at: int) -> float:

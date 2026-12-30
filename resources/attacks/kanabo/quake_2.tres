@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"quake_2"
+animation = &"slash_wide"
+startup = 10
+active = 8
+recovery = 36
+chain_delay = 16
+damage = 46
+poise_damage = 120
+knockback = Vector2(440, -140)
+hitstop = 15
+shake = 9.0
+concentration_gain = 0
+lunge_speed = 60.0
+hitbox = Rect2(-30, -52, 110, 52)
+armored = true
+breaks_guard = true

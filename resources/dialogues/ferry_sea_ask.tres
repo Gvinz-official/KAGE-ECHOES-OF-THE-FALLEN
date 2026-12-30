@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+[ext_resource type="Resource" path="res://resources/speakers/ferryman.tres" id="ferryman"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("rei"), ExtResource("ferryman")])
+voices = PackedInt32Array(0, 1, 1, 1, 1)
+lines = Array[String](["Мне нужно за море.", "Дальше этой пристани я не хожу. Там Умибодзу: море, которое помнит утонувших.", "Его не убить. Его можно только назвать. По именам тех, кто в нём.", "Троих я знаю, где искать: Затонувший рынок, Сушильня сетей, Трюм.", "Принеси имена. Тогда поговорим о плате."])
+requires = Array[StringName]([&"part_one/done", &"quest_alive/done"])
+forbids = Array[StringName]([&"quest_names/started"])
+sets = &"quest_names/started"

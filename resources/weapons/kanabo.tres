@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_kanabo_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/objects/weapon_kanabo.png" id="icon"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/light_1.tres" id="a0"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/light_2.tres" id="a1"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/finisher.tres" id="a2"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/flow_heavy.tres" id="a3"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/heavy.tres" id="a4"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/air_light.tres" id="a5"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/air_slam.tres" id="a6"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/dodge_thrust.tres" id="a7"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/counter.tres" id="a8"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/launcher.tres" id="a9"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/quake.tres" id="a10"]
+[ext_resource type="Resource" path="res://resources/attacks/kanabo/quake_2.tres" id="a11"]
+
+[resource]
+script = ExtResource("weapon")
+id = &"kanabo"
+display_name = "Канабо"
+description = "Медленное и тяжёлое: ломает щиты и стойку врага.
+Парировать труднее. Эхо бьёт сильнее, но стоит дороже."
+hint = "Асагири, порт живых"
+summary = "Проламывает щиты и чужой блок"
+frames = ExtResource("frames")
+icon = ExtResource("icon")
+swing_light = &"swing_kanabo"
+swing_heavy = &"swing_kanabo"
+attacks = Array[ExtResource("attack")]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2"), ExtResource("a3"), ExtResource("a4"), ExtResource("a5"), ExtResource("a6"), ExtResource("a7"), ExtResource("a8"), ExtResource("a9"), ExtResource("a10"), ExtResource("a11")])
+ground_light = &"light_1"
+ground_heavy = &"heavy"
+air_light = &"air_light"
+air_heavy = &"air_slam"
+dodge_heavy = &"dodge_thrust"
+parry_heavy = &"counter"
+launcher = &"launcher"
+technique = &"quake"
+block_damage = 0.15
+parry_ticks = 5
+dodge_concentration = 18
+echo_call_scale = 1.25
+echo_damage_scale = 1.3

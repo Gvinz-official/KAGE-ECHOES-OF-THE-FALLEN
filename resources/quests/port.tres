@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"port"
+title = "Порт живых"
+giver = "Паромщик, Утренняя пристань"
+flags = Array[StringName]([&"asagiri/arrived", &"asagiri/table", &"asagiri/night", &"roof_lane/reached", &"night_pier/Hayao", &"asagiri/done"])
+steps = Array[String](["Маска ушла на запах риса. Найти её в чайной Михару, за Рыбным рынком.", "Писарь ушёл в холмы. Поговорить с Михару и дождаться утра.", "В порту охотник на мёртвых. Уйти через крышу чайной.", "Хаяо ждёт на Ночном пирсе. Он живой: обезоружить, а не убить.", "Хаяо узнал Маску. Поговорить с ней в чайной.", "Дорога в холмы откроется, когда сойдёт туман."])

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/miharu.tres" id="miharu"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("miharu"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1, 0)
+lines = Array[String](["Рис есть. Соль есть. А чай чей?", "Саё. Она ждала меня с ним каждый вечер.", "Дождалась?.. Пейте, пока горячий.", "Не всегда. …Горько.", "Вот. Значит, вернулся вкус. Я вам с собой налью."])
+requires = Array[StringName]([&"quest_rice/started", &"quest_rice/rice", &"quest_rice/salt", &"quest_rice/tin"])
+forbids = Array[StringName]([&"quest_rice/done"])
+sets = &"quest_rice/done"

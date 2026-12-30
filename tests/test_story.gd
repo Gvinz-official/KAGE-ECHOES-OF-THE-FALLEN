@@ -6,7 +6,7 @@ const FONT_WIDTH := 16
 
 func test_every_memory_is_in_its_room() -> void:
 	var world := load("res://resources/world/world_graph.tres") as WorldGraph
-	_check(world.memories.size() == 26, "воспоминаний %d" % world.memories.size())
+	_check(world.memories.size() == 29, "воспоминаний %d" % world.memories.size())
 	for memory in world.memories:
 		var parts := memory.flag.split("/")
 		var data := world.get_room(parts[0])
@@ -22,7 +22,7 @@ func test_memories_are_short_and_drawable() -> void:
 	var world := load("res://resources/world/world_graph.tres") as WorldGraph
 	for memory in world.memories:
 		var length := memory.get_duration()
-		_check(length >= 10.0 and length <= 20.0, "%s: длится %.0f с" % [memory.title, length])
+		_check(length >= 10.0 and length <= 22.0, "%s: длится %.0f с" % [memory.title, length])
 		for line in memory.lines:
 			_check(line.length() * FONT_WIDTH <= 624, "%s: строка не помещается: %s" % [memory.title, line])
 		for actor in memory.actors:

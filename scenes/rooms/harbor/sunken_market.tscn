@@ -1,5 +1,11 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/objects/salt_jar.png" id="t_salt_jar"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
+[ext_resource type="Resource" path="res://resources/dialogues/name_kosuke.tres" id="d_name_kosuke"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
+[ext_resource type="Texture2D" path="res://assets/objects/name_tablet.png" id="t_name_tablet"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/harbor.tscn" id="bg_harbor"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -178,3 +184,17 @@ amount = 24
 [node name="StreetShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(848, 448)
 amount = 18
+
+[node name="NameKosukeTablet" type="Sprite2D" parent="Decor"]
+position = Vector2(688, 135)
+texture = ExtResource("t_name_tablet")
+
+[node name="NameKosuke" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(688, 144)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_name_kosuke")])
+
+[node name="SaltJar" parent="Objects" instance=ExtResource("flag_item")]
+position = Vector2(488, 256)
+flag = &"quest_rice/salt"
+needs = &"quest_rice/started"
+texture = ExtResource("t_salt_jar")

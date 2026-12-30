@@ -21,6 +21,7 @@ const GUARD_MAX := 110.0
 const GUARD_PER_TICK := 0.6
 const GUARD_PAUSE := 40 ## тиков без ударов, после которых блок крепнет
 const GUARD_BREAK_STUN := 52
+const GUARD_BREAKER := 1.6 ## канабо стирает блок быстрее
 
 var hits: int = 0
 var guard: float = GUARD_MAX
@@ -65,7 +66,7 @@ func end_string() -> void:
 
 ## Удар пришёлся в блок. true — блок сломан.
 func wear_guard(hit: HitInfo) -> bool:
-	guard -= hit.attack.poise_damage
+	guard -= hit.attack.poise_damage * (GUARD_BREAKER if hit.attack.breaks_guard else 1.0)
 	_guard_pause = GUARD_PAUSE
 	if guard > 0.0:
 		return false

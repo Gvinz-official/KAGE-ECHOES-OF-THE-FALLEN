@@ -3,12 +3,23 @@ extends Fighter
 ## Рэй: боец под управлением игрока и владелец Эхо.
 
 signal died
+## Рэй выпил «Чай в дорогу».
+signal tea_drunk
+
+## При какой доле здоровья Рэй достаёт чай и сколько он лечит.
+const TEA_AT := 0.3
+const TEA_HEAL := 40
+
+## Михару даёт с собой чай: хватает на один раз до святилища.
+var has_tea: bool = false
+var is_tea_spent: bool = false
 
 @onready var echo: EchoController = $EchoController
 
 
 func _ready() -> void:
 	health.died.connect(died.emit)
+	health.changed.connect(func(_current: int, _maximum: int) -> void: _drink_tea.call_deferred())
 	combat.hurtbox.handler = _receive_hit
 
 
@@ -30,8 +41,23 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	return combat.receive_hit(hit)
 
 
-func revive() -> void:
+## Святилище: всё, что тратится один раз, снова с Рэем.
+func refill() -> void:
 	combat.is_ash_spent = false
+	is_tea_spent = false
+
+
+func _drink_tea() -> void:
+	if not has_tea or is_tea_spent or health.current == 0 or health.current > health.maximum * TEA_AT:
+		return
+	is_tea_spent = true
+	health.heal(TEA_HEAL)
+	CombatEvents.sound_requested.emit(&"tea", global_position)
+	tea_drunk.emit()
+
+
+func revive() -> void:
+	refill()
 	combat.fill_arrows()
 	health.restore()
 	concentration.reset()

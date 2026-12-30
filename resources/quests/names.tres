@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"names"
+title = "Имена моря"
+giver = "Паромщик, Пристань паромщика"
+flags = Array[StringName]([&"quest_names/started", &"quest_names/sail", &"quest_names/gen", &"quest_names/fifth", &"drowning_deck/Umibozu", &"quest_names/done"])
+steps = Array[String](["Найти три дощечки с именами: Затонувший рынок, Сушильня сетей, Трюм. Потом вернуться к Паромщику.", "Плата принята. Корабль ждёт у западного края Пристани паромщика.", "Имя плотника найдено. Не хватает пятого: спросить Маску в Глазу бури.", "Все пять имён у Рэя. Выйти к Умибодзу на Тонущую палубу.", "Море названо. Идти на свет, на восток.", "Рэй впервые увидел рассвет."])

@@ -18,6 +18,9 @@ const MARK_Y := -52.0
 @export var leaves_with: StringName
 ## И ещё один флаг, после которого его здесь нет.
 @export var never_with: StringName
+## Уходит с первым флагом и возвращается со вторым: ночью порт пуст.
+@export var away_from: StringName
+@export var away_until: StringName
 ## Что написано рядом, если это не разговор.
 @export var hint: String
 
@@ -43,7 +46,8 @@ func is_here() -> bool:
 	var state := _room.state
 	return (appears_with.is_empty() or state.has_flag(appears_with)) \
 		and (leaves_with.is_empty() or not state.has_flag(leaves_with)) \
-		and (never_with.is_empty() or not state.has_flag(never_with))
+		and (never_with.is_empty() or not state.has_flag(never_with)) \
+		and (away_from.is_empty() or not state.has_flag(away_from) or state.has_flag(away_until))
 
 
 func get_dialogue() -> DialogueData:

@@ -40,6 +40,8 @@ func _draw() -> void:
 	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
 	_draw_echo(player.echo)
 	_draw_relics(Vector2(80, 46))
+	if player.has_tea:
+		_draw_tea(Vector2(81.0 + player.combat.relics.size() * 19.0, 46.0))
 	_draw_arrows(player.combat)
 	draw_texture(EMBLEM, Vector2(3, 9))
 	if save_manager == null: # в главах на двоих осколков нет
@@ -56,6 +58,19 @@ func _draw_relics(point: Vector2) -> void:
 		var is_spent := relic.id == RelicData.ASH and player.combat.is_ash_spent
 		draw_texture(relic.icon, point, Color(1, 1, 1, 0.3 if is_spent else 1.0))
 		point.x += 19.0
+
+
+## Чашка Михару: выпитая пуста до святилища.
+func _draw_tea(point: Vector2) -> void:
+	var alpha := 0.35 if player.is_tea_spent else 1.0
+	draw_rect(Rect2(point + Vector2(2.0, 6.0), Vector2(11.0, 7.0)), Color(0.9, 0.93, 0.96, alpha))
+	draw_rect(Rect2(point + Vector2(4.0, 13.0), Vector2(7.0, 2.0)), Color(0.6, 0.68, 0.78, alpha))
+	draw_rect(Rect2(point + Vector2(3.0, 6.0), Vector2(9.0, 2.0)), Color(0.5, 0.72, 0.36, alpha))
+	if player.is_tea_spent:
+		return
+	for i in 2: # пар
+		var y := fposmod(Time.get_ticks_msec() * 0.004 + i * 3.0, 6.0)
+		draw_rect(Rect2(point + Vector2(5.0 + i * 4.0, 5.0 - y), Vector2(1.0, 2.0)), Color(1.0, 1.0, 1.0, 0.8 - y * 0.13))
 
 
 ## Запас стрел: потраченные бледнее.

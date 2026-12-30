@@ -18,6 +18,9 @@ const SMITH_BONUS := 0.1
 ## Послушник доверил Эхо свою тайну: молчать вдвоём легче.
 const SILENCE := &"quest_silence/done"
 const SILENCE_BONUS := 10.0
+## Михару научила Рэя снова чувствовать вкус и даёт чай в дорогу.
+const RICE := &"quest_rice/done"
+const RICE_BONUS := 20
 
 @export var save_manager: SaveManager
 @export var player: Player
@@ -42,13 +45,20 @@ func _apply() -> void:
 	player.echo.can_soul_break = save_manager.state.has_ability(SOUL_BREAK)
 	player.echo.can_shield = save_manager.state.has_ability(PHANTOM_GUARD)
 	_apply_gifts()
-	player.health.set_maximum(_base_health + roundi(_get_bonus(BODY)))
-
 
 func _apply_gifts() -> void:
 	_apply_blade()
+	_apply_health()
 	player.echo.max_energy = player.echo.stats.max_energy + _get_bonus(ECHO) \
 		+ (SILENCE_BONUS if save_manager.state.has_flag(SILENCE) else 0.0)
+
+
+func _apply_health() -> void:
+	var is_fed := save_manager.state.has_flag(RICE)
+	player.has_tea = is_fed
+	var maximum := _base_health + roundi(_get_bonus(BODY)) + (RICE_BONUS if is_fed else 0)
+	if maximum != player.health.maximum:
+		player.health.set_maximum(maximum)
 
 
 func _apply_blade() -> void:

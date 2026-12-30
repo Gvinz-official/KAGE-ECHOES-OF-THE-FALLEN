@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rice"
+title = "Вкус риса"
+giver = "Михару, Чайная Михару"
+flags = Array[StringName]([&"quest_rice/started", &"quest_rice/done"])
+steps = Array[String](["Принести Михару рис из Амбара на Рисовых полях, соль с Затонувшего рынка и чай с Торговой улицы Пепельной деревни.", "Рэй вспомнил вкус. Здоровья больше на 20, а «Чай в дорогу» лечит один раз до святилища, когда сил мало."])

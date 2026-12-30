@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/decor/sky_by_flag.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/backgrounds/asagiri.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/backgrounds/asagiri_night.tscn" id="3"]
+
+[node name="PortBackground" type="Node2D"]
+script = ExtResource("1")
+flag = &"asagiri/night"
+until_flag = &"night_pier/Hayao"
+
+[node name="Before" parent="." instance=ExtResource("2")]
+
+[node name="After" parent="." instance=ExtResource("3")]

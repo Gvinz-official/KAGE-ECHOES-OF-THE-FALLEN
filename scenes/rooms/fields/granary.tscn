@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/objects/rice_bag.png" id="t_rice_bag"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/fields.tscn" id="bg_fields"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -131,3 +133,9 @@ text = "Мешков: триста. Зерна: —"
 [node name="LoftShards" parent="Objects" instance=ExtResource("shard_cluster")]
 position = Vector2(416, 128)
 amount = 24
+
+[node name="RiceBag" parent="Objects" instance=ExtResource("flag_item")]
+position = Vector2(560, 192)
+flag = &"quest_rice/rice"
+needs = &"quest_rice/started"
+texture = ExtResource("t_rice_bag")

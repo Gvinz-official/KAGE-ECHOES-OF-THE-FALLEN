@@ -21,7 +21,7 @@
 - Эхо появляется на месте Рэя и начинает туда, куда он смотрит, — решение разработчика.
 - Новая кнопка действия: если Эхо должно её повторять, добавить в `EchoRecording.RECORDED_BUTTONS`.
 - Любая логика бойца, зависящая от случайности или реального времени, сломает повтор Эхо.
-- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `InkHound`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`), арену держит `BossArena`.
+- Враги наследуют `Enemy` и меняют только решения (`_select_target`, `_choose_attack`, `_get_follow_up`, `_face`, `_attack_finished`). Боссы наследуют `Boss` (`FallenGuardian`, `BlindMaster`, `RedWidow`, `IronMonk`, `MirrorRonin`, `ShadowEmperor`, `Executioner`, `FestivalHost`, `CrystalVein`, `InkHound`, `HarvestMother`, `MaskDuelist`, `RainMask`, `DrownedCaptain`, `Umibozu`, `Hayao`), арену держит `BossArena`.
 - Общие правила против спама — в `Boss`: `_reads()` (третий одинаковый удар) и `is_steady()` (твёрд после оглушения). Наследник, который принимает удар в обход `super`, должен брать урон стойке из `_get_poise_damage()`. Проверяет `tests/test_spam.gd`.
 - Учебный двор: `training_yard` (`WorldGraph.intro_room`), таблички — `LessonBoard`, решётки — `LessonGate`. Подсказки о боссах — `LessonGuide.BOSS_LESSONS`.
 - Свет комнаты — `RoomLight` (лампы в `RoomDresser.LAMPS`), опоры фонарей и помостов — `Supports`: оба строятся сами при загрузке. Надписи в комнате ставить на `z_index` выше 1, иначе свет их затемнит.
@@ -59,6 +59,10 @@
 - Конец первой части: `StoryTrigger` (додзё опустело) → `InkJournal` → комната `dojo_ink` → `InkHound` + `MaskAlly` → `PartEnd` → `EndingScreen` (`EndingData.leaves_by` возвращает в игру). Последние слова боссов — флаги `words/…`, в тестах они уже стоят.
 - Когти: `AttackData.bleed` (кровь считает `Enemy`), `WeaponData.wall_light` и `wall_heavy` — удары со стены.
 - Нагината: `WeaponData.close_range` и `close_damage` — вплотную бьёт слабее.
+- Море (`scenes/rooms/sea/`): `SwingDeck` (доски качаются по тикам), `HandsCaller` → `SeaHands`, `DeckBreak` (палуба ломается, реи падают ступенями). После флага `drowning_deck/Umibozu` шторм кончается: `SkyByFlag`, `Rain.calm_flag`, `RegionData.calm_music`.
+- `Umibozu`: узел — это рука, лицо открывается, когда сбит кусок покрова (`get_shell_floor()`), имя называет «вверх». `Hayao`: полоса — хватка, ниже `get_grip_floor()` её опускает только парирование. Надпись победы — `EnemyData.victory`.
+- Порт (`scenes/rooms/asagiri/`): ночь — между флагами `asagiri/night` и `night_pier/Hayao`, людей прячут `Npc.away_from` и `away_until`. `RoofHunter` идёт по следу Рэя. `StillTrial` — стоять и не шевелиться. Кику — ребёнок, хозяйка чайной — Михару.
+- «Чай в дорогу» — `Player.has_tea`, пьётся сам, святилище возвращает через `Player.refill()`. Канабо: `AttackData.breaks_guard`.
 - Новым связям и комнатам в `world_graph.tres` давать свои id: при совпадении Godot молча берёт последнюю.
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
 - Хватка стены — в `MovementController._update_wall()`, работает и у Эхо. Потолок комнаты ставит `Room._add_lid()`.
@@ -72,7 +76,7 @@
 - Бойцов рисует `tools/art/rig.py`: `CLOTH` помнит ткань прошлого кадра по порядку рисования, поэтому число лент внутри анимации не менять. На мелких фигурах (`small`) — без тонких линий. Удар — 12 кадров по 4 на фазу, раскладывает `AttackRunner.get_frame()`.
 - «Подробная графика»: `FineArt` подменяет картинки внутри общих `SpriteFrames` листами `FineSheet` из `assets/characters_fine/` и включает родное разрешение экрана. Обычный и подробный лист рисует один запуск `characters.py` (около 5 минут на всех, `--fine` — только подробные): число кадров у них обязано совпадать. Кто берёт кадр без `AnimatedSprite2D`, зовёт `FineArt.refine()`.
 - Предметы: `tools/art/world.py` (мелкие) и `buildings.py` (крупные) на холсте `thing.py`, запуск один — `world.py`, 6 секунд. Он пишет и обычные картинки, и общий подробный лист `assets/props_fine/props.png`: `FineArt` подменяет им картинки в видеопамяти, поэтому новый предмет рисовать только через `make()`. Если разработчик заменил картинку своей, убрать её из `props.tres`.
-- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты, снег, дворец, поля, гавань. На тему 8 рядов, раскладка — в начале `RoomDresser`; `tiles_detail.tres` пишет `scenery.py`.
+- Анимации собирает `tools/art/frames.py` из `frames.json`. Ряд в тайлсете = тема: пепел, додзё, пещера, лес, город, шахты, снег, дворец, поля, гавань, корабль, порт. На тему 8 рядов, раскладка — в начале `RoomDresser`; `tiles_detail.tres` пишет `scenery.py`.
 - Фоны — `scenes/world/backgrounds/`, ветер и мерцание огней — `backdrop.gdshader`. Фон держать темнее и бледнее переднего плана, чтобы враги и платформы читались.
 - Импорт в одном потоке (`editor/import/use_multiple_threads`): в фоновом первый импорт изредка падал на шрифте проекта.
 - Язык: русский текст — он же ключ перевода, английский — `translations/en.po`. Новый или изменённый текст сразу перевести: `tests/test_language.gd` ищет пропуски и лишнее. Готовую надпись Godot переводит сам, собранную из частей — через `tr()` каждой части, рисованную (`draw_string`) — тоже. Выбор языка — `GameSettings.language`.
@@ -98,4 +102,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `asagiri`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

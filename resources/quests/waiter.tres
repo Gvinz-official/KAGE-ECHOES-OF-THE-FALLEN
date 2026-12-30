@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"waiter"
+title = "Кто ждал палача"
+giver = "Старик, Холм над портом"
+flags = Array[StringName]([&"quest_waiter/started", &"quest_waiter/knelt", &"quest_waiter/done"])
+steps = Array[String](["Старик ищет человека в белой маске. Поговорить с ним ещё раз.", "Меч лежит на земле. Встать рядом со стариком и не шевелиться.", "Старик не ударил. Палица его отца теперь у Рэя."])

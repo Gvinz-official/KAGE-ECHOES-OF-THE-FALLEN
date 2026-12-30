@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/yukari_bare.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(96, 64)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(2, 2, 62, 62, 66, 66, 66, 2, 62, 62, 66, 66, 130, 2, 62, 62, 66, 66, 194, 2, 60, 62, 68, 66, 256, 2, 60, 62, 68, 66, 318, 2, 62, 62, 66, 66, 382, 2, 62, 62, 66, 66, 446, 2, 62, 62, 66, 66),
+&"rest": PackedInt32Array(510, 2, 64, 62, 64, 66, 840, 2, 64, 60, 64, 68, 906, 2, 64, 60, 64, 68, 972, 2, 64, 60, 64, 68, 576, 2, 64, 62, 64, 66, 642, 2, 64, 62, 64, 66, 708, 2, 64, 62, 64, 66, 774, 2, 64, 62, 64, 66)
+})

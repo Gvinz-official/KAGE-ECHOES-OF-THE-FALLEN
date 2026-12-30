@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/boy.tres" id="boy"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("boy")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["Раз, два, три! Палач идёт! Кто не спрятался, тот колокольчик!", "Дядя, вы не играете. У вас маска ненастоящая."])

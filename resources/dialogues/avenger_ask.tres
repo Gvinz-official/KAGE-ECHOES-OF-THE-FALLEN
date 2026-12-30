@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/avenger.tres" id="avenger"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("avenger")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Жена. Два сына. Двадцать лет ношу им цветы.", "Их увёл человек в белой маске. Я обошёл все земли. Его нигде нет.", "Говорят, он умер. Тогда я подожду здесь. Мёртвые ведь приходят?"])
+forbids = Array[StringName]([&"quest_waiter/started"])
+sets = &"quest_waiter/started"

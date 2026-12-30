@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hayao_cut"
+animation = &"cut"
+startup = 24
+active = 5
+recovery = 42
+chain_delay = 42
+damage = 18
+poise_damage = 0
+knockback = Vector2(220, -80)
+hitstop = 6
+shake = 4.0
+concentration_gain = 0
+lunge_speed = 80.0
+hitbox = Rect2(-6, -50, 62, 50)

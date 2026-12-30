@@ -174,7 +174,7 @@ func test_letter_quest() -> void:
 	await manager.change_room(&"ferry_pier", &"east")
 	_check(not state.relics.has(RelicData.LETTER), "письмо выдано заранее")
 	await _talk(manager, "Tami")
-	_check(QuestData.find(&"letter").is_done(state), "О-Тами не дослушала")
+	_check(state.has_flag(&"quest_letter/done"), "О-Тами не дослушала")
 	var stand := manager.current_room.get_node("Objects/UnsentLetter") as Node2D
 	_player.place_at(stand.global_position + Vector2(0, -1), 1)
 	_idle()

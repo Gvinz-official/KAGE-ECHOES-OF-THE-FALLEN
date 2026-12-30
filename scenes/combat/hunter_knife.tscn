@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/hunter_knife.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="r"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="h"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hunter_knife.tres" id="hunter_knife"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/hunter_knife_returned.tres" id="hunter_knife_returned"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="hurt"]
+radius = 9.0
+
+[node name="HunterKnife" type="CharacterBody2D"]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("s")
+attack = ExtResource("hunter_knife")
+returned_attack = ExtResource("hunter_knife_returned")
+speed = 250.0
+return_speed = 400.0
+cast_sound = &"arrow"
+burst_sound = &"block"
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("r")
+target_mask = 16
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("h")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt")

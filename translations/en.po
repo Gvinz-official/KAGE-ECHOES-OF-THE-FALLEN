@@ -1654,8 +1654,8 @@ msgstr "PvP arena"
 msgid "Акира и Сэн идут на зов учителя. Проходите три главы вместе"
 msgstr "Akira and Sen seek their teacher. Three chapters together"
 
-msgid "Дерётесь друг против друга. Три арены, девять видов оружия"
-msgstr "Fight each other. Three arenas, nine weapons"
+msgid "Дерётесь друг против друга. Три арены, десять видов оружия"
+msgstr "Fight each other. Three arenas, ten weapons"
 
 msgid "Играть на одном устройстве"
 msgstr "Play on one device"
@@ -2455,9 +2455,6 @@ msgstr "Light the Lighthouse in the east and leave O-Tami's letter there."
 msgid "Маяк горит. Рассказать О-Тами на Пристани."
 msgstr "The lighthouse is lit. Tell O-Tami at the Pier."
 
-msgid "Письмо для Дзиро у Рэя. Ответа пока нет."
-msgstr "Rei carries the letter for Jiro. No answer yet."
-
 msgid "Последний корабль"
 msgstr "The Last Ship"
 
@@ -3219,3 +3216,627 @@ msgstr "Hold jump while falling and the wind will catch you."
 
 msgid "Собрано заново: 27. Привёл: Рэй."
 msgstr "Gathered: 27. Brought by Rei."
+
+msgid "Михару"
+msgstr "Miharu"
+
+msgid "Кику"
+msgstr "Kiku"
+
+msgid "Мальчик в маске"
+msgstr "Masked Boy"
+
+msgid "Хаяо"
+msgstr "Hayao"
+
+msgid "Старик у могилы"
+msgstr "Old Man at the Grave"
+
+msgid "Дзиро"
+msgstr "Jiro"
+
+msgid "Рыбак"
+msgstr "Fisherman"
+
+msgid "Лоточник"
+msgstr "Peddler"
+
+msgid "Мне нужно за море."
+msgstr "I have to cross the sea."
+
+msgid "Дальше этой пристани я не хожу. Там Умибодзу: море, которое помнит утонувших."
+msgstr "I don't go past this pier. Umibozu is out there: the sea that remembers the drowned."
+
+msgid "Его не убить. Его можно только назвать. По именам тех, кто в нём."
+msgstr "You can't kill it. You can only name it, by the names of those inside."
+
+msgid "Троих я знаю, где искать: Затонувший рынок, Сушильня сетей, Трюм."
+msgstr "I know where to look for three: the Sunken Market, the Net Loft, the Hold."
+
+msgid "Принеси имена. Тогда поговорим о плате."
+msgstr "Bring me the names. Then we'll talk about the fare."
+
+msgid "Имена вырезаны на дощечках. Гребцы так делали, чтобы жёны знали, кого ждать."
+msgstr "The names are cut into tablets. Rowers made them so their wives knew whom to wait for."
+
+msgid "Три имени. Хорошо. Теперь плата: с каждого по одной правде."
+msgstr "Three names. Good. Now the fare: one truth from each of you."
+
+msgid "Я не помню, скольких убил."
+msgstr "I don't remember how many I killed."
+
+msgid "Я помню, скольких он не убил. Одну."
+msgstr "I remember how many he didn't. One."
+
+msgid "…Дорого платите. Садитесь оба."
+msgstr "…You pay dearly. Get in, both of you."
+
+msgid "Корабль у западного края. Остальные имена море скажет само."
+msgstr "The ship is at the west end. The sea will tell you the other names itself."
+
+msgid "Писарь уплыл за море. На нашей лодке."
+msgstr "The Scribe crossed the sea. In our boat."
+
+msgid "Говори со стариком. Меня он уже возил."
+msgstr "Talk to the old man. He's carried me before."
+
+msgid "Дощечка. «Косукэ, гребец. Пока видно берег, гребу»."
+msgstr "A tablet. \"Kosuke, rower. While I can see the shore, I row.\""
+
+msgid "Дощечка под сетью. «О-Фуми. Сплела сто сетей, последнюю — себе»."
+msgstr "A tablet under the net. \"O-Fumi. Wove a hundred nets, the last one for herself.\""
+
+msgid "Одна дощечка на двоих. «Тацу и Мацу. Не разделять»."
+msgstr "One tablet for two. \"Tatsu and Matsu. Do not separate.\""
+
+msgid "Вырезано прямо в борту. «Гэн, плотник. Строил этот корабль. Простите за течь»."
+msgstr "Carved into the hull. \"Gen, shipwright. I built this ship. Sorry about the leak.\""
+
+msgid "Держись рей, а не поручней. Поручни врут."
+msgstr "Hold on to the yards, not the rails. The rails lie."
+
+msgid "И не слушай, если позовут по имени. Это не тебя."
+msgstr "And don't listen if they call a name. It isn't yours."
+
+msgid "Тихо как. Слышишь? В трюме стучат."
+msgstr "So quiet. Hear that? Someone is knocking in the hold."
+
+msgid "Спустись. Там ещё одно имя, я его не знаю."
+msgstr "Go down. There's one more name there. I don't know it."
+
+msgid "Четыре. Нужно пятое."
+msgstr "Four. We need a fifth."
+
+msgid "Где его искать?"
+msgstr "Where do I look for it?"
+
+msgid "Нигде. Я его двадцать лет ношу. Сота, семь лет."
+msgstr "Nowhere. I've carried it for twenty years. Sota, seven years old."
+
+msgid "Он отдал мне место в лодке."
+msgstr "He gave me his place in the boat."
+
+msgid "Назови его ты. Мне море не поверит: я-то доплыла."
+msgstr "You say it. The sea won't believe me. I made it across."
+
+msgid "Рубить канаты умею. Говорить с морем — нет. Это тебе."
+msgstr "I can cut ropes. I can't talk to the sea. That part is yours."
+
+msgid "Сота бы сказал: «Ну вот, а ты боялась»."
+msgstr "Sota would have said, \"See? And you were scared.\""
+
+msgid "Двадцать лет не заходил сюда. Тут середина. Дальше только оно."
+msgstr "Twenty years since I came this far. This is the middle. Beyond is only that."
+
+msgid "Когда волна склонится, подойди к лицу и назови. Не бойся: оно ждёт этого больше тебя."
+msgstr "When the wave bows, go up to the face and name it. Don't be afraid. It wants this more than you do."
+
+msgid "Что это… на небе?"
+msgstr "What is that… in the sky?"
+
+msgid "Рассвет. Ты что, никогда…"
+msgstr "Dawn. Have you never…"
+
+msgid "Там, где я был, его не было."
+msgstr "There wasn't one where I was."
+
+msgid "…Смотри. Он короткий."
+msgstr "…Look, then. It doesn't last."
+
+msgid "Асагири. Тут живые. Я подожду у лодки: мне здесь холодно."
+msgstr "Asagiri. The living are here. I'll wait by the boat. I feel cold here."
+
+msgid "Рисом пахнет. Я в чайную. Не отставай и никого не пугай."
+msgstr "I smell rice. I'm going to the tea house. Keep up, and don't scare anyone."
+
+msgid "Обратно — в любой день. Море теперь тихое."
+msgstr "I can take you back any day. The sea is quiet now."
+
+msgid "Знаешь, что оно сказало мне, когда легло? «Спасибо, что пришли»."
+msgstr "Know what it told me when it lay down? \"Thank you for coming.\""
+
+msgid "Странно. Моя собака на всех лает. А на вас и ухом не повела."
+msgstr "Strange. My dog barks at everyone. She didn't so much as twitch at you."
+
+msgid "И пара изо рта нет. Вы… проходите, проходите."
+msgstr "And I can't see your breath. You… go on, please, go on."
+
+msgid "Данго! Горячие! Господин, попробуйте! …Ну как?"
+msgstr "Dango! Hot dango! Try one, sir! …Well?"
+
+msgid "Никак."
+msgstr "Nothing."
+
+msgid "Обидно. Все хвалят."
+msgstr "That hurts. Everybody likes them."
+
+msgid "Раз, два, три! Палач идёт! Кто не спрятался, тот колокольчик!"
+msgstr "One, two, three! The executioner's coming! If you're not hiding, you're the bell!"
+
+msgid "Дядя, вы не играете. У вас маска ненастоящая."
+msgstr "You can't play, mister. Your mask isn't a real one."
+
+msgid "Вы не по правилам стоите. Надо в колодец и молчать."
+msgstr "You're standing wrong. You have to get in the well and keep quiet."
+
+msgid "Кто придумал эту игру?"
+msgstr "Who made this game up?"
+
+msgid "Девочка с моря. Давно. Она ещё маму мою учила."
+msgstr "A girl from the sea. Long ago. She taught my mom."
+
+msgid "А почему от вас пар не идёт? …А. Вот. Это журавль, бумажный."
+msgstr "Why don't you make steam when you talk? …Oh. Here. It's a crane. A paper one."
+
+msgid "Чтобы было не так темно там, у вас."
+msgstr "So it isn't so dark there, where you live."
+
+msgid "Журавль боится воды. А темноты не боится, я проверяла."
+msgstr "The crane is afraid of water. But not of the dark. I checked."
+
+msgid "Дзиро? Вам письмо."
+msgstr "Jiro? I have a letter for you."
+
+msgid "Это почерк матери… «Маяк горит. Ужин на столе»."
+msgstr "That's my mother's hand… \"The lighthouse is lit. Supper is on the table.\""
+
+msgid "Мне пятьдесят. А ей там всё сорок. Я теперь старше её, представляете?"
+msgstr "I'm fifty. And over there she's still forty. I'm older than her now, can you imagine?"
+
+msgid "Отнесите ответ. Он короткий: «Иду. Дую на суп»."
+msgstr "Take her my answer. It's short: \"On my way. Blowing on the soup.\""
+
+msgid "Внуки спрашивают, на что я смотрю по вечерам. На маяк, говорю. Его видно."
+msgstr "My grandchildren ask what I watch in the evenings. The lighthouse, I say. You can see it."
+
+msgid "Мать осталась за морем. Я писал, да корабли не ходят."
+msgstr "My mother stayed across the sea. I wrote, but no ships sail."
+
+msgid "Вам ответ."
+msgstr "You have an answer."
+
+msgid "…«Иду. Дую на суп». Всегда так говорил. Всегда опаздывал."
+msgstr "…\"On my way. Blowing on the soup.\" He always said that. And he was always late."
+
+msgid "Ничего. Я подогрею."
+msgstr "Never mind. I'll warm it up."
+
+msgid "Заходите, дует. К окну садитесь."
+msgstr "Come in, there's a draft. Sit by the window."
+
+msgid "Я мёртвый."
+msgstr "I'm dead."
+
+msgid "Вижу. Мёртвые хотя бы не торгуются."
+msgstr "I can see that. At least the dead don't haggle."
+
+msgid "Не ешьте из вежливости. Вкуса ведь нет?"
+msgstr "Don't eat to be polite. You can't taste it, can you?"
+
+msgid "Принесите оттуда рис, соль и чай, который помните. Сварю по-вашему."
+msgstr "Bring me rice, salt and a tea you remember, from over there. I'll cook it your way."
+
+msgid "Рис с полей, соль из гавани. А чай… чай ищите там, где вы жили."
+msgstr "Rice from the fields, salt from the harbor. And the tea… look for it where you used to live."
+
+msgid "Рис есть. Соль есть. А чай чей?"
+msgstr "Rice, yes. Salt, yes. And whose tea is this?"
+
+msgid "Саё. Она ждала меня с ним каждый вечер."
+msgstr "Sayo's. She waited for me with it every evening."
+
+msgid "Дождалась?.. Пейте, пока горячий."
+msgstr "Did you always come home?.. Drink while it's hot."
+
+msgid "Не всегда. …Горько."
+msgstr "Not always. …It's bitter."
+
+msgid "Вот. Значит, вернулся вкус. Я вам с собой налью."
+msgstr "There. Then your taste is back. I'll pour you some for the road."
+
+msgid "Тише. В порту охотник. Спрашивает про мертвеца."
+msgstr "Quiet. There's a hunter in port. He's asking about a dead man."
+
+msgid "Он хороший человек, Хаяо. Поэтому и опасный."
+msgstr "He's a good man, Hayao. That's why he's dangerous."
+
+msgid "За занавеской лестница на крышу. И не убивайте его. Он живой."
+msgstr "There's a ladder to the roof behind the curtain. And don't kill him. He's alive."
+
+msgid "Крышей, скорее! Я скажу, что вы ушли не заплатив."
+msgstr "The roof, hurry! I'll say you left without paying."
+
+msgid "Здесь тепло."
+msgstr "It's warm here."
+
+msgid "Так оставайтесь."
+msgstr "Then stay."
+
+msgid "Меня уже ждали однажды."
+msgstr "Someone waited for me once."
+
+msgid "…Чай хоть берите. Кончится — налью ещё."
+msgstr "…Take the tea, at least. When it runs out, I'll pour more."
+
+msgid "Ваша чашка у окна. Я её никому не даю."
+msgstr "Your cup is by the window. I don't give it to anyone else."
+
+msgid "Садись. Рис горячий."
+msgstr "Sit. The rice is hot."
+
+msgid "Ты сняла маску."
+msgstr "You took off the mask."
+
+msgid "В ней есть неудобно."
+msgstr "It's hard to eat in it."
+
+msgid "Писарь был тут неделю назад. Ушёл в холмы, за чаем."
+msgstr "The Scribe was here a week ago. He went to the hills, for tea."
+
+msgid "Утром пойдём. А пока ешь. Или делай вид."
+msgstr "We'll go in the morning. For now, eat. Or pretend to."
+
+msgid "Поговори с хозяйкой. Она на тебя смотрит так, будто ты гость."
+msgstr "Talk to the owner. She looks at you as if you were a guest."
+
+msgid "Он учил меня шесть лет. «Найди мёртвого, пока он не нашёл тебя»."
+msgstr "He taught me for six years. \"Find the dead man before he finds you.\""
+
+msgid "Ты нашла. Почему не ударила?"
+msgstr "You found me. Why didn't you strike?"
+
+msgid "…Рис остыл. Дорога в холмы откроется, когда сойдёт туман."
+msgstr "…The rice is cold. The road to the hills will open when the fog lifts."
+
+msgid "Туман ещё стоит. Доем и пойдём."
+msgstr "The fog hasn't lifted yet. I'll finish eating and we'll go."
+
+msgid "Ни следов, ни дыхания. Так я тебя и нашёл."
+msgstr "No footprints, no breath. That's how I found you."
+
+msgid "Ты живой."
+msgstr "You're alive."
+
+msgid "А ты нет. Стой ровно, это быстро."
+msgstr "And you aren't. Stand still, it'll be quick."
+
+msgid "Я не стану тебя убивать."
+msgstr "I won't kill you."
+
+msgid "Тогда ты проиграешь."
+msgstr "Then you'll lose."
+
+msgid "…Рука не держит. Двадцать лет держала."
+msgstr "…My hand won't hold it. It held for twenty years."
+
+msgid "Кто там, в тени? Я знаю эту походку."
+msgstr "Who's that in the shadow? I know that walk."
+
+msgid "Здравствуй, учитель."
+msgstr "Hello, teacher."
+
+msgid "Я учил её драться. Чтобы она убила тебя."
+msgstr "I taught her to fight. So that she could kill you."
+
+msgid "Что же ты медлишь, девочка?"
+msgstr "What are you waiting for, girl?"
+
+msgid "Меч я ещё подниму. Но не на тебя."
+msgstr "I'll pick up my sword again. But not against you."
+
+msgid "Я шёл за чудовищем. А оно носит с собой бумажного журавля."
+msgstr "I was tracking a monster. And it carries a paper crane."
+
+msgid "Живого ты пожалел. Мёртвые так не умеют. Кто же ты тогда?"
+msgstr "You spared the living. The dead can't do that. Then what are you?"
+
+msgid "Жена. Два сына. Двадцать лет ношу им цветы."
+msgstr "My wife. Two sons. Twenty years I've brought them flowers."
+
+msgid "Их увёл человек в белой маске. Я обошёл все земли. Его нигде нет."
+msgstr "A man in a white mask led them away. I've walked every land. He's nowhere."
+
+msgid "Говорят, он умер. Тогда я подожду здесь. Мёртвые ведь приходят?"
+msgstr "They say he died. Then I'll wait here. The dead do come, don't they?"
+
+msgid "…Ты?"
+msgstr "…You?"
+
+msgid "Я не помню их. Но это был я."
+msgstr "I don't remember them. But it was me."
+
+msgid "Стой. Не шевелись."
+msgstr "Stand there. Don't move."
+
+msgid "Чего тебе? Ты уже второй раз смотришь на эту могилу."
+msgstr "What do you want? That's the second time you've looked at this grave."
+
+msgid "Сказать правду и положить меч"
+msgstr "Tell the truth and lay down the sword"
+
+msgid "Промолчать"
+msgstr "Say nothing"
+
+msgid "Не могу."
+msgstr "I can't."
+
+msgid "Двадцать лет точил. А рука не идёт."
+msgstr "Twenty years I've sharpened it. And my hand won't move."
+
+msgid "Я подожду."
+msgstr "I can wait."
+
+msgid "Нет. Хватит нам обоим ждать."
+msgstr "No. We've both waited long enough."
+
+msgid "Возьми палицу моего отца. Ею ломали двери, а не людей."
+msgstr "Take my father's club. It was made to break doors, not people."
+
+msgid "Завтра опять приду. Но уже просто с цветами."
+msgstr "I'll come again tomorrow. But only with flowers."
+
+msgid "Имена моря"
+msgstr "Names of the Sea"
+
+msgid "Паромщик, Пристань паромщика"
+msgstr "Ferryman, Ferry Pier"
+
+msgid "Найти три дощечки с именами: Затонувший рынок, Сушильня сетей, Трюм. Потом вернуться к Паромщику."
+msgstr "Find three name tablets: the Sunken Market, the Net Loft, the Hold. Then return to the Ferryman."
+
+msgid "Плата принята. Корабль ждёт у западного края Пристани паромщика."
+msgstr "The fare is paid. The ship waits at the west end of the Ferry Pier."
+
+msgid "Имя плотника найдено. Не хватает пятого: спросить Маску в Глазу бури."
+msgstr "The shipwright's name is found. The fifth is missing: ask the Mask in the Eye of the Storm."
+
+msgid "Все пять имён у Рэя. Выйти к Умибодзу на Тонущую палубу."
+msgstr "Rei has all five names. Go out to Umibozu on the Drowning Deck."
+
+msgid "Море названо. Идти на свет, на восток."
+msgstr "The sea has been named. Follow the light, east."
+
+msgid "Рэй впервые увидел рассвет."
+msgstr "Rei saw the dawn for the first time."
+
+msgid "Порт живых"
+msgstr "Port of the Living"
+
+msgid "Паромщик, Утренняя пристань"
+msgstr "Ferryman, Morning Pier"
+
+msgid "Маска ушла на запах риса. Найти её в чайной Михару, за Рыбным рынком."
+msgstr "The Mask followed the smell of rice. Find her in Miharu's tea house, past the Fish Market."
+
+msgid "Писарь ушёл в холмы. Поговорить с Михару и дождаться утра."
+msgstr "The Scribe went to the hills. Talk to Miharu and wait for morning."
+
+msgid "В порту охотник на мёртвых. Уйти через крышу чайной."
+msgstr "A hunter of the dead is in port. Leave by the tea house roof."
+
+msgid "Хаяо ждёт на Ночном пирсе. Он живой: обезоружить, а не убить."
+msgstr "Hayao waits on the Night Pier. He's alive: disarm him, don't kill him."
+
+msgid "Хаяо узнал Маску. Поговорить с ней в чайной."
+msgstr "Hayao recognized the Mask. Talk to her in the tea house."
+
+msgid "Дорога в холмы откроется, когда сойдёт туман."
+msgstr "The road to the hills will open when the fog lifts."
+
+msgid "Вкус риса"
+msgstr "The Taste of Rice"
+
+msgid "Михару, Чайная Михару"
+msgstr "Miharu, Miharu's Tea House"
+
+msgid "Принести Михару рис из Амбара на Рисовых полях, соль с Затонувшего рынка и чай с Торговой улицы Пепельной деревни."
+msgstr "Bring Miharu rice from the Granary in the Rice Fields, salt from the Sunken Market and tea from Market Street in the Ash Village."
+
+msgid "Рэй вспомнил вкус. Здоровья больше на 20, а «Чай в дорогу» лечит один раз до святилища, когда сил мало."
+msgstr "Rei remembered taste. Health is up by 20, and the Tea for the Road heals once per shrine rest when he is weak."
+
+msgid "Кто ждал палача"
+msgstr "Awaiting the Headsman"
+
+msgid "Старик, Холм над портом"
+msgstr "Old Man, the Hill above the Port"
+
+msgid "Старик ищет человека в белой маске. Поговорить с ним ещё раз."
+msgstr "The old man is looking for a man in a white mask. Talk to him again."
+
+msgid "Меч лежит на земле. Встать рядом со стариком и не шевелиться."
+msgstr "The sword is on the ground. Stand beside the old man and don't move."
+
+msgid "Старик не ударил. Палица его отца теперь у Рэя."
+msgstr "The old man didn't strike. His father's club now belongs to Rei."
+
+msgid "Дзиро ответил. Отнести письмо О-Тами на Пристань паромщика."
+msgstr "Jiro answered. Take the letter to O-Tami at the Ferry Pier."
+
+msgid "О-Тами получила ответ."
+msgstr "O-Tami got her answer."
+
+msgid "Место в лодке"
+msgstr "A Place in the Boat"
+
+msgid "— Тут одно место. Я постою."
+msgstr "\"There's one place left. I'll stand.\""
+
+msgid "— Ты же утонешь."
+msgstr "\"But you'll drown.\""
+
+msgid "— Я умею плавать. Садись."
+msgstr "\"I can swim. Get in.\""
+
+msgid "Он не умел."
+msgstr "He couldn't."
+
+msgid "Вечерний чай"
+msgstr "Evening Tea"
+
+msgid "— Ты поздно. Служба?"
+msgstr "\"You're late. Duty?\""
+
+msgid "— Служба."
+msgstr "\"Duty.\""
+
+msgid "— Руки ледяные. Садись, остынет."
+msgstr "\"Your hands are ice. Sit, it'll cool.\""
+
+msgid "Две чашки"
+msgstr "Two Cups"
+
+msgid "— Что ты делаешь на службе?"
+msgstr "\"What do you do on duty?\""
+
+msgid "— Провожаю людей."
+msgstr "\"I see people off.\""
+
+msgid "— Хорошая работа. Далеко?"
+msgstr "\"That's good work. Far?\""
+
+msgid "— Далеко."
+msgstr "\"Far.\""
+
+msgid "Море без берега"
+msgstr "Shoreless Sea"
+
+msgid "Асагири, порт живых"
+msgstr "Asagiri, Port of the Living"
+
+msgid "Палуба в шторм"
+msgstr "Storm Deck"
+
+msgid "Лес мачт"
+msgstr "Forest of Masts"
+
+msgid "Глаз бури"
+msgstr "Eye of the Storm"
+
+msgid "Брюхо корабля"
+msgstr "Belly of the Ship"
+
+msgid "Тонущая палуба"
+msgstr "Sinking Deck"
+
+msgid "Утренняя пристань"
+msgstr "Morning Pier"
+
+msgid "Рыбный рынок"
+msgstr "Fish Market"
+
+msgid "Чайная Михару"
+msgstr "Miharu's Tea House"
+
+msgid "Дорога на холм"
+msgstr "Hill Road"
+
+msgid "Крыши порта"
+msgstr "Port Rooftops"
+
+msgid "Ночной пирс"
+msgstr "Night Pier"
+
+msgid "Канабо"
+msgstr "Kanabo"
+
+msgid "Проламывает щиты и чужой блок"
+msgstr "Smashes shields and guards"
+
+msgid "Умибодзу"
+msgstr "Umibozu"
+
+msgid "Море названо"
+msgstr "The sea has been named"
+
+msgid "Хаяо, охотник на мёртвых"
+msgstr "Hayao, Hunter of the Dead"
+
+msgid "Охотник опустил меч"
+msgstr "The hunter lowered his sword"
+
+msgid "Косукэ, гребец"
+msgstr "Kosuke, the rower"
+
+msgid "О-Фуми, что плела сети"
+msgstr "O-Fumi, who wove nets"
+
+msgid "Тацу и Мацу, братья"
+msgstr "Tatsu and Matsu, brothers"
+
+msgid "Гэн, корабельный плотник"
+msgstr "Gen, the ship's carpenter"
+
+msgid "Сота, семь лет"
+msgstr "Sota, seven years old"
+
+msgid "Вверх — назвать имя"
+msgstr "Up — speak the name"
+
+msgid "Стойте. Ни шага, ни удара."
+msgstr "Stand still. Not a step, not a strike."
+
+msgid "Волна показала лицо. Подойдите к нему и нажмите {up}"
+msgstr "The wave shows its face. Go to it and press {up}"
+
+msgid "Он живой, его не ранить. {block} в миг удара выбьет меч"
+msgstr "He is alive and will not bleed. {block} at the moment of impact disarms him"
+
+msgid "Дальше только оно."
+msgstr "Beyond this, only it."
+
+msgid "Воздух в трюме чужой. Кто-то копил его для последнего."
+msgstr "The air in the hold is not yours. Someone was saving it for the last one."
+
+msgid "Кто на рее, тот видит берег первым. Никто не видел."
+msgstr "Who stands on the yard sees the shore first. No one did."
+
+msgid "Здесь тихо. Здесь оно спит."
+msgstr "It is quiet here. Here it sleeps."
+
+msgid "Корабль построен на сорок мест. Течёт с первого дня."
+msgstr "Built for forty. Leaking since the first day."
+
+msgid "С этой крыши видно оба берега."
+msgstr "Both shores can be seen from this roof."
+
+msgid "Асагири. Кто сошёл на берег, тот дома."
+msgstr "Asagiri. Whoever steps ashore is home."
+
+msgid "Ночью здесь ждут тех, кто не вернулся с утра."
+msgstr "At night they wait here for those who left in the morning."
+
+msgid "Чай всем. Вопросы — после второй чашки."
+msgstr "Tea for all. Questions after the second cup."
+
+msgid "Рыба сегодняшняя. Цены вчерашние. Заходите завтра."
+msgstr "Today's fish. Yesterday's prices. Come tomorrow."
+
+msgid "Трое. Имена вырезаны одной рукой, без спешки."
+msgstr "Three of them. The names were carved by one hand, unhurried."
+
+msgid "Медленное и тяжёлое: ломает щиты и стойку врага.\nПарировать труднее. Эхо бьёт сильнее, но стоит дороже."
+msgstr "Slow and heavy: breaks enemy shields and stance.\nParrying is harder. The Echo hits harder but costs more."
+
+msgid "Письмо для Дзиро у Рэя. Искать его за морем."
+msgstr "Rei carries the letter for Jiro. Look for him across the sea."

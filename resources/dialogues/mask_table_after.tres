@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari.tres" id="yukari"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0)
+lines = Array[String](["Он учил меня шесть лет. «Найди мёртвого, пока он не нашёл тебя».", "Ты нашла. Почему не ударила?", "…Рис остыл. Дорога в холмы откроется, когда сойдёт туман."])
+requires = Array[StringName]([&"night_pier/Hayao"])
+forbids = Array[StringName]([&"asagiri/done"])
+sets = &"asagiri/done"

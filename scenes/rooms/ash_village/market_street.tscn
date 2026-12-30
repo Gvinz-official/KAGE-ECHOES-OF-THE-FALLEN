@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/objects/tea_tin.png" id="t_tea_tin"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_r1ec8"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="2_113i2"]
 [ext_resource type="Texture2D" path="res://assets/props/house.png" id="3_p3hb0"]
@@ -166,3 +168,9 @@ text = "За печатью — лес. Она держится, пока стр
 [node name="WallShards" parent="Objects" instance=ExtResource("9_2namv")]
 position = Vector2(1568, 128)
 amount = 35
+
+[node name="TeaTin" parent="Objects" instance=ExtResource("flag_item")]
+position = Vector2(912, 288)
+flag = &"quest_rice/tin"
+needs = &"quest_rice/started"
+texture = ExtResource("t_tea_tin")

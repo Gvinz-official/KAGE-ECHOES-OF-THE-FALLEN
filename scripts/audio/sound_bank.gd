@@ -28,6 +28,7 @@ const VOLUMES: Dictionary[StringName, float] = {
 	&"straw": -11.0, &"splash": -12.0, &"lullaby": -8.0, &"blade_break": -5.0, &"water_wheel": -16.0,
 	&"tide": -9.0, &"ship_bell": -7.0, &"spout": -8.0, &"roof_crack": -8.0, &"roof_break": -3.0, &"grab": -6.0, &"swing_claws": -11.0,
 	&"swing_fan": -11.0, &"swing_fan_heavy": -9.0, &"bow_shot": -9.0, &"arrow_stuck": -10.0, &"ink": -7.0, &"hound": -6.0, &"howl": -4.0,
+	&"sea_roar": -4.0, &"sea_sigh": -7.0, &"name_bell": -5.0, &"disarm": -5.0, &"swing_kanabo": -8.0, &"tea": -9.0, &"mast_crack": -4.0,
 	&"ui_move": -14.0, &"ui_confirm": -10.0,
 }
 

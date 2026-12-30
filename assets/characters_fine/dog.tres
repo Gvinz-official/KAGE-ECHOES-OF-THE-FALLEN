@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FineSheet" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fine_sheet.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters_fine/dog.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+zoom = 2
+frame_size = Vector2i(64, 48)
+cells = Dictionary[StringName, PackedInt32Array]({
+&"idle": PackedInt32Array(902, 2, 62, 28, 36, 64, 966, 2, 62, 28, 36, 64, 518, 2, 62, 30, 36, 62, 1030, 2, 62, 28, 36, 64, 1094, 2, 62, 28, 36, 64, 582, 2, 62, 30, 36, 64, 1158, 2, 62, 28, 36, 66, 646, 2, 62, 30, 36, 64),
+&"rest": PackedInt32Array(1222, 2, 62, 28, 36, 64, 1286, 2, 62, 28, 36, 64, 710, 2, 62, 30, 36, 62, 1350, 2, 62, 28, 36, 64, 1414, 2, 62, 28, 36, 64, 774, 2, 62, 30, 36, 64, 1478, 2, 62, 28, 36, 66, 838, 2, 62, 30, 36, 64),
+&"wag": PackedInt32Array(2, 2, 62, 50, 36, 46, 66, 2, 58, 50, 40, 46, 126, 2, 62, 50, 36, 46, 190, 2, 68, 50, 30, 46, 260, 2, 62, 50, 36, 46, 324, 2, 58, 50, 40, 46, 384, 2, 62, 50, 36, 46, 448, 2, 68, 50, 30, 46)
+})

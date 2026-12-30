@@ -1,10 +1,16 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/mountains.png" id="mountains"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/village_far.png" id="village_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/village_near.png" id="village_near"]
+[ext_resource type="Shader" path="res://resources/world/backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="lamps"]
+shader = ExtResource("backdrop")
+shader_parameter/flicker = 0.4
 
 [node name="OutdoorBackground" type="Node2D" unique_id=254618441]
 z_index = -100
@@ -17,6 +23,18 @@ repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Sky"]
 texture = ExtResource("sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 20)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-3, 0)
+modulate = Color(0.62, 0.55, 0.85, 0.6)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
 centered = false
 
 [node name="Mountains" type="Parallax2D" parent="."]
@@ -36,6 +54,7 @@ repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="VillageFar"]
+material = SubResource("lamps")
 texture = ExtResource("village_far")
 centered = false
 
@@ -57,6 +76,7 @@ repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="VillageNear"]
+material = SubResource("lamps")
 texture = ExtResource("village_near")
 centered = false
 

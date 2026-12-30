@@ -1,17 +1,32 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/palace.png" id="palace"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/rays.png" id="rays"]
 
 [node name="PalaceBackground" type="Node2D"]
 z_index = -100
 
 [node name="Wall" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.5, 0.5)
-repeat_size = Vector2(384, 256)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(768, 384)
 repeat_times = 5
+modulate = Color(0.74, 0.7, 0.8, 1)
 
 [node name="Sprite" type="Sprite2D" parent="Wall"]
 texture = ExtResource("palace")
+centered = false
+
+[node name="Rays" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 0.2)
+scroll_offset = Vector2(0, -30)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(1, 0)
+modulate = Color(1, 0.45, 0.4, 0.2)
+
+[node name="Sprite" type="Sprite2D" parent="Rays"]
+texture = ExtResource("rays")
 centered = false
 
 [node name="Motes" type="Parallax2D" parent="."]

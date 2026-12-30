@@ -260,7 +260,7 @@ Press Start 2P: лицензия OFL, текст в `assets/fonts/OFL.txt`, уд
 - **Украшения комнаты** — картинки из `assets/props/` в узле `Decor`. Трава, камни и тени на плитках
   появляются сами при запуске, в редакторе видны простые плитки.
 - **Новый персонаж** — `characters.py` рисует картинку, затем `python3 tools/art/frames.py имя` собирает анимации.
-- **Перерисовать всё заново** — `python3 tools/art/world.py` (нужны Python, numpy и Pillow).
+- **Перерисовать всё заново** — `python3 tools/art/world.py` (предметы) и `python3 tools/art/scenery.py` (плитки и фоны; можно по частям: `scenery.py forest`). Нужны Python, numpy и Pillow.
   Это перезапишет файлы в `assets/`, в том числе ваши замены.
 
 ### Свет и опоры

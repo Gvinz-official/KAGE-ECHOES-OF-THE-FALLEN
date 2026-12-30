@@ -1,7 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/mines_far.png" id="mines_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/rays.png" id="rays"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/mines_near.png" id="mines_near"]
+[ext_resource type="Shader" path="res://resources/world/backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="glow"]
+shader = ExtResource("backdrop")
+shader_parameter/flicker = 0.35
+shader_parameter/speed = 0.35
 
 [node name="MinesBackground" type="Node2D"]
 z_index = -100
@@ -13,7 +20,20 @@ repeat_size = Vector2(512, 512)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Wall"]
+material = SubResource("glow")
 texture = ExtResource("mines_far")
+centered = false
+
+[node name="Rays" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.45, 0.2)
+scroll_offset = Vector2(0, -40)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(1.5, 0)
+modulate = Color(0.65, 0.5, 1, 0.18)
+
+[node name="Sprite" type="Sprite2D" parent="Rays"]
+texture = ExtResource("rays")
 centered = false
 
 [node name="Pillars" type="Parallax2D" parent="."]
@@ -23,6 +43,7 @@ repeat_size = Vector2(720, 512)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Pillars"]
+material = SubResource("glow")
 texture = ExtResource("mines_near")
 centered = false
 

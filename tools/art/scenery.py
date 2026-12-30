@@ -1,0 +1,696 @@
+"""Плитки и фоны. Запуск из корня: python3 tools/art/scenery.py [имя функции ...]
+
+Всё, что стоит на заднем плане, сначала лепится как рельеф (карта высот) и
+освещается с той стороны, где луна, а уже потом сводится к короткой палитре.
+Поэтому камни, горы и крыши получаются объёмными, а не плоскими силуэтами.
+"""
+import math, random, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from world import BAYER, T, THEMES, crystal, edge_tile, noise, platform, seed, tones, tree, tuft
+
+BG = 'assets/backgrounds/'
+SIZE = 128  # сторона куска фактуры: 8 на 8 клеток
+
+
+# --- Общее --------------------------------------------------------------------
+def fbm(h, w, scale, octaves=4, stretch=1.0):
+    """Шум из крупных и мелких пятен, тоже бесшовный."""
+    v = sum(noise(h, w, max(scale / 2 ** k, .6), stretch) * .52 ** k for k in range(octaves))
+    lo, hi = np.percentile(v, 1), np.percentile(v, 99)
+    return np.clip((v - lo) / (hi - lo), 0, 1)
+
+
+def slope(height, side=1, step=1):
+    """Насколько место повёрнуто к свету. side: 1 — свет справа сверху, -1 — слева."""
+    return height - np.roll(height, (step, -side * step), (0, 1))
+
+
+def bayer(h, w):
+    return np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
+
+
+def steps(v, n):
+    """0..1 -> n ступеней с решёткой на границах."""
+    return np.clip(np.floor(v * n + bayer(*v.shape)), 0, n) / n
+
+
+def tint(rgb, color, amount, n=10):
+    k = steps(np.clip(amount, 0, 1), n)[..., None]
+    return rgb * (1 - k) + np.array(color, float) * k
+
+
+def more(colors, n):
+    """Плавная палитра из n тонов по нескольким опорным."""
+    at = np.linspace(0, len(colors) - 1, n)
+    return [tuple(int(np.interp(a, range(len(colors)), [c[k] for c in colors])) for k in range(3)) for a in at]
+
+
+def save(name, rgb, alpha=None):
+    a = np.clip(rgb, 0, 255).astype(np.uint8)
+    if alpha is not None: a = np.dstack([a, np.clip(alpha, 0, 255).astype(np.uint8)])
+    Image.fromarray(a).save(BG + name)
+
+
+# --- Плитки -------------------------------------------------------------------
+def stones(count, squash=1.3):
+    """Дикий камень: высота рельефа, расстояние до шва, номер камня."""
+    s = SIZE; pts = np.random.rand(count, 2) * s
+    y, x = np.mgrid[0:s, 0:s] + .5
+    x = x + (noise(s, s, 9) - .5) * 7; y = y + (noise(s, s, 9) - .5) * 7
+    d = []
+    for px, py in pts:
+        dx, dy = np.abs(x - px) % s, np.abs(y - py) % s
+        d.append(np.hypot(np.minimum(dx, s - dx), np.minimum(dy, s - dy) * squash))
+    d = np.array(d); order = np.argsort(d, axis=0); near = np.take_along_axis(d, order[:2], 0)
+    return near[1] - near[0], order[0]
+
+
+def bricks(rows, wide):
+    """Кладка: камни разной ширины, у некоторых сбиты углы."""
+    s = SIZE; edge = np.zeros((s, s)); own = np.zeros((s, s), int); cuts = [0]
+    while cuts[-1] < s: cuts.append(cuts[-1] + random.choice(rows))
+    cuts[-1] = s
+    if s - cuts[-2] < min(rows) - 2: cuts.pop(-2)
+    n = 0
+    for y0, y1 in zip(cuts, cuts[1:]):
+        x = start = random.randrange(s)
+        while x < start + s:
+            w = min(random.randint(*wide), start + s - x)
+            if start + s - x - w < wide[0] * .6: w = start + s - x
+            n += 1
+            for yy in range(y0, y1):
+                xs = np.arange(w); e = np.minimum(np.minimum(xs, w - 1 - xs), min(yy - y0, y1 - 1 - yy))
+                edge[yy, (x + xs) % s] = e; own[yy, (x + xs) % s] = n
+            x += w
+    return edge * 1.7 + (noise(s, s, 3) - .5) * 2.4, own
+
+
+def masonry(edge, own, pal, crack, bevel=5.0, rough=1.0):
+    s = SIZE; tone = np.random.rand(own.max() + 1)[own]
+    tilt = (np.random.rand(own.max() + 1)[own] - .5); y, x = np.mgrid[0:s, 0:s]
+    body = np.clip(edge / bevel, 0, 1) ** .6
+    grain = fbm(s, s, 7, 4)
+    height = body * 5 + grain * 5.5 * rough
+    v = .34 + slope(height, -1) * .15 + (tone - .5) * .3 + (fbm(s, s, 34, 2) - .5) * .3 + tilt * (grain - .5) * .4
+    chip = noise(s, s, 2.2) > .93; v = v - chip * .16
+    line = np.abs(noise(s, s, 15) - .5) < .012; v = np.where(line & (noise(s, s, 18) > .55), v - .22, v)  # трещины
+    out = tones(np.clip(v, 0, 1), more(pal, 7), .55).astype(float)
+    seam = edge < 1.3; out[seam] = np.array(crack) * (1 + .25 * (grain[seam, None] - .5))
+    return out, height, seam
+
+
+def boards():
+    s = SIZE; pal = more([(24, 16, 25), (40, 27, 34), (56, 38, 42), (78, 53, 53)], 7); v = np.zeros((s, s)); seam = np.zeros((s, s), bool); nail = seam.copy()
+    y = 0
+    while y < s:
+        h = random.choice([7, 8, 9, 10]); h = s - y if s - y - h < 7 else h
+        grain = noise(s, s, 1.3, 11)[:h]; ring = np.sin(noise(s, s, 12, 5)[:h] * 38)
+        v[y:y + h] = .42 + random.uniform(-.13, .13) + (grain - .5) * .28 + ring * .07
+        v[y + 1] += .2; v[y + h - 1] -= .14; seam[y] = True
+        for joint in (random.randrange(s), random.randrange(s)):
+            seam[y:y + h, joint] = True; v[y + 1:y + h, (joint + 1) % s] += .14
+            for dx in (-3, 4): nail[y + h // 2, (joint + dx) % s] = True
+        if random.random() < .6:  # сучок
+            kx, ky = random.randrange(s), y + h // 2; v[ky - 1:ky + 2, [(kx + q) % s for q in range(-2, 3)]] -= .2
+        y += h
+    out = tones(np.clip(v, 0, 1), pal, .5); out[seam] = (14, 9, 17); out[nail] = (112, 90, 84)
+    return out.astype(float)
+
+
+def face(theme):
+    """Фактура толщи для темы: общая кладка и своя примета места."""
+    if theme == 1: return boards()
+    s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
+    if theme in (0, 4, 7): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
+    else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45}[theme])
+    big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
+    def spill(where, colors, soft=.2):
+        """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
+        k = np.clip(where / soft, 0, 1); m = k > b * .95 + .02
+        out[m] = tones(np.clip(.45 + slope(height, -1) * .16 + (big - .5) * .5, 0, 1), colors, .6)[m]
+    if theme == 0:
+        spill(big - .74, [(15, 14, 25), (24, 23, 36), (34, 33, 48)])  # копоть
+    elif theme == 2:
+        glint = (noise(s, s, 1.2) > .985) & lit & ~seam; out[glint] = (104, 140, 200)
+        spill(big - .8, [(20, 30, 54), (28, 46, 74), (44, 74, 108)])  # сырость
+    elif theme == 3:
+        spill((big - .62) * .7 + (np.roll(seam, 2, 0) | np.roll(seam, 3, 0) | np.roll(seam, 4, 0)) * .16 * (big > .4) + (noise(s, s, 2) - .5) * .16, [(16, 32, 35), (24, 48, 46), (37, 68, 56), (62, 98, 70)], .3)
+        for _ in range(7):  # корни
+            x, y = random.randrange(s), random.randrange(s)
+            for q in range(random.randint(30, 80)):
+                x += random.choice([-1, 0, 0, 1]); y += 1; out[y % s, x % s] = (64, 52, 50); out[y % s, (x + 1) % s] = (26, 20, 26)
+    elif theme == 4:
+        red = np.random.rand(own.max() + 1)[own] > .86; out[red & ~seam] = out[red & ~seam] * (1.42, .9, .95)
+        spill(big - .8, [(18, 12, 25), (27, 18, 34), (38, 26, 44)])
+    elif theme == 5:
+        vein = np.abs(fbm(s, s, 26, 4) - .5); m = (vein < .03) & (fbm(s, s, 16, 3) > .56)
+        out[m & (b < .7)] = (70, 54, 132); out[m & (vein < .012)] = (112, 94, 192); out[m & (vein < .005) & (b > .6)] = (206, 194, 255)
+    elif theme == 6:
+        spill((big - .5) * .8 + (np.roll(seam, 2, 0) | np.roll(seam, 3, 0)) * .24 - .13, [(56, 80, 118), (80, 110, 150), (112, 144, 180), (158, 188, 214)], .3)
+    elif theme == 7:
+        gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
+        spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    return np.clip(out, 0, 255)
+
+
+PALS = [  # тона камня от тени к свету и цвет шва
+    ([(17, 17, 29), (30, 30, 45), (46, 46, 64), (68, 68, 90), (100, 100, 124)], (10, 9, 18)), None,
+    ([(14, 15, 30), (25, 27, 49), (39, 43, 71), (58, 65, 100), (86, 100, 142)], (8, 8, 18)),
+    ([(13, 17, 25), (23, 30, 36), (36, 46, 50), (54, 66, 66), (82, 96, 88)], (8, 10, 16)),
+    ([(19, 13, 26), (34, 24, 40), (52, 37, 55), (74, 53, 72), (108, 78, 92)], (11, 8, 17)),
+    ([(17, 14, 28), (30, 26, 46), (45, 40, 66), (66, 60, 94), (98, 90, 134)], (9, 7, 17)),
+    ([(19, 26, 46), (34, 46, 72), (52, 70, 102), (78, 102, 138), (118, 146, 180)], (11, 15, 29)),
+    ([(14, 10, 21), (25, 18, 33), (38, 28, 46), (56, 40, 60), (84, 60, 78)], (7, 5, 12)),
+]
+
+
+def blade(theme, kind):
+    """Тёмная трава и камни ПЕРЕД героем: низкие, чтобы не прятать ноги целиком."""
+    im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); th = THEMES[theme]; dark = tuple(int(c * .55) for c in th['top'][0]); mid = tuple(int(c * .8) for c in th['top'][1])
+    if theme in (0, 2, 3, 6):
+        for _ in range(7 + kind * 3):
+            x, h, b = random.randint(0, 15), random.randint(2, 6), random.choice([-2, -1, 1, 2])
+            d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=random.choice([dark, dark, mid]))
+    else:
+        for _ in range(2 + kind):
+            x, w, h = random.randint(1, 12), random.randint(2, 5), random.randint(1, 4)
+            d.polygon([(x, 15), (x + 1, 15 - h), (x + w - 1, 15 - h), (x + w + 1, 15)], fill=dark); d.line([x + 1, 15 - h, x + w - 1, 15 - h], fill=mid)
+    return np.array(im)
+
+
+def tiles():
+    """tiles.png — простые плитки для редактора, tiles_detail.png — то, что видно в игре.
+    На тему 8 рядов: столбцы 0–7 фактура; 8–23 кромки (5 вариантов, ряды 0–4);
+    ряд 5: столбцы 8–10 тень в толще, 11–13 трава перед героем; ряды 6–7: 8–17 мелочи."""
+    seed(11); n = len(THEMES); rows = 8 * T
+    base = np.zeros((T * n, T * 20, 4), np.uint8); det = np.zeros((rows * n, T * 24, 4), np.uint8)
+    for r, th in enumerate(THEMES):
+        th = dict(th); tex = face(r); o = r * rows; det[o:o + SIZE, :SIZE] = np.dstack([tex, np.full((SIZE, SIZE), 255)])
+        for m in range(16):
+            for v in range(5):
+                under = tex[16:32, 16:32].astype(np.uint8); im, a = edge_tile(m, th, r, under); a = a.astype(float); im = im.astype(float)
+                yy, xx = np.mgrid[0:T, 0:T]; shade = np.zeros((T, T))  # мягкая тень под кромкой: камень «уходит» под неё
+                if m & 1: shade = np.maximum(shade, np.clip(1 - (yy - 4) / 6, 0, 1) * .5)
+                if m & 4: shade = np.maximum(shade, np.clip(1 - (15 - yy) / 7, 0, 1) * .6)
+                if m & 8: shade = np.maximum(shade, np.clip(1 - xx / 5, 0, 1) * .35)
+                if m & 2: shade = np.maximum(shade, np.clip(1 - (15 - xx) / 5, 0, 1) * .35)
+                shade = steps(shade, 6); soft = a < .5; im[soft] = (7, 6, 14); a = np.where(soft, shade, 1)
+                det[o + v * T:o + v * T + T, (8 + m) * T:(9 + m) * T] = np.dstack([im, a * 255])
+                if v == 0: base[r * T:r * T + T, m * T:m * T + T] = np.dstack([im * a[..., None] + under * (1 - a[..., None]), np.full((T, T), 255)])
+        for k in range(3): base[r * T:r * T + T, (16 + k) * T:(17 + k) * T] = platform(k, th, r)
+        for k, alpha in enumerate((70, 135, 195)): det[o + 5 * T:o + 6 * T, (8 + k) * T:(9 + k) * T] = (7, 6, 14, alpha)
+        for k in range(3): det[o + 5 * T:o + 6 * T, (11 + k) * T:(12 + k) * T] = blade(r, k)
+        for q in (6, 7):
+            for k in range(10): det[o + q * T:o + q * T + T, (8 + k) * T:(9 + k) * T] = tuft(r, k)
+    Image.fromarray(base).save('assets/tilesets/tiles.png'); Image.fromarray(det).save('assets/tilesets/tiles_detail.png')
+    with open('resources/tilesets/tiles_detail.tres', 'w') as f:
+        f.write('[gd_resource type="TileSet" format=3]\n\n[ext_resource type="Texture2D" path="res://assets/tilesets/tiles_detail.png" id="1"]\n\n[sub_resource type="TileSetAtlasSource" id="a"]\ntexture = ExtResource("1")\n')
+        for y in range(8 * n):
+            for x in range(24):
+                if det[y * T:y * T + T, x * T:x * T + T, 3].any(): f.write(f'{x}:{y}/0 = 0\n')
+        f.write('\n[resource]\nsources/0 = SubResource("a")\n')
+
+
+# --- Небо ---------------------------------------------------------------------
+def heaven(name, sd, stops, moon, halo, clouds, stars=170, power=1.0, craters=True, eclipse=None):
+    """Небо с луной и подсвеченными ею облаками. moon: x, y, радиус, цвета."""
+    seed(sd); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]; mx, my, mr, mc = moon
+    im = tones((y / h) ** power + (fbm(h, w, 40, 2, 3) - .5) * .05, more(stops, 14), 1).astype(float)
+    dx = (x - mx + w / 2) % w - w / 2; d = np.hypot(dx, y - my)
+    im = tint(im, halo, np.exp(-np.clip(d - mr, 0, None) / (mr * 1.5)) * .62, 14)
+    for _ in range(stars):
+        sx, sy = random.randrange(w), int(random.random() ** 1.5 * 240)
+        if d[sy, sx] > mr * 2:
+            c = random.choice([(80, 84, 126), (128, 134, 178), (206, 212, 240)]); im[sy, sx] = c
+            if c[0] > 200 and random.random() < .3: im[sy, [sx - 1, (sx + 1) % w]] = im[[max(sy - 1, 0), sy + 1], sx] = (92, 98, 142)
+    disk = d < mr
+    if eclipse: im[d < mr + 3] = eclipse; im[disk] = mc[0]
+    else:
+        ball = np.sqrt(np.clip(1 - (d / mr) ** 2, 0, 1)); f = fbm(h, w, mr * .32, 4)
+        v = .3 + ball * .5 + (f - .5) * .75 + (slope(f, 1) * 1.6 if craters else 0) + (dx - (y - my)) / mr * .1
+        im[disk] = tones(np.clip(v, 0, 1), more(mc, 8), .6)[disk]
+    band = np.exp(-((y - clouds['y']) / clouds['h']) ** 2); den = fbm(h, w, 26, 5, 3.2) * band
+    body = np.clip((den - clouds.get('cut', .5)) * 4, 0, 1)
+    glow = np.exp(-d / 230) * .75; v = np.clip(.18 + slope(den, 1 if mx > w / 2 else -1, 2) * 3.2 * (1 + glow * 2) + glow * .5 + den * .15, 0, 1)
+    m = body > bayer(h, w) * .9 + .05; im[m] = tones(v, more(clouds['pal'], 8), .8)[m]
+    save(name, im)
+
+
+def clouds():
+    """Плывущий слой облаков: белёсый, цвет даёт сцена фона."""
+    seed(6); h, w = 220, 960; y = np.mgrid[0:h, 0:w][0]
+    den = fbm(h, w, 24, 5, 3.6) * np.sin(np.clip(y / h, 0, 1) * math.pi) ** .8
+    v = np.clip(.45 + slope(den, 1, 2) * 3 + (den - .5) * .5, 0, 1); a = steps(np.clip((den - .46) * 3, 0, 1), 8)
+    save('clouds.png', tones(v, more([(110, 110, 130), (180, 180, 200), (255, 255, 255)], 7), .8), a * 150)
+
+
+def fog():
+    seed(3); w, h = 960, 160; y = np.mgrid[0:h, 0:w][0] / h; n = fbm(h, w, 20, 4, 4)
+    v = np.clip(n * 1.1 - .05, 0, 1) * np.sin(np.clip(y, 0, 1) * math.pi) ** 1.3
+    out = tones(np.clip(.4 + slope(n, 1, 2) * 2.4, 0, 1), more([(104, 90, 136), (128, 112, 158), (166, 150, 192)], 5), .7)
+    save('fog.png', out, steps(v, 9) * 100)
+
+
+def rays():
+    """Косые лучи: белый слой, цвет и силу даёт сцена."""
+    seed(9); w, h = 960, 520; y, x = np.mgrid[0:h, 0:w]; u = (x + y * .5) % w; v = np.zeros((h, w))
+    for _ in range(13):
+        c, wd, p = random.uniform(0, w), random.uniform(9, 42), random.uniform(.3, 1); d = np.abs((u - c + w / 2) % w - w / 2); v += np.clip(1 - d / wd, 0, 1) * p
+    v = np.clip(v, 0, 1) * np.clip(1 - y / h, 0, 1) ** .9
+    save('rays.png', np.full((h, w, 3), 255.), steps(v, 12) * 120)
+
+
+# --- Горы ---------------------------------------------------------------------
+def peaks(name, sd, h, base, amp, pal, cap, haze, fade, pines=None, side=1, snow_line=26, cover=1.0):
+    """Гряда: склоны с гранями, снег на вершинах, лес у подножия."""
+    seed(sd); w = 960; xs = np.arange(w); ridge = np.full(w, float(base))
+    for k, a in ((2, .4), (5, .42), (9, .2), (19, .09), (43, .04)):
+        u = (xs / w * k + random.random()) % 1; ridge += (np.abs(u - .5) * 4 - 1) * amp * a
+    ridge += (noise(4, w, 3)[0] - .5) * 5; y = np.mgrid[0:h, 0:w][0]; mask = y > ridge
+    deep = y - ridge  # грани тянутся от гребня вниз, немного наискось
+    f = fbm(h, w, 34, 5, .8); folds = 1 - np.abs(2 * f - 1); wide = np.gradient(np.convolve(np.r_[ridge[-8:], ridge, ridge[:8]], np.ones(17) / 17, 'valid'))
+    facing = np.clip(wide * side, -1.2, 1.2) * np.exp(-np.clip(deep, 0, None) / 90)
+    v = np.clip(.36 + facing * .26 + slope(folds, side, 2) * 2.3 + (f - .5) * .16, 0, 1)
+    rgb = tones(v, more(pal, 9), .7).astype(float)
+    line = snow_line + (fbm(h, w, 9, 3) - .5) * 40 - np.clip(ridge - base, -60, 200) * .55 + facing * 12
+    s = mask & (deep < line * cover) & (v > .2); rgb[s] = tones(np.clip(v * 1.1 + .08, 0, 1), more(cap, 7), .7)[s]
+    rgb = tint(rgb, haze, np.clip((y - fade[0]) / (fade[1] - fade[0]), 0, 1) ** 1.1 * fade[2], 14)
+    im = np.dstack([rgb, mask * 255.])
+    if pines:
+        img = Image.fromarray(im.astype(np.uint8)); d = ImageDraw.Draw(img)
+        for row, (py, size, body, rim) in enumerate(pines):
+            hill = py + np.interp(xs, np.linspace(0, w, 9), [*(q := [random.uniform(-14, 14) for _ in range(8)]), q[0]])
+            for i in range(int(w / (size * .42))):
+                x = random.randrange(w); fir(d, x, hill[x] + 3, size * random.uniform(.6, 1.2), body, rim, w)
+            for x in range(w): d.line([x, hill[x], x, h], fill=body)
+        im = np.array(img).astype(float)
+        for py, size, body, rim in pines: im[..., :3] = tint(im[..., :3], haze, np.clip((y - py - 10) / 110, 0, 1) * .85, 12)
+    save(name, im[..., :3], im[..., 3])
+
+
+def fir(d, x, y, h, body, rim, w):
+    for off in (-w, 0, w):
+        if not -h < x + off < w + h: continue
+        for q in range(int(h)):
+            u = q / h; r = (u * .3 * h) * (.55 + .45 * ((q % 5) / 4)) + .5; yy = y - h + q
+            d.line([x + off - r, yy, x + off + r, yy], fill=body)
+            if q % 5 == 4 or r > 2: d.point([(x + off + r, yy)], fill=rim)
+
+
+# --- Дома ---------------------------------------------------------------------
+class Sheet:
+    """Полотно с полями по бокам: что вылезло за край, выйдет с другой стороны."""
+    def __init__(s, w, h, m=190):
+        s.w, s.h, s.m = w, h, m; s.im = Image.new('RGBA', (w + 2 * m, h)); s.d = ImageDraw.Draw(s.im); s.glow = Image.new('L', s.im.size); s.g = ImageDraw.Draw(s.glow)
+
+    def rect(s, x0, y0, x1, y1, c): 
+        if x1 >= x0 and y1 >= y0: s.d.rectangle([round(x0) + s.m, round(y0), round(x1) + s.m, round(y1)], fill=c); s.g.rectangle([round(x0) + s.m, round(y0), round(x1) + s.m, round(y1)], fill=0)  # заслонил свет
+
+    def light(s, x0, y0, x1, y1, c, k=255): s.rect(x0, y0, x1, y1, c); s.g.rectangle([round(x0) + s.m, round(y0), round(x1) + s.m, round(y1)], fill=k)
+    def line(s, pts, c, width=1): s.d.line([(x + s.m, y) for x, y in pts], fill=c, width=width)
+    def poly(s, pts, c): s.d.polygon([(x + s.m, y) for x, y in pts], fill=c); s.g.polygon([(x + s.m, y) for x, y in pts], fill=0)
+    def dot(s, x, y, c): s.d.point((round(x) + s.m, round(y)), fill=c)
+
+    @staticmethod
+    def _fold(a, w, m):
+        out = a[:, m:m + w].copy()
+        for part, at in ((a[:, :m], slice(w - m, w)), (a[:, m + w:], slice(0, m))):
+            if a.ndim == 2: out[:, at] = np.maximum(out[:, at], part)
+            else: k = part[..., 3] > 0; out[:, at][k] = part[k]
+        return out
+
+    def finish(s, name, haze, fade, rim, power=.5, side=1, warm=(255, 140, 70), glow=1.0, grain=9):
+        a = s._fold(np.array(s.im), s.w, s.m).astype(float); rgb, al = a[..., :3], a[..., 3] > 0; h, w = al.shape; y = np.mgrid[0:h, 0:w][0]
+        rgb = rgb * (1 + (fbm(h, w, 12, 4)[..., None] - .5) * grain / 24)  # потёртости
+        edge = al & ~np.roll(al, (1, -side), (0, 1)); rgb[edge] = rgb[edge] * (1 - power) + np.array(rim) * power
+        rgb = tint(rgb, haze, np.clip((y - fade[0]) / (fade[1] - fade[0]), 0, 1) * fade[2], 14)
+        if glow:
+            big = Image.fromarray(s._fold(np.array(s.glow), s.w, s.m)); tiled = Image.new('L', (w * 3, h)); [tiled.paste(big, (k * w, 0)) for k in range(3)]
+            g = sum(np.array(tiled.filter(ImageFilter.GaussianBlur(r)))[:, w:2 * w] / 255. * k for r, k in ((4, .5), (13, .8))); rgb = rgb + steps(np.clip(g * glow, 0, .6), 14)[..., None] * np.array(warm) * .8
+        save(name, rgb, al * 255.)
+
+
+def tiled_roof(s, cx, y, w, h, p, k=1.0):
+    """Изогнутая черепичная крыша: ряды черепицы, конёк, загнутые углы, тень под свесом."""
+    hw = w / 2; over = 5 * k; dark, body, light, rim = p['roof']
+    for x in range(int(-hw - over), int(hw + over) + 1):
+        u = abs(x) / (hw + over); top = y - h * (1 if u < .3 else max(0, 1 - (u - .3) / .7) ** 1.7) - (max(0, u - .82) / .18) ** 2 * 5 * k; low = y - (max(0, u - .7) / .3) ** 2 * 6 * k
+        turn = x / hw * .5 + .5; tile = (x + 999) % max(3, int(4 * k))
+        for yy in range(int(top), int(low) + 1):
+            t = yy - top; c = body if turn > .32 else dark
+            if tile == 0: c = dark
+            elif tile == 1 and turn > .45: c = light
+            if int(low - yy) % max(3, int(4 * k)) == 0 and tile != 1: c = dark
+            if t < 1: c = rim if x > -hw * .3 else light
+            if yy >= int(low): c = light if tile else dark
+            s.dot(cx + x, yy, c)
+    s.rect(cx - hw * .32, y - h - 2 * k, cx + hw * .32, y - h, light); s.line([(cx - hw * .32, y - h - 2 * k), (cx + hw * .32, y - h - 2 * k)], rim)
+    for t in (-1, 1): s.rect(cx + t * hw * .32 - 1.5 * k, y - h - 4 * k, cx + t * hw * .32 + 1.5 * k, y - h, body); s.dot(cx + t * hw * .32 + k, y - h - 4 * k, rim)
+
+
+def storey(s, x0, y0, x1, y1, p, k=1.0, lit=.35, rail=True):
+    """Этаж: столбы, бумажные окна, перила."""
+    dark, mid, light = p['wall']; w = x1 - x0; s.rect(x0, y0, x1, y1, mid); s.rect(x0, y0, x0 + w * .22, y1, dark)
+    n = max(2, round(w / (15 * k))); cell = w / n; top = y0 + (y1 - y0) * .3; low = y1 - (y1 - y0) * .2
+    for q in range(n):
+        a, b = x0 + q * cell + 2 * k, x0 + (q + 1) * cell - 2 * k
+        if random.random() < .78:
+            on = random.random() < lit and p['lit']
+            if on: c = random.choice(p['lit']); s.light(a, top, b, low, c, 200); s.rect(a, top, b, top + (low - top) * .35, tuple(int(v * .82) for v in c))
+            else: s.rect(a, top, b, low, p['paper']); s.rect(a, top, a + 1, low, dark)
+            bars = max(2, round((b - a) / (4 * k)))
+            for z in range(1, bars): s.line([(a + (b - a) * z / bars, top), (a + (b - a) * z / bars, low)], dark)
+            s.line([(a, (top + low) / 2), (b, (top + low) / 2)], dark)
+            if on and random.random() < .16: mxp = (a + b) / 2; s.rect(mxp - 2 * k, low - 7 * k, mxp + 2 * k, low, dark); s.rect(mxp - k, low - 10 * k, mxp + k, low - 7 * k, dark)  # чья-то тень
+    for q in range(n + 1): s.rect(x0 + q * cell - k * .5, y0, x0 + q * cell + k * .5, y1, p['beam'][0]); s.line([(x0 + q * cell + k * .5 + .5, y0), (x0 + q * cell + k * .5 + .5, y1)], p['beam'][1])
+    s.rect(x0, y0, x1, y0 + 3 * k, (8, 6, 14))  # тень от крыши
+    if rail:
+        s.line([(x0 - 3 * k, low + k), (x1 + 3 * k, low + k)], light); s.rect(x0 - 3 * k, y1 - k, x1 + 3 * k, y1, p['beam'][0]); s.line([(x0 - 3 * k, y1 - k), (x1 + 3 * k, y1 - k)], p['beam'][1])
+        for q in np.arange(x0 - 3 * k, x1 + 3 * k, 4 * k): s.line([(q, low + k), (q, y1)], p['beam'][0])
+
+
+def house(s, cx, y, w, floors, p, k=1.0, lit=.35, spire=False, shrink=.84, ruined=False):
+    for q in range(floors):
+        h = random.uniform(25, 31) * k; storey(s, cx - w * .4, y - h, cx + w * .4, y, p, k, lit, q > 0 or floors > 1)
+        tiled_roof(s, cx, y - h + k, w, (11 if q < floors - 1 else 19) * k, p, k); y -= h + (7 if q < floors - 1 else 19) * k; w *= shrink
+    if ruined:  # провал в крыше
+        bx = cx + random.uniform(-.15, .25) * w; hole = [(bx - 9 * k, y - 4), (bx + 11 * k, y - 4), (bx + 6 * k, y + 9 * k), (bx + k, y + 6 * k), (bx - 3 * k, y + 12 * k)]; s.poly(hole, (0, 0, 0, 0))
+        for t in (-4, 1, 6): s.line([(bx + t * k, y - 2 * k), (bx + t * k - 2, y + 10 * k)], p['beam'][0])
+    if spire:
+        s.line([(cx, y + 3), (cx, y - 26 * k)], p['roof'][2], max(1, int(k)))
+        for z in range(5): r = (4.5 - z * .7) * k; s.line([(cx - r, y - (5 + z * 4) * k), (cx + r, y - (5 + z * 4) * k)], p['roof'][3])
+    return y
+
+
+def yard(s, base, p, h):
+    """Земля под домами: бугры, забор, трава."""
+    dark = p['ground']; w = s.w; ys = base + np.interp(np.arange(w), np.linspace(0, w, 13), [*(q := [random.uniform(-3, 5) for _ in range(12)]), q[0]])
+    x = 0
+    while x < w:
+        if random.random() < .45:
+            n = random.randint(4, 11)
+            for q in range(n):
+                if x + q * 7 < w: b = 15 + random.randint(-4, 2); s.rect(x + q * 7, base - b, x + q * 7 + 4, base + 4, p['beam'][0]); s.line([(x + q * 7 + 4, base - b), (x + q * 7 + 4, base + 4)], p['beam'][1])
+            s.line([(x, base - 10), (min(x + n * 7, w), base - 9)], p['beam'][1]); x += n * 7
+        x += random.randint(30, 130)
+    for x in range(w):
+        s.line([(x, ys[x]), (x, h)], dark)
+        if random.random() < .7: s.line([(x, ys[x]), (x + random.randint(-2, 2), ys[x] - random.randint(2, 7))], random.choice([dark, p['beam'][1]]))
+
+
+def dry_tree(s, x, y, l, body):
+    tree(s.d, x + s.m, y, l, -1.57 + random.uniform(-.2, .2), l * .22, body)
+
+
+def village():
+    seed(14); s = Sheet(960, 300); p = dict(wall=[(38, 31, 60), (50, 41, 76), (74, 62, 104)], roof=[(38, 31, 62), (54, 45, 84), (72, 61, 106), (112, 98, 150)], beam=[(34, 28, 56), (68, 57, 98)], lit=[(150, 92, 90)], paper=(60, 50, 88), ground=(44, 36, 68))
+    yard(s, 236, p, 300)
+    for i in range(10):
+        x = i * 96 + 48 + random.uniform(-14, 14)
+        if random.random() < .55: dry_tree(s, x + 46, 240, 19, (40, 33, 62))
+        if i == 3: house(s, x, 237, 72, 5, p, .74, .1, True)
+        else: house(s, x, 238, random.uniform(60, 82), random.choice([1, 1, 2]), p, .82, .1, ruined=random.random() < .5)
+    s.finish('village_far.png', (84, 66, 108), (190, 285, .8), (140, 126, 184), .5, glow=.5)
+    seed(19); s = Sheet(960, 300); p = dict(wall=[(17, 14, 30), (27, 22, 42), (50, 42, 70)], roof=[(17, 15, 31), (30, 26, 48), (46, 40, 70), (98, 90, 138)], beam=[(13, 11, 24), (46, 37, 58)], lit=[(226, 134, 74), (204, 104, 58)], paper=(38, 33, 58), ground=(17, 14, 29))
+    yard(s, 238, p, 300)
+    for i in range(6):
+        x = i * 160 + 80 + random.uniform(-12, 12)
+        if i % 2: dry_tree(s, x + 78, 243, 31, (18, 15, 30))
+        if i in (1, 4): house(s, x, 240, 108, 5, p, 1.08, .24, True)
+        else: house(s, x, 241, random.uniform(110, 136), random.choice([1, 2]), p, 1.2, .3, ruined=i in (0, 3))
+    s.finish('village_near.png', (52, 41, 74), (232, 300, .7), (132, 124, 180), .5)
+
+
+def ash_sky():
+    heaven('sky.png', 5, [(8, 8, 22), (14, 14, 34), (24, 22, 52), (42, 34, 72), (72, 51, 88), (116, 72, 92), (158, 96, 94)], (640, 92, 37, [(118, 118, 160), (176, 176, 206), (222, 222, 238), (252, 252, 255)]), (92, 92, 158), dict(y=165, h=95, cut=.46, pal=[(26, 23, 54), (46, 40, 82), (78, 68, 118), (132, 118, 168), (196, 184, 218)]))
+    peaks('mountains.png', 8, 300, 116, 62, [(27, 24, 54), (44, 38, 78), (66, 57, 106), (100, 88, 144)], [(74, 70, 118), (124, 120, 172), (188, 186, 224)], (92, 70, 112), (120, 285, .92), [(206, 26, (42, 35, 70), (74, 64, 110)), (238, 34, (32, 27, 56), (62, 54, 94))])
+
+
+# --- Лес ----------------------------------------------------------------------
+def bamboo(name, sd, count, wide, pal, haze, amount, tufts, canopy, tall=520):
+    """Стволы круглые, с коленцами; кроны густые и свисают сверху."""
+    seed(sd); s = Sheet(960, tall, 60); d = s.d; ramp5 = more(pal, 5)
+    def spray(x, y, k, tone):  # ветка с узкими листьями
+        side = random.choice([-1, 1]); ex, ey = x + side * random.uniform(8, 24) * k, y - random.uniform(-4, 12) * k; s.line([(x, y), (ex, ey)], ramp5[1])
+        for _ in range(7):
+            lx, ly = x + (ex - x) * random.uniform(.4, 1.1), y + (ey - y) * random.uniform(.4, 1.1); l = random.uniform(6, 13) * k; a = random.uniform(.15, 1.25); dx, dy = math.cos(a) * l * random.choice([side, side, -side]), math.sin(a) * l; c = random.choice(tone)
+            s.poly([(lx, ly), (lx + dx * .45 + 1, ly + dy * .35 - 1), (lx + dx, ly + dy), (lx + dx * .45, ly + dy * .6 + 1)], c)
+    for _ in range(canopy): y = random.random() ** 1.6 * 120 - 14; spray(random.randrange(960), y, 1 + max(wide) / 18, ramp5[0:3])
+    for i in range(count):
+        x = (i + random.uniform(.1, .9)) * 960 / count; lean = random.uniform(-.07, .07); t = random.choice(wide); joint = random.randint(0, 40); gap = 34 + t * 3; phase = random.random() * 6
+        for y in range(tall):
+            cx = int(x + lean * (tall - y) * .8 + math.sin(y / 170 + phase) * t * .5); ring = (y + joint) % gap
+            for q in range(t):
+                u = (q + .5) / t; k = [0, 1, 2, 4, 3, 1][min(5, int(u * 6))] if t > 4 else [0, 2, 3, 2][min(3, int(u * 4))]
+                if ring == 0: k = 4
+                elif ring in (1, 2): k = 0
+                elif ring < 7 and k > 0: k -= 1
+                elif (q * 7 + y // 9 * 5 + i) % 23 == 0: k = max(0, k - 1)
+                s.dot(cx + q, y, ramp5[k])
+            if ring in (0, gap - 1): s.dot(cx - 1, y, ramp5[1]); s.dot(cx + t, y, ramp5[2])
+        for _ in range(tufts): spray(x + lean * 300, random.randint(10, 300), 1 + t / 12, ramp5[1:4])
+    s.finish(name, haze, (120, 430, amount), pal[-1], .35, glow=0, grain=6)
+
+
+def grove():
+    """Дальний холм с тропой, тории и фонарями: за бамбуком есть куда уходить."""
+    seed(56); s = Sheet(960, 520); h = 520; xs = np.arange(960); hill = 292 + 16 * np.sin(xs / 960 * math.tau * 2 + 1) + 8 * np.sin(xs / 960 * math.tau * 5)
+    c, rim = (40, 62, 76), (84, 112, 118)
+    for _ in range(150):
+        x = random.randrange(960); hh = random.uniform(90, 230); yy = hill[x] + 4; s.line([(x, yy), (x + random.uniform(-6, 6), yy - hh)], (44, 68, 82), random.choice([1, 1, 2]))
+        for _ in range(4):  # ветки «облаками»: снизу тень, сверху свет
+            ox, oy, r = random.uniform(-15, 15), random.uniform(-14, 34), random.uniform(9, 19); s.line([(x, yy - hh + oy + 8), (x + ox, yy - hh + oy)], (44, 68, 82))
+            for q in range(int(r * 5)):
+                a, k = random.random() * math.tau, random.random() ** .6; lx, ly = x + ox + math.cos(a) * r * k, yy - hh + oy + math.sin(a) * r * .42 * k; up = -math.sin(a) * k + random.uniform(-.4, .4); s.rect(lx, ly, lx + random.randint(1, 2), ly + 1, (62, 92, 98) if up > .5 else (48, 76, 86) if up > -.1 else (38, 62, 75))
+    for x, k in ((250, 1.0), (560, .72), (840, 1.15)):  # тории
+        y = hill[x] + 3; red, hi = (104, 58, 66), (150, 86, 84)
+        for t in (-1, 1): s.rect(x + t * 22 * k - 2 * k, y - 48 * k, x + t * 22 * k + 2 * k, y, red); s.line([(x + t * 22 * k + 2 * k, y - 48 * k), (x + t * 22 * k + 2 * k, y)], hi)
+        s.rect(x - 27 * k, y - 40 * k, x + 27 * k, y - 37 * k, red); s.poly([(x - 35 * k, y - 56 * k), (x, y - 51 * k), (x + 35 * k, y - 56 * k), (x + 32 * k, y - 48 * k), (x - 32 * k, y - 48 * k)], red); s.line([(x - 35 * k, y - 56 * k), (x, y - 51 * k), (x + 35 * k, y - 56 * k)], hi)
+        for t in (-1, 1): lx = x + t * 40 * k; s.rect(lx - 2, y - 14, lx + 2, y + 3, (66, 84, 92)); s.rect(lx - 4, y - 21, lx + 4, y - 14, (78, 98, 104)); s.light(lx - 2, y - 19, lx + 2, y - 16, (238, 184, 116)); s.poly([(lx - 7, y - 21), (lx, y - 27), (lx + 7, y - 21)], (66, 84, 92))
+    for x in range(960):
+        s.line([(x, hill[x]), (x, h)], c)
+        if random.random() < .8: s.line([(x, hill[x]), (x + random.randint(-3, 3), hill[x] - random.randint(2, 8))], random.choice([c, rim, (52, 80, 86)]))
+    s.finish('forest_hill.png', (92, 116, 126), (230, 400, .8), (156, 190, 190), .35, -1, (255, 190, 120), 1.0)
+
+
+def forest():
+    heaven('forest_sky.png', 51, [(8, 12, 25), (12, 21, 37), (19, 35, 54), (32, 55, 72), (54, 78, 92), (88, 108, 118), (124, 142, 144)], (300, 96, 29, [(134, 160, 176), (186, 206, 214), (224, 238, 236), (250, 255, 250)]), (78, 120, 138), dict(y=190, h=100, cut=.47, pal=[(20, 36, 52), (36, 58, 74), (66, 92, 106), (118, 146, 152), (188, 212, 208)]))
+    grove()
+    bamboo('forest_far.png', 52, 40, (3, 4, 5), [(26, 46, 60), (36, 62, 74), (52, 84, 90), (82, 118, 114)], (92, 116, 126), .75, 2, 170)
+    bamboo('forest_mid.png', 53, 19, (6, 7, 9), [(14, 28, 38), (22, 44, 52), (36, 66, 66), (68, 104, 86)], (62, 86, 98), .6, 3, 130)
+    bamboo('forest_near.png', 54, 7, (12, 15, 18), [(7, 13, 22), (12, 24, 32), (20, 40, 44), (44, 74, 64)], (26, 42, 54), .5, 5, 80)
+
+
+# --- Город --------------------------------------------------------------------
+def lanterns(s, a, b, sag, k, red=(176, 42, 42)):
+    n = 40; pts = [(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n + math.sin(t / n * math.pi) * sag) for t in range(n + 1)]; s.line(pts, (60, 30, 46))
+    for x, y in pts[4::8]:
+        s.d.ellipse([x + s.m - 3 * k, y + 1, x + s.m + 3 * k, y + 8 * k], fill=red); s.light(x - 1.2 * k, y + 2 * k, x + 1.2 * k, y + 6 * k, (255, 190, 108)); s.line([(x - 2 * k, y + 1), (x + 2 * k, y + 1)], (40, 18, 30)); s.line([(x, y + 8 * k), (x, y + 11 * k)], (214, 120, 70))
+
+
+def quarter(name, sd, p, base, step, floors, k, strings, haze, fade, rim, lit):
+    seed(sd); s = Sheet(960, 420); tops = []; yard(s, base, p, 420); n = 960 // step
+    for i in range(n):  # задние дома в просветах
+        house(s, i * step + step * random.uniform(-.1, .1), base + 2, step * .7, random.randint(*floors), dict(p, wall=p['wall'][:1] * 2 + [p['wall'][1]], roof=[p['roof'][0], p['roof'][0], p['roof'][1], p['roof'][2]]), k * .85, lit * .5)
+    for i in range(n):
+        x = i * step + step / 2 + random.uniform(-.08, .08) * step; w = step * random.uniform(.8, .96); y = house(s, x, base + 3, w, random.randint(*floors), p, k, lit, random.random() < .3, random.uniform(.8, .92)); tops.append((x, y))
+        if random.random() < .6:  # вывеска
+            sx, sy = x + w * .43, base - random.uniform(24, 44) * k; s.rect(sx, sy - 16 * k, sx + 6 * k, sy + 4 * k, (112, 30, 40)); s.line([(sx, sy - 16 * k), (sx + 6 * k, sy - 16 * k)], (206, 110, 70)); [s.rect(sx + 2 * k, sy - (13 - z * 5) * k, sx + 4 * k, sy - (11 - z * 5) * k, (246, 190, 120)) for z in range(3)]
+    for (a, b) in zip(tops, tops[1:]):
+        if random.random() < strings: lanterns(s, (a[0], a[1] + 40 * k), (b[0], b[1] + 40 * k), 22 * k, k)
+    s.finish(name, haze, fade, rim, .5, glow=1.15, warm=(255, 110, 56))
+
+
+def city():
+    heaven('city_sky.png', 71, [(9, 6, 18), (17, 10, 28), (30, 15, 40), (52, 22, 50), (84, 34, 58), (128, 52, 62), (172, 80, 70)], (660, 104, 34, [(8, 5, 14)]), (150, 54, 60), dict(y=165, h=105, cut=.45, pal=[(24, 11, 32), (46, 20, 46), (84, 34, 58), (144, 62, 68), (214, 112, 86)]), 60, eclipse=(226, 112, 82))
+    quarter('city_back.png', 75, dict(wall=[(52, 27, 56), (60, 31, 62), (80, 42, 74)], roof=[(50, 25, 54), (62, 32, 64), (80, 42, 74), (126, 64, 84)], beam=[(46, 23, 50), (78, 40, 70)], lit=[(176, 84, 70)], paper=(68, 36, 66), ground=(52, 26, 54)), 326, 60, (4, 8), .55, .2, (104, 46, 66), (200, 350, .75), (170, 84, 90), .3)
+    quarter('city_far.png', 72, dict(wall=[(30, 16, 38), (40, 21, 48), (62, 33, 60)], roof=[(29, 15, 37), (44, 22, 50), (62, 32, 60), (118, 56, 72)], beam=[(24, 12, 32), (64, 32, 52)], lit=[(214, 104, 70), (178, 74, 60)], paper=(48, 26, 52), ground=(32, 16, 38)), 332, 96, (3, 6), .84, .45, (74, 32, 54), (250, 400, .75), (164, 76, 78), .38)
+    quarter('city_near.png', 73, dict(wall=[(14, 9, 22), (23, 14, 32), (46, 26, 44)], roof=[(14, 9, 23), (26, 15, 35), (42, 23, 46), (108, 50, 62)], beam=[(10, 6, 17), (50, 26, 38)], lit=[(250, 146, 78), (226, 108, 58), (186, 74, 52)], paper=(34, 20, 40), ground=(14, 8, 22)), 338, 192, (2, 4), 1.4, .8, (40, 18, 38), (320, 420, .7), (150, 66, 66), .42)
+
+
+# --- Под землёй ---------------------------------------------------------------
+def cavern(name, sd, pal, deep, crack, spark=None):
+    """Стена пещеры с провалами, за которыми видна следующая пещера."""
+    seed(sd); s = 512; old = globals()['SIZE']; globals()['SIZE'] = s
+    edge, own = stones(110, 1.1); globals()['SIZE'] = old
+    f = fbm(s, s, 40, 5); height = np.clip(edge / 12, 0, 1) ** .6 * 5 + f * 16
+    v = np.clip(.3 + slope(height, 1) * .13 + (fbm(s, s, 70, 2) - .5) * .42 + (np.random.rand(own.max() + 1)[own] - .5) * .12, 0, 1); rgb = tones(v, more(pal, 9), .7).astype(float)
+    rgb[edge < 1.1] = crack
+    hole = fbm(s, s, 66, 6, .8); m = hole > .69; mist = np.clip(.1 + (hole - .69) * 2.4 + (fbm(s, s, 40, 3, 2) - .5) * .35, 0, 1); back = tones(mist, more(deep, 9), .9).astype(float)
+    far = fbm(s, s, 30, 5, .7); st = far > .56; back[st] = tones(np.clip(mist * .45 + slope(far, 1) * 3, 0, 1), more(deep, 9), .8)[st]  # скалы за провалом
+    for q, k in ((1, 1.7), (2, 1.35)): lip = ~m & np.roll(m, (-q, q), (0, 1)); rgb[lip] = rgb[lip] * .55  # край провала
+    lip = ~m & np.roll(m, (1, -1), (0, 1)); rgb[lip] = np.array(pal[-1]) * .95
+    if spark:
+        b = bayer(s, s); vein = np.abs(fbm(s, s, 44, 5) - .5); k = (vein < .016) & (fbm(s, s, 30, 3) > .6) & ~m; rgb[k & (b < .7)] = spark[0]; rgb[k & (vein < .005)] = spark[1]
+    save(name, rgb)
+
+
+def column(s, cx, wd, pal):
+    """Каменный столб: круглый, с наплывами."""
+    h = s.h; L, R = noise(h, h, 22)[0], noise(h, h, 22)[1]; n = fbm(h, 256, 11, 4); r5 = more(pal, 8); b = bayer(h, 256)
+    for y in range(h):
+        a, c = cx - wd / 2 - L[y] * wd * .55, cx + wd / 2 + R[y] * wd * .55
+        for x in range(int(a), int(c) + 1):
+            u = (x - a) / max(c - a, 1); k = .1 + math.sin(u * math.pi * .72 + .1) * .3 + u * .28 + (n[y, x % 256] - n[y - 1, (x + 1) % 256]) * 2.6 + (n[y, x % 256] - .5) * .25
+            if u > .95: k = .95
+            if u < .06: k = 0
+            s.dot(x, y, r5[int(max(0, min(6.99, k * 7 + b[y, x % 256] * .7)))])
+
+
+def chain(s, x, c, rim):
+    for y in range(0, s.h, 8): s.d.ellipse([x + s.m - 2, y, x + s.m + 2, y + 6], outline=c); s.dot(x + 2, y + 2, rim); s.line([(x, y + 6), (x, y + 8)], rim)
+
+
+def spike(s, x, y, h, w, pal, down=True):
+    for q in range(int(h)):
+        r = w * (1 - q / h) ** 1.3 + .4; yy = y + q if down else y - q; s.rect(x - r, yy, x + r, yy, pal[1]); s.rect(x - r, yy, x - r * .3, yy, pal[0]); s.rect(x + r * .4, yy, x + r, yy, pal[2]); s.dot(x + r, yy, pal[3])
+
+
+def under():
+    cavern('cave_far.png', 21, [(9, 10, 23), (16, 18, 38), (26, 30, 58), (40, 48, 84), (62, 78, 120)], [(9, 14, 31), (15, 25, 49), (24, 41, 70), (40, 64, 96)], (6, 6, 15))
+    seed(27); s = Sheet(640, 512, 120); pal = [(8, 8, 19), (14, 15, 31), (23, 26, 48), (40, 46, 78)]
+    for x in (165, 440, 590): chain(s, x, (24, 26, 48), (44, 50, 82))
+    for x, w in ((70, 40), (300, 62), (520, 30)): column(s, x, w, pal)
+    for x, y, h, w in ((130, 0, 74, 7), (150, 0, 46, 5), (196, 0, 96, 8), (380, 0, 58, 6), (402, 0, 110, 9), (426, 0, 42, 5), (560, 0, 66, 6)): spike(s, x, y, h, w, pal)
+    for x, h, w in ((22, 60, 9), (118, 84, 11), (236, 48, 8), (372, 96, 12), (470, 64, 9), (604, 74, 10)): spike(s, x, 511, h, w, pal, False)
+    for x in (212, 456, 610):  # корни
+        px, py = x, 0
+        while py < 200 + x % 90: nx, ny = px + random.uniform(-4, 4), py + 9; s.line([(px, py), (nx, ny)], (30, 26, 44), 2); s.line([(px + 1, py), (nx + 1, ny)], (52, 46, 70)); px, py = nx, ny
+    for x, y in ((92, 330), (318, 150), (330, 420), (530, 240)):  # светящиеся грибы на столбах
+        for q in range(3): s.light(x + q * 7, y + q % 2 * 5, x + q * 7 + 4, y + q % 2 * 5 + 1, (92, 190, 226)); s.line([(x + q * 7 + 2, y + q % 2 * 5 + 2), (x + q * 7 + 2, y + q % 2 * 5 + 6)], (54, 78, 116))
+    s.finish('cave_near.png', (16, 24, 46), (0, 512, .0), (54, 66, 104), .35, warm=(50, 130, 190), glow=.8)
+    cavern('mines_far.png', 81, [(9, 7, 19), (17, 13, 33), (29, 23, 52), (47, 38, 80), (76, 62, 122)], [(14, 9, 33), (26, 17, 55), (43, 29, 84), (74, 54, 126)], (6, 4, 13), [(56, 43, 112), (104, 86, 178)])
+    seed(83); s = Sheet(720, 512, 120); wood, lit, dk = (28, 20, 34), (62, 46, 64), (13, 9, 21)
+    dim = [(26, 18, 58), (46, 34, 98), (84, 66, 160), (138, 118, 220)]
+    for x, y, k in ((160, 512, 150), (190, 512, 100), (128, 512, 84), (560, 512, 170), (600, 512, 110), (528, 512, 90), (420, 0, -130), (446, 0, -84), (300, 0, -70), (700, 0, -110)): crystal(s.d, x + s.m, y, k, abs(k) * .13, random.randint(-20, 20), dim); crystal(s.g, x + s.m, y, k * .7, abs(k) * .05, 0, [110] * 4)
+    def beam(x0, y0, x1, y1):
+        s.rect(x0, y0, x1, y1, wood); along = x1 - x0 > y1 - y0
+        for q in range(int((x1 - x0) if along else (y1 - y0))):  # волокна
+            z = random.random(); 
+            if z < .3: (s.dot(x0 + q, y0 + 2 + random.randrange(9), dk) if along else s.dot(x0 + 2 + random.randrange(11), y0 + q, dk))
+            elif z > .85: (s.dot(x0 + q, y0 + 2 + random.randrange(9), (42, 31, 46)) if along else s.dot(x0 + 2 + random.randrange(11), y0 + q, (42, 31, 46)))
+        s.line([(x0, y0), (x1, y0)] if along else [(x1, y0), (x1, y1)], lit); s.line([(x0, y1), (x1, y1)] if along else [(x0, y0), (x0, y1)], dk)
+    for x in (330, 392, 566): chain(s, x, (42, 32, 60), (74, 60, 98))
+    for x in (60, 236, 470, 652): beam(x, 0, x + 15, 511)
+    for y, a, b in ((112, 52, 260), (368, 52, 260), (240, 462, 676)):
+        for x, t in ((a + 23, 1), (b - 24, -1)): s.poly([(x, y + 12), (x + t * 36, y + 12), (x, y + 52), (x, y + 40), (x + t * 24, y + 12)], wood); s.line([(x + t * 36, y + 13), (x, y + 52)], lit)
+        beam(a, y, b, y + 13); [s.rect(x, y + 4, x + 3, y + 8, (96, 82, 104)) for x in (a + 13, b - 16)]
+        lx = (a + b) / 2; s.line([(lx, y + 13), (lx, y + 26)], (74, 60, 98)); s.rect(lx - 4, y + 26, lx + 4, y + 38, (50, 36, 40)); s.light(lx - 2, y + 28, lx + 2, y + 35, (246, 176, 98))
+    s.finish('mines_near.png', (24, 16, 44), (0, 512, 0), (74, 58, 112), .3, warm=(120, 90, 220), glow=.7)
+
+
+# --- Гора ---------------------------------------------------------------------
+def snow():
+    heaven('snow_sky.png', 91, [(9, 13, 31), (15, 23, 48), (26, 40, 74), (44, 64, 102), (74, 100, 134), (118, 146, 172), (164, 188, 202)], (250, 90, 32, [(150, 172, 200), (200, 218, 234), (236, 246, 252), (255, 255, 255)]), (108, 140, 186), dict(y=195, h=110, cut=.44, pal=[(40, 58, 92), (66, 90, 124), (104, 132, 162), (160, 186, 206), (226, 240, 248)]), 120)
+    white = [(78, 104, 144), (110, 138, 174), (142, 168, 198), (174, 198, 220)]  # не белый: белы только платформы и снег под ногами
+    peaks('snow_far.png', 92, 420, 124, 86, [(38, 54, 92), (58, 78, 120), (84, 108, 148), (124, 150, 184)], white, (132, 158, 184), (130, 380, .85), None, -1, 52, 1.5)
+    peaks('snow_near.png', 95, 420, 176, 98, [(16, 22, 44), (28, 38, 66), (46, 62, 96), (78, 100, 138)], [(48, 66, 102), (72, 96, 134), (98, 124, 160), (130, 156, 188)], (62, 84, 118), (200, 420, .8), [(318, 38, (20, 28, 50), (112, 140, 176)), (352, 52, (13, 19, 38), (86, 112, 150))], -1, 34, 1.3)
+    im = Image.open(BG + 'snow_near.png'); a = np.array(im)[..., 3]; seed(96); s = Sheet(960, 420)
+    p = dict(wall=[(17, 20, 40), (28, 32, 56), (60, 70, 104)], roof=[(62, 82, 118), (86, 110, 146), (112, 138, 170), (156, 182, 208)], beam=[(13, 15, 31), (52, 58, 88)], lit=[(212, 146, 88), (186, 116, 74)], paper=(36, 43, 72), ground=(20, 26, 48))
+    for x, k, n in ((180, 1.05, 3), (520, .8, 3), (800, 1.2, 4)):
+        gy = int(np.argmax(a[:, max(0, x - 30):x + 30] > 0, axis=0).max()) + 10; house(s, x, gy, 84 * k, n, p, k, .5, True); s.rect(x - 36 * k, gy, x + 36 * k, gy + 9, (46, 58, 88)); s.poly([(x - 36 * k, gy + 9), (x + 36 * k, gy + 9), (x + 22 * k, gy + 40), (x - 18 * k, gy + 44)], (30, 40, 68)); s.line([(x - 36 * k, gy), (x + 36 * k, gy)], (140, 166, 194), 2)
+        for q in np.arange(-30, 31, 12): s.rect(x + q * k, gy + 2, x + q * k + 2, gy + 24, (22, 28, 52))
+    s.finish('tmp.png', (62, 84, 118), (330, 420, .5), (150, 176, 204), .3, -1, glow=.7)
+    top = Image.open(BG + 'tmp.png'); im.alpha_composite(top); im.save(BG + 'snow_near.png'); __import__('os').remove(BG + 'tmp.png')
+
+
+# --- Империя ------------------------------------------------------------------
+def citadel(name, sd, p, base, count, k, haze, fade, rim, lit, tall):
+    seed(sd); s = Sheet(960, 420); yard(s, base, p, 420); st = 960 / count
+    for i in range(count): house(s, i * st, base + 2, st * .9, 2, p, k * .8, lit * .6)
+    for i in range(count):
+        x = i * st + st / 2; big = i % 2 == 0; w = min(st * (.76 if big else .9), 180)
+        wall = 26 * k; s.poly([(x - w * .52, base + 4), (x - w * .43, base - wall), (x + w * .43, base - wall), (x + w * .52, base + 4)], p['wall'][1])  # каменное основание
+        for r in range(int(wall / (6 * k)) + 1):
+            for q in range(int(w / (11 * k))): qx = x - w * .43 + q * 11 * k + (r % 2) * 5 * k; s.line([(qx, base - wall + r * 6 * k), (qx + 8 * k, base - wall + r * 6 * k)], p['wall'][2]); s.line([(qx + 9 * k, base - wall + r * 6 * k), (qx + 9 * k, base - wall + r * 6 * k + 4 * k)], p['wall'][0])
+        house(s, x, base - wall, w * .84, random.randint(*tall) if big else 2, p, k, lit, big, .8)
+        for t in (-1, 1): bx = x + t * w * .46; s.rect(bx, base - wall - 26 * k, bx + 5 * k, base - wall + 8 * k, (122, 26, 42)); s.line([(bx, base - wall - 26 * k), (bx + 5 * k, base - wall - 26 * k)], (222, 160, 88))  # знамёна
+    s.finish(name, haze, fade, rim, .55, glow=1.0, warm=(255, 96, 52))
+
+
+def empire():
+    heaven('empire_sky.png', 101, [(7, 5, 14), (14, 8, 24), (28, 12, 36), (52, 18, 46), (90, 28, 52), (138, 46, 54), (184, 76, 62)], (520, 128, 74, [(92, 16, 36), (146, 30, 46), (202, 54, 54), (238, 96, 74)]), (150, 34, 50), dict(y=185, h=95, cut=.46, pal=[(20, 8, 26), (44, 14, 38), (86, 24, 48), (150, 44, 56), (226, 92, 72)]), 60, .9)
+    citadel('empire_far.png', 102, dict(wall=[(36, 14, 40), (46, 18, 46), (72, 28, 56)], roof=[(34, 13, 38), (50, 19, 48), (72, 28, 56), (140, 50, 64)], beam=[(30, 11, 34), (76, 28, 50)], lit=[(196, 82, 62)], paper=(56, 22, 50), ground=(38, 14, 40)), 334, 8, .74, (96, 28, 50), (220, 390, .75), (190, 64, 70), .3, (4, 6))
+    citadel('empire_near.png', 104, dict(wall=[(11, 7, 18), (20, 11, 27), (44, 20, 38)], roof=[(12, 7, 19), (24, 12, 31), (42, 19, 41), (128, 44, 54)], beam=[(8, 5, 14), (64, 24, 34)], lit=[(250, 150, 80), (214, 86, 58)], paper=(32, 15, 32), ground=(11, 6, 17)), 384, 5, 1.32, (46, 14, 32), (350, 420, .6), (170, 50, 58), .34, (3, 5))
+
+
+def last_heart():
+    """Империя, из которой ушли цвет и луна: поле мечей в пустоте."""
+    seed(131); w, h = 960, 400; y, x = np.mgrid[0:h, 0:w]; d = np.hypot(x - 520, y - 128)
+    heaven('last_heart_sky.png', 131, [(8, 8, 11), (14, 14, 18), (26, 26, 31), (44, 44, 50), (70, 70, 77), (102, 102, 110), (138, 138, 146)], (520, 128, 72, [(8, 8, 11)]), (92, 92, 100), dict(y=180, h=90, cut=.48, pal=[(20, 20, 25), (38, 38, 44), (68, 68, 76), (114, 114, 122), (180, 180, 188)]), 70, eclipse=(176, 176, 186))
+    for name, sd, pal, base, count, size, haze in (('last_heart_far.png', 132, [(58, 58, 65), (84, 84, 92), (118, 118, 128), (166, 166, 176)], 226, 100, 27, (118, 118, 126)), ('last_heart_near.png', 133, [(24, 24, 29), (42, 42, 48), (70, 70, 78), (142, 142, 152)], 262, 36, 54, (54, 54, 61))):
+        seed(sd); s = Sheet(960, 420); xs = np.arange(960); ground = base + 9 * np.sin(xs / 960 * math.tau * 3) + 5 * np.sin(xs / 960 * math.tau * 7); t = size / 26
+        for i in range(count):
+            q = int((i + random.uniform(.1, .9)) * 960 / count) % 960; gy = ground[q] + 5; ln = size * random.uniform(.7, 1.3); lean = random.uniform(-.34, .34); at = lambda k, z=0: (q + lean * ln * k + z, gy - ln * k)
+            s.line([at(0), at(.72)], pal[1], max(2, int(2 * t))); s.line([at(0, t), at(.7, t)], pal[3]); s.line([at(.05, -t * .6), at(.7, -t * .6)], pal[0]); s.line([at(.72, -3.4 * t), at(.72, 3.4 * t)], pal[2], max(1, int(1.5 * t))); s.line([at(.73), at(1)], pal[0], max(2, int(2.4 * t)))
+            for z in range(3): s.dot(*at(.78 + z * .08), pal[2])
+            if random.random() < .25: s.poly([at(.9), at(.6, 9 * t), at(.45, 12 * t), at(.7, 3 * t)], pal[1])  # лоскут на рукояти
+        f = fbm(420, 960, 16, 4)
+        for q in xs:
+            for yy in range(int(ground[q]), 420): v = (f[yy, q] - f[yy - 1, (q + 1) % 960]) * 3.4 + .3 - (yy - ground[q]) / 500; s.dot(q, yy, pal[max(0, min(2, int(v * 3)))])
+        s.finish(name, haze, (base, 420, .75), (190, 190, 200), .4, glow=0)
+
+
+# --- Внутри -------------------------------------------------------------------
+def panel(d, x0, y0, x1, y1, cols, power=1.0):
+    """Плоскость со светом из середины."""
+    w, h = x1 - x0 + 1, y1 - y0 + 1; y, x = np.mgrid[0:h, 0:w]; v = np.clip((1 - np.hypot((x - w / 2) / w, (y - h * .4) / h * 1.1) * 1.5) * power + (noise(max(h, 8), max(w, 8), 3)[:h, :w] - .5) * .1, 0, 1)
+    d._image.paste(Image.fromarray(tones(v, more(cols, 8), .9)), (x0, y0))
+
+
+def grainy(d, x0, y0, x1, y1, pal, vertical=True, round_=False):
+    w, h = x1 - x0 + 1, y1 - y0 + 1; s = 128; n = noise(s, s, 1.3, .12 if vertical else 9); n = np.tile(n, (h // s + 1, w // s + 1))[:h, :w]; y, x = np.mgrid[0:h, 0:w]; u = (x / max(w - 1, 1)) if vertical else (1 - y / max(h - 1, 1))
+    v = (np.sin(u * math.pi * .8 + .25) * .75 if round_ else .42 + (u - .5) * .3) + (n - .5) * .3; d._image.paste(Image.fromarray(tones(np.clip(v, 0, 1), more(pal, 7), .5)), (x0, y0))
+
+
+def inside():
+    seed(33); w, h = 512, 256; im = Image.new('RGB', (w, h), (17, 11, 19)); d = ImageDraw.Draw(im); d._image = im; wood = [(20, 13, 22), (40, 26, 33), (62, 42, 44), (96, 66, 60)]
+    paper = [(38, 35, 62), (62, 58, 92), (92, 88, 126), (138, 134, 166)]
+    for px in range(0, 512, 128):
+        grainy(d, px + 10, 24, px + 127, 48, wood[:3], False); panel(d, px + 14, 54, px + 123, 176, paper, 1.0)
+        for x in range(px + 14, px + 125, 18): d.line([x, 54, x, 176], fill=(24, 17, 29)); d.line([x + 1, 54, x + 1, 176], fill=(52, 42, 60))
+        for y in range(54, 177, 24): d.line([px + 14, y, px + 123, y], fill=(24, 17, 29)); d.line([px + 14, y + 1, px + 123, y + 1], fill=(52, 42, 60))
+        d.rectangle([px + 67, 54, px + 71, 176], fill=(34, 23, 31)); d.line([px + 71, 54, px + 71, 176], fill=(84, 60, 60))
+        for y in range(180, 226, 11): grainy(d, px + 10, y, px + 127, y + 9, wood[:3], False)
+    # тень бамбука за бумагой, прорехи, свиток, стойка с мечами
+    for x, k in ((170, 1), (186, .7), (214, 1.2)):
+        d.line([x, 176, x + 6 * k, 54], fill=(52, 50, 82), width=int(3 * k)); [d.polygon([(x + 5, y), (x + 5 + s * 14, y + 5), (x + 5 + s * 5, y + 5)], fill=(52, 50, 82)) for y, s in ((70, 1), (92, -1), (112, 1), (80, -1))]
+    for hole in ([(66, 82), (76, 78), (73, 98), (64, 100)], [(448, 126), (460, 130), (452, 148), (446, 142)]): d.polygon(hole, fill=(16, 15, 34)); d.line(hole[:2], fill=(156, 152, 184))
+    d.rectangle([300, 50, 334, 150], fill=(158, 146, 136)); d.rectangle([304, 56, 330, 144], fill=(188, 178, 164)); d.rectangle([297, 47, 337, 50], fill=(96, 66, 60)); d.rectangle([297, 150, 337, 154], fill=(96, 66, 60)); d.arc([306, 66, 328, 88], 20, 335, fill=(38, 26, 40), width=3); [d.line([317 + q, 98, 317 + q * 2, 128 - abs(q) * 5], fill=(38, 26, 40)) for q in (-3, 0, 3)]; d.rectangle([321, 132, 326, 138], fill=(154, 36, 48))
+    d.rectangle([398, 62, 490, 172], fill=(30, 20, 28)); grainy(d, 400, 64, 488, 170, [(24, 16, 25), (40, 27, 34), (54, 37, 41)], False)
+    for q, y in enumerate((82, 108, 134)):
+        d.line([406, y + 3, 482, y - 1], fill=(14, 10, 18), width=4); d.line([406, y + 1, 482, y - 3], fill=[(60, 58, 90), (112, 34, 46), (48, 70, 66)][q], width=3); d.line([406, y, 482, y - 4], fill=(140, 130, 158)); d.line([406, y + 1, 424, y], fill=(98, 82, 76), width=4); d.rectangle([425, y - 4, 427, y + 4], fill=(196, 152, 88)); [d.rectangle([x, y - 2, x + 3, y + 8], fill=(84, 58, 54)) for x in (416, 468)]
+    for px in range(0, 512, 128): grainy(d, px, 0, px + 9, 255, wood, True, True); d.line([px + 10, 24, px + 10, 230], fill=(10, 7, 14)); d.line([px + 11, 24, px + 11, 230], fill=(12, 8, 16))
+    for y, t in ((10, 12), (226, 10)): grainy(d, 0, y, 511, y + t, wood, False); d.line([0, y, 511, y], fill=(118, 84, 74)); d.rectangle([0, y + t + 1, 511, y + t + 3], fill=(9, 6, 13))
+    for px in range(0, 512, 128): d.rectangle([px + 2, 14, px + 7, 19], fill=(150, 116, 78))
+    d.rectangle([0, 240, 511, 255], fill=(13, 9, 16)); im.save(BG + 'dojo.png')
+
+    seed(107); w, h = 768, 384; im = Image.new('RGB', (w, h), (13, 8, 18)); d = ImageDraw.Draw(im); d._image = im; red = [(34, 9, 20), (74, 18, 32), (122, 34, 44), (178, 66, 60)]; gold, gl, gd = (176, 122, 64), (240, 196, 114), (92, 58, 40)
+    for px in range(0, 768, 256):
+        panel(d, px + 22, 34, px + 255, 330, [(17, 10, 22), (32, 18, 33), (52, 28, 44), (80, 42, 56)], 1.0)
+        for x in range(px + 22, px + 256, 39): d.line([x, 34, x, 330], fill=(13, 8, 18)); d.line([x + 1, 34, x + 1, 330], fill=(70, 36, 50))
+        for y in (34, 108, 256, 330): d.rectangle([px + 22, y, px + 255, y + 4], fill=(46, 16, 28)); d.line([px + 22, y, px + 255, y], fill=(120, 74, 56))
+        cx, cy = px + 139, 182  # роспись: солнце, закрытое тенью, и облака
+        for q in range(24): a = q * math.pi / 12; r0, r1 = 40, 58 if q % 2 else 50; d.line([cx + math.cos(a) * r0, cy + math.sin(a) * r0, cx + math.cos(a) * r1, cy + math.sin(a) * r1], fill=gold if q % 2 else gd, width=2)
+        d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], fill=(98, 28, 40), outline=gold, width=2); d.ellipse([cx - 24, cy - 30, cx + 32, cy + 26], fill=(12, 7, 17)); d.arc([cx - 34, cy - 34, cx + 34, cy + 34], 150, 250, fill=gl, width=2)
+        for ox, oy, n in ((-78, 34, 3), (64, 46, 4), (74, -44, 3), (-74, -40, 4)):
+            for q in range(n): r = 9 - abs(q - n / 2) * 2; d.arc([cx + ox + q * 10 - r, cy + oy - r, cx + ox + q * 10 + r, cy + oy + r], 170, 370, fill=gd, width=2); d.arc([cx + ox + q * 10 - r + 4, cy + oy - r + 4, cx + ox + q * 10 + r - 4, cy + oy + r - 4], 170, 370, fill=(116, 74, 52))
+        for t in (52, 214):  # знамёна
+            bx = px + t; d.polygon([(bx, 40), (bx + 24, 40), (bx + 24, 150), (bx + 12, 140), (bx, 150)], fill=(88, 20, 34)); [d.line([bx + q, 40, bx + q, 146], fill=(66, 14, 28)) for q in (4, 5, 13, 14, 20)]; d.line([bx + 24, 40, bx + 24, 149], fill=(146, 46, 52)); d.ellipse([bx + 6, 78, bx + 18, 90], outline=gold, width=2); d.rectangle([bx - 2, 38, bx + 26, 41], fill=gold); d.line([bx, 134, bx + 12, 126, bx + 24, 134], fill=gd, width=2)
+        for y in range(262, 326, 16): d.line([px + 24, y, px + 255, y], fill=(58, 30, 42)); [d.line([x, y, x, y + 15], fill=(16, 10, 20)) for x in range(px + 34 + (y // 16 % 2) * 16, px + 255, 32)]
+    for px in range(0, 768, 256):
+        grainy(d, px, 0, px + 19, 383, red, True, True); d.rectangle([px + 20, 0, px + 23, 383], fill=(8, 5, 13))
+        for y in (24, 334): d.rectangle([px - 0, y, px + 19, y + 12], fill=gold); d.line([px, y, px + 19, y], fill=gl); d.line([px, y + 12, px + 19, y + 12], fill=gd); [d.point([(px + x, y + 6)], fill=(90, 26, 38)) for x in range(3, 19, 4)]
+        for y in range(40, 330, 7): x = 10 + math.sin(y / 23) * 7; d.ellipse([px + x - 2, y, px + x + 2, y + 5], fill=(158, 104, 56) if math.cos(y / 23) > 0 else (104, 58, 44))  # золотой дракон вокруг колонны
+    for y, t in ((6, 14), (346, 12)): grainy(d, 0, y, 767, y + t, red, False); d.line([0, y, 767, y], fill=gl); d.line([0, y + t, 767, y + t], fill=gd); d.rectangle([0, y + t + 1, 767, y + t + 3], fill=(7, 4, 11))
+    for x in range(8, 768, 16): d.rectangle([x, 11, x + 4, 15], fill=gold); d.rectangle([x, 351, x + 4, 354], fill=gd)
+    d.rectangle([0, 366, 767, 383], fill=(11, 7, 15)); im.save(BG + 'palace.png')
+
+
+ALL = [tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+if __name__ == '__main__':
+    wanted = sys.argv[1:]
+    for f in ALL:
+        if not wanted or f.__name__ in wanted: f(); print(f.__name__)

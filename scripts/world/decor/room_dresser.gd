@@ -6,10 +6,11 @@ extends RefCounted
 ## В редакторе комнаты рисуются простыми плитками из tiles.tres, а красота
 ## добавляется здесь сама. На столкновения это не влияет.
 ##
-## Картинка tiles_detail.png — восемь тем (пепел, додзё, пещера, лес, город, шахты, гора, империя) одна под другой, по 4 ряда:
-##   столбцы 0–3   сплошная фактура 4×4;
-##   столбцы 4–19  кромки: номер = какие стороны открыты, 3 варианта по рядам;
-##   ряд 3         столбцы 4–6 тень, 8–14 мелочи на земле, 15–17 под потолком.
+## Картинка tiles_detail.png — восемь тем (пепел, додзё, пещера, лес, город, шахты, гора, империя) одна под другой, по 8 рядов:
+##   столбцы 0–7   сплошная фактура 8×8;
+##   столбцы 8–23  кромки: номер = какие стороны открыты, 5 вариантов (ряды 0–4);
+##   ряд 5         столбцы 8–10 тень, 11–13 трава перед героем;
+##   ряды 6–7      столбцы 8–14 мелочи на земле, 15–17 под потолком.
 
 const DETAIL := preload("res://resources/tilesets/tiles_detail.tres")
 const LANTERN := preload("res://assets/props/lantern.png")
@@ -19,6 +20,9 @@ const FURNACE := preload("res://assets/props/furnace.png")
 const BRAZIER := preload("res://assets/props/brazier.png")
 const TOP := 1
 const BOTTOM := 4
+const ROWS := 8 ## рядов на тему
+const EDGE_COLUMN := 8
+const FRONT_COLUMN := 11
 const SOLID_COLUMNS := 16 ## дальше в tiles.png идут тонкие платформы
 const WOOD_THEME := 1
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
@@ -67,7 +71,10 @@ static func dress(room: Room) -> void:
 	var all: Dictionary[Vector2i, Vector2i] = {}
 	var solid: Dictionary[Vector2i, Vector2i] = {}
 	for cell in tiles.get_used_cells():
-		all[cell] = tiles.get_cell_atlas_coords(cell)
+		var kind := tiles.get_cell_atlas_coords(cell)
+		if kind.x < 0:
+			continue # стёртая клетка: пусто, а не камень
+		all[cell] = kind
 		if all[cell].x < SOLID_COLUMNS:
 			solid[cell] = all[cell]
 	_dress_tiles(tiles, solid)
@@ -89,14 +96,19 @@ static func _get_ambient(room: Room) -> float:
 static func _dress_tiles(tiles: TileMapLayer, solid: Dictionary[Vector2i, Vector2i]) -> void:
 	var texture := _add_layer(tiles, "Texture")
 	var details := _add_layer(tiles, "Details")
+	var front := _add_layer(tiles, "Front") # трава перед героем
+	front.z_index = 1
 	for cell in solid:
 		var mask := solid[cell].x
-		var theme := solid[cell].y
-		texture.set_cell(cell, 0, Vector2i(posmod(cell.x, 4), theme * 4 + posmod(cell.y, 4)))
+		var row := solid[cell].y * ROWS
+		texture.set_cell(cell, 0, Vector2i(posmod(cell.x, 8), row + posmod(cell.y, 8)))
 		if mask > 0:
-			details.set_cell(cell, 0, Vector2i(4 + mask, theme * 4 + _hash(cell) % 3))
-		if theme != WOOD_THEME:
-			_add_small_thing(tiles, details, cell, mask, theme)
+			details.set_cell(cell, 0, Vector2i(EDGE_COLUMN + mask, row + _hash(cell) % 5))
+		if solid[cell].y != WOOD_THEME:
+			_add_small_thing(tiles, details, cell, mask, row)
+			var roll := _hash(cell + Vector2i(29, 47)) % 100
+			if mask & TOP and roll < 30 and tiles.get_cell_source_id(cell + Vector2i.UP) == -1:
+				front.set_cell(cell + Vector2i.UP, 0, Vector2i(FRONT_COLUMN + roll % 3, row + 5))
 
 
 static func _add_layer(tiles: TileMapLayer, layer_name: String) -> TileMapLayer:
@@ -132,15 +144,16 @@ static func _measure_depths(solid: Dictionary[Vector2i, Vector2i]) -> Dictionary
 	return depths
 
 
-static func _add_small_thing(tiles: TileMapLayer, details: TileMapLayer, cell: Vector2i, mask: int, theme: int) -> void:
+static func _add_small_thing(tiles: TileMapLayer, details: TileMapLayer, cell: Vector2i, mask: int, row: int) -> void:
 	var roll := _hash(cell + Vector2i(71, 13)) % 100
+	var line := row + 6 + _hash(cell + Vector2i(5, 3)) % 2
 	if mask & TOP and tiles.get_cell_source_id(cell + Vector2i.UP) == -1:
 		# 0–2 обычные, 3–4 реже, 5–6 (клинок, череп, кристалл) совсем редко.
 		var kind := roll % 3 if roll < 34 else 3 + roll % 2 if roll < 42 else 5 + roll % 2 if roll < 47 else -1
 		if kind >= 0:
-			details.set_cell(cell + Vector2i.UP, 0, Vector2i(8 + kind, theme * 4 + 3))
+			details.set_cell(cell + Vector2i.UP, 0, Vector2i(8 + kind, line))
 	elif mask & BOTTOM and roll < 26 and tiles.get_cell_source_id(cell + Vector2i.DOWN) == -1:
-		details.set_cell(cell + Vector2i.DOWN, 0, Vector2i(15 + roll % 3, theme * 4 + 3))
+		details.set_cell(cell + Vector2i.DOWN, 0, Vector2i(15 + roll % 3, line))
 
 
 ## Одинаковое «случайное» число для клетки: комната всегда выглядит одинаково.

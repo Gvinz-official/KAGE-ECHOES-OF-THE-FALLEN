@@ -1,9 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/snow_sky.png" id="snow_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/snow_far.png" id="snow_far"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/snow_near.png" id="snow_near"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/snow_near.png" id="snow_near"]
+[ext_resource type="Shader" path="res://resources/world/backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="lamps"]
+shader = ExtResource("backdrop")
+shader_parameter/flicker = 0.4
 
 [node name="SnowBackground" type="Node2D"]
 z_index = -100
@@ -16,6 +22,18 @@ repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Sky"]
 texture = ExtResource("snow_sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 40)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-8, 0)
+modulate = Color(0.8, 0.9, 1, 0.7)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
 centered = false
 
 [node name="Far" type="Parallax2D" parent="."]
@@ -40,6 +58,17 @@ modulate = Color(0.8, 0.9, 1, 0.85)
 texture = ExtResource("fog")
 centered = false
 
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.34, 0.12)
+scroll_offset = Vector2(0, 10)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+material = SubResource("lamps")
+texture = ExtResource("snow_near")
+centered = false
+
 [node name="FogNear" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.38, 0.14)
 scroll_offset = Vector2(0, 240)
@@ -50,16 +79,6 @@ modulate = Color(0.75, 0.88, 1, 0.7)
 
 [node name="Sprite" type="Sprite2D" parent="FogNear"]
 texture = ExtResource("fog")
-centered = false
-
-[node name="Near" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.34, 0.12)
-scroll_offset = Vector2(0, 10)
-repeat_size = Vector2(960, 0)
-repeat_times = 5
-
-[node name="Sprite" type="Sprite2D" parent="Near"]
-texture = ExtResource("snow_near")
 centered = false
 
 [node name="Embers" type="Parallax2D" parent="."]

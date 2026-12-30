@@ -1,9 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/empire_sky.png" id="empire_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/empire_far.png" id="empire_far"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/empire_near.png" id="empire_near"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/empire_near.png" id="empire_near"]
+[ext_resource type="Shader" path="res://resources/world/backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="lamps"]
+shader = ExtResource("backdrop")
+shader_parameter/flicker = 0.4
 
 [node name="EmpireBackground" type="Node2D"]
 z_index = -100
@@ -18,6 +24,18 @@ repeat_times = 5
 texture = ExtResource("empire_sky")
 centered = false
 
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-3, 0)
+modulate = Color(0.7, 0.2, 0.28, 0.55)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
+centered = false
+
 [node name="Far" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.12, 0.05)
 scroll_offset = Vector2(0, 0)
@@ -25,6 +43,7 @@ repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Far"]
+material = SubResource("lamps")
 texture = ExtResource("empire_far")
 centered = false
 
@@ -40,18 +59,6 @@ modulate = Color(0.75, 0.25, 0.32, 0.7)
 texture = ExtResource("fog")
 centered = false
 
-[node name="FogNear" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.38, 0.14)
-scroll_offset = Vector2(0, 240)
-repeat_size = Vector2(960, 0)
-repeat_times = 5
-autoscroll = Vector2(-11, 0)
-modulate = Color(0.6, 0.18, 0.28, 0.6)
-
-[node name="Sprite" type="Sprite2D" parent="FogNear"]
-texture = ExtResource("fog")
-centered = false
-
 [node name="Near" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.34, 0.12)
 scroll_offset = Vector2(0, 10)
@@ -59,7 +66,20 @@ repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Near"]
+material = SubResource("lamps")
 texture = ExtResource("empire_near")
+centered = false
+
+[node name="FogNear" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.38, 0.14)
+scroll_offset = Vector2(0, 240)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-11, 0)
+modulate = Color(0.6, 0.18, 0.28, 0.45)
+
+[node name="Sprite" type="Sprite2D" parent="FogNear"]
+texture = ExtResource("fog")
 centered = false
 
 [node name="Embers" type="Parallax2D" parent="."]

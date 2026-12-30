@@ -1,10 +1,32 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/forest_sky.png" id="forest_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_hill.png" id="forest_hill"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/forest_far.png" id="forest_far"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_mid.png" id="forest_mid"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_near.png" id="forest_near"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_mid.png" id="forest_mid"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/rays.png" id="rays"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forest_near.png" id="forest_near"]
+[ext_resource type="Shader" path="res://resources/world/backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="far"]
+shader = ExtResource("backdrop")
+shader_parameter/sway = 1.4
+
+[sub_resource type="ShaderMaterial" id="mid"]
+shader = ExtResource("backdrop")
+shader_parameter/sway = 2.2
+shader_parameter/speed = 0.9
+
+[sub_resource type="ShaderMaterial" id="near"]
+shader = ExtResource("backdrop")
+shader_parameter/sway = 3.0
+shader_parameter/speed = 0.7
+
+[sub_resource type="ShaderMaterial" id="lamps"]
+shader = ExtResource("backdrop")
+shader_parameter/flicker = 0.4
 
 [node name="ForestBackground" type="Node2D"]
 z_index = -100
@@ -19,13 +41,37 @@ repeat_times = 5
 texture = ExtResource("forest_sky")
 centered = false
 
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 20)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-3, 0)
+modulate = Color(0.55, 0.75, 0.8, 0.6)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
+centered = false
+
+[node name="Hill" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.07, 0.03)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+
+[node name="Sprite" type="Sprite2D" parent="Hill"]
+material = SubResource("lamps")
+texture = ExtResource("forest_hill")
+centered = false
+
 [node name="Far" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.12, 0.05)
+scroll_scale = Vector2(0.14, 0.05)
 scroll_offset = Vector2(0, 0)
 repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Far"]
+material = SubResource("far")
 texture = ExtResource("forest_far")
 centered = false
 
@@ -48,7 +94,20 @@ repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Mid"]
+material = SubResource("mid")
 texture = ExtResource("forest_mid")
+centered = false
+
+[node name="Rays" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.34, 0.06)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(2, 0)
+modulate = Color(0.7, 0.95, 0.95, 0.4)
+
+[node name="Sprite" type="Sprite2D" parent="Rays"]
+texture = ExtResource("rays")
 centered = false
 
 [node name="FogNear" type="Parallax2D" parent="."]
@@ -70,6 +129,7 @@ repeat_size = Vector2(960, 0)
 repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Near"]
+material = SubResource("near")
 texture = ExtResource("forest_near")
 centered = false
 

@@ -135,10 +135,13 @@ func test_decor_never_collides() -> void:
 		var before := tiles.get_used_cells().size()
 		RoomDresser.dress(room as Room)
 		_check(tiles.get_used_cells().size() == before, "%s: изменились стены" % data.id)
-		_check(tiles.get_child_count() == 2, "%s: нет украшений" % data.id)
+		_check(tiles.get_child_count() == 3, "%s: нет украшений" % data.id)
 		for layer: TileMapLayer in tiles.get_children():
 			_check(not layer.collision_enabled, "%s: украшение с коллизией" % data.id)
-			_check(layer.get_used_cells().size() > 0, "%s: пустой слой" % data.id)
+			_check(layer.name == &"Front" or layer.get_used_cells().size() > 0, "%s: пустой слой" % data.id)
+			for cell in layer.get_used_cells():
+				var source := layer.tile_set.get_source(0) as TileSetAtlasSource
+				_check(source.has_tile(layer.get_cell_atlas_coords(cell)), "%s: нет плитки %s" % [data.id, layer.get_cell_atlas_coords(cell)])
 		room.free()
 
 

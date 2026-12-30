@@ -1,18 +1,31 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/dojo.png" id="dojo"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/rays.png" id="rays"]
 
 [node name="DojoBackground" type="Node2D" unique_id=607000720]
 z_index = -100
 
 [node name="Wall" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.8, 0.8)
-scroll_offset = Vector2(0, 0)
-repeat_size = Vector2(256, 128)
-repeat_times = 7
+scroll_offset = Vector2(0, 30)
+repeat_size = Vector2(512, 256)
+repeat_times = 5
 
 [node name="Sprite" type="Sprite2D" parent="Wall"]
 texture = ExtResource("dojo")
+centered = false
+
+[node name="Rays" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.3)
+scroll_offset = Vector2(0, -30)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(1, 0)
+modulate = Color(0.75, 0.75, 1, 0.22)
+
+[node name="Sprite" type="Sprite2D" parent="Rays"]
+texture = ExtResource("rays")
 centered = false
 
 [node name="Dust" type="Parallax2D" parent="."]

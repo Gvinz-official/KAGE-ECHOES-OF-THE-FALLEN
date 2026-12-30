@@ -45,13 +45,15 @@ func get_phase_progress() -> float:
 
 ## Кадр анимации удара. Зависит от фазы, поэтому картинка совпадает с уроном.
 func get_frame(total: int) -> int:
-	var edge := 3 if total >= 9 else 1
+	var edge := 1
+	if total >= 9:
+		edge = 4 if total >= 12 else 3
 	var middle := total - edge * 2
 	match phase:
 		Phase.ACTIVE:
 			if middle > edge: # разбег: шаги повторяются
 				@warning_ignore("integer_division")
-				return edge + (phase_tick / 5) % middle
+				return edge + (phase_tick / (4 if edge == 4 else 5)) % middle
 			return edge + mini(int(get_phase_progress() * middle), middle - 1)
 		Phase.RECOVERY:
 			return total - edge + mini(int(get_phase_progress() * edge), edge - 1)

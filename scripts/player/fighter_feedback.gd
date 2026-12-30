@@ -74,9 +74,13 @@ func _leave_trail() -> void:
 	trail.modulate.a = 0.55
 
 
-## Нога касается земли на кадрах 0 и 4 бега.
+## Нога касается земли в начале и в середине круга бега.
 func _on_frame_changed() -> void:
-	if visual.animation == &"run" and visual.frame % 4 == 0 and fighter.is_on_floor():
+	if visual.animation != &"run":
+		return
+	@warning_ignore("integer_division")
+	var half := visual.sprite_frames.get_frame_count(&"run") / 2
+	if visual.frame % half == 0 and fighter.is_on_floor():
 		_report(&"step")
 
 

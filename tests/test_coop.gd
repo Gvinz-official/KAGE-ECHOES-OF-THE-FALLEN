@@ -113,10 +113,26 @@ func test_talk_fits() -> void:
 		for locale: String in GameSettings.LANGUAGES:
 			TranslationServer.set_locale(locale)
 			for line: String in chapter.intro + chapter.outro:
-				var rows := CoopHud.wrap(tr(line), label.get_theme_default_font(), CoopHud.TALK.size.x - 28.0)
+				var rows := CoopHud.split_rows(tr(line), label.get_theme_default_font(), CoopHud.TALK.size.x - 28.0)
+				_check(not rows.is_empty() and " ".join(rows) == tr(line), "слова потерялись: «%s»" % tr(line))
 				_check(rows.size() <= 3, "не помещается: «%s»" % tr(line))
 	TranslationServer.set_locale("ru")
 	label.free()
+
+
+## Пока герои говорят, враги стоят.
+func test_enemies_wait_for_talk() -> void:
+	await _setup_chapter(0, 0)
+	_run.start(CoopChapter.find(0), [&"katana", &"katana"])
+	await _until(func() -> bool: return _run.phase == CoopRun.Phase.TALK, 100)
+	var before := _run.room.get_enemies().map(func(enemy: Enemy) -> Vector2: return enemy.global_position)
+	await _ticks(20)
+	_check(_run.phase == CoopRun.Phase.TALK, "разговор не начался")
+	_check(before == _run.room.get_enemies().map(func(enemy: Enemy) -> Vector2: return enemy.global_position), "враг подошёл во время разговора")
+	await _until(func() -> bool: return _run.phase == CoopRun.Phase.PLAY, 1200)
+	_check(not _run.is_down(0) and _run.players[0].health.current == CoopRun.HEALTH, "ранен во время разговора")
+	await _ticks(60)
+	_check(before != _run.room.get_enemies().map(func(enemy: Enemy) -> Vector2: return enemy.global_position), "враги не проснулись")
 
 
 ## Один игрок не должен пройти загадку без второго.

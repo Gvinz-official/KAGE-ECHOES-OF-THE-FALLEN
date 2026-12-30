@@ -116,7 +116,7 @@ func _draw_talk() -> void:
 			draw_string(font, top, tr("Светлый ронин"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.86, 0.72))
 	var shown := mini(int(_line_age * 45.0), text.length())
 	var point := top + Vector2(0.0, 18.0)
-	for row in wrap(text, font, box.size.x - 28.0):
+	for row in split_rows(text, font, box.size.x - 28.0):
 		draw_string(font, point, row.left(shown), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.93, 0.94, 1.0))
 		shown = maxi(shown - row.length(), 0)
 		point.y += LINE_HEIGHT
@@ -124,7 +124,7 @@ func _draw_talk() -> void:
 
 
 ## Делит реплику на строки по словам. Сразу всю, чтобы слова не прыгали при печати.
-static func wrap(text: String, font: Font, width: float) -> PackedStringArray:
+static func split_rows(text: String, font: Font, width: float) -> PackedStringArray:
 	var rows: PackedStringArray = [""]
 	for word in text.split(" "):
 		var longer := word if rows[-1].is_empty() else rows[-1] + " " + word

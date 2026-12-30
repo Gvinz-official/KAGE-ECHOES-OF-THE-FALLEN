@@ -175,6 +175,7 @@ func open_room(index: int) -> void:
 	holder.add_child(room)
 	_has_boss = false
 	for enemy in room.get_enemies():
+		enemy.set_physics_process(false) # пока герои говорят, враги ждут
 		if enemy is Boss:
 			_has_boss = true
 		else:
@@ -200,6 +201,8 @@ func _begin_play() -> void:
 	_victory_left = VICTORY_TICKS
 	for player in players:
 		player.set_active(true)
+	for enemy in room.get_enemies():
+		enemy.set_physics_process(true)
 	for boss in get_bosses():
 		boss.wake()
 		CombatEvents.boss_woke.emit(boss)

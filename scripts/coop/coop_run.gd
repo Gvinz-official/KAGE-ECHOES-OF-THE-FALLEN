@@ -33,6 +33,8 @@ const MAX_LINE_TICKS := 60 * 12
 ## Врагов на двоих столько же, но они крепче.
 const ENEMY_HEALTH := 1.5
 const HEALTH := 130
+const AKIRA := preload("res://resources/coop/akira.tres")
+const AKIRA_GHOST := preload("res://resources/coop/akira_ghost.tres")
 
 @export var players: Array[Player]
 @export var holder: Node2D
@@ -70,7 +72,9 @@ func _prepare(player: Player, side: int) -> void:
 	player.movement.can_air_jump = true
 	player.echo.can_soul_break = true
 	player.echo.can_shield = true
-	if side == 1:
+	if side == 0:
+		VersusSide.paint(player, AKIRA, AKIRA_GHOST, Color(0.75, 1.0, 0.8), Color(1.0, 0.75, 0.35))
+	else:
 		VersusSide.paint(player)
 	player.set_active(false)
 

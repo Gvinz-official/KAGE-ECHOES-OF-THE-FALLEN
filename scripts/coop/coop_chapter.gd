@@ -1,6 +1,7 @@
 class_name CoopChapter
 extends Resource
 ## Глава на двоих: несколько комнат подряд, последняя — с боссом.
+## Это своя история: с Рэем и Императором она не связана.
 
 const PATHS: PackedStringArray = [
 	"res://resources/coop/gate.tres",
@@ -8,14 +9,14 @@ const PATHS: PackedStringArray = [
 	"res://resources/coop/seals.tres",
 ]
 
-enum Who { STORY = -1, REI = 0, PALE = 1 }
+enum Who { STORY = -1, AKIRA = 0, SEN = 1 }
 
 @export var id: StringName
 @export var title: String
 @export_multiline var about: String
 @export var rooms: Array[PackedScene]
 @export var music: AudioStream
-## Разговор в начале и в конце. who — кто говорит: -1 рассказчик, 0 Рэй, 1 светлый ронин.
+## Разговор в начале и в конце. who — кто говорит: -1 рассказчик, 0 Акира, 1 Сэн.
 @export_multiline var intro: Array[String]
 @export var intro_who: PackedInt32Array
 @export_multiline var outro: Array[String]

@@ -110,10 +110,10 @@ func _draw_talk() -> void:
 	var font := get_theme_default_font()
 	var top := box.position + Vector2(14.0, 16.0)
 	match run.get_speaker():
-		CoopChapter.Who.REI:
-			draw_string(font, top, tr("Рэй"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.55, 0.8, 1.0))
-		CoopChapter.Who.PALE:
-			draw_string(font, top, tr("Светлый ронин"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.86, 0.72))
+		CoopChapter.Who.AKIRA:
+			draw_string(font, top, tr("Акира"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.62, 0.95, 0.72))
+		CoopChapter.Who.SEN:
+			draw_string(font, top, tr("Сэн"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.86, 0.72))
 	var shown := mini(int(_line_age * 45.0), text.length())
 	var point := top + Vector2(0.0, 18.0)
 	for row in split_rows(text, font, box.size.x - 28.0):

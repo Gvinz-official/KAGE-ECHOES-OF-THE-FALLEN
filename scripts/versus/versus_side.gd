@@ -30,18 +30,19 @@ static func apply(player: Player, side: int) -> void:
 		paint(player)
 
 
-## Светлый ронин: так второй игрок выглядит и в бою, и в главах.
-static func paint(player: Player) -> void:
+## Как выглядит герой: сам боец, его Эхо и следы от ударов.
+static func paint(player: Player, look: Material = RIVAL, ghost: Material = RIVAL_GHOST,
+		light: Color = Color(1.0, 0.78, 0.66), heavy: Color = Color(1.0, 0.36, 0.3)) -> void:
 	var echo := player.echo.echo
-	(player.get_node(^"Visual") as CanvasItem).material = RIVAL
-	(echo.get_node(^"Visual") as CanvasItem).material = RIVAL_GHOST
+	(player.get_node(^"Visual") as CanvasItem).material = look
+	(echo.get_node(^"Visual") as CanvasItem).material = ghost
 	for fighter: Fighter in [player, echo]:
 		var slash := fighter.get_node(^"SlashVisual") as SlashVisual
-		slash.color_light = Color(1.0, 0.78, 0.66)
-		slash.color_heavy = Color(1.0, 0.36, 0.3)
-	(player.get_node(^"Feedback") as FighterFeedback).set_trail_material(RIVAL_GHOST)
+		slash.color_light = light
+		slash.color_heavy = heavy
+	(player.get_node(^"Feedback") as FighterFeedback).set_trail_material(ghost)
 	if echo.is_node_ready():
-		(echo.get_node(^"Feedback") as FighterFeedback).set_trail_material(RIVAL_GHOST)
+		(echo.get_node(^"Feedback") as FighterFeedback).set_trail_material(ghost)
 	else:
 		echo.ready.connect(func() -> void:
-			(echo.get_node(^"Feedback") as FighterFeedback).set_trail_material(RIVAL_GHOST), CONNECT_ONE_SHOT)
+			(echo.get_node(^"Feedback") as FighterFeedback).set_trail_material(ghost), CONNECT_ONE_SHOT)

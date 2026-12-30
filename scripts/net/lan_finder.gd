@@ -19,9 +19,12 @@ class Game:
 	var port: int
 	var version: String
 	var title: String
+	var mode: LanSetup.Mode
 	var age: float = 0.0
 
 var games: Array[Game] = []
+## Во что играет создавший: видно в списке.
+var mode: LanSetup.Mode = LanSetup.Mode.CHAPTERS
 
 var _socket: PacketPeerUDP
 var _is_answering: bool = false
@@ -36,8 +39,9 @@ func _ready() -> void:
 
 
 ## Отвечать тем, кто ищет.
-func announce(game_port: int, title: String) -> void:
+func announce(game_port: int, title: String, game_mode: LanSetup.Mode = LanSetup.Mode.CHAPTERS) -> void:
 	stop()
+	mode = game_mode
 	_port = game_port
 	_title = title
 	_socket = PacketPeerUDP.new()
@@ -123,21 +127,26 @@ func _hear(text: String, address: String, from_port: int) -> void:
 	if _is_answering:
 		if text == QUESTION:
 			_socket.set_dest_address(address, from_port)
-			_socket.put_packet("|".join([ANSWER, str(_port), LanLink.get_version(), _title]).to_utf8_buffer())
+			_socket.put_packet("|".join([ANSWER, str(_port), LanLink.get_version(), _title, str(mode)]).to_utf8_buffer())
 		return
 	var parts := text.split("|")
-	if parts.size() != 4 or parts[0] != ANSWER or not parts[1].is_valid_int():
+	if parts.size() != 5 or parts[0] != ANSWER or not parts[1].is_valid_int() or not parts[4].is_valid_int():
 		return
+	var found_mode := clampi(int(parts[4]), 0, LanSetup.Mode.size() - 1) as LanSetup.Mode
 	for game in games:
 		# Один и тот же компьютер отвечает и на свой общий, и на внутренний адрес.
 		if game.port == int(parts[1]) and (game.address == address or game.title == parts[3]):
 			game.age = 0.0
+			if game.mode != found_mode:
+				game.mode = found_mode
+				changed.emit()
 			return
 	var found := Game.new()
 	found.address = address
 	found.port = int(parts[1])
 	found.version = parts[2]
 	found.title = parts[3]
+	found.mode = found_mode
 	games.append(found)
 	changed.emit()
 

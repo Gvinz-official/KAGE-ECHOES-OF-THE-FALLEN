@@ -38,12 +38,12 @@ func test_game_is_found() -> void:
 	var guest := LanFinder.new()
 	add_child(host)
 	add_child(guest)
-	host.announce(47801, "Проверка")
+	host.announce(47801, "Проверка", LanSetup.Mode.VERSUS)
 	guest.search()
 	await _wait_for(func() -> bool: return not guest.games.is_empty(), 3000)
 	_check(not guest.games.is_empty(), "игра не нашлась")
 	if not guest.games.is_empty():
-		_check(guest.games.any(func(game: LanFinder.Game) -> bool: return game.port == 47801 and game.title == "Проверка"), "нашлась не та игра")
+		_check(guest.games.any(func(game: LanFinder.Game) -> bool: return game.port == 47801 and game.title == "Проверка" and game.mode == LanSetup.Mode.VERSUS), "нашлась не та игра")
 	host.stop()
 	host.free()
 	guest.free()
@@ -53,11 +53,17 @@ func test_game_is_found() -> void:
 func test_lobby_opens() -> void:
 	var title := (load("res://scenes/title.tscn") as PackedScene).instantiate() as TitleScreen
 	add_child(title)
-	_check(title.get_node_or_null(^"Menu/Lan") is Button, "на начальном экране нет игры по сети")
+	_check(title.get_node_or_null(^"Menu/Multiplayer") is Button, "на начальном экране нет мультиплеера")
 	title.free()
 	var lobby := (load(LanSetup.LOBBY) as PackedScene).instantiate() as LanLobby
 	add_child(lobby)
 	await _ticks(3)
+	_check((lobby.get_node(^"Choice") as Control).visible, "не спросили, во что играть")
+	(lobby.get_node(^"Choice/Cards/Duel/Button") as Button).pressed.emit()
+	_check(lobby._setup.mode == LanSetup.Mode.VERSUS and (lobby.get_node(^"Search/OneDevice") as Button).visible, "PvP не выбрался")
+	lobby.go_back()
+	(lobby.get_node(^"Choice/Cards/Story/Button") as Button).pressed.emit()
+	_check(lobby._setup.mode == LanSetup.Mode.CHAPTERS and not (lobby.get_node(^"Search/OneDevice") as Button).visible, "сюжет не выбрался")
 	(lobby.get_node(^"Search/Create") as Button).pressed.emit()
 	_check((lobby.get_node(^"Room") as Control).visible, "игра не создалась")
 	_check((lobby.get_node(^"Room/Start") as Button).disabled, "начать можно без второго игрока")

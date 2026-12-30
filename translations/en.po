@@ -1372,9 +1372,6 @@ msgstr "Wins needed: %d"
 msgid "Подключите геймпад для второго игрока"
 msgstr "Connect a gamepad for the second player"
 
-msgid "Бой на двоих"
-msgstr "Two-player duel"
-
 msgid "Назад"
 msgstr "Back"
 
@@ -1389,9 +1386,6 @@ msgstr "Change fighters"
 
 msgid "В главное меню"
 msgstr "Main menu"
-
-msgid "Игра по сети"
-msgstr "Play over Wi-Fi"
 
 msgid "Внизу темно. Держитесь рядом: цепи любят одиночек."
 msgstr "It is dark below. Stay close: chains love loners."
@@ -1438,95 +1432,17 @@ msgstr "Chains under the Mountain"
 msgid "Тюремщик хватает одного. Спасти может только второй."
 msgstr "The Jailer grabs one of you. Only the other can save them."
 
-msgid "Под горой держали тех, кого не успели казнить."
-msgstr "Under the mountain they kept those they had no time to execute."
-
-msgid "Откуда ты знаешь?"
-msgstr "How do you know?"
-
-msgid "Я был в самом конце списка. Тысячное имя."
-msgstr "I was at the very end of the list. The thousandth name."
-
-msgid "И кто тебя вывел?"
-msgstr "And who led you out?"
-
-msgid "Тот, кто пришёл за мной."
-msgstr "The one who came for me."
-
-msgid "Ключи Тюремщика падают на камень. Где-то внизу одна за другой открываются двери."
-msgstr "The Jailer's keys fall on the stone. Somewhere below, one after another, doors open."
-
-msgid "Тот, кто пришёл за тобой. Что с ним стало?"
-msgstr "The one who came for you. What became of him?"
-
-msgid "Он вернулся и сказал, что тысячного не нашёл. Тогда тысячным сделали его."
-msgstr "He went back and said he had not found the thousandth. So they made him the thousandth."
-
 msgid "Врата без сторожа"
 msgstr "The Unguarded Gate"
 
 msgid "Два брата-привратника падают только вместе."
 msgstr "Two gatekeeper brothers fall only together."
 
-msgid "Снег заносит дорогу к старым воротам. У обочины ждёт человек в плаще цвета кости."
-msgstr "Snow covers the road to the old gate. A man in a bone-white cloak waits by the roadside."
-
-msgid "Ты долго шёл."
-msgstr "You took a long time."
-
-msgid "Мы знакомы?"
-msgstr "Do we know each other?"
-
-msgid "Ты однажды оставил дверь открытой. Для меня этого хватило."
-msgstr "You once left a door open. For me, that was enough."
-
-msgid "Не помню."
-msgstr "I do not remember."
-
-msgid "Знаю. Ворота впереди заперты на двоих. Мне нужен второй клинок."
-msgstr "I know. The gate ahead is locked for two. I need a second blade."
-
-msgid "Братья опускаются в снег плечом к плечу. Впервые их ворота стоят открытыми."
-msgstr "The brothers sink into the snow, shoulder to shoulder. For the first time their gate stands open."
-
-msgid "Они ждали, пока мы ударим вместе."
-msgstr "They were waiting for us to strike together."
-
-msgid "Они ждали, пока их отпустят. Это не одно и то же."
-msgstr "They were waiting to be let go. It is not the same thing."
-
 msgid "Две печати"
 msgstr "Two Seals"
 
 msgid "Печати нужно разбить почти одновременно."
 msgstr "The seals must be broken almost at once."
-
-msgid "За последней дверью горят две печати. На каждой — половина одного имени."
-msgstr "Behind the last door two seals burn. On each is half of one name."
-
-msgid "Моё имя так и не вычеркнули. Пока печати целы, я всё ещё приговорён."
-msgstr "My name was never crossed out. While the seals hold, I am still condemned."
-
-msgid "Зачем ты ждал? Мог уйти далеко."
-msgstr "Why did you wait? You could have gone far."
-
-msgid "Я ушёл. А потом услышал, что ты снова идёшь по дороге. Один."
-msgstr "I did. Then I heard you were walking the road again. Alone."
-
-msgid "Печати гаснут. Лист с именем сгорает, и пепел ложится на снег."
-msgstr "The seals go dark. The sheet with the name burns, and the ash settles on the snow."
-
-msgid "Вот и всё. Теперь меня нет ни в одном списке."
-msgstr "That is all. Now I am on no list."
-
-msgid "Как тебя звали?"
-msgstr "What was your name?"
-
-msgid "Спроси, когда вспомнишь своё. Я подожду у ворот."
-msgstr "Ask me when you remember yours. I will wait at the gate."
-
-msgid "Он уходит, не оборачиваясь. На снегу остаются две цепочки следов."
-msgstr "He leaves without looking back. Two lines of footprints remain in the snow."
 
 msgid "Привратник Уголь"
 msgstr "Gatekeeper Ember"
@@ -1551,12 +1467,6 @@ msgstr "Your partner is down: stand close"
 
 msgid "Вы упали: ждите напарника"
 msgstr "You are down: wait for your partner"
-
-msgid "Рэй"
-msgstr "Rei"
-
-msgid "Светлый ронин"
-msgstr "The Pale Ronin"
 
 msgid "Удар — дальше"
 msgstr "Attack — next"
@@ -1584,12 +1494,6 @@ msgstr "Connecting…"
 
 msgid "Не получилось подключиться"
 msgstr "Could not connect"
-
-msgid "Главы на двоих"
-msgstr "Chapters for two"
-
-msgid "Бой друг против друга"
-msgstr "Duel each other"
 
 msgid "Глава %d: %s"
 msgstr "Chapter %d: %s"
@@ -1629,3 +1533,126 @@ msgstr "Defeat"
 
 msgid "Игра не собирает никаких данных. Сеть нужна только для игры вдвоём по Wi-Fi."
 msgstr "The game collects no data. The network is used only to play together over Wi-Fi."
+
+msgid "Десять лет Акира и Сэн не говорили друг с другом. Этой зимой оба получили одно и то же письмо."
+msgstr "For ten years Akira and Sen had not spoken to each other. This winter both received the same letter."
+
+msgid "Ты тоже пришёл."
+msgstr "So you came too."
+
+msgid "Учитель позвал. Ради тебя я бы не пришёл."
+msgstr "Our teacher called. I would not have come for you."
+
+msgid "«Приходите вдвоём». Больше в письме ни слова."
+msgstr "\"Come together.\" Not another word in the letter."
+
+msgid "Дойдём до его дома вместе. И только."
+msgstr "We walk to his house together. No further."
+
+msgid "Дорога идёт через старые ворота. Их сторожат два брата, и поодиночке там не проходят."
+msgstr "The road runs through the old gate. Two brothers guard it, and no one passes alone."
+
+msgid "Братья-привратники опускаются на колено плечом к плечу. Ворота открыты."
+msgstr "The gatekeeper brothers kneel, shoulder to shoulder. The gate is open."
+
+msgid "Они прикрывали друг друга до конца."
+msgstr "They covered each other to the very end."
+
+msgid "Мы тоже так умели."
+msgstr "We used to do that too."
+
+msgid "Пошли. Холодает."
+msgstr "Come on. It is getting cold."
+
+msgid "Дом учителя пуст. На двери знак Тюремщика, следы ведут в шахты под горой."
+msgstr "The teacher's house is empty. The Jailer's mark is on the door, and tracks lead to the mines under the mountain."
+
+msgid "Он забрал учителя за старый долг. За тот мост."
+msgstr "He took our teacher for an old debt. For that bridge."
+
+msgid "Мост поджёг ты."
+msgstr "You were the one who burned the bridge."
+
+msgid "А ты убежал и не оглянулся."
+msgstr "And you ran and never looked back."
+
+msgid "Меня держала цепь, Акира. Ты просто не увидел."
+msgstr "A chain held me, Akira. You just did not see it."
+
+msgid "Цепи падают. Камера учителя пуста, а на стене нацарапано: «Две печати. Вдвоём»."
+msgstr "The chains fall. The teacher's cell is empty, and scratched on the wall are the words: \"Two seals. Together.\""
+
+msgid "Тогда, на мосту, я думал, что ты меня бросил."
+msgstr "Back then, on the bridge, I thought you had left me."
+
+msgid "А я думал, что ты меня."
+msgstr "And I thought you had left me."
+
+msgid "Десять лет."
+msgstr "Ten years."
+
+msgid "Хватит. Идём за ним."
+msgstr "Enough. Let us go and get him."
+
+msgid "За мостом стоит дворец, которого нет на картах. Учитель там, за двумя печатями."
+msgstr "Beyond the bridge stands a palace found on no map. The teacher is there, behind two seals."
+
+msgid "Если бить порознь, печати срастаются."
+msgstr "Strike apart, and the seals mend."
+
+msgid "Значит, ударим вместе. Как он учил."
+msgstr "Then we strike together. As he taught us."
+
+msgid "Он учил считать до трёх."
+msgstr "He taught us to count to three."
+
+msgid "Ты всегда бил на два."
+msgstr "You always struck on two."
+
+msgid "Сегодня на три."
+msgstr "Today, on three."
+
+msgid "Печати гаснут. В пустом зале сидит старик, перед ним три чашки чая. Чай ещё тёплый."
+msgstr "The seals go dark. An old man sits in an empty hall with three cups of tea before him. The tea is still warm."
+
+msgid "Учитель! Кто вас запер?"
+msgstr "Teacher! Who locked you in?"
+
+msgid "«Никто. Печати я поставил сам. Иначе вы бы так и не заговорили»."
+msgstr "\"No one. I set the seals myself. Otherwise you two would never have talked.\""
+
+msgid "А Тюремщик? А братья у ворот?"
+msgstr "And the Jailer? And the brothers at the gate?"
+
+msgid "«Старые друзья. Ничего, отлежатся. Садитесь, остынет»."
+msgstr "\"Old friends. They will be fine after some rest. Sit down, it is getting cold.\""
+
+msgid "Домой Акира и Сэн возвращались одной дорогой. Впервые за десять лет."
+msgstr "Akira and Sen went home by the same road. For the first time in ten years."
+
+msgid "Акира"
+msgstr "Akira"
+
+msgid "Сэн"
+msgstr "Sen"
+
+msgid "Мультиплеер"
+msgstr "Multiplayer"
+
+msgid "Во что играем?"
+msgstr "What shall we play?"
+
+msgid "Сюжет на двоих"
+msgstr "Story for two"
+
+msgid "PvP на арене"
+msgstr "PvP arena"
+
+msgid "Акира и Сэн идут на зов учителя. Проходите три главы вместе"
+msgstr "Akira and Sen seek their teacher. Three chapters together"
+
+msgid "Дерётесь друг против друга. Три арены, четыре вида оружия"
+msgstr "Fight each other. Three arenas, four weapons"
+
+msgid "Играть на одном устройстве"
+msgstr "Play on one device"

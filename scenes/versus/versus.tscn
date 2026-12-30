@@ -103,7 +103,7 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 34.0
 theme_override_font_sizes/font_size = 16
-text = "Бой на двоих"
+text = "PvP на арене"
 horizontal_alignment = 1
 
 [node name="Sides" type="HBoxContainer" parent="UI/Menu"]

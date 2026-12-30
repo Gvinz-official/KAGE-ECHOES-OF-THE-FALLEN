@@ -1,12 +1,14 @@
 class_name LanLobby
 extends Control
-## Комната перед игрой по сети: создать или найти игру, выбрать, во что играть.
+## Мультиплеер: сюжет на двоих или PvP → создать или найти игру → комната ожидания.
 ## Главу, арену и число побед выбирает хозяин, оружие — каждый себе.
 
 var _setup := LanSetup.new()
 var _link: LanLink
 var _finder: LanFinder
 
+@onready var _choice: Control = $Choice
+@onready var _one_device: Button = $Search/OneDevice
 @onready var _search: Control = $Search
 @onready var _create: Button = $Search/Create
 @onready var _found: VBoxContainer = $Search/Found
@@ -33,6 +35,10 @@ func _ready() -> void:
 	_finder = LanFinder.new()
 	add_child(_finder)
 	_finder.changed.connect(_show_found)
+	($Choice/Cards/Story/Button as Button).pressed.connect(_choose.bind(LanSetup.Mode.CHAPTERS))
+	($Choice/Cards/Duel/Button as Button).pressed.connect(_choose.bind(LanSetup.Mode.VERSUS))
+	_one_device.pressed.connect(func() -> void:
+		get_tree().change_scene_to_file(LanSetup.SCENES[LanSetup.Mode.VERSUS]))
 	_create.pressed.connect(_on_create_pressed)
 	_join.pressed.connect(func() -> void: _connect(_address.text.strip_edges(), LanLink.PORT))
 	_address.text_submitted.connect(func(_text: String) -> void: _join.pressed.emit())
@@ -54,20 +60,43 @@ func _ready() -> void:
 		_open_room()
 		_on_joined()
 	else:
-		_open_search()
+		_open_choice()
 
 
 func go_back() -> void:
 	if _room.visible:
 		_link.close()
 		_open_search()
+	elif _search.visible:
+		_open_choice()
 	else:
 		LanSetup.go_to_title(get_tree())
 
 
+func _open_choice() -> void:
+	_link.close()
+	_finder.stop()
+	_room.hide()
+	_search.hide()
+	_choice.show()
+	_notice.text = ""
+	(($Choice/Cards/Story/Button if _setup.mode == LanSetup.Mode.CHAPTERS else $Choice/Cards/Duel/Button) as Button).grab_focus()
+
+
+func _choose(mode: LanSetup.Mode) -> void:
+	_setup.mode = mode
+	_open_search()
+
+
+static func get_mode_name(mode: LanSetup.Mode) -> String:
+	return "Сюжет на двоих" if mode == LanSetup.Mode.CHAPTERS else "PvP на арене"
+
+
 func _open_search(message: String = "") -> void:
 	_room.hide()
+	_choice.hide()
 	_search.show()
+	_one_device.visible = _setup.mode == LanSetup.Mode.VERSUS
 	_notice.text = message
 	_finder.search()
 	_show_found()
@@ -76,6 +105,7 @@ func _open_search(message: String = "") -> void:
 
 func _open_room() -> void:
 	_search.hide()
+	_choice.hide()
 	_room.show()
 	_notice.text = ""
 	_refresh()
@@ -86,7 +116,7 @@ func _on_create_pressed() -> void:
 		_notice.text = "Не получилось создать игру. Закройте другие копии игры"
 		return
 	# По имени устройства второй игрок узнаёт, чья это игра.
-	_finder.announce(_link.port, _get_device_name())
+	_finder.announce(_link.port, _get_device_name(), _setup.mode)
 	_open_room()
 
 
@@ -111,7 +141,7 @@ func _show_found() -> void:
 		child.queue_free()
 	for game in _finder.games:
 		var button := Button.new()
-		button.text = "%s (%s)" % [game.title, game.address]
+		button.text = "%s — %s (%s)" % [tr(get_mode_name(game.mode)), game.title, game.address]
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.pressed.connect(_connect.bind(game.address, game.port))
 		_found.add_child(button)
@@ -159,6 +189,7 @@ func _on_weapon_pressed() -> void:
 
 
 func _on_setup_changed() -> void:
+	_finder.mode = _setup.mode
 	_send_setup()
 	_refresh()
 
@@ -175,7 +206,7 @@ func _on_start_pressed() -> void:
 func _refresh() -> void:
 	var is_host := _link.is_host
 	var is_chapters := _setup.mode == LanSetup.Mode.CHAPTERS
-	_mode.text = "Главы на двоих" if is_chapters else "Бой друг против друга"
+	_mode.text = get_mode_name(_setup.mode)
 	if is_chapters:
 		var chapter := CoopChapter.find(_setup.chapter)
 		_place.text = tr("Глава %d: %s") % [_setup.chapter + 1, tr(chapter.title)]
@@ -197,6 +228,7 @@ func _refresh() -> void:
 		_figures[side].visible = is_here
 		_figures[side].sprite_frames = weapon.frames
 		_figures[side].play(&"idle")
+	_figures[0].material = CoopRun.AKIRA if is_chapters else null
 	_start.disabled = not is_host or not _link.is_joined
 	_start.text = "Начать" if is_host else "Начинает хозяин игры"
 	if is_host and not _link.is_joined:

@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/snow.tscn" id="bg"]
 [ext_resource type="Material" path="res://resources/versus/rival.tres" id="rival"]
+[ext_resource type="Material" path="res://resources/coop/akira.tres" id="akira"]
 [ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
 [ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="mus"]
 [ext_resource type="Script" path="res://scripts/audio/ui_sounds.gd" id="uis"]
@@ -31,10 +32,93 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 34.0
 theme_override_font_sizes/font_size = 16
-text = "Игра по сети"
+text = "Мультиплеер"
 horizontal_alignment = 1
 
+[node name="Choice" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 62.0
+offset_right = 280.0
+offset_bottom = 300.0
+theme_override_constants/separation = 14
+
+[node name="Question" type="Label" parent="Choice"]
+theme_override_colors/font_color = Color(0.5, 0.78, 1, 1)
+text = "Во что играем?"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Choice"]
+theme_override_constants/separation = 60
+
+[node name="Story" type="VBoxContainer" parent="Choice/Cards"]
+custom_minimum_size = Vector2(250, 0)
+theme_override_constants/separation = 10
+
+[node name="Place" type="Control" parent="Choice/Cards/Story"]
+custom_minimum_size = Vector2(0, 76)
+
+[node name="First" type="AnimatedSprite2D" parent="Choice/Cards/Story/Place"]
+material = ExtResource("akira")
+position = Vector2(90, 42)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Second" type="AnimatedSprite2D" parent="Choice/Cards/Story/Place"]
+material = ExtResource("rival")
+position = Vector2(160, 42)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Button" type="Button" parent="Choice/Cards/Story"]
+custom_minimum_size = Vector2(0, 32)
+text = "Сюжет на двоих"
+
+[node name="About" type="Label" parent="Choice/Cards/Story"]
+custom_minimum_size = Vector2(250, 40)
+theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
+text = "Акира и Сэн идут на зов учителя. Проходите три главы вместе"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Duel" type="VBoxContainer" parent="Choice/Cards"]
+custom_minimum_size = Vector2(250, 0)
+theme_override_constants/separation = 10
+
+[node name="Place" type="Control" parent="Choice/Cards/Duel"]
+custom_minimum_size = Vector2(0, 76)
+
+[node name="First" type="AnimatedSprite2D" parent="Choice/Cards/Duel/Place"]
+position = Vector2(90, 42)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Second" type="AnimatedSprite2D" parent="Choice/Cards/Duel/Place"]
+material = ExtResource("rival")
+position = Vector2(160, 42)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="Button" type="Button" parent="Choice/Cards/Duel"]
+custom_minimum_size = Vector2(0, 32)
+text = "PvP на арене"
+
+[node name="About" type="Label" parent="Choice/Cards/Duel"]
+custom_minimum_size = Vector2(250, 40)
+theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
+text = "Дерётесь друг против друга. Три арены, четыре вида оружия"
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="Search" type="VBoxContainer" parent="."]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -51,6 +135,9 @@ autowrap_mode = 2
 
 [node name="Create" type="Button" parent="Search"]
 text = "Создать игру"
+
+[node name="OneDevice" type="Button" parent="Search"]
+text = "Играть на одном устройстве"
 
 [node name="Header" type="Label" parent="Search"]
 theme_override_colors/font_color = Color(0.5, 0.78, 1, 1)

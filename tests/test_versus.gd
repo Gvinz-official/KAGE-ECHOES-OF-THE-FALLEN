@@ -72,7 +72,7 @@ func _mash(buttons: Array) -> Callable:
 func test_menu_opens_from_title() -> void:
 	var title := (load("res://scenes/title.tscn") as PackedScene).instantiate() as TitleScreen
 	add_child(title)
-	_check(title.get_node_or_null(^"Menu/Versus") is Button, "на начальном экране нет кнопки боя")
+	_check(title.get_node_or_null(^"Menu/Multiplayer") is Button, "на начальном экране нет мультиплеера")
 	title.free()
 	await _setup_fight()
 	_game.open_menu()

@@ -101,13 +101,9 @@ text = "Продолжить"
 layout_mode = 2
 text = "Новая игра"
 
-[node name="Versus" type="Button" parent="Menu"]
+[node name="Multiplayer" type="Button" parent="Menu"]
 layout_mode = 2
-text = "Бой на двоих"
-
-[node name="Lan" type="Button" parent="Menu"]
-layout_mode = 2
-text = "Игра по сети"
+text = "Мультиплеер"
 
 [node name="Settings" type="Button" parent="Menu"]
 layout_mode = 2

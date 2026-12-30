@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/versus/versus_game.gd" id="game"]
+[ext_resource type="Script" path="res://scripts/versus/versus_match.gd" id="match"]
+[ext_resource type="Script" path="res://scripts/versus/versus_hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/versus/versus_menu.gd" id="menu"]
+[ext_resource type="Script" path="res://scripts/input/versus_input_source.gd" id="input"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/camera/room_camera.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/combat/combat_effects.gd" id="effects"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="touch"]
+[ext_resource type="Script" path="res://scripts/audio/game_sounds.gd" id="snd"]
+[ext_resource type="Script" path="res://scripts/audio/music_player.gd" id="mus"]
+[ext_resource type="Script" path="res://scripts/audio/ui_sounds.gd" id="uis"]
+[ext_resource type="Script" path="res://scripts/ui/haptics.gd" id="hap"]
+[ext_resource type="Script" path="res://scripts/ui/fps_counter.gd" id="fps"]
+[ext_resource type="Theme" path="res://resources/ui/theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/effects/vignette.png" id="vig"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/title.ogg" id="song"]
+[ext_resource type="Material" path="res://resources/versus/rival.tres" id="rival"]
+[ext_resource type="SpriteFrames" path="res://resources/player/rei_frames.tres" id="rei"]
+
+[node name="Versus" type="Node"]
+script = ExtResource("game")
+
+[node name="ArenaHolder" type="Node2D" parent="."]
+
+[node name="PlayerOne" parent="." node_paths=PackedStringArray("input_source") instance=ExtResource("player")]
+position = Vector2(320, 368)
+input_source = NodePath("VersusInput")
+
+[node name="VersusInput" type="Node" parent="PlayerOne"]
+script = ExtResource("input")
+
+[node name="PlayerTwo" parent="." node_paths=PackedStringArray("input_source") instance=ExtResource("player")]
+position = Vector2(704, 368)
+input_source = NodePath("VersusInput")
+
+[node name="VersusInput" type="Node" parent="PlayerTwo"]
+script = ExtResource("input")
+
+[node name="RoomCamera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("camera")
+target = NodePath("../PlayerOne")
+look_ahead = 0.0
+
+[node name="CombatEffects" type="Node2D" parent="." node_paths=PackedStringArray("camera")]
+z_index = 5
+script = ExtResource("effects")
+camera = NodePath("../RoomCamera")
+
+[node name="Match" type="Node" parent="." node_paths=PackedStringArray("players")]
+script = ExtResource("match")
+players = [NodePath("../PlayerOne"), NodePath("../PlayerTwo")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+
+[node name="Vignette" type="TextureRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("vig")
+expand_mode = 1
+
+[node name="Hud" type="Control" parent="UI" node_paths=PackedStringArray("versus")]
+process_mode = 1
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("hud")
+versus = NodePath("../../Match")
+
+[node name="TouchControls" type="Control" parent="UI"]
+process_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("touch")
+
+[node name="Menu" type="Control" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("menu")
+
+[node name="Shade" type="ColorRect" parent="UI/Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.07, 0.72)
+
+[node name="Title" type="Label" parent="UI/Menu"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 16
+text = "Бой на двоих"
+horizontal_alignment = 1
+
+[node name="Sides" type="HBoxContainer" parent="UI/Menu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -290.0
+offset_top = 40.0
+offset_right = 290.0
+offset_bottom = 246.0
+theme_override_constants/separation = 40
+
+[node name="One" type="VBoxContainer" parent="UI/Menu/Sides"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Name" type="Label" parent="UI/Menu/Sides/One"]
+theme_override_colors/font_color = Color(0.5, 0.78, 1, 1)
+text = "Игрок 1"
+horizontal_alignment = 1
+
+[node name="Place" type="CenterContainer" parent="UI/Menu/Sides/One"]
+custom_minimum_size = Vector2(0, 68)
+
+[node name="Figure" type="AnimatedSprite2D" parent="UI/Menu/Sides/One/Place"]
+position = Vector2(135, 34)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+
+[node name="Weapon" type="Button" parent="UI/Menu/Sides/One"]
+
+[node name="Scheme" type="Button" parent="UI/Menu/Sides/One"]
+
+[node name="Hint" type="Label" parent="UI/Menu/Sides/One"]
+custom_minimum_size = Vector2(0, 58)
+theme_override_colors/font_color = Color(0.72, 0.78, 0.95, 1)
+horizontal_alignment = 1
+
+[node name="Two" type="VBoxContainer" parent="UI/Menu/Sides"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Name" type="Label" parent="UI/Menu/Sides/Two"]
+theme_override_colors/font_color = Color(1, 0.42, 0.36, 1)
+text = "Игрок 2"
+horizontal_alignment = 1
+
+[node name="Place" type="CenterContainer" parent="UI/Menu/Sides/Two"]
+custom_minimum_size = Vector2(0, 68)
+
+[node name="Figure" type="AnimatedSprite2D" parent="UI/Menu/Sides/Two/Place"]
+material = ExtResource("rival")
+position = Vector2(135, 34)
+sprite_frames = ExtResource("rei")
+animation = &"idle"
+flip_h = true
+
+[node name="Weapon" type="Button" parent="UI/Menu/Sides/Two"]
+
+[node name="Scheme" type="Button" parent="UI/Menu/Sides/Two"]
+
+[node name="Hint" type="Label" parent="UI/Menu/Sides/Two"]
+custom_minimum_size = Vector2(0, 58)
+theme_override_colors/font_color = Color(0.72, 0.78, 0.95, 1)
+horizontal_alignment = 1
+
+[node name="Bottom" type="VBoxContainer" parent="UI/Menu"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -104.0
+offset_right = 290.0
+offset_bottom = -10.0
+theme_override_constants/separation = 6
+
+[node name="Match" type="HBoxContainer" parent="UI/Menu/Bottom"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Arena" type="Button" parent="UI/Menu/Bottom/Match"]
+size_flags_horizontal = 3
+
+[node name="Wins" type="Button" parent="UI/Menu/Bottom/Match"]
+size_flags_horizontal = 3
+
+[node name="Notice" type="Label" parent="UI/Menu/Bottom"]
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+horizontal_alignment = 1
+
+[node name="Go" type="HBoxContainer" parent="UI/Menu/Bottom"]
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Exit" type="Button" parent="UI/Menu/Bottom/Go"]
+size_flags_horizontal = 3
+text = "Назад"
+
+[node name="Start" type="Button" parent="UI/Menu/Bottom/Go"]
+size_flags_horizontal = 3
+text = "В бой"
+
+[node name="Panel" type="Control" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Shade" type="ColorRect" parent="UI/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.07, 0.55)
+
+[node name="Center" type="CenterContainer" parent="UI/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="List" type="VBoxContainer" parent="UI/Panel/Center"]
+custom_minimum_size = Vector2(240, 0)
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="UI/Panel/Center/List"]
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="UI/Panel/Center/List"]
+text = "Продолжить"
+
+[node name="Again" type="Button" parent="UI/Panel/Center/List"]
+text = "Ещё раз"
+
+[node name="Change" type="Button" parent="UI/Panel/Center/List"]
+text = "Сменить бойцов"
+
+[node name="Exit" type="Button" parent="UI/Panel/Center/List"]
+text = "В главное меню"
+
+[node name="UiSounds" type="Node" parent="UI"]
+script = ExtResource("uis")
+
+[node name="FpsCounter" type="Label" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.7, 1, 0.75, 1)
+horizontal_alignment = 1
+script = ExtResource("fps")
+
+[node name="GameSounds" type="Node" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("snd")
+camera = NodePath("../RoomCamera")
+
+[node name="MusicPlayer" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("mus")
+opening = ExtResource("song")
+
+[node name="Haptics" type="Node" parent="."]
+script = ExtResource("hap")

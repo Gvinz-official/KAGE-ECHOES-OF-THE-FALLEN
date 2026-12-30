@@ -1296,3 +1296,99 @@ msgstr "Two threads hold the Widow. Cut both spools on the floor"
 
 msgid "Он прочёл ваш удар. Чередуйте {light_attack} и {heavy_attack}"
 msgstr "Your attack was read. Mix {light_attack} and {heavy_attack}"
+
+msgid "Вся клавиатура"
+msgstr "Full keyboard"
+
+msgid "Клавиши слева"
+msgstr "Left-hand keys"
+
+msgid "Клавиши справа"
+msgstr "Right-hand keys"
+
+msgid "Геймпад 1"
+msgstr "Gamepad 1"
+
+msgid "Геймпад 2"
+msgstr "Gamepad 2"
+
+msgid "Экран"
+msgstr "Touch screen"
+
+msgid "Ход WASD, прыжок Пробел\nУдар J, сила K, блок L\nРывок Shift\nЗапись U, Эхо I"
+msgstr "Move WASD, jump Space\nLight J, heavy K, block L\nDash Shift\nRecord U, Echo I"
+
+msgid "Ход WASD, прыжок Пробел\nУдар F, сила G, блок H\nРывок Shift\nЗапись R, Эхо T"
+msgstr "Move WASD, jump Space\nLight F, heavy G, block H\nDash Shift\nRecord R, Echo T"
+
+msgid "Ход стрелками, прыжок M\nУдар K, сила L, блок ;\nРывок J\nЗапись O, Эхо P"
+msgstr "Move arrows, jump M\nLight K, heavy L, block ;\nDash J\nRecord O, Echo P"
+
+msgid "Ход стик, прыжок A\nУдар X, сила Y, блок RB\nРывок B\nЗапись LT, Эхо LB"
+msgstr "Move stick, jump A\nLight X, heavy Y, block RB\nDash B\nRecord LT, Echo LB"
+
+msgid "Кнопки на экране"
+msgstr "Buttons on the screen"
+
+msgid "Зал додзё"
+msgstr "Dojo hall"
+
+msgid "Крыши города"
+msgstr "City rooftops"
+
+msgid "Лунный мост"
+msgstr "Moon bridge"
+
+msgid "Игрок 1"
+msgstr "Player 1"
+
+msgid "Игрок 2"
+msgstr "Player 2"
+
+msgid "Раунд %d"
+msgstr "Round %d"
+
+msgid "Бой!"
+msgstr "Fight!"
+
+msgid "Ничья"
+msgstr "Draw"
+
+msgid "Раунд за: %s"
+msgstr "Round to %s"
+
+msgid "Победа: %s"
+msgstr "Winner: %s"
+
+msgid "Пауза"
+msgstr "Paused"
+
+msgid "Оружие: %s"
+msgstr "Weapon: %s"
+
+msgid "Арена: %s"
+msgstr "Arena: %s"
+
+msgid "До побед: %d"
+msgstr "Wins needed: %d"
+
+msgid "Подключите геймпад для второго игрока"
+msgstr "Connect a gamepad for the second player"
+
+msgid "Бой на двоих"
+msgstr "Two-player duel"
+
+msgid "Назад"
+msgstr "Back"
+
+msgid "В бой"
+msgstr "Fight"
+
+msgid "Ещё раз"
+msgstr "Rematch"
+
+msgid "Сменить бойцов"
+msgstr "Change fighters"
+
+msgid "В главное меню"
+msgstr "Main menu"

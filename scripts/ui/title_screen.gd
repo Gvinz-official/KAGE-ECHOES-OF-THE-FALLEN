@@ -17,6 +17,8 @@ func _ready() -> void:
 	_continue.pressed.connect(_start)
 	($Menu/Settings as Button).pressed.connect(_settings.open)
 	($Menu/About as Button).pressed.connect(_about.open)
+	($Menu/Versus as Button).pressed.connect(func() -> void:
+		get_tree().change_scene_to_file("res://scenes/versus/versus.tscn"))
 	_new_game.pressed.connect(_on_new_game_pressed)
 	if _continue.visible:
 		_continue.grab_focus()

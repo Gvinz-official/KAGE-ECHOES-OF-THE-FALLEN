@@ -35,6 +35,9 @@ const LABELS: Dictionary[StringName, String] = {
 ## Режим расстановки в настройках: палец двигает кнопку, а не нажимает.
 @export var editing: bool = false
 
+## Что сейчас нажато пальцами. Отдельно от Input, где действия с геймпада те же.
+static var held: Dictionary[StringName, bool] = {}
+
 ## Кнопка, о которой говорит подсказка; &"move" — джойстик.
 var _highlighted: StringName = &""
 var _stick_finger: int = -1
@@ -152,7 +155,7 @@ func _finger_down(finger: int, point: Vector2) -> void:
 	var action := _find_button(point)
 	if not action.is_empty():
 		_button_fingers[finger] = action
-		Input.action_press(action)
+		_press(action)
 		queue_redraw()
 	elif point.x < size.x * 0.5 and _stick_finger == -1:
 		_stick_finger = finger
@@ -177,12 +180,12 @@ func _finger_up(finger: int) -> void:
 		_stick_finger = -1
 		_stick_offset = Vector2.ZERO
 		for action in MOVE_ACTIONS:
-			Input.action_release(action)
+			_release(action)
 	elif _button_fingers.has(finger):
 		var action := _button_fingers[finger]
 		_button_fingers.erase(finger)
 		if not action in _button_fingers.values():
-			Input.action_release(action)
+			_release(action)
 	queue_redraw()
 
 
@@ -203,9 +206,19 @@ func _set_axis(negative: StringName, positive: StringName, value: float) -> void
 
 func _set_action(action: StringName, active: bool) -> void:
 	if active:
-		Input.action_press(action)
+		_press(action)
 	else:
-		Input.action_release(action)
+		_release(action)
+
+
+func _press(action: StringName) -> void:
+	held[action] = true
+	Input.action_press(action)
+
+
+func _release(action: StringName) -> void:
+	held.erase(action)
+	Input.action_release(action)
 
 
 func _draw() -> void:

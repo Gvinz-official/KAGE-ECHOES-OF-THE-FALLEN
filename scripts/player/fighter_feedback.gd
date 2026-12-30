@@ -39,6 +39,12 @@ func _ready() -> void:
 		_trails.append(trail)
 
 
+## Цвет следов рывка: у второго игрока он свой.
+func set_trail_material(new_material: Material) -> void:
+	for trail in _trails:
+		trail.material = new_material
+
+
 func _physics_process(delta: float) -> void:
 	var on_floor := fighter.is_on_floor()
 	if on_floor and not _was_on_floor and _fall_speed > HARD_LANDING:

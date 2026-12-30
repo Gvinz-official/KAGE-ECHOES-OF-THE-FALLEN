@@ -38,6 +38,8 @@ var state: State = State.FREE
 var relics: Array[RelicData] = []
 ## «Пепел дома» уже спас Рэя и ждёт святилища.
 var is_ash_spent: bool = false
+## Правила боя двух игроков. В обычной игре null.
+var duel: DuelRules
 var _parry_bonus_left: int = 0
 var _is_cup_ready: bool = false
 var _stun_left: int = 0
@@ -66,6 +68,8 @@ func reset() -> void:
 	_air_attack_used = false
 	_parry_bonus_left = 0
 	_is_cup_ready = false
+	if duel != null:
+		duel.reset()
 	_update_movement_lock()
 
 
@@ -155,6 +159,8 @@ func tick(frame: InputFrame) -> void:
 
 
 func _update_timers() -> void:
+	if duel != null:
+		duel.tick(state == State.HURT)
 	_invulnerable_left = maxi(_invulnerable_left - 1, 0)
 	_counter_left = maxi(_counter_left - 1, 0)
 	_parry_bonus_left = maxi(_parry_bonus_left - 1, 0)
@@ -167,6 +173,8 @@ func _update_timers() -> void:
 
 func _tick_attack(frame: InputFrame) -> void:
 	runner.tick(player)
+	if state != State.ATTACK:
+		return # удар парировали
 	if not runner.is_running():
 		state = State.FREE
 		return
@@ -218,6 +226,8 @@ func _try_attack() -> bool:
 	_is_cup_ready = attack.concentration_cost > 0
 	runner.start(attack, movement.facing)
 	state = State.ATTACK
+	if duel != null:
+		_invulnerable_left = 0 # нельзя бить, пока ты неуязвим
 	_counter_left = 0
 	_dodge_link_left = 0
 	if not player.is_on_floor():
@@ -265,6 +275,8 @@ func _update_movement_lock() -> void:
 
 func _on_attack_connected(hit: HitInfo, result: HitInfo.Result) -> void:
 	player.freeze(hit.attack.hitstop)
+	if duel != null and result == HitInfo.Result.PARRIED:
+		_stagger(DuelRules.PARRIED_STUN)
 	if result == HitInfo.Result.HIT:
 		var gain := hit.attack.concentration_gain
 		if not player.is_on_floor() and get_relic(RelicData.FEATHER) != null:
@@ -299,26 +311,43 @@ func receive_hit(hit: HitInfo) -> HitInfo.Result:
 		_stun_left = BLOCK_STUN_TICKS
 		player.velocity.x = hit.get_knockback().x * 0.6
 		player.freeze(hit.attack.hitstop / 2)
+		if duel != null and duel.wear_guard(hit):
+			_stagger(DuelRules.GUARD_BREAK_STUN)
+			CombatEvents.impact.emit(player.global_position + Vector2(0.0, -16.0), 4.0)
 		_take_damage(roundi(hit.damage * guard.block_damage))
 		return HitInfo.Result.BLOCKED
 
 	if state == State.ATTACK and runner.attack.armored and runner.phase != AttackRunner.Phase.RECOVERY:
 		_invulnerable_left = ARMORED_INVULNERABLE_TICKS
 		player.freeze(hit.attack.hitstop / 2)
-		_take_damage(hit.damage)
+		_take_damage(hit.damage if duel == null else duel.take_damage(hit))
 		return HitInfo.Result.HIT
 
+	_stagger(HURT_TICKS)
+	_invulnerable_left = HURT_INVULNERABLE_TICKS
+	var damage := hit.damage
+	if duel != null:
+		damage = duel.take_damage(hit)
+		_stun_left = DuelRules.STUN + hit.attack.hitstop
+		_invulnerable_left = 0
+		if duel.is_knockdown(hit):
+			_stun_left = DuelRules.KNOCKDOWN_STUN
+			_invulnerable_left = DuelRules.KNOCKDOWN_INVULNERABLE
+			duel.end_string()
+	player.velocity = hit.get_knockback() + Vector2(0.0, -90.0)
+	player.freeze(hit.attack.hitstop)
+	_take_damage(damage)
+	return HitInfo.Result.HIT
+
+
+## Сбить всё, что боец делал, и оглушить его.
+func _stagger(ticks: int) -> void:
 	runner.stop()
 	combo.reset()
 	if movement.is_dodging():
 		movement.end_dodge(player)
 	state = State.HURT
-	_stun_left = HURT_TICKS
-	_invulnerable_left = HURT_INVULNERABLE_TICKS
-	player.velocity = hit.get_knockback() + Vector2(0.0, -90.0)
-	player.freeze(hit.attack.hitstop)
-	_take_damage(hit.damage)
-	return HitInfo.Result.HIT
+	_stun_left = ticks
 
 
 func _take_damage(amount: int) -> void:

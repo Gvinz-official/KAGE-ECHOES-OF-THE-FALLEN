@@ -12,7 +12,7 @@
 | Release status | In development — пока игру не проверили другие люди |
 | Pricing | решаете вы; для первого выпуска советую No payments или $0 or donate |
 | Genre | Platformer |
-| Tags | metroidvania, pixel-art, action-platformer, samurai, 2d, dark-fantasy, singleplayer, story-rich, godot, boss-battle |
+| Tags | metroidvania, pixel-art, action-platformer, samurai, 2d, dark-fantasy, local-multiplayer, singleplayer, story-rich, godot, boss-battle |
 | Generative AI | Yes: Code, Graphics, Sound, Text |
 | Languages | English, Russian |
 | Inputs | Keyboard, Gamepad |
@@ -31,6 +31,7 @@ The Emperor wanted to defeat death and locked the souls of warriors inside their
 - Seven bosses, each with rules of its own
 - Four weapons with their own combos and techniques
 - Eight relics that change the way you fight
+- A local two-player duel: three arenas, four weapons, one keyboard or gamepads
 - Three endings, one of them hidden
 - English and Russian, keyboard and gamepad, fully offline
 

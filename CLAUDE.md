@@ -36,6 +36,7 @@
 - Преграда должна перекрывать проход целиком (`test_barriers_leave_no_way_around`). Обходы прыжками и ловушки ищет `tools/qa/reach.gd`.
 - Концовки: `EndingAltar` → `Room.ending_requested` → `EndingScreen`, тексты в `resources/endings/`.
 - Настоящий финал: `NamelessBlade` (все воспоминания) → комната `last_heart` → `Executioner` + `ExecutionerEcho` → `LastWord` → `ending_free`. После него в додзё стоит `StillBlade`.
+- Бой на двоих: `scenes/versus/versus.tscn` — `VersusGame` (экраны) → `VersusMatch` (раунды) → два `Player`; стороны и цвета раздаёт `VersusSide`. Прогресс не трогает. Честные правила — `DuelRules` в `PlayerCombat.duel`, в обычной игре там null. Ввод — `VersusInputSource`, у каждого своё устройство. Арена симметрична, видимая часть — `ArenaData.VIEW`.
 - Без цвета зал делает материал `gray.gdshader` на узлах `Tiles` и `Decor`.
 - Сначала все локации, потом исправления: замечания копить в `docs/ROADMAP.md`, раздел «Что исправлять после локаций».
 - `Lift` и `FallingCrystal` считают время тиками. Подъёмник — тонкая платформа (слой 2).
@@ -74,4 +75,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`.
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`.

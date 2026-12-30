@@ -13,6 +13,7 @@ static func launch(scene: PackedScene, player: Player, point: Vector2, blow: Att
 	if blow != null:
 		burst.attack = blow
 	player.add_sibling(burst)
+	burst._runner.target_mask = player.combat.runner.target_mask # чей удар, того и волна
 	burst._runner.damage_scale = player.combat.runner.damage_scale
 	burst._runner.start(burst.attack, player.movement.facing)
 	CombatEvents.impact.emit(point, burst.attack.shake)

@@ -9,6 +9,9 @@ const ECHO_QUIETER := -7.0
 @export var room_manager: RoomManager
 @export var camera: RoomCamera
 
+## Пол под ногами, когда комнат нет (бой двух игроков).
+var is_floor_wooden: bool = false
+
 var _streams: Dictionary[StringName, AudioStream] = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
@@ -74,6 +77,6 @@ func _on_fighter_acted(action: StringName, _point: Vector2, is_echo: bool) -> vo
 	var sound := action
 	if action == &"step":
 		_step = (_step + 1) % 3
-		var on_wood := room_manager.current_data.region_id == &"dojo"
+		var on_wood := is_floor_wooden if room_manager == null else room_manager.current_data.region_id == &"dojo"
 		sound = StringName("step_%s_%d" % ["wood" if on_wood else "stone", _step])
 	play(sound, ECHO_QUIETER if is_echo else 0.0)

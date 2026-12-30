@@ -11,6 +11,8 @@ const MAX_FALL := 700.0
 ## «Призрачная стража»: пока Эхо блокирует, вокруг него стоит купол.
 var can_shield: bool = false
 var shield_radius: float = 0.0
+## Бой двух игроков: Эхо соперника можно рассеять тяжёлым ударом.
+var is_fragile: bool = false
 
 var _linger_left: int = 0
 var _start_y: float = 0.0
@@ -72,7 +74,7 @@ func _before_actions(_frame: InputFrame) -> void:
 
 
 func _receive_hit(hit: HitInfo) -> HitInfo.Result:
-	if hit.attack.breaks_echo:
+	if hit.attack.breaks_echo or (is_fragile and hit.attack.damage >= CombatEffects.HEAVY_DAMAGE):
 		dissolve.call_deferred()
 		return HitInfo.Result.HIT
 	# Записанный блок и парирование Эхо работают по-настоящему.

@@ -200,3 +200,30 @@ func test_fine_props_match_plain() -> void:
 	_check((load("res://assets/props/house.png") as Texture2D).get_size() == Vector2(192, 80), "дом изменил размер")
 	FineArt.set_enabled(false)
 	FineArt.set_enabled(was)
+
+
+## Под открытым небом камень не висит: столбы ворот с крышей, потолка нет.
+func test_stone_does_not_hang_from_the_sky() -> void:
+	var world := load("res://resources/world/world_graph.tres") as WorldGraph
+	for data in world.rooms:
+		var room: Room = (load(data.scene_path) as PackedScene).instantiate()
+		var background := room.get_node_or_null(^"Background")
+		var tiles := room.get_node_or_null(^"Tiles") as TileMapLayer
+		var is_open := background != null and not room.has_node(^"Interior") \
+				and not background.scene_file_path.get_file().get_basename() in RoomDresser.CLOSED
+		if tiles != null and is_open:
+			var solid: Dictionary[Vector2i, Vector2i] = {}
+			for cell in tiles.get_used_cells():
+				var kind := tiles.get_cell_atlas_coords(cell)
+				if kind.x >= 0 and kind.x < RoomDresser.SOLID_COLUMNS:
+					solid[cell] = kind
+			var masonry := Masonry.create(solid, room.size)
+			for tower in masonry.get_towers():
+				_check(tower.position.y == 1, "%s: над башней должно быть место для крыши" % data.id)
+				for room_exit in room.get_exits(): # там невидимого потолка нет, башню бы перелезли
+					var gap := Rect2(room_exit.position.x - 80.0, -16.0, 160.0, 48.0)
+					_check(room_exit.position.y > 0.0 or not gap.intersects(Rect2(tower.position * 16, tower.size * 16)), "%s: башня у выхода наверх" % data.id)
+			for block in masonry.get_blocks():
+				_check(block.position.y > 1 or masonry.get_towers().has(block), "%s: камень свисает с неба" % data.id)
+			masonry.free()
+		room.free()

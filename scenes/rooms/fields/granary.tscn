@@ -24,6 +24,8 @@
 [ext_resource type="Resource" path="res://resources/dialogues/sota_take.tres" id="d_sota_take"]
 [ext_resource type="Resource" path="res://resources/dialogues/sota_idle.tres" id="d_sota_idle"]
 [ext_resource type="Resource" path="res://resources/memories/supper.tres" id="mem_supper"]
+[ext_resource type="Script" path="res://scripts/world/decor/interior_wall.gd" id="interior"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/wall_house.png" id="wall_house"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(24, 80)
@@ -33,6 +35,11 @@ script = ExtResource("room")
 size = Vector2i(896, 384)
 
 [node name="Background" parent="." instance=ExtResource("bg_fields")]
+
+[node name="Interior" type="Node2D" parent="."]
+z_index = -50
+script = ExtResource("interior")
+wall = ExtResource("wall_house")
 
 [node name="Decor" type="Node2D" parent="."]
 

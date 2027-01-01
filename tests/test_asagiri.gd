@@ -491,5 +491,12 @@ func test_sea_and_port_climbs_are_possible() -> void:
 		[&"tea_house", &"east", true, [Vector2i(42, 19), Vector2i(46, 15), Vector2i(54, 11), Vector2i(48, 8)]],
 		[&"hill_road", &"west", true, [Vector2i(56, 22), Vector2i(62, 23), Vector2i(68, 19), Vector2i(62, 15), Vector2i(50, 18)]],
 		[&"hill_road", &"west", true, [Vector2i(46, 22), Vector2i(50, 18), Vector2i(42, 14), Vector2i(50, 10)]],
-		[&"night_pier", &"west", true, [Vector2i(4, 19), Vector2i(7, 16), Vector2i(13, 13), Vector2i(8, 10), Vector2i(13, 7), Vector2i(8, 5)]],
+		[&"night_pier", &"west", true, [Vector2i(4, 19), Vector2i(7, 16), Vector2i(13, 13), Vector2i(8, 10), Vector2i(13, 7)]],
 	])
+	# С верхней доски прыжок ведёт прямо в выход наверх: потолка над пирсом нет.
+	_player.place_at(_find_edge(Vector2i(13, 7), Vector2i(8, 5)), 1)
+	await _ticks(3)
+	_input.play(_hop_bot(Vector2(8 * 16 + 8, 5 * 16), true))
+	await _until(func() -> bool: return manager.current_data.id != &"night_pier", 240)
+	_idle()
+	_check(manager.current_data.id != &"night_pier", "с пирса не уйти наверх, Рэй в %s" % (_player.global_position / 16.0))

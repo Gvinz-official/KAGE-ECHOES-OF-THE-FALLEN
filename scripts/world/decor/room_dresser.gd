@@ -1,7 +1,7 @@
 class_name RoomDresser
 extends RefCounted
 ## Украшает комнату при загрузке: камни вместо одинаковых плиток, трава и мелочи
-## на земле, опоры (Supports) и свет (RoomLight).
+## на земле, опоры (Supports), ворота и сваи (Masonry) и свет (RoomLight).
 ##
 ## В редакторе комнаты рисуются простыми плитками из tiles.tres, а красота
 ## добавляется здесь сама. На столкновения это не влияет.
@@ -87,10 +87,16 @@ static func dress(room: Room) -> void:
 	(decor if decor != null else room).add_child(supports)
 	if decor != null:
 		decor.move_child(supports, 0)
+	var masonry := Masonry.create(solid, room.size)
+	masonry.use_parent_material = true
+	room.add_child(masonry)
+	room.move_child(masonry, tiles.get_index() + 1) # поверх плиток, но под героем
 	room.add_child(RoomLight.create(room.size, _measure_depths(solid), lamps, _get_ambient(room)))
 
 
 static func _get_ambient(room: Room) -> float:
+	if room.has_node(^"Interior"): # помещение со своими стенами
+		return CLOSED_AMBIENT
 	var background := room.get_node_or_null(^"Background")
 	if background == null:
 		return OPEN_AMBIENT

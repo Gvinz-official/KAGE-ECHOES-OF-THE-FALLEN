@@ -22,6 +22,8 @@
 [ext_resource type="Script" path="res://scripts/world/objects/sea_water.gd" id="sea"]
 [ext_resource type="Script" path="res://scripts/world/decor/flag_decor.gd" id="fdecor"]
 [ext_resource type="Resource" path="res://resources/memories/spring.tres" id="mem_spring"]
+[ext_resource type="Script" path="res://scripts/world/decor/interior_wall.gd" id="interior"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/wall_tower.png" id="wall_tower"]
 
 [sub_resource type="RectangleShape2D" id="S0"]
 size = Vector2(24, 80)
@@ -34,6 +36,12 @@ script = ExtResource("room")
 size = Vector2i(640, 1152)
 
 [node name="Background" parent="." instance=ExtResource("bg_harbor")]
+
+[node name="Interior" type="Node2D" parent="."]
+z_index = -50
+script = ExtResource("interior")
+wall = ExtResource("wall_tower")
+windows_until = 640.0
 
 [node name="Decor" type="Node2D" parent="."]
 

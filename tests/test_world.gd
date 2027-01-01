@@ -527,6 +527,9 @@ func _find_way_around(room: Room, tiles: TileMapLayer, barrier: Rect2) -> Array[
 	var blocked := func(cell: Vector2i) -> bool:
 		if not bounds.has_point(cell) or roofs.any(func(roof: Rect2) -> bool: return roof.has_point(Vector2(cell) * 16.0 + Vector2(8, 8))):
 			return true
+		# Щель над башней ворот — одна клетка под невидимым потолком, боец в неё не пролезет.
+		if cell.y == 0 and tiles.get_cell_atlas_coords(Vector2i(cell.x, 1)).x in range(16):
+			return true
 		var atlas := tiles.get_cell_atlas_coords(cell)
 		# Тонкие платформы (столбцы 16–18) пропускают снизу.
 		return (atlas.x >= 0 and atlas.x < 16) or barrier.intersects(Rect2(Vector2(cell) * 16.0 + Vector2.ONE, Vector2(14, 14)))

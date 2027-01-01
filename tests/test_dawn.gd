@@ -317,3 +317,15 @@ func _tide_bot(manager: RoomManager, tide: InkTide) -> Callable:
 			f.held |= InputFrame.Btn.JUMP
 		elif t % 6 == 0:
 			f.pressed |= [L, L, H][t / 6 % 3]
+
+
+## Отбитый регион звучит по-другому, и у додзё после рассвета своя музыка.
+func test_dawn_changes_the_music() -> void:
+	var manager := await _setup_game()
+	var player := manager.get_tree().root.find_children("*", "MusicPlayer", true, false)[0] as MusicPlayer
+	for id: StringName in [&"ash_village", &"forest", &"city", &"mines", &"mountain", &"dojo"]:
+		var region := manager.world.get_region(id)
+		var room: RoomData = manager.world.rooms.filter(func(data: RoomData) -> bool: return data.region_id == id and data.music == null)[0]
+		_check(player._get_room_music(room) == region.music, "%s: рассвет раньше времени" % id)
+		manager.state.set_flag(region.calm_flag)
+		_check(player._get_room_music(room) == region.calm_music and region.calm_music != null, "%s: музыка не сменилась" % id)

@@ -514,3 +514,16 @@ func test_temple_cellar_is_not_a_trap() -> void:
 			and absf(_player.global_position.x - goal.x) < 40.0
 		await _until(is_there, 240)
 		_check(is_there.call(), "из подвала не выбраться: %s, Рэй в %s" % [step, _player.global_position / 16.0])
+
+
+## Справа от блока в Зале шёпота закрыто дверью: наверх должна вести ступень.
+func test_whisper_hall_pit_has_a_way_back() -> void:
+	var manager := await _setup_game()
+	await manager.change_room(&"whisper_hall", &"west")
+	_player.place_at(Vector2(36 * 16, 24 * 16), -1)
+	await _ticks(3)
+	_input.play(func(t: int, f: InputFrame) -> void:
+		f.move_x = -1
+		_button(f, J, t % 60, 10, 30))
+	await _until(func() -> bool: return _player.global_position.x < 24 * 16, 400)
+	_check(_player.global_position.x < 24 * 16, "из ямы не выбраться: %s" % _player.global_position)

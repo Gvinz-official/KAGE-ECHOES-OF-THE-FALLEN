@@ -242,6 +242,11 @@ func test_street_leads_to_rooftops() -> void:
 	_input.play(_path_bot(path))
 	await _until(func() -> bool: return _player.is_on_floor() and _player.global_position.y <= 31 * 16 + 1, 900)
 	_check(_player.global_position.y <= 31 * 16 + 1, "не залезть на навес: %s" % _player.global_position)
+	# С верхнего навеса обычного прыжка должно хватать до выхода на крыши.
+	_player.place_at(Vector2(104 * 16, 6 * 16), 1)
+	await _ticks(3)
+	_input.play(func(t: int, f: InputFrame) -> void: _button(f, J, t % 60, 0, 30))
+	await _leave(manager, &"lantern_street", &"rooftops", 200)
 
 
 ## Каждый прыжок между соседними ярусами: стоя внизу, Рэй достаёт до следующего.

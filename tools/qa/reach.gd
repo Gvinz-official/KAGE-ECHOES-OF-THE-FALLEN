@@ -149,7 +149,10 @@ func _run_room(data: RoomData, set_name: String, closed: bool) -> void:
 	_queue.clear()
 	_exits.clear()
 	for room_exit in room.get_exits():
-		var shape := room_exit.find_children("*", "CollisionShape2D", true, false)[0] as CollisionShape2D
+		var shapes := room_exit.find_children("*", "CollisionShape2D", true, false)
+		if shapes.is_empty():
+			continue # сюжетный выход: в него не входят ногами
+		var shape := shapes[0] as CollisionShape2D
 		var box := shape.shape.get_rect()
 		_exits[String(room_exit.exit_id)] = Rect2(shape.global_position + box.position, box.size)
 	for slot in _bodies:

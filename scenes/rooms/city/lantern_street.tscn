@@ -200,7 +200,7 @@ shape = SubResource("S1")
 position = Vector2(-48, 40)
 
 [node name="Up" type="Area2D" parent="Exits"]
-position = Vector2(1664, -18)
+position = Vector2(1664, -10)
 collision_layer = 8
 collision_mask = 4
 script = ExtResource("exit")
@@ -211,7 +211,7 @@ arrival_facing = 1
 shape = SubResource("S2")
 
 [node name="Arrival" type="Marker2D" parent="Exits/Up"]
-position = Vector2(0, 114)
+position = Vector2(0, 106)
 
 [node name="Down" type="Area2D" parent="Exits"]
 position = Vector2(272, 704)

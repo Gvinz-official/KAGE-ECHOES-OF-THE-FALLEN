@@ -35,7 +35,13 @@ func _ready() -> void:
 	save_manager.state.upgrades_changed.connect(_apply)
 	save_manager.state.ability_unlocked.connect(func(_id: StringName) -> void: _apply())
 	save_manager.state.changed.connect(_apply_gifts) # подарки людей приходят по флагам
+	GameSettings.get_current().changed.connect(_apply_difficulty)
+	_apply_difficulty()
 	_apply()
+
+
+func _apply_difficulty() -> void:
+	Difficulty.apply(GameSettings.get_current().difficulty, player.combat)
 
 
 func _apply() -> void:

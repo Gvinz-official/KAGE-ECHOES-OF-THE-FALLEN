@@ -129,8 +129,8 @@ msgstr "\"%s\""
 msgid "Пробел"
 msgstr "Space"
 
-msgid "A и D"
-msgstr "A and D"
+msgid "%s и %s"
+msgstr "%s and %s"
 
 msgid "левый стик"
 msgstr "left stick"
@@ -1315,17 +1315,14 @@ msgstr "Gamepad 2"
 msgid "Экран"
 msgstr "Touch screen"
 
-msgid "Ход WASD, прыжок Пробел\nУдар J, сила K, блок L\nРывок Shift\nЗапись U, Эхо I"
-msgstr "Move WASD, jump Space\nLight J, heavy K, block L\nDash Shift\nRecord U, Echo I"
+msgid "Ход %s, прыжок %s\nУдар %s, сила %s, блок %s\nРывок %s\nЗапись %s, Эхо %s"
+msgstr "Move %s, jump %s\nLight %s, heavy %s, block %s\nDash %s\nRecord %s, Echo %s"
 
 msgid "Ход WASD, прыжок Пробел\nУдар F, сила G, блок H\nРывок Shift\nЗапись R, Эхо T"
 msgstr "Move WASD, jump Space\nLight F, heavy G, block H\nDash Shift\nRecord R, Echo T"
 
 msgid "Ход стрелками, прыжок M\nУдар K, сила L, блок ;\nРывок J\nЗапись O, Эхо P"
 msgstr "Move arrows, jump M\nLight K, heavy L, block ;\nDash J\nRecord O, Echo P"
-
-msgid "Ход стик, прыжок A\nУдар X, сила Y, блок RB\nРывок B\nЗапись LT, Эхо LB"
-msgstr "Move stick, jump A\nLight X, heavy Y, block RB\nDash B\nRecord LT, Echo LB"
 
 msgid "Кнопки на экране"
 msgstr "Buttons on the screen"
@@ -5733,3 +5730,57 @@ msgstr "The Ink Recedes"
 
 msgid "Рассвело: %d из %d"
 msgstr "Dawn has come: %d of %d"
+
+msgid "стик"
+msgstr "stick"
+
+msgid "Сложность"
+msgstr "Difficulty"
+
+msgid "Лёгкая"
+msgstr "Easy"
+
+msgid "Обычная"
+msgstr "Normal"
+
+msgid "Тяжёлая"
+msgstr "Hard"
+
+msgid "Враги бьют вдвое слабее, парировать проще"
+msgstr "Enemies hit half as hard, easier parry"
+
+msgid "Так игра задумана"
+msgstr "As intended"
+
+msgid "Враги бьют в полтора раза сильнее, парировать труднее"
+msgstr "Enemies hit 1.5 times harder, tighter parry"
+
+msgid "Сменить можно в любой момент: Настройки"
+msgstr "You can change it any time in Settings"
+
+msgid "Полный экран (F11)"
+msgstr "Fullscreen (F11)"
+
+msgid "Клавиши и геймпад"
+msgstr "Keys and gamepad"
+
+msgid "Влево"
+msgstr "Left"
+
+msgid "Вправо"
+msgstr "Right"
+
+msgid "Вверх"
+msgstr "Up"
+
+msgid "Вниз"
+msgstr "Down"
+
+msgid "Выберите кнопку, которую хотите сменить"
+msgstr "Pick the button you want to change"
+
+msgid "Нажмите новую клавишу. Esc — отмена"
+msgstr "Press a new key. Esc to cancel"
+
+msgid "Нажмите кнопку геймпада. Esc — отмена"
+msgstr "Press a gamepad button. Esc to cancel"

@@ -40,6 +40,8 @@ var relics: Array[RelicData] = []
 var is_ash_spent: bool = false
 ## Правила боя двух игроков. В обычной игре null.
 var duel: DuelRules
+## Во сколько раз сильнее ранят бойца. Меняет Difficulty.
+var hurt_scale: float = 1.0
 ## Сколько стрел осталось (лук).
 var arrows: int = 0
 var _parry_bonus_left: int = 0
@@ -423,6 +425,8 @@ func release() -> void:
 
 
 func _take_damage(amount: int) -> void:
+	if amount > 0:
+		amount = maxi(roundi(amount * hurt_scale), 1)
 	if amount >= health.current and not is_ash_spent and get_relic(RelicData.ASH) != null:
 		is_ash_spent = true
 		amount = health.current - 1

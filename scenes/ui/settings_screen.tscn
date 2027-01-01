@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1"]
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="2"]
 [ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/keys_screen.tscn" id="keys"]
 
 [node name="SettingsScreen" type="Control"]
 process_mode = 3
@@ -29,7 +30,7 @@ anchor_bottom = 1.0
 
 [node name="List" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 4
 
 [node name="Heading" type="Label" parent="Panel/List"]
 layout_mode = 2
@@ -105,6 +106,14 @@ auto_translate_mode = 2
 layout_mode = 2
 text = "Русский"
 
+[node name="DifficultyLabel" type="Label" parent="Panel/List/Grid"]
+layout_mode = 2
+text = "Сложность"
+
+[node name="Difficulty" type="Button" parent="Panel/List/Grid"]
+layout_mode = 2
+text = "Обычная"
+
 [node name="Checks" type="HBoxContainer" parent="Panel/List"]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -118,9 +127,17 @@ text = "Вибрация"
 layout_mode = 2
 text = "Показывать FPS"
 
-[node name="Fine" type="CheckButton" parent="Panel/List"]
+[node name="Picture" type="HBoxContainer" parent="Panel/List"]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Fullscreen" type="CheckButton" parent="Panel/List/Picture"]
+layout_mode = 2
+text = "Полный экран (F11)"
+
+[node name="Fine" type="CheckButton" parent="Panel/List/Picture"]
+layout_mode = 2
 text = "Подробная графика"
 
 [node name="Buttons" type="HBoxContainer" parent="Panel/List"]
@@ -131,6 +148,10 @@ alignment = 1
 [node name="Layout" type="Button" parent="Panel/List/Buttons"]
 layout_mode = 2
 text = "Расположить кнопки"
+
+[node name="Keys" type="Button" parent="Panel/List/Buttons"]
+layout_mode = 2
+text = "Клавиши и геймпад"
 
 [node name="Close" type="Button" parent="Panel/List/Buttons"]
 layout_mode = 2
@@ -179,3 +200,6 @@ text = "Вернуть как было"
 [node name="Done" type="Button" parent="Editor/Bar"]
 layout_mode = 2
 text = "Готово"
+
+[node name="KeysScreen" parent="." instance=ExtResource("keys")]
+layout_mode = 1

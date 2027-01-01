@@ -36,6 +36,11 @@ var fine_art: bool = true:
 	set(value): fine_art = value; FineArt.set_enabled(value); changed.emit()
 var show_fps: bool = false:
 	set(value): show_fps = value; changed.emit()
+var fullscreen: bool = false:
+	set(value): fullscreen = value; WindowKeys.set_fullscreen(value); changed.emit()
+## Сложность основной истории: номер из Difficulty.Level.
+var difficulty: int = Difficulty.Level.NORMAL:
+	set(value): difficulty = clampi(value, 0, Difficulty.NAMES.size() - 1); changed.emit()
 ## Русские тексты записаны прямо в сценах и коде, остальные языки — в translations/.
 var language: String = "ru":
 	set(value):
@@ -44,12 +49,17 @@ var language: String = "ru":
 		changed.emit()
 ## На сколько игрок сдвинул кнопки от обычных мест.
 var button_shifts: Dictionary[StringName, Vector2] = {}
+## Клавиши и кнопки геймпада, которые игрок сменил. Накладывает их KeyBindings.
+var keys: Dictionary[StringName, int] = {}
+var pads: Dictionary[StringName, int] = {}
 
 
 static func get_current() -> GameSettings:
 	if _current == null:
 		_current = GameSettings.new()
 		_current._load()
+		KeyBindings.apply()
+		WindowKeys.install()
 	return _current
 
 
@@ -83,6 +93,12 @@ func save() -> void:
 	file.set_value("game", "show_fps", show_fps)
 	file.set_value("game", "fine_art", fine_art)
 	file.set_value("game", "language", language)
+	file.set_value("game", "fullscreen", fullscreen)
+	file.set_value("game", "difficulty", difficulty)
+	for action in keys:
+		file.set_value("keys", action, keys[action])
+	for action in pads:
+		file.set_value("pads", action, pads[action])
 	for action in button_shifts:
 		file.set_value("buttons", action, button_shifts[action])
 	var error := file.save(path)
@@ -104,6 +120,15 @@ func _load() -> void:
 		show_fps = _read(file, "game", "show_fps", show_fps)
 		language = _read(file, "game", "language", language)
 		fine = _read(file, "game", "fine_art", fine)
+		difficulty = _read(file, "game", "difficulty", difficulty)
+		if _read(file, "game", "fullscreen", fullscreen):
+			fullscreen = true # обычное окно и так открыто, его не трогаем
+		if file.has_section("keys"):
+			for action in file.get_section_keys("keys"):
+				keys[StringName(action)] = _read(file, "keys", action, 0)
+		if file.has_section("pads"):
+			for action in file.get_section_keys("pads"):
+				pads[StringName(action)] = _read(file, "pads", action, -1)
 		if file.has_section("buttons"):
 			for action in file.get_section_keys("buttons"):
 				button_shifts[StringName(action)] = _read(file, "buttons", action, Vector2.ZERO)

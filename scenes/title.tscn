@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/difficulty_screen.tscn" id="difficulty"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_screen.tscn" id="set"]
 [ext_resource type="PackedScene" path="res://scenes/ui/about_screen.tscn" id="about"]
 [ext_resource type="Theme" path="res://resources/ui/theme.tres" id="1_p6dhs"]
@@ -114,6 +115,9 @@ layout_mode = 2
 text = "Об игре"
 
 [node name="SettingsScreen" parent="." instance=ExtResource("set")]
+layout_mode = 1
+
+[node name="DifficultyScreen" parent="." instance=ExtResource("difficulty")]
 layout_mode = 1
 
 [node name="AboutScreen" parent="." instance=ExtResource("about")]

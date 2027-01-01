@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/difficulty_screen.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/ui/theme.tres" id="2"]
+
+[node name="DifficultyScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.07, 0.97)
+
+[node name="Panel" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="List" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="Panel/List"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Сложность"
+horizontal_alignment = 1
+
+[node name="Easy" type="Button" parent="Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+size_flags_horizontal = 4
+
+[node name="EasyText" type="Label" parent="Panel/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.65, 0.8, 1)
+text = "Враги бьют вдвое слабее, парировать проще"
+horizontal_alignment = 1
+
+[node name="Normal" type="Button" parent="Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+size_flags_horizontal = 4
+
+[node name="NormalText" type="Label" parent="Panel/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.65, 0.8, 1)
+text = "Так игра задумана"
+horizontal_alignment = 1
+
+[node name="Hard" type="Button" parent="Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+size_flags_horizontal = 4
+
+[node name="HardText" type="Label" parent="Panel/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.65, 0.8, 1)
+text = "Враги бьют в полтора раза сильнее, парировать труднее"
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="Panel/List"]
+layout_mode = 2
+text = "Сменить можно в любой момент: Настройки"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Panel/List"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 0)
+size_flags_horizontal = 4
+text = "Назад"

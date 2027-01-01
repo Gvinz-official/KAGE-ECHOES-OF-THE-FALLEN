@@ -136,3 +136,167 @@ func _first_exit(manager: RoomManager, room: StringName) -> StringName:
 		if link.room_b == room:
 			return link.exit_b
 	return &""
+
+
+# --- Удобства: сложность, свои кнопки, полный экран --------------------------
+
+## Сложность меняет удары по Рэю и окно парирования, но не врагов.
+func test_difficulty_changes_only_hits_on_rei() -> void:
+	var settings := GameSettings.get_current()
+	var manager := await _setup_game(true)
+	var enemy := WARRIOR.instantiate() as Enemy
+	enemy.position = _player.global_position + Vector2(300, 0)
+	manager.current_room.get_node("Enemies").add_child(enemy)
+	var enemy_health := enemy.health.maximum
+	var window := _player.combat.guard.parry_ticks
+	var taken: Array[int] = []
+	var windows: Array[int] = []
+	for level: int in Difficulty.Level.values():
+		settings.difficulty = level
+		_player.health.restore()
+		_player.combat._take_damage(20)
+		taken.append(_player.health.maximum - _player.health.current)
+		_player.combat.guard.reset()
+		var frame := InputFrame.new()
+		frame.pressed = InputFrame.Btn.BLOCK
+		_player.combat.guard.tick(frame)
+		windows.append(_player.combat.guard._parry_left)
+		_check(enemy.health.maximum == enemy_health, "сложность изменила здоровье врага")
+	_check(str(taken) == str([10, 20, 30]), "урон по Рэю: %s" % [taken])
+	_check(str(windows) == str([window + 4, window, window - 2]), "окно парирования: %s" % [windows])
+	settings.difficulty = Difficulty.Level.HARD
+	settings.save()
+	GameSettings._current = null
+	_check(GameSettings.get_current().difficulty == Difficulty.Level.HARD, "сложность не сохранилась")
+	GameSettings.get_current().difficulty = Difficulty.Level.NORMAL
+	GameSettings.get_current().save()
+
+
+func test_new_game_asks_for_difficulty() -> void:
+	var path := get_test_save()
+	SaveStorage.write(path, {"shards": 3})
+	var title := (load("res://scenes/title.tscn") as PackedScene).instantiate() as TitleScreen
+	title.save_path = path
+	add_child(title)
+	var screen := title.get_node("DifficultyScreen") as DifficultyScreen
+	var new_game := title.get_node("Menu/NewGame") as Button
+	new_game.pressed.emit()
+	_check(not screen.visible, "сложность спросили раньше, чем про стирание")
+	new_game.pressed.emit()
+	_check(screen.visible and SaveStorage.exists(path), "нет выбора, или прогресс стёрт до него")
+	(screen.get_node("Panel/List/Back") as Button).pressed.emit()
+	_check(not screen.visible and SaveStorage.exists(path), "«Назад» стёрло прогресс")
+	screen.chosen.disconnect(title._start_anew) # саму игру тут не начинаем
+	(screen.get_node("Panel/List/Easy") as Button).pressed.emit()
+	_check(GameSettings.get_current().difficulty == Difficulty.Level.EASY, "выбор не записан")
+	GameSettings.get_current().difficulty = Difficulty.Level.NORMAL
+	GameSettings.get_current().save()
+	title.free()
+
+
+func test_keys_can_be_changed() -> void:
+	var key := KeyBindings.Kind.KEY
+	var pad := KeyBindings.Kind.PAD
+	_check(_acts(KEY_SPACE) == [&"jump"] and _acts(KEY_LEFT) == [&"move_left"] and _acts(KEY_ESCAPE) == [&"map"], "обычные клавиши")
+	_check(_acts(JOY_BUTTON_DPAD_LEFT, pad) == [&"move_left"], "крестовина")
+	var stick := InputEventJoypadMotion.new()
+	stick.axis = JOY_AXIS_LEFT_X
+	stick.axis_value = -1.0
+	_check(stick.is_action(&"move_left"), "стик не ходит")
+	# Занятая клавиша меняется местами, запасная стрелка уступает.
+	KeyBindings.assign(&"jump", KEY_J, key)
+	_check(_acts(KEY_J) == [&"jump"] and _acts(KEY_SPACE) == [&"light_attack"], "обмен: J %s, Пробел %s" % [_acts(KEY_J), _acts(KEY_SPACE)])
+	KeyBindings.assign(&"jump", KEY_UP, key)
+	_check(_acts(KEY_UP) == [&"jump"] and _acts(KEY_J).is_empty() and _acts(KEY_W) == [&"move_up"], "стрелка вверх: %s" % [_acts(KEY_UP)])
+	KeyBindings.assign(&"block", KeyBindings.AXIS + JOY_AXIS_TRIGGER_RIGHT, pad)
+	KeyBindings.assign(&"jump", JOY_BUTTON_X, pad)
+	_check(_acts(JOY_BUTTON_X, pad) == [&"jump"] and _acts(JOY_BUTTON_A, pad) == [&"light_attack"], "кнопки геймпада")
+	KeyBindings.assign(&"dodge", KEY_ESCAPE, key)
+	_check(_acts(KEY_ESCAPE) == [&"map"], "Esc отдали действию")
+	# Подсказки называют новые кнопки.
+	InputNames.device = InputNames.Device.KEYBOARD
+	_check(InputNames.fill("{jump}, {move}") == "Up, A и D", InputNames.fill("{jump}, {move}"))
+	InputNames.device = InputNames.Device.GAMEPAD
+	_check(InputNames.fill("{jump}, {block}") == "X, RT", InputNames.fill("{jump}, {block}"))
+	InputNames.device = InputNames.Device.KEYBOARD
+	_check("RT" in VersusInputSource.get_hint(VersusInputSource.Scheme.PAD_1), "подсказка боя на двоих")
+	# Всё это переживает перезапуск.
+	GameSettings.get_current().save()
+	GameSettings._current = null
+	GameSettings.get_current()
+	_check(_acts(KEY_UP) == [&"jump"] and _acts(JOY_BUTTON_X, pad) == [&"jump"], "кнопки не сохранились")
+	KeyBindings.reset()
+	GameSettings.get_current().save()
+	for action in KeyBindings.ACTIONS:
+		_check(InputMap.action_get_events(action).size() == (KeyBindings._defaults[action] as Array).size(), "%s: вернулось не всё" % action)
+	_check(_acts(KEY_SPACE) == [&"jump"] and VersusInputSource.get_hint(VersusInputSource.Scheme.KEYBOARD).begins_with("Ход WASD, прыжок Пробел\n"),
+		VersusInputSource.get_hint(VersusInputSource.Scheme.KEYBOARD))
+
+
+func test_broken_keys_give_defaults() -> void:
+	var file := FileAccess.open(GameSettings.path, FileAccess.WRITE)
+	file.store_string("[game]\ndifficulty=77\n[keys]\njump=74\nwrong=5\nmap=\"x\"\n[pads]\njump=999\nmove_left=2\n")
+	file.close()
+	GameSettings._current = null
+	_check(GameSettings.get_current().difficulty == Difficulty.Level.HARD, "номер сложности не ограничен")
+	_check(_acts(KEY_J) == [&"light_attack"] and _acts(KEY_SPACE) == [&"jump"], "две одинаковые клавиши приняты")
+	_check(_acts(JOY_BUTTON_A, KeyBindings.Kind.PAD) == [&"jump"] and GameSettings.get_current().pads.is_empty(), "принята чужая кнопка")
+	DirAccess.remove_absolute(GameSettings.path)
+	GameSettings._current = null
+	GameSettings.get_current()
+
+
+func test_keys_screen_listens() -> void:
+	var settings_screen := (load("res://scenes/ui/settings_screen.tscn") as PackedScene).instantiate() as SettingsScreen
+	add_child(settings_screen)
+	settings_screen.open()
+	(settings_screen.get_node("Panel/List/Buttons/Keys") as Button).pressed.emit()
+	var screen := settings_screen.get_node("KeysScreen") as KeysScreen
+	_check(screen.visible, "окно клавиш не открылось")
+	var button := screen.get_button(&"jump", KeyBindings.Kind.KEY)
+	button.pressed.emit()
+	_check(screen.is_waiting() and button.text == "...", "окно не ждёт клавишу")
+	_send_key(KEY_TAB) # клавиша карты: настройки при этом не закрываются
+	await _ticks(2)
+	_check(screen.visible and settings_screen.visible and button.text == "Tab" and _acts(KEY_TAB) == [&"jump"], "Tab не назначился: %s" % button.text)
+	button.pressed.emit()
+	_send_key(KEY_ESCAPE)
+	await _ticks(2)
+	_check(screen.visible and not screen.is_waiting() and button.text == "Tab", "Esc не отменил выбор")
+	_send_key(KEY_ESCAPE)
+	await _ticks(2)
+	_check(not screen.visible and settings_screen.visible, "Esc закрыл не то окно")
+	# Курок геймпада — ось: слабое касание не считается.
+	screen.open()
+	button = screen.get_button(&"block", KeyBindings.Kind.PAD)
+	button.pressed.emit()
+	for pull: float in [0.2, 0.9]:
+		var event := InputEventJoypadMotion.new()
+		event.axis = JOY_AXIS_TRIGGER_RIGHT
+		event.axis_value = pull
+		get_viewport().push_input(event)
+		_check(screen.is_waiting() == (pull < 0.5), "курок нажат на %.1f" % pull)
+	_check(button.text == "RT", "курок не назначился: %s" % button.text)
+	KeyBindings.reset()
+	GameSettings.get_current().save()
+	settings_screen.free()
+
+
+func _send_key(code: Key) -> void:
+	for is_pressed: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = is_pressed
+		get_viewport().push_input(event)
+
+
+## Какие действия игры запускает клавиша или кнопка.
+func _acts(code: int, kind: KeyBindings.Kind = KeyBindings.Kind.KEY) -> Array[StringName]:
+	var event := KeyBindings._make_event(code, kind)
+	event.device = InputEvent.DEVICE_ID_KEYBOARD if kind == KeyBindings.Kind.KEY else 0 # как у настоящих
+	var found: Array[StringName] = []
+	for action in KeyBindings.ACTIONS:
+		if event.is_action(action):
+			found.append(action)
+	return found

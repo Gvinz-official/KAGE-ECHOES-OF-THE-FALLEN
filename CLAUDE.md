@@ -78,6 +78,8 @@
 - Воспоминания: `MemoryData` в `resources/memories/` и список в `WorldGraph`. Осколок (`MemoryShard`) и свиток (`MemoryScroll`) просят показ через `Room.memory_requested`, показывает `MemoryScene` (игра на паузе). Осколок — находка: увеличить `secret_count` комнаты.
 - Улучшения: `UpgradeData` + уровень в `WorldState`, применяет `PlayerProgression`. Общие ресурсы (`EchoStats`) при этом не менять.
 - Настройки устройства — `GameSettings.get_current()`, в сохранение прогресса не класть. Кнопки на экране рисует и нажимает `TouchControls`, он же в режиме `editing` — расстановка.
+- Сложность — `Difficulty` (выбор в `GameSettings.difficulty`, накладывает `PlayerProgression`): меняет только `PlayerCombat.hurt_scale` и `GuardController.parry_bonus`. Здоровье врагов и игры на двоих не трогает.
+- Клавиши и кнопки геймпада — `KeyBindings`: главная меняется, запасные остаются, занятая меняется местами. Новое действие игры добавить в `KeyBindings.ACTIONS`. Имя кнопки в тексте брать из него же, а не писать «J». Полный экран — `WindowKeys`.
 - `CombatEvents` — единственный AutoLoad, только для эффектов и звука.
 - Звук: `CombatEvents.sound_requested(имя, место)` → `GameSounds`, имена и громкость — в `SoundBank`. Музыка — `MusicPlayer`: поле `music` у региона или комнаты.
 - Внешний вид никогда не влияет на логику: `FighterFeedback`, `RoomDresser`, `CombatEffects` только читают. Кадр удара берётся из `AttackRunner.get_frame()`.

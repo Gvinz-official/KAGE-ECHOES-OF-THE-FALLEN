@@ -5,16 +5,13 @@ extends RefCounted
 
 enum Device { KEYBOARD, GAMEPAD, TOUCH }
 
-const PAD_NAMES: Dictionary[StringName, String] = {
-	&"jump": "A", &"dodge": "B", &"light_attack": "X", &"heavy_attack": "Y",
-	&"block": "RB", &"echo": "LB", &"echo_record": "LT", &"map": "Back",
-}
+## Для клавиатуры имена берутся из самих клавиш: игрок мог их сменить.
 const MOVE_NAMES: Dictionary[Device, String] = {
-	Device.KEYBOARD: "A и D", Device.GAMEPAD: "левый стик", Device.TOUCH: "джойстик слева"}
+	Device.GAMEPAD: "левый стик", Device.TOUCH: "джойстик слева"}
 const UP_NAMES: Dictionary[Device, String] = {
-	Device.KEYBOARD: "W", Device.GAMEPAD: "стик вверх", Device.TOUCH: "джойстик вверх"}
+	Device.GAMEPAD: "стик вверх", Device.TOUCH: "джойстик вверх"}
 const DOWN_NAMES: Dictionary[Device, String] = {
-	Device.KEYBOARD: "S", Device.GAMEPAD: "стик вниз", Device.TOUCH: "джойстик вниз"}
+	Device.GAMEPAD: "стик вниз", Device.TOUCH: "джойстик вниз"}
 
 ## Чем играют сейчас. Меняется, как только игрок взялся за другое.
 static var device: Device = Device.KEYBOARD
@@ -35,21 +32,20 @@ static func _translate(text: String) -> String:
 
 ## Подставляет кнопки в текст и переводит его на выбранный язык.
 static func fill(text: String) -> String:
-	text = _translate(text).replace("{move}", _translate(MOVE_NAMES[device])) \
-		.replace("{up}", _translate(UP_NAMES[device])).replace("{down}", _translate(DOWN_NAMES[device]))
+	text = _translate(text)
+	if device == Device.KEYBOARD:
+		text = text.replace("{move}", _translate("%s и %s") % [get_name_of(&"move_left"), get_name_of(&"move_right")]) \
+			.replace("{up}", get_name_of(&"move_up")).replace("{down}", get_name_of(&"move_down"))
+	else:
+		text = text.replace("{move}", _translate(MOVE_NAMES[device])) \
+			.replace("{up}", _translate(UP_NAMES[device])).replace("{down}", _translate(DOWN_NAMES[device]))
 	for action: StringName in TouchControls.BUTTONS:
 		text = text.replace("{%s}" % action, get_name_of(action))
 	return text
 
 
 static func get_name_of(action: StringName) -> String:
-	match device:
-		Device.TOUCH:
-			return _translate("«%s»") % _translate(TouchControls.LABELS[action])
-		Device.GAMEPAD:
-			return PAD_NAMES[action]
-	for event in InputMap.action_get_events(action):
-		if event is InputEventKey:
-			var code := (event as InputEventKey).physical_keycode
-			return _translate("Пробел") if code == KEY_SPACE else OS.get_keycode_string(code)
-	return String(action)
+	if device == Device.TOUCH:
+		return _translate("«%s»") % _translate(TouchControls.LABELS[action])
+	var kind := KeyBindings.Kind.PAD if device == Device.GAMEPAD else KeyBindings.Kind.KEY
+	return KeyBindings.get_code_name(KeyBindings.get_current(action, kind), kind)

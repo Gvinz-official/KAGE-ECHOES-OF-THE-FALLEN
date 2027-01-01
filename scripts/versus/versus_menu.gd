@@ -58,7 +58,7 @@ func refresh() -> void:
 		var weapon := WeaponData.find(config.weapons[side])
 		_weapons[side].text = tr("Оружие: %s") % tr(weapon.display_name)
 		_schemes[side].text = tr(VersusInputSource.NAMES[config.schemes[side]])
-		_hints[side].text = VersusInputSource.HINTS[config.schemes[side]]
+		_hints[side].text = VersusInputSource.get_hint(config.schemes[side])
 		_figures[side].sprite_frames = weapon.frames
 		_figures[side].play(&"idle")
 	_arena.text = tr("Арена: %s") % tr(VersusConfig.ARENAS[config.arena].display_name)

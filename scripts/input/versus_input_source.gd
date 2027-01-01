@@ -13,12 +13,10 @@ const NAMES: Dictionary[Scheme, String] = {
 	Scheme.PAD_2: "Геймпад 2",
 	Scheme.TOUCH: "Экран",
 }
+## Половины клавиатуры постоянны, остальное игрок мог сменить: см. get_hint().
 const HINTS: Dictionary[Scheme, String] = {
-	Scheme.KEYBOARD: "Ход WASD, прыжок Пробел\nУдар J, сила K, блок L\nРывок Shift\nЗапись U, Эхо I",
 	Scheme.KEYS_LEFT: "Ход WASD, прыжок Пробел\nУдар F, сила G, блок H\nРывок Shift\nЗапись R, Эхо T",
 	Scheme.KEYS_RIGHT: "Ход стрелками, прыжок M\nУдар K, сила L, блок ;\nРывок J\nЗапись O, Эхо P",
-	Scheme.PAD_1: "Ход стик, прыжок A\nУдар X, сила Y, блок RB\nРывок B\nЗапись LT, Эхо LB",
-	Scheme.PAD_2: "Ход стик, прыжок A\nУдар X, сила Y, блок RB\nРывок B\nЗапись LT, Эхо LB",
 	Scheme.TOUCH: "Кнопки на экране",
 }
 ## Клавиши подобраны так, чтобы руки двух игроков не встретились.
@@ -57,6 +55,23 @@ static func is_available(wanted: Scheme) -> bool:
 		Scheme.PAD_2: return Input.get_connected_joypads().size() >= 2
 		Scheme.TOUCH: return DisplayServer.is_touchscreen_available() or "--touch" in OS.get_cmdline_user_args()
 	return not OS.has_feature("mobile")
+
+
+static func get_hint(wanted: Scheme) -> String:
+	if HINTS.has(wanted):
+		return TranslationServer.translate(HINTS[wanted])
+	var kind := KeyBindings.Kind.KEY if wanted == Scheme.KEYBOARD else KeyBindings.Kind.PAD
+	var names: Array[String] = []
+	if kind == KeyBindings.Kind.PAD:
+		names.append(TranslationServer.translate("стик"))
+	else:
+		var moves: Array[String] = []
+		for action: StringName in [&"move_up", &"move_left", &"move_down", &"move_right"]:
+			moves.append(KeyBindings.get_key_name(KeyBindings.get_current(action, kind)))
+		names.append("".join(moves) if moves.all(func(text: String) -> bool: return text.length() == 1) else " ".join(moves))
+	for action: StringName in [&"jump", &"light_attack", &"heavy_attack", &"block", &"dodge", &"echo_record", &"echo"]:
+		names.append(KeyBindings.get_code_name(KeyBindings.get_current(action, kind), kind))
+	return TranslationServer.translate("Ход %s, прыжок %s\nУдар %s, сила %s, блок %s\nРывок %s\nЗапись %s, Эхо %s") % names
 
 
 ## Двоим нельзя брать одно устройство; вся клавиатура занимает обе половины.

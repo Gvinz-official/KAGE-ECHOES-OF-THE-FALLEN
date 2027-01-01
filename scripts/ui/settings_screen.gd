@@ -14,7 +14,10 @@ var _close_requested: bool = false
 @onready var _music: Slider = $Panel/List/Grid/Music
 @onready var _vibration: CheckButton = $Panel/List/Checks/Vibration
 @onready var _language: Button = $Panel/List/Grid/Language
-@onready var _fine: CheckButton = $Panel/List/Fine
+@onready var _fine: CheckButton = $Panel/List/Picture/Fine
+@onready var _fullscreen: CheckButton = $Panel/List/Picture/Fullscreen
+@onready var _difficulty: Button = $Panel/List/Grid/Difficulty
+@onready var _keys: KeysScreen = $KeysScreen
 @onready var _fps: CheckButton = $Panel/List/Checks/Fps
 
 
@@ -32,6 +35,13 @@ func _ready() -> void:
 	_language.pressed.connect(func() -> void:
 		settings.next_language()
 		_show_language())
+	_fullscreen.visible = WindowKeys.is_supported()
+	_fullscreen.toggled.connect(func(on: bool) -> void: settings.fullscreen = on)
+	settings.changed.connect(_show_fullscreen) # его меняет и F11
+	_difficulty.pressed.connect(func() -> void:
+		settings.difficulty = (settings.difficulty + 1) % Difficulty.NAMES.size()
+		_show_difficulty())
+	($Panel/List/Buttons/Keys as Button).pressed.connect(_keys.open)
 	($Panel/List/Buttons/Layout as Button).pressed.connect(_show_editor.bind(true))
 	($Panel/List/Buttons/Close as Button).pressed.connect(close)
 	($Editor/Bar/Reset as Button).pressed.connect(settings.reset_buttons)
@@ -49,7 +59,12 @@ func open() -> void:
 	_fine.set_pressed_no_signal(settings.fine_art)
 	_fps.set_pressed_no_signal(settings.show_fps)
 	_show_language()
+	_show_difficulty()
+	_show_fullscreen()
+	_keys.hide()
 	_show_editor(false)
+	# На телефоне клавиш нет, но геймпад могли подключить только что.
+	($Panel/List/Buttons/Keys as Button).visible = not OS.has_feature("mobile") or not Input.get_connected_joypads().is_empty()
 	show()
 	_scale.grab_focus()
 
@@ -64,9 +79,20 @@ func _show_language() -> void:
 	_language.text = GameSettings.LANGUAGES[settings.language]
 
 
+func _show_difficulty() -> void:
+	_difficulty.text = Difficulty.NAMES[GameSettings.get_current().difficulty]
+
+
+func _show_fullscreen() -> void:
+	_fullscreen.set_pressed_no_signal(GameSettings.get_current().fullscreen)
+
+
 ## Шаг назад: из расстановки кнопок — в настройки, из настроек — наружу.
 func go_back() -> void:
-	if _editor.visible:
+	if _keys.visible:
+		_keys.close()
+		($Panel/List/Buttons/Keys as Button).grab_focus()
+	elif _editor.visible:
 		_show_editor(false)
 	else:
 		close()

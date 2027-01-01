@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+[ext_resource type="Resource" path="res://resources/speakers/bard.tres" id="bard"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari_named"), ExtResource("bard"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 0, 1, 2)
+lines = Array[String](["Пять чашек. Я всё думала, кому пятая.", "Тому, кто опаздывает. За столом всегда должно быть место для того, кто опаздывает.", "Фонари можно гасить. И так видно.", "Отец сел бы с краю. И пролил бы.", "Эту песню я буду играть на дорогах. Имени твоего в ней нет. Кому надо, узнает.", "(Они пьют молча. Это хорошее молчание.)"])
+requires = Array[StringName]([&"dawn/clear"])
+sets = &"dawn/gathered"

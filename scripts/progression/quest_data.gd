@@ -5,7 +5,7 @@ extends Resource
 
 const FOLDER := "res://resources/quests/"
 ## Порядок в журнале.
-const ORDER: Array[StringName] = [&"journal", &"smith", &"fields", &"alive", &"names", &"port", &"rice", &"waiter", &"hills", &"chair", &"paper", &"name", &"well", &"night", &"spirits", &"tea",
+const ORDER: Array[StringName] = [&"journal", &"smith", &"fields", &"alive", &"names", &"port", &"rice", &"waiter", &"hills", &"chair", &"paper", &"name", &"well", &"night", &"dawn", &"spirits", &"tea",
 	&"sack", &"letter", &"bride", &"archer", &"lantern", &"doll", &"silence", &"kite"]
 
 @export var id: StringName

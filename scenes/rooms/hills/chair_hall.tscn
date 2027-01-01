@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_osei.tres" id="d_bye_osei"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/dojo.tscn" id="bg_dojo"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -164,7 +165,7 @@ position = Vector2(736, 304)
 frames = ExtResource("fr_o_sei")
 animation = &"rest"
 turns = false
-dialogues = Array[ExtResource("dd")]([ExtResource("d_osei_done"), ExtResource("d_osei_wait"), ExtResource("d_osei_ask"), ExtResource("d_osei_after")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_osei"), ExtResource("d_osei_done"), ExtResource("d_osei_wait"), ExtResource("d_osei_ask"), ExtResource("d_osei_after")])
 appears_with = &"chair_hall/OSei"
 
 [node name="ChairTake" parent="Objects" instance=ExtResource("npc")]

@@ -283,6 +283,7 @@ func test_choice_asks_twice_then_ends_the_game() -> void:
 		var ui := manager.get_node("../UI")
 		var screen := ui.get_node("EndingScreen") as EndingScreen
 		var scene := ui.get_node("MemoryScene") as MemoryScene
+		manager.state.set_flag(&"dawn/done")
 		await manager.change_room(&"heart_of_blades", &"west")
 		var altar := manager.current_room.get_node("Objects/" + altar_name) as EndingAltar
 		_player.place_at(altar.global_position, 1)
@@ -302,6 +303,11 @@ func test_choice_asks_twice_then_ends_the_game() -> void:
 			_check(not screen.is_final(), "%s: конец раньше слов" % altar_name)
 			screen._advance()
 			await _ticks(2)
+		_check(scene.is_playing() and scene.data == altar.ending.epilogue, "%s: нет сцены с Юкари" % altar_name)
+		scene.time = scene.data.get_duration()
+		await _until(func() -> bool: return screen.visible, 30)
+		screen._advance()
+		await _ticks(2)
 		_check(screen.is_final(), "%s: слова не кончились" % altar_name)
 		get_tree().paused = false
 		_clear_stage()

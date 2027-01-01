@@ -22,6 +22,7 @@ var _pending: MemoryData
 var _pending_point: Vector2
 var _ghosts: Array[Sprite2D] = []
 var _origin: Vector2
+var _backdrop: Array[Node2D] = []
 var _skip_requested: bool = false
 
 @onready var _stage: Node2D = $Stage
@@ -35,6 +36,13 @@ func _ready() -> void:
 	hide()
 	room_manager.room_entered.connect(func(_data: RoomData) -> void: _watch_room())
 	_watch_room()
+
+
+## Сразу, без ожидания: сцена после последних слов, когда игра уже на паузе.
+func play_now(memory: MemoryData) -> void:
+	_pending = memory
+	_pending_point = Vector2.ZERO
+	_start()
 
 
 ## point — место на полу комнаты, вокруг которого появятся силуэты.
@@ -76,10 +84,16 @@ func _start() -> void:
 	var on_screen := get_viewport().get_canvas_transform() * _pending_point
 	_origin = Vector2(clampf(on_screen.x, SIDE_MARGIN, maxf(size.x - SIDE_MARGIN, SIDE_MARGIN)),
 		clampf(on_screen.y, FLOOR_RANGE.x, FLOOR_RANGE.y)).round()
+	var is_now := not data.backdrop.is_empty()
+	if is_now:
+		_origin = Vector2(roundf(size.x * 0.5), 250.0)
+		_build_backdrop()
 	for actor in data.actors:
 		var ghost := Sprite2D.new()
-		ghost.material = ShaderMaterial.new()
-		(ghost.material as ShaderMaterial).shader = GHOST
+		if not is_now:
+			ghost.material = ShaderMaterial.new()
+			(ghost.material as ShaderMaterial).shader = GHOST
+		ghost.visible = actor.needs.is_empty() or room_manager.state.has_flag(actor.needs)
 		_stage.add_child(ghost)
 		_ghosts.append(ghost)
 	_title.text = data.title
@@ -92,10 +106,37 @@ func _start() -> void:
 	CombatEvents.sound_requested.emit(&"memory", _pending_point)
 
 
+## Задник шире экрана: на длинных телефонах видно больше по бокам.
+func _build_backdrop() -> void:
+	for i in data.backdrop.size():
+		var texture := data.backdrop[i]
+		for side: int in [-1, 0, 1]:
+			var part := Sprite2D.new()
+			part.texture = texture
+			part.centered = false
+			part.position = Vector2(_origin.x + (side - 0.5) * texture.get_width(), data.backdrop_y[i]).round()
+			_stage.add_child(part)
+			_backdrop.append(part)
+	var ground := Polygon2D.new()
+	ground.polygon = PackedVector2Array([Vector2(-200.0, _origin.y), Vector2(size.x + 200.0, _origin.y), Vector2(size.x + 200.0, size.y), Vector2(-200.0, size.y)])
+	ground.color = data.ground
+	_stage.add_child(ground)
+	_backdrop.append(ground)
+	if data.prop != null:
+		var thing := Sprite2D.new()
+		thing.texture = data.prop
+		thing.position = (_origin - Vector2(0.0, data.prop.get_height() * 0.5)).round()
+		_stage.add_child(thing)
+		_backdrop.append(thing)
+
+
 func _finish() -> void:
 	for ghost in _ghosts:
 		ghost.queue_free()
 	_ghosts.clear()
+	for item in _backdrop:
+		item.queue_free()
+	_backdrop.clear()
 	var memory := data
 	data = null
 	hide()

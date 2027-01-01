@@ -69,6 +69,8 @@
 - `ScribeBoss` вычёркивает экран через `Player.forget()` (`Player.Erased`), парирование возвращает последнее. Новую полосу или подсказку проверять через `Player.is_erased()`. `Thousand`: узел — место под головой, ведёт бой по `Step`; друзей зовёт `calls()`, тело рисует `ThousandVisual`.
 - Кого увели из додзё, возвращает флаг `paper/gone` (`Npc.away_from`, `away_until`).
 - Лица портретов рисует `human()` в `tools/art/portraits.py`: форма задана высотой, свет считается по ней.
+- Рассвет (третья часть): регион старый, залит или светлеет по `RegionMood` (флаги `part_two/done` и `tide/…`), вид рисует `MoodView`. Бой на арене — `InkTide` (три волны, начинается заново после смерти), рядом `OldBoss`; темнота в лесу — `TideDark`, огонёк замаха в ней обязан быть виден. На рассвете обычных врагов нет (`RoomManager`). Большой бой без босса объявляют `CombatEvents.battle_started` и `battle_ended`.
+- Сердце клинков ждёт `dawn/done` (`EndingAltar.needs`); у старых сохранений его открывает `heart/open`. Сцена после концовки — `EndingData.epilogue`: у `MemoryData` есть `backdrop`, поэтому люди в цвете. Прощания — разговоры `bye_…`, первые в списке у `Npc`.
 - «Чай в дорогу» — `Player.has_tea`, пьётся сам, святилище возвращает через `Player.refill()`. Канабо: `AttackData.breaks_guard`.
 - Новым связям и комнатам в `world_graph.tres` давать свои id: при совпадении Godot молча берёт последнюю.
 - Летящие снаряды врагов — `VoiceOrb` и наследники (`WidowNeedle`), огонь — `FireLantern`, нити — `ThreadStrike`.
@@ -109,4 +111,4 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tests/test_runner.tscn
 ```
 
-Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `asagiri`, `hills`, `paper`, `well`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).
+Быстрее — запустить наборы одновременно, по одному на процесс: `... res://tests/test_runner.tscn -- world` (`foundation`, `combat`, `echo`, `world`, `slice`, `mobile`, `look`, `forest`, `city`, `mines`, `mountain`, `empire`, `finale`, `story`, `weapons`, `relics`, `guide`, `spam`, `versus`, `net`, `coop`, `quests`, `fields`, `harbor`, `ink`, `asagiri`, `hills`, `paper`, `well`, `dawn`, `language`). Общие помощники новых регионов — `tests/region_suite.gd`. Один тест: `-- coop:test_имя`. Сеть проверяют два настоящих процесса (`tests/net_partner.gd`).

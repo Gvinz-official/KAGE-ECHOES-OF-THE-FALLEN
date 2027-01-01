@@ -1,5 +1,16 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/echo_hunter.tscn" id="echo_hunter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/duelist.tscn" id="duelist"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fallen_warrior.tscn" id="fallen_warrior"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_village_after.tres" id="d_tide_village_after"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_village_before.tres" id="d_tide_village_before"]
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ink_tide.ogg" id="mu_tide"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/fallen_guardian_frames.tres" id="fr_fallen_guardian"]
+[ext_resource type="Script" path="res://scripts/enemies/old_boss.gd" id="old_boss"]
+[ext_resource type="Script" path="res://scripts/world/objects/ink_tide.gd" id="ink_tide"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_p4dex"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/outdoor.tscn" id="2_x0hdu"]
 [ext_resource type="Texture2D" path="res://assets/props/torii.png" id="3_dggmq"]
@@ -134,3 +145,32 @@ texture = ExtResource("d_grave")
 position = Vector2(780, 288)
 texture = ExtResource("d_grave")
 flip_h = true
+
+[node name="InkTide" type="Node2D" parent="Objects" node_paths=PackedStringArray("gates", "ally")]
+position = Vector2(56, 304)
+script = ExtResource("ink_tide")
+flag = &"tide/village"
+needs = &"guardian_arena/FallenGuardian"
+width = 784.0
+gates = [NodePath("../GateWest"), NodePath("../GateEast")]
+ally = NodePath("../OldBoss")
+before = ExtResource("d_tide_village_before")
+trial = 1
+music = ExtResource("mu_tide")
+counts = PackedInt32Array(3, 4, 5)
+enemies = Array[PackedScene]([ExtResource("fallen_warrior"), ExtResource("duelist"), ExtResource("echo_hunter")])
+
+[node name="OldBoss" type="Node2D" parent="Objects" node_paths=PackedStringArray("tide")]
+position = Vector2(330, 304)
+script = ExtResource("old_boss")
+role = 4
+frames = ExtResource("fr_fallen_guardian")
+tide = NodePath("../InkTide")
+farewell = &"tide/village_bye"
+
+[node name="Farewell" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(330, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_tide_village_after")])
+mark_y = -98.0
+appears_with = &"tide/village"
+leaves_with = &"tide/village_bye"

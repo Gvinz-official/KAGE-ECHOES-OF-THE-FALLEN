@@ -33,6 +33,11 @@ func _ready() -> void:
 	CombatEvents.boss_woke.connect(func(boss: Enemy) -> void:
 		_battle = boss.data.music if boss != null and boss.data.music != null else boss_music
 		play(_battle, 0.4))
+	CombatEvents.battle_started.connect(func(music: AudioStream) -> void:
+		_battle = music if music != null else boss_music
+		play(_battle, 0.4))
+	CombatEvents.battle_ended.connect(func() -> void:
+		play(_get_room_music(room_manager.current_data), 4.0))
 	room_manager.room_entered.connect(_on_room_entered)
 	room_manager.boss_defeated.connect(func(_data: EnemyData) -> void:
 		play(_get_room_music(room_manager.current_data), 4.0))

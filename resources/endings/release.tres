@@ -1,5 +1,11 @@
 [gd_resource type="Resource" script_class="EndingData" format=3]
 
+[ext_resource type="SpriteFrames" path="res://resources/enemies/echo_hush_frames.tres" id="fr_echo_hush"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/o_rin_frames.tres" id="fr_o_rin"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/smith_frames.tres" id="fr_smith"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_open_frames.tres" id="fr_yukari_open"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dawn_sea.png" id="bg_dawn_sea"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dawn_sky.png" id="bg_dawn_sky"]
 [ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="ending"]
 [ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
 [ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
@@ -28,10 +34,62 @@ title = "Отпустить"
 lines = Array[String](["— Ты помнишь дорогу?", "— Нет. Но они помнят.", "— Тогда пойдём за ними."])
 actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])
 
+[sub_resource type="Resource" id="after_0"]
+script = ExtResource("actor")
+frames = ExtResource("fr_yukari_open")
+x = -150.0
+looks_left = false
+idle = &"rest"
+walk = &"walk"
+
+[sub_resource type="Resource" id="after_1"]
+script = ExtResource("actor")
+frames = ExtResource("fr_smith")
+x = 60.0
+looks_left = false
+idle = &"idle"
+walk = &"run"
+walk_to = 340.0
+walk_from_time = 3.0
+walk_to_time = 14.0
+needs = &"quest_smith/met"
+
+[sub_resource type="Resource" id="after_2"]
+script = ExtResource("actor")
+frames = ExtResource("fr_o_rin")
+x = 92.0
+looks_left = false
+idle = &"idle"
+walk = &"walk"
+walk_to = 372.0
+walk_from_time = 3.0
+walk_to_time = 14.0
+
+[sub_resource type="Resource" id="after_3"]
+script = ExtResource("actor")
+frames = ExtResource("fr_echo_hush")
+x = -20.0
+looks_left = true
+idle = &"idle"
+walk = &"walk"
+action = &"hush"
+action_time = 9.0
+holds_action = true
+
+[sub_resource type="Resource" id="epilogue"]
+script = ExtResource("data")
+title = "Берег"
+lines = Array[String](["— Он обещал вернуться и сказать.", "— Вот. Говорит.", "Тише. Она смотрит.", "Он улыбнулся первым."])
+actors = Array[ExtResource("actor")]([SubResource("after_0"), SubResource("after_1"), SubResource("after_2"), SubResource("after_3")])
+backdrop = Array[Texture2D]([ExtResource("bg_dawn_sky"), ExtResource("bg_dawn_sea")])
+backdrop_y = PackedInt32Array(-60, 0)
+ground = Color(0.36, 0.25, 0.27, 1)
+
 [resource]
 script = ExtResource("ending")
 flag = &"ending_release"
 title = "Отпустить"
 question = "Отпустить всех, и Эхо тоже?"
 scene = SubResource("scene")
+epilogue = SubResource("epilogue")
 words = Array[String](["Клинки гасли один за другим.", "Тысяча голосов стала тишиной.", "Тот, кто их запер, ушёл последним.", "Наутро над деревней впервые не было пепла."])

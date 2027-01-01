@@ -5,7 +5,7 @@ extends RefCounted
 ## Запись: новый файл -> проверка -> прошлый становится .bak -> замена.
 ## Если питание пропадёт в любой момент, целым останется файл или .bak.
 
-const VERSION := 1
+const VERSION := 2
 
 const BACKUP := ".bak"
 const TEMP := ".tmp"
@@ -72,5 +72,11 @@ static func _read_file(path: String) -> Dictionary:
 
 ## Когда смысл старых полей изменится: увеличить VERSION и добавить здесь
 ## шаг  if version < 2: ...  Просто новые поля миграции не требуют.
-static func _migrate(data: Dictionary, _version: int) -> Dictionary:
+static func _migrate(data: Dictionary, version: int) -> Dictionary:
+	# До 0.36 выбор в Сердце клинков открывался сразу после Императора. Кто там уже
+	# был, у того он и остаётся открытым.
+	if version < 2 and data.get("rooms") is Dictionary and data.get("flags") is Array:
+		var rooms: Dictionary = data["rooms"]
+		if int(rooms.get("heart_of_blades", 0)) >= WorldState.RoomStatus.VISITED:
+			(data["flags"] as Array).append("heart/open")
 	return data

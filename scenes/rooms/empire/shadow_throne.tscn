@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_teru.tres" id="d_bye_teru"]
 [ext_resource type="Resource" path="res://resources/dialogues/words_emperor.tres" id="d_words_emperor"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
 [ext_resource type="SpriteFrames" path="res://resources/enemies/teru_frames.tres" id="fr_teru"]
@@ -169,7 +170,7 @@ amount = 60
 [node name="Teru" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(416, 304)
 frames = ExtResource("fr_teru")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_teru_throne"), ExtResource("d_teru_throne_empty")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_teru"), ExtResource("d_teru_throne"), ExtResource("d_teru_throne_empty")])
 appears_with = &"shadow_throne/ShadowEmperor"
 
 [node name="LastWords" parent="Objects" instance=ExtResource("talk_zone")]

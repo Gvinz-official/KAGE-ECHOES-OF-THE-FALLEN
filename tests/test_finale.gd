@@ -202,6 +202,11 @@ func _check_finale(manager: RoomManager, boss: Executioner) -> void:
 	for i in screen.ending.words.size():
 		screen._advance()
 		await _ticks(2)
+	_check(scene.is_playing() and scene.data == screen.ending.epilogue, "нет сцены с Юкари")
+	scene.time = scene.data.get_duration()
+	await _until(func() -> bool: return screen.visible, 30)
+	screen._advance()
+	await _ticks(2)
 	_check(screen.is_final(), "нет последнего экрана")
 
 
@@ -243,6 +248,7 @@ func _start_finale(has_all: bool, with_enemies: bool = false) -> RoomManager:
 	_skip_memories(manager)
 	if not has_all:
 		manager.state._flags.erase(manager.world.memories[-1].flag)
+	manager.state.set_flag(&"dawn/done")
 	manager.state.set_flag(&"shadow_throne/ShadowEmperor")
 	await manager.change_room(&"heart_of_blades", &"west")
 	return manager

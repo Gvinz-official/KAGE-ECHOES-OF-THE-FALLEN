@@ -16,6 +16,7 @@ const INPUT_DELAY := 1.0
 var ending: EndingData
 
 var _time: float = -1.0
+var _waits_epilogue: bool = false
 
 @onready var _line: Label = $Line
 @onready var _final: Control = $Final
@@ -49,15 +50,22 @@ func is_final() -> bool:
 
 
 func _on_scene_finished(memory: MemoryData) -> void:
-	if ending == null or memory != ending.scene:
+	if ending == null:
 		return
-	_show_titles()
+	if memory == ending.scene:
+		_show_titles()
+	elif memory == ending.epilogue: # дальше — название концовки
+		get_tree().paused = true
+		_time = ending.words.size() * LINE_TIME
+		_line.text = ""
+		show()
 
 
 func _show_titles() -> void:
 	touch_controls.release_all()
 	get_tree().paused = true
 	_time = 0.0
+	_waits_epilogue = ending.epilogue != null
 	_final.hide()
 	_line.text = ""
 	show()
@@ -84,6 +92,11 @@ func _process(delta: float) -> void:
 		var part := _time - index * LINE_TIME
 		_line.text = ending.words[index]
 		_line.modulate.a = clampf(minf(part, LINE_TIME - part) / FADE, 0.0, 1.0)
+		return
+	if _waits_epilogue:
+		_waits_epilogue = false
+		hide()
+		memory_scene.play_now(ending.epilogue)
 		return
 	if not _final.visible:
 		_line.text = ""

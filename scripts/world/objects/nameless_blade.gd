@@ -11,6 +11,8 @@ const BLADE := preload("res://assets/objects/nameless_blade.png")
 @export var exit_id: StringName = &"nameless"
 @export var flag: StringName = &"nameless_blade"
 
+@export var needs: StringName
+
 var _is_asked: bool = false
 
 
@@ -23,7 +25,7 @@ func _ready() -> void:
 
 
 func is_ready() -> bool:
-	return _room.world != null and _room.world.has_all_memories(_room.state)
+	return EndingAltar.is_awake(_room.state, needs) and _room.world != null and _room.world.has_all_memories(_room.state)
 
 
 func _update_hint() -> void:

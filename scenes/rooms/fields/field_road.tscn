@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_toku.tres" id="d_bye_toku"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/fields.tscn" id="bg_fields"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -197,7 +198,7 @@ frames = ExtResource("fr_old_man")
 animation = &"rest"
 facing = 1
 turns = false
-dialogues = Array[ExtResource("dd")]([ExtResource("d_toku_rest"), ExtResource("d_toku_done"), ExtResource("d_toku_ask"), ExtResource("d_toku_wait")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_toku"), ExtResource("d_toku_rest"), ExtResource("d_toku_done"), ExtResource("d_toku_ask"), ExtResource("d_toku_wait")])
 
 [node name="LastGrain" parent="Objects" instance=ExtResource("relic_stand")]
 position = Vector2(160, 432)

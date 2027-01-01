@@ -14,6 +14,9 @@ signal enemy_died(point: Vector2, is_boss: bool)
 ## Звук предмета или врага: имя файла из assets/audio/sfx без расширения.
 signal sound_requested(sound: StringName, point: Vector2)
 signal boss_woke(boss: Enemy)
+## Большой бой без босса, например чернильный прилив: своя музыка до конца.
+signal battle_started(music: AudioStream)
+signal battle_ended
 signal pickup_collected(point: Vector2)
 signal echo_record_changed(is_recording: bool)
 signal echo_appeared(point: Vector2)

@@ -17,3 +17,5 @@ extends Resource
 @export var secret_count: int = 0
 ## Флаг победы над боссом комнаты: «id_комнаты/ИмяУзла». Пусто — босса нет.
 @export var boss_flag: StringName
+## Сюда в третьей части придёт чернильный прилив (InkTide).
+@export var has_tide: bool = false

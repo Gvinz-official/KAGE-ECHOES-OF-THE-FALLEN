@@ -45,7 +45,7 @@ func test_edited_or_newer_file_is_rejected() -> void:
 	var text := FileAccess.get_file_as_string(path)
 	_write_raw(path, text.replace("5", "9"))
 	_check(SaveStorage.read(path).is_empty(), "контрольная сумма не проверяется")
-	_write_raw(path, text.replace("\"version\":1", "\"version\":99"))
+	_write_raw(path, text.replace("\"version\":2", "\"version\":99"))
 	_check(SaveStorage.read(path).is_empty(), "принят файл из будущей версии")
 	DirAccess.remove_absolute(path + ".broken")
 

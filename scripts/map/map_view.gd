@@ -104,6 +104,11 @@ func _draw() -> void:
 func _draw_room(data: RoomData) -> void:
 	var rect := Rect2(_to_screen(data.map_rect.position), Vector2(data.map_rect.size) * CELL * zoom)
 	var color := world.get_region(data.region_id).map_color
+	var mood := RegionMood.read(state, data.region_id)
+	if mood == RegionMood.Mood.FLOODED:
+		color = color.lerp(Color(0.16, 0.14, 0.42), 0.75)
+	elif mood == RegionMood.Mood.DAWN:
+		color = color.lerp(Color(1.0, 0.8, 0.55), 0.45)
 	var is_current := data.id == current_room
 	draw_rect(rect, Color(color, 0.42 if is_current else 0.2))
 	draw_rect(rect, color.lightened(0.45) if is_current else color, false, 2.0 if is_current else 1.0)
@@ -119,7 +124,10 @@ func _draw_room(data: RoomData) -> void:
 		# могла быть пройдена раньше, чем в ней появилась новая находка.
 		_draw_diamond_at(rect.end - Vector2(7.0, 8.0), 4.0, Color(1.0, 0.82, 0.45, 0.85))
 	if not data.boss_flag.is_empty():
-		_draw_boss(middle, state.has_flag(data.boss_flag))
+		if mood == RegionMood.Mood.FLOODED and data.has_tide:
+			_draw_ink(middle)
+		else:
+			_draw_boss(middle, state.has_flag(data.boss_flag))
 	if zoom >= 0.9:
 		draw_multiline_string(get_theme_default_font(), rect.position + Vector2(4.0, 11.0), tr(data.display_name),
 			HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 6.0, 8, 3, Color(INK, 0.9))
@@ -186,6 +194,14 @@ func _draw_boss(point: Vector2, is_defeated: bool) -> void:
 	draw_line(point + Vector2(5, -3), point + Vector2(9, -9), color, 2.0)
 	for side: int in [-1, 1]:
 		draw_rect(Rect2(point + Vector2(side * 2.5 - 1.0, 0), Vector2(2, 2)), Color(0.05, 0.04, 0.09))
+
+
+## Капля туши: здесь стоит прилив.
+func _draw_ink(point: Vector2) -> void:
+	var size_now := 1.0 + 0.12 * sin(Time.get_ticks_msec() * 0.005)
+	draw_circle(point + Vector2(0.0, 2.0), 7.0 * size_now, Color(0.75, 0.72, 1.0))
+	draw_circle(point + Vector2(0.0, 2.0), 5.5 * size_now, Color(0.08, 0.06, 0.24))
+	draw_colored_polygon(PackedVector2Array([point + Vector2(-4.5, -1.0), point + Vector2(0.0, -10.0), point + Vector2(4.5, -1.0)]), Color(0.08, 0.06, 0.24))
 
 
 func _draw_shrine(point: Vector2, is_lit: bool) -> void:

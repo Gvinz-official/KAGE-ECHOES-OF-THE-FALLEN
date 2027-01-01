@@ -598,6 +598,54 @@ region = Rect2(1280, 80, 128, 80)
 atlas = ExtResource("1")
 region = Rect2(1408, 80, 128, 80)
 
+[sub_resource type="AtlasTexture" id="f149"]
+atlas = ExtResource("1")
+region = Rect2(0, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f150"]
+atlas = ExtResource("1")
+region = Rect2(128, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f151"]
+atlas = ExtResource("1")
+region = Rect2(256, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f152"]
+atlas = ExtResource("1")
+region = Rect2(384, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f153"]
+atlas = ExtResource("1")
+region = Rect2(512, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f154"]
+atlas = ExtResource("1")
+region = Rect2(640, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f155"]
+atlas = ExtResource("1")
+region = Rect2(768, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f156"]
+atlas = ExtResource("1")
+region = Rect2(896, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f157"]
+atlas = ExtResource("1")
+region = Rect2(1024, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f158"]
+atlas = ExtResource("1")
+region = Rect2(1152, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f159"]
+atlas = ExtResource("1")
+region = Rect2(1280, 1440, 128, 80)
+
+[sub_resource type="AtlasTexture" id="f160"]
+atlas = ExtResource("1")
+region = Rect2(1408, 1440, 128, 80)
+
 [resource]
 animations = [{
 "frames": [{
@@ -1135,5 +1183,46 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f149")
+}, {
+"duration": 1.0,
+"texture": SubResource("f150")
+}, {
+"duration": 1.0,
+"texture": SubResource("f151")
+}, {
+"duration": 1.0,
+"texture": SubResource("f152")
+}, {
+"duration": 1.0,
+"texture": SubResource("f153")
+}, {
+"duration": 1.0,
+"texture": SubResource("f154")
+}, {
+"duration": 1.0,
+"texture": SubResource("f155")
+}, {
+"duration": 1.0,
+"texture": SubResource("f156")
+}, {
+"duration": 1.0,
+"texture": SubResource("f157")
+}, {
+"duration": 1.0,
+"texture": SubResource("f158")
+}, {
+"duration": 1.0,
+"texture": SubResource("f159")
+}, {
+"duration": 1.0,
+"texture": SubResource("f160")
+}],
+"loop": 1,
+"name": &"walk_empty",
 "speed": 10.0
 }]

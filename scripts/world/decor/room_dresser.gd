@@ -95,6 +95,14 @@ static func dress(room: Room) -> void:
 	masonry.use_parent_material = true
 	room.add_child(masonry)
 	room.move_child(masonry, tiles.get_index() + 1) # поверх плиток, но под героем
+	var tops: Array[Vector2] = []
+	for cell in solid:
+		if solid[cell].x & TOP and not all.has(cell + Vector2i.UP):
+			tops.append(Vector2(cell.x * 16 + 8, cell.y * 16))
+	MoodView.apply(room, tops)
+	# На рассвете лампы в шахтах гаснут: людям пора спать.
+	if RegionMood.get_region(room) == &"mines" and RegionMood.of(room) == RegionMood.Mood.DAWN:
+		lamps = lamps.filter(func(lamp: RoomLight.Lamp) -> bool: return lamp.color == SHRINE_LIGHT)
 	room.add_child(RoomLight.create(room.size, _measure_depths(solid), lamps, _get_ambient(room)))
 
 

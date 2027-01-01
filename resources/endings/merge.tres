@@ -1,5 +1,10 @@
 [gd_resource type="Resource" script_class="EndingData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/props/five_cups.png" id="five_cups"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_bare_frames.tres" id="fr_yukari_bare"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/echo_hush_frames.tres" id="fr_echo_hush"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_open_frames.tres" id="fr_yukari_open"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dojo.png" id="bg_dojo"]
 [ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="ending"]
 [ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
 [ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
@@ -27,10 +32,51 @@ title = "Слиться"
 lines = Array[String](["— Это будет больно.", "— Я знаю. Это уже было.", "— Тогда вспоминай."])
 actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])
 
+[sub_resource type="Resource" id="after_0"]
+script = ExtResource("actor")
+frames = ExtResource("fr_echo_hush")
+x = 34.0
+looks_left = true
+action = &"kneel_down"
+action_time = 7.6
+holds_action = true
+idle = &"idle"
+walk = &"walk_empty"
+
+[sub_resource type="Resource" id="after_1"]
+script = ExtResource("actor")
+frames = ExtResource("fr_yukari_open")
+x = -210.0
+looks_left = false
+idle = &"idle"
+walk = &"walk_empty"
+walk_to = -24.0
+walk_from_time = 0.5
+walk_to_time = 6.5
+fade_time = 7.0
+
+[sub_resource type="Resource" id="after_2"]
+script = ExtResource("actor")
+frames = ExtResource("fr_yukari_bare")
+x = -24.0
+idle = &"rest"
+from_time = 7.0
+
+[sub_resource type="Resource" id="epilogue"]
+script = ExtResource("data")
+title = "Чай"
+lines = Array[String](["— Ты остался.", "— Я помню тебя. И всех.", "— Тяжело?", "— Чай горячий. Посиди со мной."])
+actors = Array[ExtResource("actor")]([SubResource("after_0"), SubResource("after_1"), SubResource("after_2")])
+backdrop = Array[Texture2D]([ExtResource("bg_dojo")])
+prop = ExtResource("five_cups")
+backdrop_y = PackedInt32Array(0)
+ground = Color(0.16, 0.11, 0.14, 1)
+
 [resource]
 script = ExtResource("ending")
 flag = &"ending_merge"
 title = "Слиться"
 question = "Стать собой и всё вспомнить?"
 scene = SubResource("scene")
+epilogue = SubResource("epilogue")
 words = Array[String](["Рэй вспомнил каждое имя.", "Клинки молчат, но они по-прежнему полны.", "Он жив. Он помнит. Он один.", "И где-то рядом кто-то повторяет его шаги."])

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_villager.tres" id="d_bye_villager"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/fields.tscn" id="bg_fields"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -290,7 +291,7 @@ leaves_with = &"mother_field/HarvestMother"
 [node name="Villager" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(976, 448)
 frames = ExtResource("fr_villager")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_villager_rest"), ExtResource("d_villager_done"), ExtResource("d_villager_free"), ExtResource("d_villager_wait")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_villager"), ExtResource("d_villager_rest"), ExtResource("d_villager_done"), ExtResource("d_villager_free"), ExtResource("d_villager_wait")])
 appears_with = &"mother_field/HarvestMother"
 
 [node name="Resting" parent="Objects" instance=ExtResource("npc")]
@@ -298,7 +299,7 @@ position = Vector2(1040, 448)
 frames = ExtResource("fr_miller")
 animation = &"rest"
 turns = false
-dialogues = Array[ExtResource("dd")]([ExtResource("d_villager_rest")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_villager"), ExtResource("d_villager_rest")])
 appears_with = &"quest_fields/done"
 
 [node name="MemoryScarecrow" parent="Objects" instance=ExtResource("memory_shard")]

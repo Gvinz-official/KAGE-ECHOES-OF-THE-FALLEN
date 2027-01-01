@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/miharu.tres" id="miharu"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("miharu"), ExtResource("rei")])
+voices = PackedInt32Array(0, 0, 1, 0)
+lines = Array[String](["Утро. Настоящее. Видите, пар над чашкой идёт вверх, а не стоит.", "Я не буду просить остаться. Просто чашка у окна — ваша. Кто бы ни пришёл.", "Чай был вкусный.", "…Вы почувствовали? Ну вот. А говорили — мёртвый."])
+requires = Array[StringName]([&"dawn/clear", &"quest_rice/done"])
+sets = &"bye/miharu"

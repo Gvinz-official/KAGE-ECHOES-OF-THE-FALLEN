@@ -234,6 +234,7 @@ scene_path = "res://scenes/rooms/ash_village/guardian_arena.tscn"
 map_rect = Rect2i(-8, 6, 7, 3)
 secret_count = 1
 boss_flag = &"guardian_arena/FallenGuardian"
+has_tide = true
 
 [sub_resource type="Resource" id="Resource_mfiof"]
 script = ExtResource("2_hkou2")
@@ -301,6 +302,7 @@ scene_path = "res://scenes/rooms/forest/silence_court.tscn"
 map_rect = Rect2i(71, 1, 8, 3)
 secret_count = 3
 boss_flag = &"silence_court/BlindMaster"
+has_tide = true
 
 [sub_resource type="Resource" id="room_voice_nest"]
 script = ExtResource("2_hkou2")
@@ -458,6 +460,7 @@ scene_path = "res://scenes/rooms/city/widow_hall.tscn"
 map_rect = Rect2i(113, 1, 8, 3)
 secret_count = 3
 boss_flag = &"widow_hall/RedWidow"
+has_tide = true
 
 [sub_resource type="Resource" id="link_c0"]
 script = ExtResource("1_p7ug6")
@@ -591,6 +594,7 @@ scene_path = "res://scenes/rooms/mines/soul_forge.tscn"
 map_rect = Rect2i(132, 14, 8, 3)
 secret_count = 3
 boss_flag = &"soul_forge/IronMonk"
+has_tide = true
 
 [sub_resource type="Resource" id="link_m0"]
 script = ExtResource("1_p7ug6")
@@ -708,6 +712,7 @@ scene_path = "res://scenes/rooms/mountain/mirror_lake.tscn"
 map_rect = Rect2i(174, 4, 9, 3)
 secret_count = 2
 boss_flag = &"mirror_lake/MirrorRonin"
+has_tide = true
 
 [sub_resource type="Resource" id="room_avalanche_shrine"]
 script = ExtResource("2_hkou2")

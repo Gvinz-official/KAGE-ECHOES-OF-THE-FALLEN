@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1_ekl1d"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/village.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/first_morning.ogg" id="calm"]
 
 [resource]
 script = ExtResource("1_ekl1d")
@@ -9,3 +10,5 @@ id = &"ash_village"
 display_name = "Пепельная деревня"
 map_color = Color(0.42, 0.38, 0.82, 1)
 music = ExtResource("2")
+calm_flag = &"tide/village"
+calm_music = ExtResource("calm")

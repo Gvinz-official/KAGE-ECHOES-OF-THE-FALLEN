@@ -88,11 +88,13 @@ position = Vector2(0, 40)
 [node name="AltarRelease" parent="Objects" instance=ExtResource("ending_altar")]
 position = Vector2(416, 304)
 ending = ExtResource("end_release")
+needs = &"dawn/done"
 color = Color(0.6, 0.85, 1, 1)
 
 [node name="AltarMerge" parent="Objects" instance=ExtResource("ending_altar")]
 position = Vector2(672, 304)
 ending = ExtResource("end_merge")
+needs = &"dawn/done"
 color = Color(1, 0.4, 0.45, 1)
 
 [node name="StoneHeart" parent="Objects" instance=ExtResource("memory_stone")]
@@ -101,3 +103,4 @@ text = "Здесь все клинки. Слева их отпускают. Сп
 
 [node name="NamelessBlade" parent="Objects" instance=ExtResource("nameless_blade")]
 position = Vector2(544, 304)
+needs = &"dawn/done"

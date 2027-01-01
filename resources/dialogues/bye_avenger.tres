@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/avenger.tres" id="avenger"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("avenger")])
+voices = PackedInt32Array(0)
+lines = Array[String](["Отнёс им цветы. Потом подумал и положил один тебе. Не спрашивай почему."])
+requires = Array[StringName]([&"dawn/clear", &"quest_waiter/done"])
+sets = &"bye/avenger"

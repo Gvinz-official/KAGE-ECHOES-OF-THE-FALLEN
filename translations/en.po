@@ -5370,3 +5370,366 @@ msgstr "The ink is leaving the list. There is a light on at home."
 
 msgid "Мир открыт: незаконченные дела ждут.\nПродолжение — дома."
 msgstr "The world is open: unfinished business awaits.\nTo be continued, back home."
+
+msgid "Чай заварился. Сам. Двадцать лет не заваривался, а сегодня — пожалуйста."
+msgstr "The tea has steeped. On its own. Twenty years it wouldn't, and today it did."
+
+msgid "Круг разомкнулся. Время пошло."
+msgstr "The circle is open. Time is moving."
+
+msgid "И чернила тоже. Отцовский список закрыт, а тушь вылилась. Смотри в окно."
+msgstr "So is the ink. Father's list is closed, but the ink has spilled. Look outside."
+
+msgid "Деревня, лес, город, шахты, гора. Зальёт — и никто не уйдёт по-человечески."
+msgstr "The village, forest, city, mines, mountain. If they drown, no one will leave in peace."
+
+msgid "Значит, отобьём. Все пять."
+msgstr "Then we take them back. All five."
+
+msgid "Ты не один туда идёшь. Там уже кто-то стоит. Ты их знаешь: ты их победил."
+msgstr "You won't be alone. Someone already stands there. You know them: you beat them."
+
+msgid "Чернила стоят там, где пали боссы. На карте это капли."
+msgstr "The ink stands where the bosses fell. On the map, look for the drops."
+
+msgid "Чай я держу тёплым. Не задерживайся."
+msgstr "I'm keeping the tea warm. Don't be long."
+
+msgid "Уже светлее. Ты заметил? У тебя появилась тень. Обычная."
+msgstr "It's brighter already. Have you noticed? You have a shadow now. An ordinary one."
+
+msgid "Стой. Ворота закрыты. Приказ."
+msgstr "Halt. The gate is closed. Orders."
+
+msgid "Чей приказ?"
+msgstr "Whose orders?"
+
+msgid "…Мой."
+msgstr "…Mine."
+
+msgid "За спиной — деревня. В тот раз я пропустил тебя. Сегодня не пройдёт никто."
+msgstr "The village is behind me. Last time I let you through. Today no one passes."
+
+msgid "Трава. Между камнями. Двадцать лет смотрел под ноги — не было."
+msgstr "Grass. Between the stones. Twenty years I watched my feet, and there was none."
+
+msgid "Ты удержал ворота."
+msgstr "You held the gate."
+
+msgid "Удержал. Выходит, можно уйти с поста?"
+msgstr "I did. So may I leave my post?"
+
+msgid "Смена пришла. Иди."
+msgstr "You're relieved. Go."
+
+msgid "Слышишь? Тушь. Она капает не в такт."
+msgstr "Hear that? Ink. It drips out of time."
+
+msgid "Я ничего не вижу."
+msgstr "I can't see a thing."
+
+msgid "Наконец-то. Двадцать лет жду, когда ты перестанешь смотреть."
+msgstr "At last. Twenty years I've waited for you to stop looking."
+
+msgid "Я стучу — ты бьёшь. Красный огонёк — берегись. Последний урок."
+msgstr "I knock, you strike. A red spark means beware. The last lesson."
+
+msgid "Тихо. По-настоящему тихо. Ни одного голоса."
+msgstr "Quiet. Truly quiet. Not a single voice."
+
+msgid "Птица, учитель."
+msgstr "A bird, master."
+
+msgid "Птица… Теперь можно посмотреть."
+msgstr "A bird… Now I may look."
+
+msgid "Вот ты какой. Я думал, ты выше."
+msgstr "So that's you. I thought you'd be taller."
+
+msgid "Незваные. В моём доме. И следят чернилами."
+msgstr "Uninvited. In my house. And tracking ink."
+
+msgid "Ты меня не убьёшь?"
+msgstr "You won't kill me?"
+
+msgid "После. Сначала уберём со стола. Я держу их нитями, ты режь."
+msgstr "Later. First we clear the table. I hold them with threads, you cut."
+
+msgid "Светает. Свадьбу ведь до рассвета играют?"
+msgstr "It's dawn. A wedding only lasts till dawn, doesn't it?"
+
+msgid "До рассвета."
+msgstr "Till dawn."
+
+msgid "Тогда гостям пора. И невесте."
+msgstr "Then it's time for the guests. And the bride."
+
+msgid "Он не придёт. Ничего. Я сама к нему схожу."
+msgstr "He won't come. Never mind. I'll go to him."
+
+msgid "Молот молчит. Чернила забрались в горн."
+msgstr "The hammer is silent. Ink has crept into the forge."
+
+msgid "Своды трещат."
+msgstr "The vault is cracking."
+
+msgid "Кристаллы падают туда, где стоят. Не стой. Я железный, мне можно."
+msgstr "The crystals fall where you stand. So don't. I am iron, I may."
+
+msgid "Слышишь? Не звенит. Впервые за двадцать лет в шахте не звенит."
+msgstr "Listen. No ringing. For the first time in twenty years, the mine doesn't ring."
+
+msgid "Тысячу клинков я выковал. Ни одного — чтобы резать хлеб."
+msgstr "A thousand blades I forged. Not one to cut bread."
+
+msgid "Отдохни, монах."
+msgstr "Rest, monk."
+
+msgid "Отдыхать железо не умеет. Но я попробую остыть."
+msgstr "Iron can't rest. But I will try to cool."
+
+msgid "Меня сделали, чтобы закончить за тебя."
+msgstr "I was made to finish what you left."
+
+msgid "Ты говорил. Одно имя. Теперь я знаю чьё."
+msgstr "You told me. One name. I know whose now."
+
+msgid "Я не стал. Повторяю только то, что нравится. Бей, а я следом."
+msgstr "I chose not to. I only repeat what I like. Strike, and I will follow."
+
+msgid "Лёд трещит. Озеро тает."
+msgstr "The ice is cracking. The lake is thawing."
+
+msgid "Что с тобой будет?"
+msgstr "What will become of you?"
+
+msgid "Я отражение. Без льда меня нет. Не хмурься: я сейчас тоже хмурюсь."
+msgstr "I'm a reflection. No ice, no me. Don't frown: now I'm frowning too."
+
+msgid "(Рэй улыбнулся. Отражение — чуть раньше.)"
+msgstr "(Rei smiled. The reflection smiled a moment sooner.)"
+
+msgid "Пять чашек. Я всё думала, кому пятая."
+msgstr "Five cups. I kept wondering who the fifth was for."
+
+msgid "Тому, кто опаздывает. За столом всегда должно быть место для того, кто опаздывает."
+msgstr "For the one who is late. There must always be a place for the one who is late."
+
+msgid "Фонари можно гасить. И так видно."
+msgstr "The lanterns can go out. You can see without them."
+
+msgid "Отец сел бы с краю. И пролил бы."
+msgstr "Father would have sat at the edge. And spilled it."
+
+msgid "(Они пьют молча. Это хорошее молчание.)"
+msgstr "(They drink in silence. It is a good silence.)"
+
+msgid "Клинки проснулись. Я слышу их отсюда. Ждут, что ты решишь."
+msgstr "The blades are awake. I can hear them from here. They wait for your choice."
+
+msgid "А ты? Что решила ты?"
+msgstr "And you? What did you choose?"
+
+msgid "Жить. Вслух. Я двадцать лет молчала в колодце, хватит."
+msgstr "To live. Out loud. Twenty years I kept quiet in a well. Enough."
+
+msgid "Не спрашивай меня, отпустить или остаться. Это твоя строка. Я её не впишу."
+msgstr "Don't ask me whether to let go or stay. That line is yours. I won't write it."
+
+msgid "Я вернусь сказать."
+msgstr "I'll come back and tell you."
+
+msgid "Не обещай. Просто сначала обойди всех. Они тебя ждут."
+msgstr "Don't promise. Just go and see everyone first. They're waiting."
+
+msgid "Сердце клинков — за троном. Иди, когда будешь готов. Я никуда не тороплюсь."
+msgstr "The Heart of Blades lies beyond the throne. Go when you're ready. I'm in no hurry."
+
+msgid "Эту песню я буду играть на дорогах. Имени твоего в ней нет. Кому надо, узнает."
+msgstr "I'll play this song on the roads. Your name isn't in it. Those who should know, will."
+
+msgid "Последнюю подкову закончил. Кому? А никому. Пусть висит, на счастье."
+msgstr "Finished my last horseshoe. For whom? No one. Let it hang there, for luck."
+
+msgid "О-Рин ждёт. Двадцать лет ждала, а теперь говорит: «Долго возишься»."
+msgstr "O-Rin is waiting. Twenty years she waited, and now she says I take too long."
+
+msgid "Я сняла красный фонарь. Повесила белый. Это значит «хозяйка дома»."
+msgstr "I took down the red lantern and hung a white one. It means \"the lady is home\"."
+
+msgid "Спасибо, что вернул. Не мне его — нас друг другу."
+msgstr "Thank you for bringing us back. Not him to me. Each of us to the other."
+
+msgid "Я сняла красный фонарь. Больше никого не жду."
+msgstr "I took down the red lantern. I'm not waiting for anyone now."
+
+msgid "Не говори ничего. Просто закрой дверь тихо."
+msgstr "Don't say anything. Just close the door softly."
+
+msgid "Последний фонарь. Дуй ты: у меня дыхания нет."
+msgstr "The last lantern. You blow it out: I have no breath."
+
+msgid "(Рэй задул. Стало не темнее.)"
+msgstr "(Rei blew it out. It grew no darker.)"
+
+msgid "Ещё одна упала. На этот раз — звезда. Ничего, их много."
+msgstr "Another one fell. A star this time. Never mind, there are plenty."
+
+msgid "Я уйду на рассвете. Хочу увидеть, как садится луна. Сама."
+msgstr "I'll go at sunrise. I want to see the moon set. On its own."
+
+msgid "Змей улетел. Верёвка кончилась, и он улетел. Отец смотрел до конца."
+msgstr "The kite flew off. The string ran out, and it flew. Father watched till the end."
+
+msgid "Занавес. Куклы кланяются, видишь? Я их не держу."
+msgstr "Curtain. The puppets are bowing, see? I'm not holding them."
+
+msgid "Двадцать лет играл одну пьесу. Оказывается, у неё был конец."
+msgstr "Twenty years I played one play. It turns out it had an ending."
+
+msgid "Написала последнее письмо. «Выхожу встречать». И подписалась: мама."
+msgstr "I wrote my last letter. \"I'm coming to meet you.\" And signed it: Mother."
+
+msgid "Чернила не высохли, а я уже иду. Вот ведь."
+msgstr "The ink isn't dry and I'm already going. Look at me."
+
+msgid "Село. Ты видел? Солнце село! Целиком!"
+msgstr "It set. Did you see? The sun set! All the way!"
+
+msgid "Пойду к сыну. Ужинать пора. Двадцать лет как пора."
+msgstr "I'll go to my son. It's time for supper. Twenty years past time."
+
+msgid "Отец поднялся сам. По всем ступеням. Сел и говорит: «Ну, корми»."
+msgstr "Father climbed up by himself. Every step. Sat down and said, \"Well, feed me\"."
+
+msgid "Сжали последнее. Поле пустое. До чего же красивое, когда пустое."
+msgstr "We've cut the last of it. The field is empty. How beautiful it is, empty."
+
+msgid "Здравствуй."
+msgstr "Hello."
+
+msgid "Это и было слово?"
+msgstr "Was that the word?"
+
+msgid "Это. Двадцать лет некому было сказать. Снег тает, пойду вниз. Здороваться."
+msgstr "It was. For twenty years there was no one to say it to. The snow melts. I'll go down and greet them."
+
+msgid "Утро. Настоящее. Видите, пар над чашкой идёт вверх, а не стоит."
+msgstr "Morning. A real one. See, the steam over the cup rises. It doesn't just stand there."
+
+msgid "Я не буду просить остаться. Просто чашка у окна — ваша. Кто бы ни пришёл."
+msgstr "I won't ask you to stay. But the cup by the window is yours. Whoever comes back."
+
+msgid "Чай был вкусный."
+msgstr "The tea was good."
+
+msgid "…Вы почувствовали? Ну вот. А говорили — мёртвый."
+msgstr "…You could taste it? There. And you said you were dead."
+
+msgid "Мама сказала, в тумане теперь видно берег! Мы пойдём туда играть!"
+msgstr "Mama says you can see the shore through the fog now! We're going there to play!"
+
+msgid "А вы будете водить. Вы тихо ходите, так нечестно."
+msgstr "And you're \"it\". You walk too quietly, it isn't fair."
+
+msgid "Мать пишет: «Выхожу встречать». Я уже полдня стою у причала. Руки трясутся."
+msgstr "Mother writes: \"I'm coming to meet you.\" I've stood at the pier half the day. My hands are shaking."
+
+msgid "Стул занят. Кошкой. Пришла и села, как будто так и надо."
+msgstr "The chair is taken. By a cat. It came and sat down as if that were the way of things."
+
+msgid "Я подвинула второй. Для себя. Садись и ты, постоишь ещё."
+msgstr "I pulled up another. For me. You sit too, you've stood long enough."
+
+msgid "Моё имя прочли вслух. Дети. Они учились читать по моей вывеске."
+msgstr "Someone read my name aloud. Children. They were learning to read from my sign."
+
+msgid "Отнёс им цветы. Потом подумал и положил один тебе. Не спрашивай почему."
+msgstr "I took them flowers. Then I thought, and laid one for you. Don't ask why."
+
+msgid "Охотиться не на кого. Мёртвые уходят сами, строем, и ещё кланяются."
+msgstr "No one left to hunt. The dead are leaving by themselves, in a line, and bowing too."
+
+msgid "Если останешься живым — заходи. Если мёртвым… тоже заходи."
+msgstr "If you stay alive, drop by. If you stay dead… drop by anyway."
+
+msgid "Полная лодка — в одну сторону. Такого рейса я ждал всю жизнь. И после."
+msgstr "A full boat, one way. I waited all my life for a run like this. And after."
+
+msgid "Для тебя место есть. Но ты не спеши. Я сделаю крюк."
+msgstr "There is a seat for you. But don't rush. I'll take the long way round."
+
+msgid "Рассвет над пеплом"
+msgstr "Dawn over Ash"
+
+msgid "Чернила залили пять мест, где пали боссы. Отбить их: деревня, лес, город, шахты, гора."
+msgstr "Ink has flooded the five places where the bosses fell. Take back village, forest, city, mines and mountain."
+
+msgid "Рассвело. Вернуться в додзё: там накрыт стол."
+msgstr "Dawn has come. Return to the dojo: the table is laid."
+
+msgid "Чай выпит. Поговорить с Юкари."
+msgstr "The tea is finished. Talk to Yukari."
+
+msgid "Клинки проснулись. Сердце клинков ждёт за троном. А люди ждут, чтобы попрощаться."
+msgstr "The blades are awake. The Heart waits beyond the throne. And people wait to say goodbye."
+
+msgid "Берег"
+msgstr "The Shore"
+
+msgid "— Он обещал вернуться и сказать."
+msgstr "\"He promised to come back and tell me.\""
+
+msgid "— Вот. Говорит."
+msgstr "\"Well. He's telling me now.\""
+
+msgid "Тише. Она смотрит."
+msgstr "Hush. She is watching."
+
+msgid "Он улыбнулся первым."
+msgstr "He was the first to smile."
+
+msgid "Чай"
+msgstr "Tea"
+
+msgid "— Ты остался."
+msgstr "\"You stayed.\""
+
+msgid "— Я помню тебя. И всех."
+msgstr "\"I remember you. And everyone.\""
+
+msgid "— Тяжело?"
+msgstr "\"Is it heavy?\""
+
+msgid "— Чай горячий. Посиди со мной."
+msgstr "\"The tea is hot. Sit with me.\""
+
+msgid "Дорога домой"
+msgstr "The Road Home"
+
+msgid "По дороге шёл человек. Просто человек."
+msgstr "A man walked down the road. Just a man."
+
+msgid "Навстречу — женщина без маски."
+msgstr "Towards him, a woman without a mask."
+
+msgid "— Двадцать лет прошло, — сказал он."
+msgstr "\"Twenty years,\" he said."
+
+msgid "— Можно уже шуметь, — сказала она."
+msgstr "\"We can be loud now,\" she said."
+
+msgid "Клинок спит"
+msgstr "The blade sleeps"
+
+msgid "Ещё не время"
+msgstr "Not yet"
+
+msgid "Чернильный прилив"
+msgstr "The Ink Tide"
+
+msgid "Чернила отступили"
+msgstr "The Ink Recedes"
+
+msgid "Рассвело: %d из %d"
+msgstr "Dawn has come: %d of %d"

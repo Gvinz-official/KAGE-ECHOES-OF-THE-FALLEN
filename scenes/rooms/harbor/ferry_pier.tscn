@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_tami.tres" id="d_bye_tami"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="flag_door"]
 [ext_resource type="SpriteFrames" path="res://resources/enemies/mask_frames.tres" id="fr_mask"]
 [ext_resource type="Resource" path="res://resources/dialogues/mask_pier.tres" id="d_mask_pier"]
@@ -190,7 +191,7 @@ leaves_with = &"quest_names/sail"
 [node name="Tami" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(928, 304)
 frames = ExtResource("fr_tami")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_tami_reply"), ExtResource("d_tami_rest"), ExtResource("d_tami_done"), ExtResource("d_tami_ask"), ExtResource("d_tami_wait")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_tami"), ExtResource("d_tami_reply"), ExtResource("d_tami_rest"), ExtResource("d_tami_done"), ExtResource("d_tami_ask"), ExtResource("d_tami_wait")])
 
 [node name="UnsentLetter" parent="Objects" instance=ExtResource("relic_stand")]
 position = Vector2(992, 304)

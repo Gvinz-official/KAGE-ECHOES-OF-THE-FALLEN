@@ -120,9 +120,11 @@ func _load_room(room_id: StringName) -> void:
 
 
 func _prepare_enemies() -> void:
+	# Рассвело: старые воины уснули, в регионе больше никого не нужно бить.
+	var is_dawn := RegionMood.of(current_room) == RegionMood.Mood.DAWN
 	for enemy in current_room.get_enemies():
 		var key := current_room.get_key(enemy)
-		if enemy.data.unique and state.has_flag(key):
+		if enemy.data.unique and state.has_flag(key) or is_dawn and not enemy.data.unique:
 			enemy.free()
 			continue
 		enemy.defeated.connect(_on_enemy_defeated.bind(enemy, key))

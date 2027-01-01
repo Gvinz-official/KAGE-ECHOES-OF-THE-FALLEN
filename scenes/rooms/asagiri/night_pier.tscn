@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_hayao.tres" id="d_bye_hayao"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/port.tscn" id="bg_port"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -145,7 +146,7 @@ dialogues = Array[ExtResource("dd")]([ExtResource("d_hayao_before")])
 position = Vector2(576, 304)
 frames = ExtResource("fr_hayao")
 animation = &"rest"
-dialogues = Array[ExtResource("dd")]([ExtResource("d_hayao_after"), ExtResource("d_hayao_rest")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_hayao"), ExtResource("d_hayao_after"), ExtResource("d_hayao_rest")])
 appears_with = &"night_pier/Hayao"
 
 [node name="StoneNight" parent="Objects" instance=ExtResource("memory_stone")]

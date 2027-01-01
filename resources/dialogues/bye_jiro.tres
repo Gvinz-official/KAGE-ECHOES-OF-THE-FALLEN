@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/tami_son.tres" id="tami_son"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("tami_son")])
+voices = PackedInt32Array(0)
+lines = Array[String](["Мать пишет: «Выхожу встречать». Я уже полдня стою у причала. Руки трясутся."])
+requires = Array[StringName]([&"dawn/clear", &"quest_letter/done"])
+sets = &"bye/jiro"

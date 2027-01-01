@@ -1084,7 +1084,7 @@ def orin():
     wait = P(lean=8, head=14, arm=(70, -30), off=(76, -24), blade=0, bob=.6, wind=.1, shut=True, back=(-2, 0), front=(3, 0))
     bow = P(lean=34, head=18, arm=(76, 60), off=(80, 64), blade=0, bob=1.6, wind=.2, shut=True, back=(-3, 0), front=(3, 0))
     return rows_for(ORIN, [('idle', breathe(idle, 8, .7, 0)), ('rest', breathe(wait, 8, .5, 0)), ('bow', keys([idle, bow, bow, idle], 12)),
-      ('throw', strike(idle, P(lean=-14, arm=(-130, -150), off=(60, 20), blade=0, bob=1, wind=1, **STEP), P(lean=20, arm=(-10, 0), off=(110, 90), blade=0, bob=1.6, wind=4, head=-8, **WIDE), P(lean=14, arm=(50, 40), off=(96, 70), blade=0, bob=1, wind=1.6, **STEP)))])
+      ('throw', strike(idle, P(lean=-14, arm=(-130, -150), off=(60, 20), blade=0, bob=1, wind=1, **STEP), P(lean=20, arm=(-10, 0), off=(110, 90), blade=0, bob=1.6, wind=4, head=-8, **WIDE), P(lean=14, arm=(50, 40), off=(96, 70), blade=0, bob=1, wind=1.6, **STEP))), ('walk', walk_of(P(lean=6, arm=(74, 10), off=(80, 20), blade=0, bob=.6, wind=1), 12, 5, 2.4, 8))])
 
 
 def smith_head(k):  # седая грива, повязка на лбу, опалённая борода
@@ -1294,6 +1294,7 @@ def yukari(style=YUKARI):
     calm = P(lean=2, head=4, arm=(82, 80), off=(92, 88), blade=96, bob=.4, wind=.8, back=(-3, 0), front=(4, 0))
     rows += [('reach', breathe(P(lean=52, head=-22, arm=(74, 66), off=(150, 170), blade=0, bob=8.2, wind=1.6, back=(-12, 0), front=(4, 0), empty=True), 8, .8, 0)),
       ('rest', breathe(calm, 8, .5, 0)), ('roar', [P(lean=-6 - i % 2 * 2, head=8, arm=(30, 10), off=(120, 140), blade=-30, bob=1.6, wind=2.4 + i % 2, phase=i * 1.6, **WIDE) for i in range(4)])]
+    if style is YUKARI_OPEN: rows.append(('walk_empty', walk_of(P(lean=6, head=2, arm=(86, 70), off=(92, 74), blade=0, bob=.8, wind=1.4, empty=True), 12, 6, 3.2, 16)))  # без меча: сцены после концовок
     return rows_for(style, rows, size, foot)
 
 

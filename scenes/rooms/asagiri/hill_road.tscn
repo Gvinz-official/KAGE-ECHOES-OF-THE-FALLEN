@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_avenger.tres" id="d_bye_avenger"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/port.tscn" id="bg_port"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -140,7 +141,7 @@ position = Vector2(752, 352)
 frames = ExtResource("fr_avenger")
 animation = &"rest"
 turns = false
-dialogues = Array[ExtResource("dd")]([ExtResource("d_avenger_rest")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_avenger"), ExtResource("d_avenger_rest")])
 appears_with = &"quest_waiter/done"
 
 [node name="Trial" parent="Objects" instance=ExtResource("still_trial")]

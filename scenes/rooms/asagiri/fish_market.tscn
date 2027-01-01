@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_jiro.tres" id="d_bye_jiro"]
+[ext_resource type="Resource" path="res://resources/dialogues/bye_kiku.tres" id="d_bye_kiku"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/port.tscn" id="bg_port"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -165,14 +167,14 @@ away_until = &"night_pier/Hayao"
 [node name="Jiro" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(640, 368)
 frames = ExtResource("fr_tami_son")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_jiro_letter"), ExtResource("d_jiro_after"), ExtResource("d_jiro_idle")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_jiro"), ExtResource("d_jiro_letter"), ExtResource("d_jiro_after"), ExtResource("d_jiro_idle")])
 away_from = &"asagiri/night"
 away_until = &"night_pier/Hayao"
 
 [node name="Kiku" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(1064, 288)
 frames = ExtResource("fr_kiku")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_kiku_after"), ExtResource("d_kiku_crane")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_kiku"), ExtResource("d_kiku_after"), ExtResource("d_kiku_crane")])
 away_from = &"asagiri/night"
 away_until = &"night_pier/Hayao"
 

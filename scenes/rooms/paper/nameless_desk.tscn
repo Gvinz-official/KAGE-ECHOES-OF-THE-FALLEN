@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_nameless.tres" id="d_bye_nameless"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/paper.tscn" id="bg_paper"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -95,7 +96,7 @@ position = Vector2(-16, 82)
 [node name="Nameless" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(464, 256)
 frames = ExtResource("fr_nameless")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_name_rest"), ExtResource("d_name_choose"), ExtResource("d_name_wait"), ExtResource("d_name_ask")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_nameless"), ExtResource("d_name_rest"), ExtResource("d_name_choose"), ExtResource("d_name_wait"), ExtResource("d_name_ask")])
 
 [node name="StoneDesk" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(288, 256)

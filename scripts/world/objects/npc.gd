@@ -24,6 +24,9 @@ const MARK_Y := -52.0
 ## Что написано рядом, если это не разговор.
 @export var hint: String
 
+## Огонёк выше обычного: над головой бывшего босса.
+@export var mark_y: float = 0.0
+
 var _sprite: AnimatedSprite2D
 
 
@@ -78,7 +81,7 @@ func _draw() -> void:
 	var dialogue := get_dialogue()
 	if dialogue == null or not dialogue.is_news(_room.state):
 		return
-	var y := (MARK_Y if frames != null else -24.0) + sin(Time.get_ticks_msec() * 0.004) * 2.0
+	var y := (mark_y if mark_y != 0.0 else MARK_Y if frames != null else -24.0) + sin(Time.get_ticks_msec() * 0.004) * 2.0
 	Glow.draw(self, Vector2(0.0, y), 16.0, Color(1.0, 0.7, 0.35, 0.6))
 	draw_colored_polygon(PackedVector2Array([Vector2(0.0, y - 6.0), Vector2(4.0, y), Vector2(0.0, y + 6.0), Vector2(-4.0, y)]),
 		Color(1.0, 0.86, 0.55))

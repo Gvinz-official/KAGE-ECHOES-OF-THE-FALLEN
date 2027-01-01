@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/red_widow.tres" id="red_widow"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("red_widow"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 0)
+lines = Array[String](["Светает. Свадьбу ведь до рассвета играют?", "До рассвета.", "Тогда гостям пора. И невесте.", "Он не придёт. Ничего. Я сама к нему схожу."])
+requires = Array[StringName]([&"tide/city"])
+sets = &"tide/city_bye"

@@ -1101,6 +1101,38 @@ def well_props():
     part('feast_string', 86, 86, chime, 'props')
 
 
+def dawn_props():
+    """Третья часть: лужи туши, трава между камнями и стол на пять чашек."""
+    seed(361); W4, H4 = 32, 24
+    INKM = ramp((6, 6, 20), (24, 22, 62), (96, 92, 190)); LEAF = [ramp((18, 54, 46), (62, 124, 70), (164, 212, 110)), ramp((16, 50, 54), (48, 116, 86), (150, 214, 140)), ramp((40, 74, 78), (96, 146, 120), (196, 232, 180))]
+    PETAL = [(255, 226, 150), (250, 176, 200), (232, 244, 255)]
+    def puddles(c):
+        for k, (w, dx) in enumerate(((12, 0), (9, -3), (14, 1), (7, 3))):
+            x = k * W4 + 16 + dx; c.ellipse((x, 19), w, 2.4, INKM); c.ellipse((x + w * .5, 20.5), w * .45, 1.8, INKM)
+            c.line((x - w * .5, 18), (x + w * .1, 18), (150, 146, 236), width=1); c.capsule((x - w * .3, 21), (x - w * .3, 23.4), 1.1, .6, INKM)
+    part('ink_puddles', W4 * 4, H4, puddles, 'props')
+    def growth(c):
+        for row in range(3):
+            for k in range(4):
+                x0 = k * W4 + 4; y = row * H4 + H4; n = (9, 11, 7)[row] - k % 2 * 2
+                for i in range(n):
+                    x = x0 + i * 24 / n + random.random() * 2; h = random.uniform(4, (11, 13, 7)[row]); lean = random.uniform(-3, 3)
+                    c.capsule((x, y), (x + lean, y - h), 1.3, .5, LEAF[row])
+                for i in range((1, 3, 3)[row] if k != 1 else 0):
+                    x = x0 + 4 + i * 8 + random.random() * 3; h = random.uniform(8, (13, 17, 10)[row]); c.line((x, y), (x + 1, y - h), (88, 150, 92), width=1)
+                    for a in range(5): c.dot((x + 1 + 1.9 * math.cos(a * 1.257), y - h + 1.9 * math.sin(a * 1.257)), PETAL[row])
+                    c.dot((x + 1, y - h), (255, 200, 90) if row != 1 else (255, 244, 214))
+    part('dawn_growth', W4 * 4, H4 * 3, growth, 'props')
+    def table(c):  # низкий стол: пять чашек и чайник, у одной никто не сидит
+        WD = wood((54, 28, 34), (126, 66, 56), (196, 126, 92)); CUP = Mat(ramp((70, 92, 110), (176, 206, 214), (244, 252, 252)), 'cloth'); IRON = iron((26, 26, 40), (70, 72, 96), (140, 146, 178))
+        c.box(0, 20, 112, 26, WD); [c.box(x, 26, x + 6, 36, WD) for x in (8, 98)]
+        for i, x in enumerate((10, 27, 66, 83, 100)):
+            c.poly([(x - 4, 13), (x + 4, 13), (x + 3, 20), (x - 3, 20)], CUP, base=1, round_=2); c.line((x - 3, 14), (x + 3, 14), (150, 96, 50), width=1)
+            if i != 4: [c.line((x + q, 10 - q), (x - 1 + q, 6 - q), (210, 220, 240), width=1) for q in (0,)]
+        c.ellipse((47, 13), 9, 7, IRON); c.capsule((55, 12), (61, 8), 2, 1.4, IRON); c.line((40, 7), (47, 1), (120, 124, 160), width=2); c.line((47, 1), (54, 7), (120, 124, 160), width=2); c.ellipse((47, 6), 3, 1.6, IRON)
+    part('five_cups', 112, 36, table, 'props')
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -1130,4 +1162,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); hill_props(); paper_props(); well_props(); umibozu(); scroll_dragon(); part_one_props(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); hill_props(); paper_props(); well_props(); dawn_props(); umibozu(); scroll_dragon(); part_one_props(); save_fine()

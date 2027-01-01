@@ -35,6 +35,8 @@ func _ready() -> void:
 	room_manager.save_manager.state.ability_unlocked.connect(_show_ability)
 	room_manager.save_manager.state.weapon_found.connect(_show_weapon)
 	quests.advanced.connect(_show_quest)
+	CombatEvents.battle_started.connect(func(_music: AudioStream) -> void: show_text("Чернильный прилив", 2.0))
+	CombatEvents.battle_ended.connect(_show_tide)
 	room_manager.save_manager.state.relic_found.connect(_show_relic)
 
 
@@ -42,6 +44,14 @@ func _ready() -> void:
 func _show_quest(quest: QuestData, task: String, is_new: bool, is_done: bool) -> void:
 	var heading := "Задание выполнено: %s" if is_done else "Новое задание: %s" if is_new else "Задание: %s"
 	show_text(tr(heading) % tr(quest.title), 4.5, tr(task))
+
+
+## Если это был последний прилив, о рассвете скажет задание.
+func _show_tide() -> void:
+	var state := room_manager.save_manager.state
+	var count := RegionMood.TIDES.values().filter(state.has_flag).size()
+	if count < RegionMood.TIDES.size():
+		show_text("Чернила отступили", 4.0, tr("Рассвело: %d из %d") % [count, RegionMood.TIDES.size()])
 
 
 func _show_ability(id: StringName) -> void:

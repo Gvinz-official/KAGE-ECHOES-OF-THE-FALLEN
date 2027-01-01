@@ -1,5 +1,18 @@
 [gd_scene format=4]
 
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_bare_frames.tres" id="fr_yukari_bare"]
+[ext_resource type="Resource" path="res://resources/dialogues/bye_lamp.tres" id="d_bye_lamp"]
+[ext_resource type="Resource" path="res://resources/dialogues/bye_jin.tres" id="d_bye_jin"]
+[ext_resource type="Resource" path="res://resources/dialogues/dawn_gather.tres" id="d_dawn_gather"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/bard_frames.tres" id="fr_bard"]
+[ext_resource type="Resource" path="res://resources/dialogues/dawn_rest.tres" id="d_dawn_rest"]
+[ext_resource type="Resource" path="res://resources/dialogues/dawn_talk.tres" id="d_dawn_talk"]
+[ext_resource type="Texture2D" path="res://assets/props/five_cups.png" id="t_five_cups"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_open_frames.tres" id="fr_yukari_open"]
+[ext_resource type="Resource" path="res://resources/dialogues/dawn_yukari_wait.tres" id="d_dawn_yukari_wait"]
+[ext_resource type="Resource" path="res://resources/dialogues/dawn_yukari_half.tres" id="d_dawn_yukari_half"]
+[ext_resource type="Resource" path="res://resources/dialogues/dawn_call.tres" id="d_dawn_call"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
 [ext_resource type="Texture2D" path="res://assets/props/paper_cranes.png" id="d_paper_cranes"]
 [ext_resource type="Resource" path="res://resources/dialogues/part_list.tres" id="d_part_list"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/ink_journal.tscn" id="ink_journal"]
@@ -244,7 +257,7 @@ flag = &"quest_smith/met"
 [node name="Smith" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(848, 288)
 frames = ExtResource("fr_smith")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_jin_work"), ExtResource("d_jin_forge")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_jin"), ExtResource("d_jin_work"), ExtResource("d_jin_forge")])
 appears_with = &"quest_smith/met"
 away_from = &"part_one/empty"
 away_until = &"paper/gone"
@@ -278,7 +291,7 @@ never_with = &"part_one/empty"
 [node name="Lamplighter" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(212, 288)
 frames = ExtResource("fr_lamplighter")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_dojo")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_lamp"), ExtResource("d_lamp_dojo")])
 facing = 1
 appears_with = &"quest_lantern/done"
 away_from = &"part_one/empty"
@@ -304,6 +317,7 @@ frames = ExtResource("fr_mask")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_mask_dojo")])
 facing = 1
 appears_with = &"part_one/done"
+leaves_with = &"asagiri/arrived"
 
 [node name="Emptiness" type="Node" parent="Objects"]
 script = ExtResource("story_trigger")
@@ -320,3 +334,43 @@ position = Vector2(336, 104.0)
 texture = ExtResource("d_paper_cranes")
 script = ExtResource("fdecor")
 flag = &"asagiri/crane"
+
+[node name="DawnCall" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(516, 272)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_dawn_call")])
+
+[node name="DawnCallDoor" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(96, 288)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_dawn_call")])
+
+[node name="YukariDesk" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(462, 272)
+frames = ExtResource("fr_yukari_open")
+animation = &"rest"
+dialogues = Array[ExtResource("dd")]([ExtResource("d_dawn_yukari_half"), ExtResource("d_dawn_yukari_wait")])
+facing = 1
+appears_with = &"dawn/started"
+leaves_with = &"dawn/clear"
+
+[node name="FiveCups" type="Sprite2D" parent="Decor"]
+position = Vector2(104, 270)
+texture = ExtResource("t_five_cups")
+script = ExtResource("fdecor")
+flag = &"dawn/clear"
+
+[node name="YukariTable" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(76, 288)
+frames = ExtResource("fr_yukari_bare")
+animation = &"rest"
+dialogues = Array[ExtResource("dd")]([ExtResource("d_dawn_talk"), ExtResource("d_dawn_rest")])
+facing = 1
+appears_with = &"dawn/clear"
+
+[node name="BardTable" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(140, 288)
+frames = ExtResource("fr_bard")
+appears_with = &"dawn/clear"
+
+[node name="DawnGather" parent="Objects" instance=ExtResource("talk_zone")]
+position = Vector2(104, 288)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_dawn_gather")])

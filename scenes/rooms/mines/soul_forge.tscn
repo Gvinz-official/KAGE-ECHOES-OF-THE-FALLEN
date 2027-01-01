@@ -1,5 +1,14 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/crystal_lens.tscn" id="crystal_lens"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cursed_miner.tscn" id="cursed_miner"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_mines_after.tres" id="d_tide_mines_after"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_mines_before.tres" id="d_tide_mines_before"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ink_tide.ogg" id="mu_tide"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/iron_monk_frames.tres" id="fr_iron_monk"]
+[ext_resource type="Script" path="res://scripts/enemies/old_boss.gd" id="old_boss"]
+[ext_resource type="Script" path="res://scripts/world/objects/ink_tide.gd" id="ink_tide"]
 [ext_resource type="Resource" path="res://resources/dialogues/words_monk.tres" id="d_words_monk"]
 [ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
@@ -142,3 +151,32 @@ position = Vector2(512, 304)
 dialogues = Array[ExtResource("dd")]([ExtResource("d_words_monk")])
 scale = Vector2(9, 3)
 delay = 90
+
+[node name="InkTide" type="Node2D" parent="Objects" node_paths=PackedStringArray("gates", "ally")]
+position = Vector2(56, 304)
+script = ExtResource("ink_tide")
+flag = &"tide/mines"
+needs = &"soul_forge/IronMonk"
+width = 872.0
+gates = [NodePath("../GateWest"), NodePath("../GateEast")]
+ally = NodePath("../OldBoss")
+before = ExtResource("d_tide_mines_before")
+trial = 3
+music = ExtResource("mu_tide")
+counts = PackedInt32Array(3, 4, 5)
+enemies = Array[PackedScene]([ExtResource("cursed_miner"), ExtResource("crystal_lens"), ExtResource("cursed_miner")])
+
+[node name="OldBoss" type="Node2D" parent="Objects" node_paths=PackedStringArray("tide")]
+position = Vector2(440, 304)
+script = ExtResource("old_boss")
+role = 7
+frames = ExtResource("fr_iron_monk")
+tide = NodePath("../InkTide")
+farewell = &"tide/mines_bye"
+
+[node name="Farewell" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(440, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_tide_mines_after")])
+mark_y = -98.0
+appears_with = &"tide/mines"
+leaves_with = &"tide/mines_bye"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/iron_monk.tres" id="iron_monk"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("iron_monk"), ExtResource("rei")])
+voices = PackedInt32Array(0, 0, 1, 0)
+lines = Array[String](["Слышишь? Не звенит. Впервые за двадцать лет в шахте не звенит.", "Тысячу клинков я выковал. Ни одного — чтобы резать хлеб.", "Отдохни, монах.", "Отдыхать железо не умеет. Но я попробую остыть."])
+requires = Array[StringName]([&"tide/mines"])
+sets = &"tide/mines_bye"

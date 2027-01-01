@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/mirror_ronin.tres" id="mirror_ronin"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("mirror_ronin"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1)
+lines = Array[String](["Лёд трещит. Озеро тает.", "Что с тобой будет?", "Я отражение. Без льда меня нет. Не хмурься: я сейчас тоже хмурюсь.", "(Рэй улыбнулся. Отражение — чуть раньше.)"])
+requires = Array[StringName]([&"tide/mountain"])
+sets = &"tide/mountain_bye"

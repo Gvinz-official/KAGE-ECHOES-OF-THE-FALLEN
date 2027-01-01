@@ -9,6 +9,8 @@ extends Resource
 @export var lift: float = 0.0
 @export var looks_left: bool = false
 @export var idle: StringName = &"idle"
+## Этот человек здесь, только если есть такой флаг: Дзина можно и не спасти.
+@export var needs: StringName
 
 @export_group("Переход")
 @export var walk: StringName = &"walk"
@@ -26,6 +28,8 @@ extends Resource
 
 @export_group("Исчезновение")
 ## Ноль — виден до конца.
+## С какой секунды человек виден. Ноль — с самого начала.
+@export var from_time: float = 0.0
 @export var fade_time: float = 0.0
 
 
@@ -40,6 +44,8 @@ func get_x(time: float) -> float:
 
 
 func get_alpha(time: float) -> float:
+	if time < from_time:
+		return clampf(1.0 - (from_time - time) / 1.2, 0.0, 1.0)
 	return 1.0 if fade_time <= 0.0 else clampf(1.0 - (time - fade_time) / 1.2, 0.0, 1.0)
 
 

@@ -1,5 +1,10 @@
 [gd_resource type="Resource" script_class="EndingData" format=3]
 
+[ext_resource type="SpriteFrames" path="res://resources/enemies/echo_hush_frames.tres" id="fr_echo_hush"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_open_frames.tres" id="fr_yukari_open"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/village_far.png" id="bg_village_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/hills_far.png" id="bg_hills_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dawn_sky.png" id="bg_dawn_sky"]
 [ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="ending"]
 [ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
 [ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
@@ -25,10 +30,42 @@ title = "Оба свободны"
 lines = Array[String](["— Ты всё-таки помнишь.", "— Каждого.", "— Тогда мне больше нечего хранить."])
 actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])
 
+[sub_resource type="Resource" id="after_0"]
+script = ExtResource("actor")
+frames = ExtResource("fr_echo_hush")
+x = -260.0
+looks_left = false
+idle = &"idle"
+walk = &"walk_empty"
+walk_to = -26.0
+walk_from_time = 0.5
+walk_to_time = 6.5
+
+[sub_resource type="Resource" id="after_1"]
+script = ExtResource("actor")
+frames = ExtResource("fr_yukari_open")
+x = 250.0
+looks_left = true
+idle = &"rest"
+walk = &"walk_empty"
+walk_to = 24.0
+walk_from_time = 1.0
+walk_to_time = 7.5
+
+[sub_resource type="Resource" id="epilogue"]
+script = ExtResource("data")
+title = "Дорога домой"
+lines = Array[String](["По дороге шёл человек. Просто человек.", "Навстречу — женщина без маски.", "— Двадцать лет прошло, — сказал он.", "— Можно уже шуметь, — сказала она."])
+actors = Array[ExtResource("actor")]([SubResource("after_0"), SubResource("after_1")])
+backdrop = Array[Texture2D]([ExtResource("bg_dawn_sky"), ExtResource("bg_hills_far"), ExtResource("bg_village_far")])
+backdrop_y = PackedInt32Array(-60, -20, -6)
+ground = Color(0.27, 0.24, 0.24, 1)
+
 [resource]
 script = ExtResource("ending")
 flag = &"ending_free"
 title = "Оба свободны"
 question = "Назвать имена ещё раз?"
 scene = SubResource("scene")
+epilogue = SubResource("epilogue")
 words = Array[String](["Он назвал их всех. Это заняло ночь.", "С каждым именем гас один клинок.", "Последним он назвал своё.", "Утром по дороге в деревню шёл человек.\nОдин. Без эха."])

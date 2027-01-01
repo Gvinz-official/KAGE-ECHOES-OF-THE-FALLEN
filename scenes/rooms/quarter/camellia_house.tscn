@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_orin_alone.tres" id="d_bye_orin_alone"]
+[ext_resource type="Resource" path="res://resources/dialogues/bye_orin.tres" id="d_bye_orin"]
 [ext_resource type="Resource" path="res://resources/dialogues/orin_told.tres" id="d_orin_told"]
 [ext_resource type="Resource" path="res://resources/dialogues/orin_lie_after.tres" id="d_orin_lie_after"]
 [ext_resource type="Resource" path="res://resources/dialogues/orin_truth_after.tres" id="d_orin_truth_after"]
@@ -117,7 +119,7 @@ position = Vector2(96, -80)
 [node name="ORin" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(736, 288)
 frames = ExtResource("fr_o_rin")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_orin_truth_after"), ExtResource("d_orin_lie_after"), ExtResource("d_orin_told"), ExtResource("d_orin_after"), ExtResource("d_orin_meet"), ExtResource("d_orin_comb"), ExtResource("d_orin_wait"), ExtResource("d_orin_ask")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_orin"), ExtResource("d_bye_orin_alone"), ExtResource("d_orin_truth_after"), ExtResource("d_orin_lie_after"), ExtResource("d_orin_told"), ExtResource("d_orin_after"), ExtResource("d_orin_meet"), ExtResource("d_orin_comb"), ExtResource("d_orin_wait"), ExtResource("d_orin_ask")])
 away_from = &"paper/arrived"
 away_until = &"paper/gone"
 

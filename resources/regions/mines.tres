@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/mines.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/first_morning.ogg" id="calm"]
 
 [resource]
 script = ExtResource("1")
@@ -9,3 +10,5 @@ id = &"mines"
 display_name = "Проклятые шахты"
 map_color = Color(0.56, 0.46, 0.92, 1)
 music = ExtResource("2")
+calm_flag = &"tide/mines"
+calm_music = ExtResource("calm")

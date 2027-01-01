@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_sota.tres" id="d_bye_sota"]
 [ext_resource type="Texture2D" path="res://assets/objects/rice_bag.png" id="t_rice_bag"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
@@ -127,7 +128,7 @@ position = Vector2(456, 256)
 [node name="Sota" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(656, 304)
 frames = ExtResource("fr_miller")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_sota_end"), ExtResource("d_sota_after"), ExtResource("d_sota_take"), ExtResource("d_sota_idle")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_sota"), ExtResource("d_sota_end"), ExtResource("d_sota_after"), ExtResource("d_sota_take"), ExtResource("d_sota_idle")])
 
 [node name="MemorySupper" parent="Objects" instance=ExtResource("memory_shard")]
 position = Vector2(784, 304)

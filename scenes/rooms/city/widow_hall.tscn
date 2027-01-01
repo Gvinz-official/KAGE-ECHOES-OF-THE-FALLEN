@@ -1,5 +1,15 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/lamplighter.tscn" id="lamplighter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/faceless_spearman.tscn" id="faceless_spearman"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/roof_shade.tscn" id="roof_shade"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_city_after.tres" id="d_tide_city_after"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_city_before.tres" id="d_tide_city_before"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ink_tide.ogg" id="mu_tide"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/red_widow_frames.tres" id="fr_red_widow"]
+[ext_resource type="Script" path="res://scripts/enemies/old_boss.gd" id="old_boss"]
+[ext_resource type="Script" path="res://scripts/world/objects/ink_tide.gd" id="ink_tide"]
 [ext_resource type="Resource" path="res://resources/dialogues/words_widow.tres" id="d_words_widow"]
 [ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
@@ -150,3 +160,32 @@ position = Vector2(480, 304)
 dialogues = Array[ExtResource("dd")]([ExtResource("d_words_widow")])
 scale = Vector2(9, 3)
 delay = 90
+
+[node name="InkTide" type="Node2D" parent="Objects" node_paths=PackedStringArray("gates", "ally")]
+position = Vector2(56, 304)
+script = ExtResource("ink_tide")
+flag = &"tide/city"
+needs = &"widow_hall/RedWidow"
+width = 856.0
+gates = [NodePath("../GateWest"), NodePath("../GateEast")]
+ally = NodePath("../OldBoss")
+before = ExtResource("d_tide_city_before")
+trial = 0
+music = ExtResource("mu_tide")
+counts = PackedInt32Array(3, 5, 6)
+enemies = Array[PackedScene]([ExtResource("roof_shade"), ExtResource("faceless_spearman"), ExtResource("lamplighter")])
+
+[node name="OldBoss" type="Node2D" parent="Objects" node_paths=PackedStringArray("tide")]
+position = Vector2(460, 304)
+script = ExtResource("old_boss")
+role = 6
+frames = ExtResource("fr_red_widow")
+tide = NodePath("../InkTide")
+farewell = &"tide/city_bye"
+
+[node name="Farewell" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(460, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_tide_city_after")])
+mark_y = -98.0
+appears_with = &"tide/city"
+leaves_with = &"tide/city_bye"

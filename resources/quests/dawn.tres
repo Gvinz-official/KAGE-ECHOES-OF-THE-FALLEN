@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dawn"
+title = "Рассвет над пеплом"
+giver = "Юкари"
+flags = Array[StringName]([&"dawn/started", &"dawn/clear", &"dawn/gathered", &"dawn/done"])
+steps = Array[String](["Чернила залили пять мест, где пали боссы. Отбить их: деревня, лес, город, шахты, гора.", "Рассвело. Вернуться в додзё: там накрыт стол.", "Чай выпит. Поговорить с Юкари.", "Клинки проснулись. Сердце клинков ждёт за троном. А люди ждут, чтобы попрощаться."])

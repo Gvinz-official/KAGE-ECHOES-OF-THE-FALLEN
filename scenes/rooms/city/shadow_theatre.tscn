@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_puppet.tres" id="d_bye_puppet"]
 [ext_resource type="Resource" path="res://resources/memories/doll.tres" id="mem_doll"]
 [ext_resource type="SpriteFrames" path="res://resources/enemies/miller_frames.tres" id="fr_miller"]
 [ext_resource type="Resource" path="res://resources/dialogues/doll_ask.tres" id="d_doll_ask"]
@@ -117,7 +118,7 @@ weapon = ExtResource("weapon_data")
 [node name="Puppeteer" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(352, 320)
 frames = ExtResource("fr_miller")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_doll_rest"), ExtResource("d_doll_done"), ExtResource("d_doll_wait"), ExtResource("d_doll_ask")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_puppet"), ExtResource("d_doll_rest"), ExtResource("d_doll_done"), ExtResource("d_doll_wait"), ExtResource("d_doll_ask")])
 
 [node name="MemoryDoll" parent="Objects" instance=ExtResource("memory_shard")]
 position = Vector2(256, 320)

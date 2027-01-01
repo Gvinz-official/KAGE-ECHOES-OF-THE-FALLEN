@@ -8,6 +8,9 @@ const BLADE := preload("res://assets/objects/choice_blade.png")
 @export var ending: EndingData
 @export var color: Color = Color(0.5, 0.8, 1.0)
 
+## Клинок спит, пока нет этого флага. Пусто — выбор открыт всегда.
+@export var needs: StringName
+
 var _is_asked: bool = false
 
 
@@ -19,12 +22,22 @@ func _ready() -> void:
 		_update_hint())
 
 
+## Кто уже был здесь до третьей части, у того выбор остался открытым (SaveStorage).
+static func is_awake(state: WorldState, flag: StringName) -> bool:
+	return flag.is_empty() or state.has_flag(flag) or state.has_flag(&"heart/open")
+
+
 func _update_hint() -> void:
+	if not is_awake(_room.state, needs):
+		_hint.text = "%s\n%s" % [tr("Клинок спит"), tr("Ещё не время")]
+		return
 	_hint.text = "%s\n%s" % ([tr(ending.question), tr("Ещё раз вверх — да")] if _is_asked
 		else [tr(ending.title), tr("Вверх — выбрать")])
 
 
 func _use() -> void:
+	if not is_awake(_room.state, needs):
+		return
 	if not _is_asked:
 		_is_asked = true
 		_update_hint()
@@ -41,6 +54,9 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
+	if not is_awake(_room.state, needs):
+		draw_texture(BLADE, Vector2(-24.0, -64.0), Color(0.4, 0.42, 0.55))
+		return
 	var time := Time.get_ticks_msec() * 0.002
 	Glow.draw(self, Vector2(0.0, -34.0), 52.0 + sin(time) * 4.0 + (14.0 if _is_asked else 0.0), Color(color, 0.55))
 	draw_texture(BLADE, Vector2(-24.0, -64.0))

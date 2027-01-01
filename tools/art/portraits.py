@@ -16,6 +16,7 @@ FACES = {
     'novice': (ch.NOVICE, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.8, (-3, 6)),
     'blind_master': (ch.MASTER, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.6, (-3, 6)),
     'red_widow': (ch.WIDOW, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.4, (-3, 6)),
+    'guardian': (ch.BOSS, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False, has_shield=False), 3.6, (-3, 8)),
     'iron_monk': (ch.MONK, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 3.6, (-3, 8)),
     'mirror_ronin': (ch.REI, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 4.8, (-3, 6)),
     'emperor': (ch.EMPEROR, dict(lean=3, arm=(88, 40), off=(96, 60), weapon=False), 3.8, (-3, 8)),

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_ferry.tres" id="d_bye_ferry"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/port.tscn" id="bg_port"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -144,7 +145,7 @@ dialogues = Array[ExtResource("dd")]([ExtResource("d_port_arrive")])
 [node name="Ferryman" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(192, 304)
 frames = ExtResource("fr_ferryman")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_ferry_port")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_ferry"), ExtResource("d_ferry_port")])
 
 [node name="Fisher" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(736, 304)

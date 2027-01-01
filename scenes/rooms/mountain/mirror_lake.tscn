@@ -1,5 +1,15 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/enemies/shadow_guard.tscn" id="shadow_guard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/snow_raven.tscn" id="snow_raven"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/frozen_novice.tscn" id="frozen_novice"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/npc.tscn" id="npc"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_mountain_after.tres" id="d_tide_mountain_after"]
+[ext_resource type="Resource" path="res://resources/dialogues/tide_mountain_before.tres" id="d_tide_mountain_before"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ink_tide.ogg" id="mu_tide"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/mirror_ronin_frames.tres" id="fr_mirror_ronin"]
+[ext_resource type="Script" path="res://scripts/enemies/old_boss.gd" id="old_boss"]
+[ext_resource type="Script" path="res://scripts/world/objects/ink_tide.gd" id="ink_tide"]
 [ext_resource type="Resource" path="res://resources/dialogues/words_ronin.tres" id="d_words_ronin"]
 [ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="dd"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/talk_zone.tscn" id="talk_zone"]
@@ -131,3 +141,32 @@ position = Vector2(544, 304)
 dialogues = Array[ExtResource("dd")]([ExtResource("d_words_ronin")])
 scale = Vector2(9, 3)
 delay = 90
+
+[node name="InkTide" type="Node2D" parent="Objects" node_paths=PackedStringArray("gates", "ally")]
+position = Vector2(56, 304)
+script = ExtResource("ink_tide")
+flag = &"tide/mountain"
+needs = &"mirror_lake/MirrorRonin"
+width = 872.0
+gates = [NodePath("../GateWest"), NodePath("../GateEast")]
+ally = NodePath("../OldBoss")
+before = ExtResource("d_tide_mountain_before")
+trial = 0
+music = ExtResource("mu_tide")
+counts = PackedInt32Array(2, 3, 4)
+enemies = Array[PackedScene]([ExtResource("frozen_novice"), ExtResource("snow_raven"), ExtResource("shadow_guard")])
+
+[node name="OldBoss" type="Node2D" parent="Objects" node_paths=PackedStringArray("tide")]
+position = Vector2(430, 304)
+script = ExtResource("old_boss")
+role = 8
+frames = ExtResource("fr_mirror_ronin")
+tide = NodePath("../InkTide")
+farewell = &"tide/mountain_bye"
+
+[node name="Farewell" parent="Objects" instance=ExtResource("npc")]
+position = Vector2(430, 304)
+dialogues = Array[ExtResource("dd")]([ExtResource("d_tide_mountain_after")])
+mark_y = -58.0
+appears_with = &"tide/mountain"
+leaves_with = &"tide/mountain_bye"

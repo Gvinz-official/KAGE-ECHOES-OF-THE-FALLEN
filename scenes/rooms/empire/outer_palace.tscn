@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/dialogues/bye_archer.tres" id="d_bye_archer"]
 [ext_resource type="Resource" path="res://resources/relics/kite_reel.tres" id="w_kite_reel"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/relic_stand.tscn" id="relic_stand"]
 [ext_resource type="SpriteFrames" path="res://resources/enemies/teru_frames.tres" id="fr_teru"]
@@ -177,7 +178,7 @@ amount = 30
 [node name="Archer" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(144, 544)
 frames = ExtResource("fr_palace_archer")
-dialogues = Array[ExtResource("dd")]([ExtResource("d_archer_rest"), ExtResource("d_archer_done"), ExtResource("d_archer_wait"), ExtResource("d_archer_ask")])
+dialogues = Array[ExtResource("dd")]([ExtResource("d_bye_archer"), ExtResource("d_archer_rest"), ExtResource("d_archer_done"), ExtResource("d_archer_wait"), ExtResource("d_archer_ask")])
 facing = 1
 
 [node name="Bow" parent="Objects" instance=ExtResource("weapon_stand")]

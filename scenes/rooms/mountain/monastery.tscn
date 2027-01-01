@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/lost_spirit.tscn" id="lost_spirit"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/backgrounds/snow.tscn" id="bg_snow"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
@@ -163,3 +164,7 @@ text = "Они молились, чтобы он не вернулся. Он в�
 [node name="StoneMirror" parent="Objects" instance=ExtResource("memory_stone")]
 position = Vector2(1408, 256)
 text = "В озере живёт тот, кто запоминает. Не бей дважды одинаково."
+
+[node name="LostSpirit" parent="Objects" instance=ExtResource("lost_spirit")]
+position = Vector2(1008, 400)
+word = "Рюсай"

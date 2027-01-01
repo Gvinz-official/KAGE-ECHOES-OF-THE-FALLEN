@@ -6,6 +6,7 @@ from buildings import draw
 from rig import ang, mix, ramp
 from thing import BAYER, Mat, make, save_fine, wood, iron, stone as stone_
 from umibozu import umibozu
+from scroll_dragon import scroll_dragon
 
 T = 16
 for d in ('tilesets', 'backgrounds', 'props', 'objects', 'effects', 'props_fine'): os.makedirs('assets/' + d, exist_ok=True)
@@ -73,6 +74,7 @@ THEMES = [
     dict(top=[(52, 44, 56), (112, 96, 96), (162, 144, 126), (224, 206, 170)], side=[(34, 32, 48), (98, 92, 104)], plat=[(56, 40, 42), (122, 84, 68), (174, 128, 92), (228, 184, 130)]),
     dict(top=[(34, 62, 48), (70, 112, 62), (118, 162, 76), (190, 214, 112)], side=[(38, 32, 40), (104, 80, 66)], plat=[(58, 42, 38), (124, 88, 62), (176, 130, 84), (232, 190, 124)]),
     dict(top=[(104, 90, 100), (186, 170, 156), (226, 212, 190), (255, 248, 232)], side=[(52, 44, 64), (140, 124, 130)], plat=[(64, 30, 44), (134, 52, 60), (190, 92, 80), (244, 184, 150)]),
+    dict(top=[(38, 40, 70), (86, 88, 132), (140, 142, 186), (228, 186, 122)], side=[(22, 22, 42), (74, 74, 108)], plat=[(44, 30, 40), (96, 66, 66), (146, 106, 92), (226, 178, 120)]),
 ]
 
 
@@ -135,6 +137,13 @@ def tuft(theme, kind):
     """Мелочь на земле (низ у нижнего края) и под потолком (kind 7-9, верх у верхнего)."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); r = random
     hang = kind >= 7
+    if theme == 14 and not hang:  # огарки свечей и обломки табличек
+        r = random.Random(1400 + kind)
+        if kind % 3 == 0: x = r.randint(4, 11); d.rectangle([x, 12, x + 1, 15], fill=(226, 212, 196)); d.point([x, 11], fill=(255, 206, 120)); d.point([x, 10], fill=(255, 240, 190))
+        elif kind % 3 == 1: x = r.randint(2, 7); d.polygon([(x, 15), (x + 1, 11), (x + 6, 13), (x + 7, 15)], fill=(112, 112, 152)); d.point([x + 3, 13], fill=(240, 186, 110))
+        else:
+            for _ in range(3): x = r.randint(1, 13); d.line([x, 15, x + 2, 15], fill=r.choice([(74, 76, 116), (122, 124, 166)]))
+        return np.array(im)
     if theme == 13 and not hang:  # сложенные листки, строчка туши, обрывок письма
         r = random.Random(1300 + kind)
         if kind % 3 == 0:
@@ -1045,6 +1054,53 @@ def paper_props():
     part('paper_ball', 64, 64, ball, 'props')
 
 
+def well_props():
+    """Колодец имён и последний вечер живой деревни."""
+    seed(350); INK = (44, 36, 70); WOOD = wood((46, 30, 40), (112, 74, 70), (184, 134, 108)); ROCK = stone_((34, 34, 58), (86, 88, 126), (148, 152, 188)); PAPER = Mat(ramp((150, 136, 140), (232, 220, 204), (255, 250, 238)), 'cloth'); GOLD = iron((104, 68, 36), (216, 166, 84), (255, 228, 146)); RED = Mat(ramp((104, 22, 38), (198, 52, 60), (246, 134, 110)), 'cloth'); ROOF = Mat(ramp((40, 40, 66), (84, 88, 128), (140, 148, 190)), 'stone')
+    def name(c, x, y0, y1, hot):
+        y = y0
+        while y < y1: n = random.randint(2, 4); c.line((x, y), (x, min(y + n, y1)), (255, 190, 110) if hot else INK, glow=hot); y += n + 2
+    def board(c):  # доска с табличками: у каждой своё имя
+        c.box(0, 0, 76, 5, WOOD); c.box(3, 5, 7, 62, WOOD); c.box(69, 5, 73, 62, WOOD); c.box(7, 32, 69, 35, WOOD)
+        for j in range(2):
+            for i in range(6):
+                x = 10 + i * 10; y = 8 + j * 29
+                if random.random() < .9: c.box(x, y, x + 7, y + 20 + random.randint(0, 2), PAPER if (i + j) % 4 else RED); name(c, x + 3, y + 4, y + 17, (i * 3 + j) % 5 == 0)
+    part('name_board', 76, 62, board, 'props')
+    def candles(c):
+        c.box(0, 14, 44, 19, ROCK)
+        for i, h in enumerate((7, 10, 5, 9, 6)): x = 5 + i * 8.5; c.capsule((x, 14), (x, 14 - h), 2, 1.8, PAPER); c.line((x, 13 - h), (x, 10 - h), (255, 214, 130), glow=True); c.dot((x, 9 - h if h < 10 else 0), (255, 246, 206))
+    part('votive_candles', 44, 19, candles, 'props')
+    def hoist(c):  # ворот с верёвкой над провалом
+        for x in (6, 78): c.box(x - 4, 10, x + 4, 96, WOOD)
+        c.box(0, 4, 84, 12, WOOD); c.capsule((16, 24), (68, 24), 6, 6, WOOD)
+        for i in range(9): c.line((20 + i * 5.4, 18), (22 + i * 5.4, 30), (214, 184, 140), width=2)
+        c.line((42, 30), (42, 70), (190, 160, 120), width=2); c.box(33, 70, 51, 86, WOOD); c.box(32, 74, 52, 77, GOLD)
+    part('well_hoist', 84, 96, hoist, 'props')
+    def ring(c):  # обломок яруса с высеченными именами
+        c.poly([(0, 34), (8, 12), (34, 4), (58, 14), (70, 34)], ROCK, base=1, folds=[((34, 4), (30, 34), 0), ((8, 12), (58, 14), 1)])
+        for i in range(8): name(c, 14 + i * 6, 16, 30, i % 3 == 0)
+    part('name_ring', 70, 34, ring, 'props')
+    def home(c):  # дом, в котором ещё живут: свет в окнах, занавеска, связка лука
+        c.box(14, 40, 146, 104, Mat(ramp((70, 56, 62), (170, 146, 130), (228, 206, 180)), 'cloth'))
+        for x in (14, 56, 100, 142): c.box(x, 38, x + 5, 104, WOOD)
+        c.box(12, 66, 150, 70, WOOD); c.box(8, 98, 154, 104, WOOD)
+        for x0, x1 in ((22, 54), (108, 140)):
+            c.flat([(x0, 72), (x1, 72), (x1, 95), (x0, 95)], (255, 206, 128)); c.flat([(x0 + 3, 74), (x1 - 3, 74), (x1 - 3, 86), (x0 + 3, 86)], (255, 232, 170))
+            for k in range(1, 4): c.line((x0 + k * 8, 72), (x0 + k * 8, 95), (120, 74, 60))
+            c.line((x0, 83), (x1, 83), (120, 74, 60))
+        c.box(63, 70, 98, 98, ramp((60, 34, 40), (128, 74, 62), (190, 124, 92))); c.box(61, 64, 100, 78, RED); [c.line((70 + i * 10, 66), (70 + i * 10, 78), (110, 22, 38)) for i in range(3)]
+        c.poly([(0, 42), (26, 12), (134, 12), (160, 42), (152, 46), (8, 46)], ROOF, base=1, folds=[((26, 12), (134, 12), 2)]); c.box(22, 7, 138, 14, ROOF)
+        for i in range(18): c.line((24 + i * 6.6, 15), (8 + i * 8.6, 42), (54, 54, 86))
+        for i in range(4): c.ellipse((104 + i * 3 % 5, 72 + i * 4), 2.2, 2, ramp((120, 70, 40), (226, 158, 86), (255, 220, 150)))
+    part('warm_house', 160, 104, home, 'props')
+    def chime(c):  # праздничная гирлянда: ленты и бумажные шары
+        for x in (1, 81): c.poly([(x, 0), (x + 4, 0), (x + 4, 86), (x, 86)], WOOD)  # шесты до земли
+        c.poly([(0, 2), (40, 12), (80, 2), (80, 4), (40, 14), (0, 4)], WOOD)
+        for i in range(7): x = 6 + i * 11.4; y = 3 + 9 * math.sin(i / 6 * math.pi); m = (RED, PAPER, GOLD)[i % 3]; c.ellipse((x, y + 6), 4, 4.6, m); c.line((x, y + 11), (x, y + 18 + i % 2 * 4), (236, 190, 150))
+    part('feast_string', 86, 86, chime, 'props')
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -1074,4 +1130,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); hill_props(); paper_props(); umibozu(); part_one_props(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); hill_props(); paper_props(); well_props(); umibozu(); scroll_dragon(); part_one_props(); save_fine()

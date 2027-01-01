@@ -15,7 +15,7 @@ const PAUSE := 0.7
 const PATIENCE := 25.0
 ## Эти ждут сколько угодно: без них не сыграть.
 ## Эти говорят о самом бое с боссом, поэтому нужны и опытным.
-const BOSS_LESSONS: Array[StringName] = [&"spools", &"embrace", &"habit", &"bell", &"name", &"grip", &"chair", &"refusal"]
+const BOSS_LESSONS: Array[StringName] = [&"spools", &"embrace", &"habit", &"bell", &"name", &"grip", &"chair", &"refusal", &"brush", &"bite"]
 const BOSS_LESSON_TIME := 4.0
 const BASICS: Array[StringName] = [&"move", &"jump", &"light", &"series", &"dodge"]
 ## Порядок важен: показывается первая, для которой пришло время.
@@ -28,6 +28,8 @@ const TEXTS: Dictionary[StringName, String] = {
 	&"grip": "Он живой, его не ранить. {block} в миг удара выбьет меч",
 	&"chair": "Она бережёт стул. Ударьте по нему — и она откроется",
 	&"refusal": "Одному её не взять. {echo} — позовите Эхо",
+	&"brush": "Он вычёркивает ваш экран. {block} в миг удара вернёт отнятое",
+	&"bite": "Свиток застрял в земле. Бейте, пока он не взлетел",
 	&"wing": "{jump} в воздухе и держать — раскрыть крыло",
 	&"dive": "Нырнуть — {down}, гребок вверх — {jump}",
 	&"swap": "{echo} ещё раз — поменяться местами с Эхо",
@@ -45,7 +47,7 @@ const TEXTS: Dictionary[StringName, String] = {
 ## Какую кнопку подсветить на экране телефона.
 const BUTTONS: Dictionary[StringName, StringName] = {
 	&"spools": &"light_attack", &"embrace": &"heavy_attack", &"habit": &"heavy_attack",
-	&"bell": &"heavy_attack", &"name": &"move", &"grip": &"block", &"chair": &"light_attack", &"refusal": &"echo", &"wing": &"jump", &"dive": &"jump",
+	&"bell": &"heavy_attack", &"name": &"move", &"grip": &"block", &"chair": &"light_attack", &"refusal": &"echo", &"brush": &"block", &"bite": &"light_attack", &"wing": &"jump", &"dive": &"jump",
 	&"swap": &"echo", &"guard": &"block", &"technique": &"heavy_attack", &"move": &"move", &"jump": &"jump",
 	&"light": &"light_attack", &"series": &"light_attack", &"dodge": &"dodge", &"map": &"map",
 	&"call": &"echo", &"record": &"echo_record",
@@ -118,7 +120,8 @@ func _process(delta: float) -> void:
 	if player.echo.recording != null and not is_done(&"record"):
 		finish(&"record")
 	_pause_left = maxf(_pause_left - delta, 0.0)
-	var next := _choose()
+	touch_controls.is_echo_erased = player.is_erased(Player.Erased.ECHO)
+	var next: StringName = &"" if player.is_erased(Player.Erased.HINTS) else _choose()
 	if current.is_empty():
 		if _pause_left == 0.0:
 			current = next
@@ -197,6 +200,18 @@ func _choose_for_boss(boss: Boss) -> StringName:
 	var rival := boss as HillMask
 	if rival != null and rival.is_unbeatable:
 		return &"refusal"
+	var scribe := boss as ScribeBoss
+	if scribe != null and not is_done(&"brush"):
+		if _shown.get(&"brush", 0.0) > BOSS_LESSON_TIME * 1.5:
+			finish(&"brush")
+		elif scribe.erased != 0:
+			return &"brush"
+	var dragon := boss as Thousand
+	if dragon != null and not is_done(&"bite"):
+		if _shown.get(&"bite", 0.0) > BOSS_LESSON_TIME:
+			finish(&"bite")
+		elif dragon.is_lying():
+			return &"bite"
 	if not is_done(&"habit"):
 		var shown: float = _shown.get(&"habit", 0.0)
 		if shown > BOSS_LESSON_TIME:

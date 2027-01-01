@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/ink_line.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="r"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/ink_line.tres" id="ink_line"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 4.0
+
+[node name="InkLine" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("s")
+strike_sound = &"strike_out"
+attack = ExtResource("ink_line")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("r")
+target_mask = 16

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/scribe_frames.tres" id="s"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="e"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("s")
+x = -36.0
+action = &"bow"
+action_time = 3.0
+holds_action = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("e")
+x = 38.0
+looks_left = true
+
+[resource]
+script = ExtResource("data")
+title = "Запасная ниша"
+place = "Колодец имён"
+flag = &"spare_niche/MemoryNiche"
+lines = Array[String](["— А эта для кого?", "— Для вас, господин. На потом.", "Писарь протёр её рукавом.", "Он хотел сделать приятное."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

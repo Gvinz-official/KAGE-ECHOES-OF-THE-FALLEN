@@ -3,14 +3,14 @@ extends Node2D
 ## Друг в бою: Дзин бьёт молотом, О-Рин бросает фонари, музыкант сбивает врагов с ритма.
 ## Друзей не ранят, и последний удар они оставляют Рэю. Время считается тиками.
 
-enum Role { SMITH, ORIN, BARD }
+enum Role { SMITH, ORIN, BARD, BLADE }
 
 const SPEED := 128.0
-const REACH: Dictionary[Role, float] = {Role.SMITH: 54.0, Role.ORIN: 330.0, Role.BARD: 260.0}
-const REST: Dictionary[Role, int] = {Role.SMITH: 190, Role.ORIN: 170, Role.BARD: 230}
-const DAMAGE: Dictionary[Role, int] = {Role.SMITH: 22, Role.ORIN: 14, Role.BARD: 4}
-const STUN: Dictionary[Role, int] = {Role.SMITH: 80, Role.ORIN: 0, Role.BARD: 70}
-const ACTION: Dictionary[Role, StringName] = {Role.SMITH: &"hammer", Role.ORIN: &"throw", Role.BARD: &"song"}
+const REACH: Dictionary[Role, float] = {Role.SMITH: 54.0, Role.ORIN: 330.0, Role.BARD: 260.0, Role.BLADE: 58.0}
+const REST: Dictionary[Role, int] = {Role.SMITH: 190, Role.ORIN: 170, Role.BARD: 230, Role.BLADE: 110}
+const DAMAGE: Dictionary[Role, int] = {Role.SMITH: 22, Role.ORIN: 14, Role.BARD: 4, Role.BLADE: 12}
+const STUN: Dictionary[Role, int] = {Role.SMITH: 80, Role.ORIN: 0, Role.BARD: 70, Role.BLADE: 0}
+const ACTION: Dictionary[Role, StringName] = {Role.SMITH: &"hammer", Role.ORIN: &"throw", Role.BARD: &"song", Role.BLADE: &"slash"}
 const SWING_TICKS := 44
 const HIT_TICK := 24
 const FLY_TICKS := 34
@@ -25,8 +25,11 @@ const LANTERN := preload("res://assets/props/lantern.png")
 @export var needs: StringName
 ## В бою с Чистым листом друзья входят во второй фазе.
 @export var page: BlankPage
+## В бою с Тысячей дракон сам решает, чья сейчас очередь.
+@export var dragon: Thousand
 
 var is_swinging: bool = false
+var is_taken: bool = false ## его держит дракон
 
 var _wait: int = 70
 var _tick: int = 0
@@ -55,6 +58,8 @@ func is_here() -> bool:
 	var state := _room.state
 	if not needs.is_empty() and not state.has_flag(needs):
 		return false
+	if dragon != null:
+		return is_instance_valid(dragon) and dragon.calls(self)
 	if page != null:
 		return is_instance_valid(page) and page.is_awake and page.phase == 2 and not page.is_hidden
 	return state.has_flag(appears_with) and not state.has_flag(leaves_with)
@@ -101,7 +106,7 @@ func _approach(delta: float) -> void:
 		if _wait == 0:
 			goal_x = _goal.position.x
 	var step := goal_x - position.x
-	if role == Role.SMITH and absf(step) > 4.0: # О-Рин и музыкант бьют с места
+	if (role == Role.SMITH or role == Role.BLADE) and absf(step) > 4.0: # О-Рин и музыкант бьют с места
 		_facing = 1 if step > 0.0 else -1
 		position.x += clampf(step, -SPEED * delta, SPEED * delta)
 		_is_running = true
@@ -112,6 +117,9 @@ func _swing() -> void:
 	if _tick == HIT_TICK:
 		_wait = REST[role]
 		match role:
+			Role.BLADE:
+				_strike()
+				CombatEvents.sound_requested.emit(&"swing_enemy", global_position)
 			Role.SMITH:
 				_strike()
 				CombatEvents.sound_requested.emit(&"boss_slam", global_position)
@@ -151,7 +159,7 @@ func _show() -> void:
 		_sprite.animation = ACTION[role]
 		_sprite.frame = mini(_tick * count / SWING_TICKS, count - 1)
 		return
-	var next: StringName = &"run" if _is_running else &"idle"
+	var next: StringName = (&"run" if frames.has_animation(&"run") else &"walk") if _is_running else &"idle"
 	if _sprite.animation != next:
 		_sprite.play(next)
 

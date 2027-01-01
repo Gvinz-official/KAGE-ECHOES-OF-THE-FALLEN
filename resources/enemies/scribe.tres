@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/scribe_stroke.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/scribe_song.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"scribe"
+display_name = "Писарь Содзю"
+max_health = 1120
+poise = 125
+shards = 420
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+leaves_alive = true
+victory = "Кисть упала"
+knockback_scale = 0.2
+chase_speed = 70.0
+attack_range = 58.0
+attack_cooldown_ticks = 42

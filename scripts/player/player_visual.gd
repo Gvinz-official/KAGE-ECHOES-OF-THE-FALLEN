@@ -15,6 +15,9 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	flip_h = player.movement.facing < 0
 	var frames_now := player.combat.combo.weapon.frames
+	var rei := player as Player
+	if rei != null and rei.disguise != null:
+		frames_now = rei.disguise
 	if sprite_frames != frames_now:
 		sprite_frames = frames_now
 		play(&"idle")
@@ -24,6 +27,10 @@ func _physics_process(_delta: float) -> void:
 	var blink := combat.is_invulnerable() and Engine.get_physics_frames() % 8 < 4
 	modulate.a = 0.35 if blink and combat.state != PlayerCombat.State.DEAD else 1.0
 
+	if rei != null and not rei.pose.is_empty() and sprite_frames.has_animation(rei.pose):
+		if animation != rei.pose:
+			play(rei.pose)
+		return
 	var on_floor := player.is_on_floor()
 	if on_floor and not _was_on_floor:
 		_landing = true

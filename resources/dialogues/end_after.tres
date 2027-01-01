@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari_named"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 0)
+lines = Array[String](["…Он всегда так. Уходит, когда закончил.", "Юкари.", "Не говори ничего. Просто постой рядом.", "Пойдём домой, палач. Суп остыл."])
+requires = Array[StringName]([&"thousand/signed"])
+forbids = Array[StringName]([&"thousand/done"])
+sets = &"thousand/done"

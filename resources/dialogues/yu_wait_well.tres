@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari_named"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 0)
+lines = Array[String](["Знала, что догонишь. Ты никогда не умеешь вовремя отстать.", "Пойдём домой.", "Нет. Без последней строки никто не уйдёт: ни твои, ни его, ни ты.", "Давай в последний раз. Без масок. Покажи, чему научился."])
+forbids = Array[StringName]([&"well/met"])
+sets = &"well/met"

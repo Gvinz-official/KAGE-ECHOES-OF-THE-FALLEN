@@ -16,7 +16,7 @@ RECORD YOURSELF
 Record your attacks, jumps and blocks, and the Echo will repeat them at your side. Strike a foe from two directions. Hold down two plates at once. Swap places with the Echo to slip away from a blow.
 
 EXPLORE
-Thirteen regions joined into one world: a village of ash, a forest of whispering voices, rice fields of endless sunset, a city without sun, a harbor of sunken boats, a shoreless sea, a port of the living, windy tea hills, a quarter of endless feast, cursed mines, a snowbound mountain and a palace under a red moon. New abilities open paths in places you have already been.
+Fifteen regions joined into one world: a village of ash, a forest of whispering voices, rice fields of endless sunset, a city without sun, a harbor of sunken boats, a shoreless sea, a port of the living, windy tea hills, a quarter of endless feast, cursed mines, a snowbound mountain and a palace under a red moon. New abilities open paths in places you have already been.
 
 FIGHT
 Blows grow heavier from the start of a combo to its end. Enemies show every swing: block, parry, dodge. Every boss has rules of its own, and every one can be learned.

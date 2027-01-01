@@ -26,6 +26,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if not is_instance_valid(_boss):
 		return
+	if _boss._player.is_erased(Player.Erased.HINTS): # Писарь вычеркнул и себя
+		draw_line(Vector2(0.0, 19.0), Vector2(size.x, 15.0), Color(0.07, 0.05, 0.17), 9.0)
+		return
 	var health := _boss.health
 	draw_string(get_theme_default_font(), Vector2(0.0, 10.0), tr(_boss.data.display_name),
 		HORIZONTAL_ALIGNMENT_CENTER, size.x, 8, Color(0.92, 0.88, 0.9))

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"well"
+title = "За Юкари"
+giver = "Записка в Ночлеге"
+flags = Array[StringName]([&"paper/left", &"well_mouth/YukariOpen", &"well_bottom/LastExecutioner", &"night/arrived"])
+steps = Array[String](["Чернила высохли. Дорога к Колодцу имён — на востоке, за Ночлегом.", "Юкари ушла вниз. Спуститься за ней. В нишах звучат имена: их стоит запомнить.", "Последний Палач сложен. На дне Колодца ждёт Писарь.", "Писарь вернул тот самый вечер. Теперь его надо пройти."])

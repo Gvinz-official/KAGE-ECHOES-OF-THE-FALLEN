@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"name_aloud"
+display_name = "Имя вслух"
+description = "Вверх рядом с тенью: назвать имя и остановить удар"

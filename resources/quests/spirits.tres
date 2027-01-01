@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spirits"
+title = "Непозванные"
+giver = "Голоса у Колодца"
+flags = Array[StringName]([&"spirits/started", &"spirits/done"])
+steps = Array[String](["Пять духов шепчут: деревня, лес, город, шахты, гора. Назвать их вслух и вернуться к камню.", "Все пятеро услышали своё имя и ушли."])

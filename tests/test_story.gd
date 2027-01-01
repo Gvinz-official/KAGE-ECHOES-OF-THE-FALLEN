@@ -6,7 +6,7 @@ const FONT_WIDTH := 16
 
 func test_every_memory_is_in_its_room() -> void:
 	var world := load("res://resources/world/world_graph.tres") as WorldGraph
-	_check(world.memories.size() == 37, "воспоминаний %d" % world.memories.size())
+	_check(world.memories.size() == 42, "воспоминаний %d" % world.memories.size())
 	for memory in world.memories:
 		var parts := memory.flag.split("/")
 		var data := world.get_room(parts[0])

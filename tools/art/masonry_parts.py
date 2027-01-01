@@ -53,6 +53,18 @@ def wooden(horizontal):
     return v
 
 
+def names_wall():
+    """Кладка Колодца с нишами: в каждой столбцы имён."""
+    v = .4 + (fbm(H, W, 22, 4) - .5) * .24
+    for j, y in enumerate(range(0, H, 16)):
+        v[y:y + 2] = .12; v[y + 2] += .14
+        for x in range((j % 2) * 14, W, 28): v[y:y + 16, x:x + 2] = .14
+    for x in range(8, W, 9):
+        y = np.random.randint(4, 20)
+        while y < 124: n = np.random.randint(2, 6); v[y:y + n, x:x + 2] += .26; y += n + np.random.randint(2, 9)
+    return np.clip(v, 0, 1)
+
+
 def shoji():
     """Бумажные ширмы в рейках, по бумаге — столбцы письма."""
     v = .58 + (fbm(H, W, 26, 4) - .5) * .2
@@ -132,3 +144,4 @@ if __name__ == '__main__':
     wall('wall_tower.png', stone(), ((10, 14, 22), (28, 34, 46), (46, 54, 68), (74, 84, 98)), tower_frame, (70, 34, 92, 88), 11)
     roof()
     wall('wall_paper.png', shoji(), ((40, 32, 54), (92, 78, 94), (150, 132, 134), (206, 190, 176)), house_frame, (52, 30, 116, 84), 16)
+    wall('wall_well.png', names_wall(), ((14, 14, 34), (38, 38, 70), (72, 72, 112), (118, 118, 158)), house_frame, (52, 24, 116, 92), 16)

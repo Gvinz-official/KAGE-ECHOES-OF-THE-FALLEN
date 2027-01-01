@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/ending_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Конец второй части"
+flag = &"part_two/done"
+words = Array[String](["Тысяча строк. Последнюю он написал сам.", "Юкари. Не вычёркивать.", "Чернила уходят из списка. Дома горит свет."])
+summary = "Мир открыт: незаконченные дела ждут.
+Продолжение — дома."
+leaves_by = &"home"

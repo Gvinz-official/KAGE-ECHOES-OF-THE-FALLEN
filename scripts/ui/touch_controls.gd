@@ -38,6 +38,13 @@ const LABELS: Dictionary[StringName, String] = {
 ## Что сейчас нажато пальцами. Отдельно от Input, где действия с геймпада те же.
 static var held: Dictionary[StringName, bool] = {}
 
+## Писарь вычеркнул кнопки Эхо: их не видно.
+var is_echo_erased: bool = false:
+	set(value):
+		if value != is_echo_erased:
+			is_echo_erased = value
+			queue_redraw()
+
 ## Кнопка, о которой говорит подсказка; &"move" — джойстик.
 var _highlighted: StringName = &""
 var _stick_finger: int = -1
@@ -240,6 +247,9 @@ func _draw() -> void:
 	for action in BUTTONS:
 		var radius := get_button_radius(action)
 		var point := get_button_center(action)
+		if is_echo_erased and action in [&"echo", &"echo_record"]:
+			draw_line(point + Vector2(-radius, 5.0), point + Vector2(radius, -5.0), Color(0.07, 0.05, 0.17), radius * 0.7)
+			continue
 		var down := action in _button_fingers.values()
 		draw_circle(point, radius, Color(INK, 0.55 if down else 0.17))
 		draw_arc(point, radius, 0.0, TAU, 40, Color(INK, 0.65), 1.0)

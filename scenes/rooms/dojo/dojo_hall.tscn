@@ -169,6 +169,20 @@ shape = SubResource("RectangleShape2D_bd55i")
 [node name="Arrival" type="Marker2D" parent="Exits/Ink"]
 position = Vector2(-46, 332)
 
+[node name="Scroll" type="Area2D" parent="Exits"]
+position = Vector2(562, -60)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("5_0l8b6")
+exit_id = &"scroll"
+arrival_facing = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Exits/Scroll"]
+shape = SubResource("RectangleShape2D_bd55i")
+
+[node name="Arrival" type="Marker2D" parent="Exits/Scroll"]
+position = Vector2(-46, 332)
+
 [node name="PlayerStart" type="Marker2D" parent="." unique_id=1518547678]
 position = Vector2(448, 272)
 

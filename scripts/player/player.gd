@@ -6,6 +6,11 @@ signal died
 ## Рэй выпил «Чай в дорогу».
 signal tea_drunk
 
+## Что Писарь может вычеркнуть с экрана.
+enum Erased { HEALTH = 1, HINTS = 2, ECHO = 4 }
+
+## Сколько тиков держится то, что каждый тик подтверждают узлы комнаты.
+const HOLD_TICKS := 3
 ## При какой доле здоровья Рэй достаёт чай и сколько он лечит.
 const TEA_AT := 0.3
 const TEA_HEAL := 40
@@ -13,6 +18,18 @@ const TEA_HEAL := 40
 ## Михару даёт с собой чай: хватает на один раз до святилища.
 var has_tea: bool = false
 var is_tea_spent: bool = false
+
+## Чужой облик (последний вечер деревни) и кнопки, которые сейчас молчат.
+var disguise: SpriteFrames
+## Поза, в которой его держит сцена. Пусто — обычная анимация.
+var pose: StringName
+var is_held: bool = false ## сцена держит Рэя на месте
+## Игрок сейчас что-нибудь нажимает: считается до того, как кнопки замолчали.
+var is_pressing: bool = false
+var erased: int = 0 ## см. Erased
+var _muted: int = 0
+var _wear_left: int = 0
+var _forget_left: int = 0
 
 @onready var echo: EchoController = $EchoController
 
@@ -24,7 +41,48 @@ func _ready() -> void:
 
 
 func _before_actions(frame: InputFrame) -> void:
+	is_pressing = frame.pressed != 0 or frame.held != 0 or frame.move_x != 0 or frame.move_y != 0
+	_silence(frame)
 	echo.tick(frame)
+
+
+## Комната надевает на Рэя чужой облик. Звать каждый тик: иначе всё вернётся само.
+func wear(frames: SpriteFrames, muted: int) -> void:
+	disguise = frames
+	_muted = muted
+	_wear_left = HOLD_TICKS
+
+
+## Писарь вычеркнул часть экрана. Звать каждый тик.
+func forget(what: int) -> void:
+	erased = what
+	_forget_left = HOLD_TICKS
+
+
+func is_erased(what: Erased) -> bool:
+	return erased & what != 0
+
+
+func _silence(frame: InputFrame) -> void:
+	_wear_left = maxi(_wear_left - 1, 0)
+	_forget_left = maxi(_forget_left - 1, 0)
+	if _wear_left == 0:
+		disguise = null
+		_muted = 0
+	if _forget_left == 0:
+		erased = 0
+	var muted := _muted
+	if is_erased(Erased.ECHO):
+		muted |= InputFrame.Btn.ECHO | InputFrame.Btn.RECORD
+	if is_held:
+		muted = ~0
+		frame.move_x = 0
+		frame.move_y = 0
+	frame.pressed &= ~muted
+	frame.held &= ~muted
+	if not is_held:
+		pose = &""
+	is_held = false
 
 
 func place_at(point: Vector2, new_facing: int) -> void:

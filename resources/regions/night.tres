@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/region_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/evening.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"night"
+display_name = "Та ночь"
+map_color = Color(1, 0.72, 0.4, 1)
+music = ExtResource("2")

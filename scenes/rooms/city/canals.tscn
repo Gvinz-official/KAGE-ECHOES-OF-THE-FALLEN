@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/lost_spirit.tscn" id="lost_spirit"]
 [ext_resource type="Texture2D" path="res://assets/objects/doll_hand.png" id="t_doll_hand"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Texture2D" path="res://assets/objects/lost_bag.png" id="bag"]
@@ -229,3 +230,7 @@ position = Vector2(1024, 416)
 flag = &"quest_doll/hand"
 needs = &"quest_doll/head"
 texture = ExtResource("t_doll_hand")
+
+[node name="LostSpirit" parent="Objects" instance=ExtResource("lost_spirit")]
+position = Vector2(400, 352)
+word = "Тёдзи"

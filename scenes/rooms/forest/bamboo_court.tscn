@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/lost_spirit.tscn" id="lost_spirit"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_shard.tscn" id="mem"]
 [ext_resource type="Resource" path="res://resources/memories/lesson.tres" id="mem_data"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
@@ -194,3 +195,7 @@ text = "«Учитель велел молчать. Мы замолчали на
 [node name="MemoryLesson" parent="Objects" instance=ExtResource("mem")]
 position = Vector2(768, 416)
 memory = ExtResource("mem_data")
+
+[node name="LostSpirit" parent="Objects" instance=ExtResource("lost_spirit")]
+position = Vector2(752, 304)
+word = "Омицу"

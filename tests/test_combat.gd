@@ -257,7 +257,7 @@ func test_enemies_stand_on_floor_in_rooms() -> void:
 				ray.hit_from_inside = false
 				_check(not enemy.get_world_2d().direct_space_state.intersect_ray(ray).is_empty(), "%s/%s висит в воздухе" % [data.id, enemy.name])
 				continue
-			_check(enemy.is_on_floor() or enemy is VoiceSpirit or enemy is CrystalLens or enemy is SnowRaven or enemy is Umibozu, "%s/%s не на полу" % [data.id, enemy.name])
+			_check(enemy.is_on_floor() or enemy is VoiceSpirit or enemy is CrystalLens or enemy is SnowRaven or enemy is Umibozu or enemy is Thousand, "%s/%s не на полу" % [data.id, enemy.name])
 			_check(not enemy.test_move(enemy.global_transform.translated(Vector2(0, -1)), Vector2.ZERO),
 				"%s/%s застрял в стене" % [data.id, enemy.name])
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/young_scribe.tres" id="young_scribe"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("young_scribe"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1, 0)
+lines = Array[String](["…", "…", "Крайний дом. Никого не было дома. Так и запишем, господин?", "Так и запиши.", "Строка вышла неровная. Вырежу. Кто станет считать."])
+requires = Array[StringName]([&"night/mercy"])
+forbids = Array[StringName]([&"night/after"])
+sets = &"night/after"

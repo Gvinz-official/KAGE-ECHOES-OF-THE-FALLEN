@@ -30,15 +30,21 @@ func _draw() -> void:
 	var health := player.health
 	var focus := player.concentration
 	var health_bar := _stretch(HEALTH_BAR, health.maximum)
-	_draw_frame(health_bar)
-	_draw_bar(health_bar, _shown_health / health.maximum, Color(0.85, 0.75, 0.75))
-	_draw_bar(health_bar, float(health.current) / health.maximum, Color(0.68, 0.12, 0.2))
+	if player.is_erased(Player.Erased.HEALTH):
+		_draw_erased(health_bar)
+	else:
+		_draw_frame(health_bar)
+		_draw_bar(health_bar, _shown_health / health.maximum, Color(0.85, 0.75, 0.75))
+		_draw_bar(health_bar, float(health.current) / health.maximum, Color(0.68, 0.12, 0.2))
 	_draw_frame(FOCUS_BAR)
 	var cost := player.combat.get_technique_cost()
 	var ready_color := Color(0.62, 0.86, 1.0) if focus.has(cost) else Color(0.28, 0.42, 0.68)
 	_draw_bar(FOCUS_BAR, float(focus.current) / Concentration.MAXIMUM, ready_color)
 	_draw_mark(FOCUS_BAR, float(cost) / Concentration.MAXIMUM)
-	_draw_echo(player.echo)
+	if player.is_erased(Player.Erased.ECHO):
+		_draw_erased(Rect2(ECHO_ICON.x - 4.0, ECHO_BAR.position.y, ECHO_BAR.size.x + 14.0, ECHO_BAR.size.y))
+	else:
+		_draw_echo(player.echo)
 	_draw_relics(Vector2(80, 46))
 	if player.has_tea:
 		_draw_tea(Vector2(81.0 + player.combat.relics.size() * 19.0, 46.0))
@@ -50,6 +56,14 @@ func _draw() -> void:
 		SHARD_ICON + Vector2(0, 5), SHARD_ICON + Vector2(-3, 0)]), Color(1.0, 0.82, 0.45))
 	draw_string(get_theme_default_font(), SHARD_ICON + Vector2(8, 4), str(save_manager.state.shards),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.95, 0.92, 0.85))
+
+
+## Мазок кисти на месте того, что вычеркнул Писарь.
+func _draw_erased(bar: Rect2) -> void:
+	for i in 3:
+		var y := bar.get_center().y + (i - 1) * bar.size.y * 0.45
+		draw_line(Vector2(bar.position.x - 3.0 + i * 5.0, y + 1.0), Vector2(bar.end.x + 4.0 - i * 9.0, y - 2.0), Color(0.07, 0.05, 0.17), bar.size.y * 0.7)
+	draw_line(Vector2(bar.position.x, bar.get_center().y), Vector2(bar.end.x - 8.0, bar.get_center().y - 2.0), Color(0.36, 0.3, 0.6), 1.0)
 
 
 ## Надетые реликвии. Потухший «Пепел дома» ждёт святилища.

@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/paper_sky.png" id="paper_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/clouds.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/evening_far.png" id="evening_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/fog.png" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/evening_near.png" id="evening_near"]
+
+[node name="ScrollSkyBackground" type="Node2D"]
+z_index = -100
+
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+modulate = Color(0.72, 0.5, 0.56, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Sky"]
+texture = ExtResource("paper_sky")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.02)
+scroll_offset = Vector2(0, 6)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-26, 0)
+modulate = Color(0.5, 0.3, 0.44, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+texture = ExtResource("clouds")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 0.06)
+scroll_offset = Vector2(0, 66)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+modulate = Color(0.5, 0.4, 0.56, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+texture = ExtResource("evening_far")
+centered = false
+
+[node name="Fog" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.14, 0.08)
+scroll_offset = Vector2(0, 110)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+autoscroll = Vector2(-22, 0)
+modulate = Color(0.9, 0.5, 0.5, 0.4)
+
+[node name="Sprite" type="Sprite2D" parent="Fog"]
+texture = ExtResource("fog")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.26, 0.14)
+scroll_offset = Vector2(0, 104)
+repeat_size = Vector2(960, 0)
+repeat_times = 5
+modulate = Color(0.44, 0.36, 0.5, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+texture = ExtResource("evening_near")
+centered = false
+
+[node name="Scraps" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Particles" type="CPUParticles2D" parent="Scraps"]
+position = Vector2(450, 120)
+amount = 34
+lifetime = 4.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 260)
+direction = Vector2(-1, 0.1)
+spread = 6.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60
+initial_velocity_max = 150
+color = Color(1, 0.94, 0.84, 0.85)
+scale_amount_min = 1.0
+scale_amount_max = 3.0

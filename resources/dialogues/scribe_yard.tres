@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/scribe.tres" id="scribe"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("scribe"), ExtResource("yukari_named"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1, 2, 0)
+lines = Array[String](["Нет… Нет. Здесь стояло не это. Здесь должна быть строка!", "Он её не убил. Ты это видел сам. И сам вырезал.", "Я не ошибаюсь. Я сорок лет не ошибаюсь!", "Впиши меня, и хватит. Я готова.", "Отойди от неё, Содзю.", "Вы тоже ошибка, господин. Я вас вычеркну."])
+forbids = Array[StringName]([&"night/scribe"])
+sets = &"night/scribe"

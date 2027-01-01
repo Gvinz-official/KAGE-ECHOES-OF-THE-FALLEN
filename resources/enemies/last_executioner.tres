@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/last_slash.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/executioner.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"last_executioner"
+display_name = "Последний Палач"
+max_health = 1080
+poise = 115
+shards = 380
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+victory = "Палач сложен"
+knockback_scale = 0.35
+chase_speed = 118.0
+attack_range = 48.0
+attack_cooldown_ticks = 32

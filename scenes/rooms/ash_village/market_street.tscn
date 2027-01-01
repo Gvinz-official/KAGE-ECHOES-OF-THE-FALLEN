@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/world/objects/lost_spirit.tscn" id="lost_spirit"]
 [ext_resource type="Texture2D" path="res://assets/objects/tea_tin.png" id="t_tea_tin"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_item.tscn" id="flag_item"]
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_r1ec8"]
@@ -174,3 +175,7 @@ position = Vector2(912, 288)
 flag = &"quest_rice/tin"
 needs = &"quest_rice/started"
 texture = ExtResource("t_tea_tin")
+
+[node name="LostSpirit" parent="Objects" instance=ExtResource("lost_spirit")]
+position = Vector2(584, 288)
+word = "Гихэй"

@@ -19,6 +19,8 @@ const CRYSTALS := preload("res://assets/props/crystal_cluster.png")
 const FURNACE := preload("res://assets/props/furnace.png")
 const BRAZIER := preload("res://assets/props/brazier.png")
 const GARLAND := preload("res://assets/props/lantern_garland.png")
+const CANDLES := preload("res://assets/props/votive_candles.png")
+const WARM_HOUSE := preload("res://assets/props/warm_house.png")
 const FORGE := preload("res://assets/props/forge.png")
 const TOP := 1
 const BOTTOM := 4
@@ -37,6 +39,8 @@ static var LAMPS: Dictionary[Texture2D, Array] = {
 	CRYSTALS: [7.0, Color(0.5, 0.42, 1.0, 0.36), Vector2(0.0, 8.0)],
 	BRAZIER: [9.0, Color(1.0, 0.4, 0.24, 0.38), Vector2(0.0, -12.0)],
 	GARLAND: [9.0, Color(1.0, 0.5, 0.26, 0.3), Vector2(0.0, 2.0)],
+	CANDLES: [6.0, Color(1.0, 0.62, 0.3, 0.34), Vector2(0.0, -4.0)],
+	WARM_HOUSE: [8.0, Color(1.0, 0.6, 0.32, 0.24), Vector2(0.0, 30.0)],
 	FORGE: [11.0, Color(1.0, 0.46, 0.2, 0.42), Vector2(-12.0, 18.0)],
 	FURNACE: [12.0, Color(1.0, 0.46, 0.2, 0.42), Vector2(0.0, 22.0)],
 }
@@ -44,7 +48,7 @@ const SHRINE_LIGHT := Color(0.34, 0.62, 1.0, 0.28)
 ## Сколько света без ламп: под небом светит луна, под землёй темно.
 const OPEN_AMBIENT := 1.0
 const CLOSED_AMBIENT := 0.78
-const CLOSED: Array[String] = ["cave", "mines", "dojo", "palace"]
+const CLOSED: Array[String] = ["cave", "mines", "dojo", "palace", "well"]
 
 
 static func dress(room: Room) -> void:

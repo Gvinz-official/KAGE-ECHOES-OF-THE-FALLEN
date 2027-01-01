@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/mask_slash.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/mask.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"yukari_open"
+display_name = "Юкари"
+max_health = 760
+poise = 92
+shards = 220
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+knockback_scale = 0.4
+chase_speed = 108.0
+attack_range = 44.0
+attack_cooldown_ticks = 34
+leaves_alive = true
+victory = "Урок окончен"

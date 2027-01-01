@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="e"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/young_scribe_frames.tres" id="y"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("e")
+x = -34.0
+looks_left = true
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("y")
+x = 36.0
+action = &"bow"
+action_time = 5.0
+holds_action = true
+
+[resource]
+script = ExtResource("data")
+title = "Никого не было дома"
+place = "Та ночь"
+flag = &"last_house/MemoryHome"
+lines = Array[String](["Он вышел и закрыл дверь.", "— Пусто, — сказал Рэй.", "Писарь кивнул, не глядя.", "Они больше не говорили об этом."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

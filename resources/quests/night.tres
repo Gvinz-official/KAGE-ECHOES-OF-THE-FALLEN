@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"night"
+title = "Та ночь"
+giver = "Писарь Содзю"
+flags = Array[StringName]([&"night/arrived", &"night/street", &"night/mercy", &"well_yard/Scribe", &"scroll_sky/Thousand", &"thousand/signed"])
+steps = Array[String](["Последний вечер Пепельной деревни. Поздороваться со старостой и найти крайний дом.", "Дверь открыта. Войти.", "Писарь видел всё. Он ждёт у колодца, за крайним домом.", "Список не слушается даже его. Девятьсот девяносто девять строк ищут последнюю.", "Дракон ждёт последнюю строку. Остаться с Юкари.", "«Юкари. Не вычёркивать»."])

@@ -124,9 +124,10 @@ def face(theme):
     if theme == 10: return boards(((20, 19, 30), (36, 32, 44), (54, 47, 58), (82, 70, 74)))  # борт корабля
     s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
     if theme in (0, 4, 7, 11): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
+    elif theme == 14: edge, own = bricks((12, 11, 13, 12), (26, 48))  # кладка ярусов
     elif theme == 13: edge, own = bricks((7, 6, 9, 7, 8), (46, 90))  # стопки листов
     else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30, 9: 42, 12: 40}[theme])
-    out, height, seam = masonry(edge, own, pal, crack, 5 if theme not in (7, 13) else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7, 12: 1.4, 13: .5}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme not in (7, 13) else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7, 12: 1.4, 13: .5, 14: .5}[theme])
     big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
     def spill(where, colors, soft=.2):
         """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
@@ -154,6 +155,12 @@ def face(theme):
     elif theme == 7:
         gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
         spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    elif theme == 14:  # имена, высеченные в кладке; некоторые ещё светятся
+        for i in range(20):
+            x, y = random.randrange(s), random.randrange(s); c_ = (196, 140, 84) if i % 5 == 0 else (22, 22, 42)
+            for q in range(random.randint(7, 16)):
+                if random.random() < .68: out[(y + q) % s, x % s] = c_
+        spill(big - .9, [(26, 26, 50), (36, 38, 66), (50, 52, 84)])
     elif theme == 13:  # строки туши и тёмные потёки
         for _ in range(16):
             x, y = random.randrange(s), random.randrange(s)
@@ -189,6 +196,7 @@ PALS = [  # тона камня от тени к свету и цвет шва
     ([(40, 38, 56), (62, 58, 76), (88, 82, 96), (120, 110, 116), (160, 146, 140)], (28, 26, 42)),
     ([(46, 34, 40), (72, 54, 52), (102, 78, 64), (136, 106, 80), (176, 142, 102)], (34, 26, 36)),
     ([(74, 64, 84), (108, 96, 110), (146, 132, 136), (184, 170, 164), (222, 210, 196)], (40, 32, 58)),
+    ([(26, 26, 48), (42, 42, 72), (62, 62, 98), (86, 86, 126), (118, 120, 162)], (14, 14, 30)),
 ]
 
 
@@ -849,7 +857,44 @@ def paper_city():
     s.finish('paper_near.png', (54, 44, 76), (190, 300, .75), (255, 226, 206), .45, glow=.6)
 
 
-ALL = [paper_city, hills, open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+def name_well():
+    """Глубина Колодца: ярусы уходят вниз по кругу, на каждом сто свечей."""
+    seed(350); h, w = 400, 960; im = np.zeros((h, w, 4), 'uint8'); y, x = np.mgrid[0:h, 0:w]; im[..., 3] = 255
+    v = y / h + (fbm(h, w, 46, 3, 3) - .5) * .12; pal = more([(10, 10, 26), (16, 17, 40), (24, 26, 58), (38, 38, 82), (60, 54, 106)], 12); im[..., :3] = tones(np.clip(v, 0, 1), pal, 1)
+    Image.fromarray(im).save('assets/backgrounds/well_deep.png', optimize=True)
+    for name, sd, gap, k, col in (('well_far', 351, 62, .7, [(20, 21, 46), (32, 34, 68), (50, 52, 94), (196, 142, 92)]), ('well_near', 352, 96, 1.2, [(15, 15, 36), (28, 28, 58), (46, 46, 84), (236, 172, 104)])):
+        seed(sd); s = Sheet(960, 400)
+        for j in range(-1, int(400 / gap) + 1):
+            base = j * gap + 20
+            for q in range(0, 960, 4):  # ярус — дуга, к краям ниже
+                arc = 16 * k * math.cos(q / 960 * 4 * math.pi); s.rect(q, base + arc, q + 4, base + arc + 7 * k, col[2]); s.rect(q, base + arc + 7 * k, q + 4, base + arc + 16 * k, col[1])
+            for q in range(0, 960, int(40 * k)):
+                arc = 16 * k * math.cos(q / 960 * 4 * math.pi); t = base + arc + 16 * k
+                s.rect(q, t, q + 7 * k, t + gap - 16 * k, col[0]); s.rect(q + 1, t, q + 2, t + gap - 16 * k, col[1])
+                for c in range(3):  # таблички в нишах
+                    a = q + (11 + c * 9) * k; l = random.uniform(.35, .6) * gap; s.rect(a, t + 3, a + 5 * k, t + 3 + l, col[1])
+                    for e in range(3): s.line([(a + 2 * k, t + 6 + e * l / 4), (a + 2 * k, t + 6 + e * l / 4 + 3)], col[2])
+                if random.random() < .5: s.light(q + 2, base + arc - 5 * k, q + 2 + 2 * k, base + arc, (255, 196, 120), 210)
+        s.finish(name + '.png', (20, 22, 52), (0, 400, .55 if k < 1 else .2), (150, 156, 220), .25, glow=.7)
+
+
+def last_evening():
+    """Пепельная деревня в последний вечер: тёплое небо, вишни, все окна горят."""
+    heaven('evening_sky.png', 353, [(42, 34, 84), (88, 56, 116), (160, 84, 124), (232, 132, 112), (255, 198, 136)], (700, 118, 24, [(255, 226, 190), (255, 238, 210), (255, 246, 226), (255, 252, 240)]), (255, 196, 150), dict(y=120, h=130, cut=.5, pal=[(74, 46, 100), (126, 66, 116), (196, 98, 120), (244, 156, 126), (255, 208, 154)]), 60, craters=False)
+    for name, sd, n, base, k, lit, haze, fade, p in (('evening_far', 354, 13, 262, .7, .7, (150, 84, 122), (120, 300, .7), dict(wall=[(92, 62, 92), (124, 82, 106), (160, 106, 118)], roof=[(66, 46, 92), (92, 62, 112), (124, 82, 128), (190, 126, 138)], beam=[(56, 36, 70), (88, 56, 88)], lit=[(255, 214, 140), (255, 186, 110)], paper=(224, 176, 150), ground=(70, 44, 84))),
+                                         ('evening_near', 355, 6, 274, 1.05, .8, (92, 52, 92), (190, 300, .6), dict(wall=[(84, 58, 72), (120, 86, 90), (164, 122, 110)], roof=[(44, 36, 70), (64, 54, 94), (92, 80, 124), (168, 118, 130)], beam=[(46, 28, 44), (78, 50, 60)], lit=[(255, 218, 140), (255, 190, 112)], paper=(232, 196, 160), ground=(44, 28, 54)))):
+        seed(sd); s = Sheet(960, 300); yard(s, base, p, 300)
+        for i in range(n):
+            x = (i + random.uniform(.25, .75)) * 960 / n; house(s, x, base + 2, random.uniform(64, 92) * k * 1.2, 1 + (i % 3 == 0), p, k, lit)
+            if i % 2 == 0:  # вишня в цвету
+                tx = x + 58 * k; s.line([(tx, base + 2), (tx + 3 * k, base - 34 * k)], p['beam'][0], max(2, int(4 * k)))
+                for q in range(26): a = random.uniform(0, 6.28); r = random.uniform(0, 24) * k; cx, cy = tx + 3 * k + math.cos(a) * r * 1.4, base - 46 * k + math.sin(a) * r * .8; z = random.uniform(4, 8) * k; s.d.ellipse([cx - z + s.m, cy - z * .7, cx + z + s.m, cy + z * .7], fill=random.choice([(176, 92, 132), (212, 124, 150), (242, 168, 176), (255, 206, 200)]))
+            s.line([(x, base - 52 * k), (x + 960 / n * .5, base - 42 * k), (x + 960 / n, base - 52 * k)], p['beam'][0])
+            for q in range(5): gx = x + (q + .5) * 960 / n / 5; gy = base - (52 - 10 * math.sin((q + .5) / 5 * math.pi)) * k; s.light(gx - 2 * k, gy, gx + 2 * k, gy + 5 * k, (255, 150, 90), 220)
+        s.finish(name + '.png', haze, fade, (255, 196, 160), .45, glow=.9)
+
+
+ALL = [name_well, last_evening, paper_city, hills, open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
 if __name__ == '__main__':
     wanted = sys.argv[1:]
     for f in ALL:

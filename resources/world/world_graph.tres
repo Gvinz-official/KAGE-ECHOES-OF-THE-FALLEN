@@ -60,6 +60,14 @@
 [ext_resource type="Resource" path="res://resources/memories/letter_yu.tres" id="mem_letter_yu"]
 [ext_resource type="Resource" path="res://resources/memories/third_verse.tres" id="mem_third_verse"]
 [ext_resource type="Resource" path="res://resources/memories/roll_call.tres" id="mem_roll_call"]
+[ext_resource type="Resource" path="res://resources/regions/well.tres" id="well"]
+[ext_resource type="Resource" path="res://resources/regions/night.tres" id="night"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/collapse.ogg" id="collapse"]
+[ext_resource type="Resource" path="res://resources/memories/said_aloud.tres" id="mem_said_aloud"]
+[ext_resource type="Resource" path="res://resources/memories/spare_niche.tres" id="mem_spare_niche"]
+[ext_resource type="Resource" path="res://resources/memories/bottom_step.tres" id="mem_bottom_step"]
+[ext_resource type="Resource" path="res://resources/memories/ink_cheek.tres" id="mem_ink_cheek"]
+[ext_resource type="Resource" path="res://resources/memories/no_one_home.tres" id="mem_no_one_home"]
 
 [sub_resource type="Resource" id="Resource_ovog3"]
 script = ExtResource("1_p7ug6")
@@ -1914,11 +1922,244 @@ room_b = &"paper_inn"
 exit_b = &"west"
 required_flag = &"paper/truth"
 
+[sub_resource type="Resource" id="room_well_mouth"]
+script = ExtResource("2_hkou2")
+id = &"well_mouth"
+region_id = &"well"
+display_name = "Устье Колодца"
+scene_path = "res://scenes/rooms/well/well_mouth.tscn"
+map_rect = Rect2i(352, 13, 10, 3)
+has_checkpoint = true
+secret_count = 2
+boss_flag = &"well_mouth/YukariOpen"
+
+[sub_resource type="Resource" id="room_name_rings"]
+script = ExtResource("2_hkou2")
+id = &"name_rings"
+region_id = &"well"
+display_name = "Кольца имён"
+scene_path = "res://scenes/rooms/well/name_rings.tscn"
+map_rect = Rect2i(363, 13, 6, 8)
+secret_count = 4
+
+[sub_resource type="Resource" id="room_voices_hall"]
+script = ExtResource("2_hkou2")
+id = &"voices_hall"
+region_id = &"well"
+display_name = "Зал голосов"
+scene_path = "res://scenes/rooms/well/voices_hall.tscn"
+map_rect = Rect2i(370, 18, 12, 4)
+secret_count = 2
+
+[sub_resource type="Resource" id="room_spare_niche"]
+script = ExtResource("2_hkou2")
+id = &"spare_niche"
+region_id = &"well"
+display_name = "Запасная ниша"
+scene_path = "res://scenes/rooms/well/spare_niche.tscn"
+map_rect = Rect2i(364, 22, 5, 3)
+secret_count = 2
+
+[sub_resource type="Resource" id="room_name_stair"]
+script = ExtResource("2_hkou2")
+id = &"name_stair"
+region_id = &"well"
+display_name = "Лестница имён"
+scene_path = "res://scenes/rooms/well/name_stair.tscn"
+map_rect = Rect2i(383, 18, 9, 6)
+secret_count = 2
+
+[sub_resource type="Resource" id="room_falling_tower"]
+script = ExtResource("2_hkou2")
+id = &"falling_tower"
+region_id = &"well"
+display_name = "Падающая башня"
+scene_path = "res://scenes/rooms/well/falling_tower.tscn"
+map_rect = Rect2i(393, 21, 6, 14)
+has_checkpoint = true
+music = ExtResource("collapse")
+secret_count = 2
+
+[sub_resource type="Resource" id="room_well_bottom"]
+script = ExtResource("2_hkou2")
+id = &"well_bottom"
+region_id = &"well"
+display_name = "Дно Колодца"
+scene_path = "res://scenes/rooms/well/well_bottom.tscn"
+map_rect = Rect2i(400, 32, 11, 3)
+secret_count = 3
+boss_flag = &"well_bottom/LastExecutioner"
+
+[sub_resource type="Resource" id="room_ink_mirror"]
+script = ExtResource("2_hkou2")
+id = &"ink_mirror"
+region_id = &"well"
+display_name = "Зеркало туши"
+scene_path = "res://scenes/rooms/well/ink_mirror.tscn"
+map_rect = Rect2i(412, 32, 7, 3)
+has_checkpoint = true
+secret_count = 1
+
+[sub_resource type="Resource" id="room_festival_gate"]
+script = ExtResource("2_hkou2")
+id = &"festival_gate"
+region_id = &"night"
+display_name = "Праздничные ворота"
+scene_path = "res://scenes/rooms/night/festival_gate.tscn"
+map_rect = Rect2i(420, 32, 10, 3)
+has_checkpoint = true
+secret_count = 1
+
+[sub_resource type="Resource" id="room_festival_street"]
+script = ExtResource("2_hkou2")
+id = &"festival_street"
+region_id = &"night"
+display_name = "Последний вечер"
+scene_path = "res://scenes/rooms/night/festival_street.tscn"
+map_rect = Rect2i(431, 32, 15, 3)
+secret_count = 2
+
+[sub_resource type="Resource" id="room_last_house"]
+script = ExtResource("2_hkou2")
+id = &"last_house"
+region_id = &"night"
+display_name = "Крайний дом"
+scene_path = "res://scenes/rooms/night/last_house.tscn"
+map_rect = Rect2i(447, 32, 6, 3)
+secret_count = 2
+
+[sub_resource type="Resource" id="room_well_yard"]
+script = ExtResource("2_hkou2")
+id = &"well_yard"
+region_id = &"night"
+display_name = "Двор у колодца"
+scene_path = "res://scenes/rooms/night/well_yard.tscn"
+map_rect = Rect2i(454, 32, 11, 3)
+has_checkpoint = true
+secret_count = 2
+boss_flag = &"well_yard/Scribe"
+
+[sub_resource type="Resource" id="room_scroll_sky"]
+script = ExtResource("2_hkou2")
+id = &"scroll_sky"
+region_id = &"night"
+display_name = "Небо свитков"
+scene_path = "res://scenes/rooms/night/scroll_sky.tscn"
+map_rect = Rect2i(466, 31, 12, 4)
+has_checkpoint = true
+secret_count = 1
+boss_flag = &"scroll_sky/Thousand"
+
+[sub_resource type="Resource" id="link_well0"]
+script = ExtResource("1_p7ug6")
+room_a = &"paper_inn"
+exit_a = &"east"
+room_b = &"well_mouth"
+exit_b = &"west"
+required_flag = &"paper/left"
+
+[sub_resource type="Resource" id="link_well1"]
+script = ExtResource("1_p7ug6")
+room_a = &"well_mouth"
+exit_a = &"east"
+room_b = &"name_rings"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_well2"]
+script = ExtResource("1_p7ug6")
+room_a = &"name_rings"
+exit_a = &"east"
+room_b = &"voices_hall"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_well3"]
+script = ExtResource("1_p7ug6")
+room_a = &"voices_hall"
+exit_a = &"niche"
+room_b = &"spare_niche"
+exit_b = &"east"
+
+[sub_resource type="Resource" id="link_well4"]
+script = ExtResource("1_p7ug6")
+room_a = &"voices_hall"
+exit_a = &"east"
+room_b = &"name_stair"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_well5"]
+script = ExtResource("1_p7ug6")
+room_a = &"name_stair"
+exit_a = &"east"
+room_b = &"falling_tower"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_well6"]
+script = ExtResource("1_p7ug6")
+room_a = &"falling_tower"
+exit_a = &"east"
+room_b = &"well_bottom"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_well7"]
+script = ExtResource("1_p7ug6")
+room_a = &"well_bottom"
+exit_a = &"east"
+room_b = &"ink_mirror"
+exit_b = &"west"
+required_flag = &"well_bottom/LastExecutioner"
+
+[sub_resource type="Resource" id="link_well8"]
+script = ExtResource("1_p7ug6")
+room_a = &"ink_mirror"
+exit_a = &"east"
+room_b = &"festival_gate"
+exit_b = &"west"
+required_flag = &"night/arrived"
+
+[sub_resource type="Resource" id="link_well9"]
+script = ExtResource("1_p7ug6")
+room_a = &"festival_gate"
+exit_a = &"east"
+room_b = &"festival_street"
+exit_b = &"west"
+
+[sub_resource type="Resource" id="link_well10"]
+script = ExtResource("1_p7ug6")
+room_a = &"festival_street"
+exit_a = &"east"
+room_b = &"last_house"
+exit_b = &"west"
+required_flag = &"night/street"
+
+[sub_resource type="Resource" id="link_well11"]
+script = ExtResource("1_p7ug6")
+room_a = &"last_house"
+exit_a = &"east"
+room_b = &"well_yard"
+exit_b = &"west"
+required_flag = &"night/after"
+
+[sub_resource type="Resource" id="link_well12"]
+script = ExtResource("1_p7ug6")
+room_a = &"well_yard"
+exit_a = &"east"
+room_b = &"scroll_sky"
+exit_b = &"west"
+required_flag = &"well_yard/Scribe"
+
+[sub_resource type="Resource" id="link_well13"]
+script = ExtResource("1_p7ug6")
+room_a = &"scroll_sky"
+exit_a = &"home"
+room_b = &"dojo_hall"
+exit_b = &"scroll"
+required_flag = &"thousand/done"
+
 [resource]
 script = ExtResource("3_asij6")
 start_room = &"dojo_hall"
 intro_room = &"training_yard"
-regions = Array[ExtResource("2_ovog3")]([ExtResource("3_yp705"), ExtResource("4_fayv2"), ExtResource("forest"), ExtResource("city"), ExtResource("mines"), ExtResource("mountain"), ExtResource("empire"), ExtResource("quarter"), ExtResource("fields"), ExtResource("harbor"), ExtResource("sea"), ExtResource("asagiri"), ExtResource("hills"), ExtResource("paper")])
-rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2"), SubResource("Resource_scld2"), SubResource("Resource_4owt8"), SubResource("Resource_bts6d"), SubResource("Resource_mfiof"), SubResource("room_forest_edge"), SubResource("room_bamboo_court"), SubResource("room_silent_falls"), SubResource("room_whisper_hall"), SubResource("room_bell_temple"), SubResource("room_silence_court"), SubResource("room_voice_nest"), SubResource("room_memory"), SubResource("room_training"), SubResource("room_city_gate"), SubResource("room_lantern_street"), SubResource("room_rooftops"), SubResource("room_watchtower"), SubResource("room_canals"), SubResource("room_shadow_theatre"), SubResource("room_widow_hall"), SubResource("room_mine_gate"), SubResource("room_lift_shaft"), SubResource("room_crystal_gallery"), SubResource("room_quiet_vein"), SubResource("room_ore_tunnels"), SubResource("room_blade_vault"), SubResource("room_soul_forge"), SubResource("room_snow_gate"), SubResource("room_ice_ascent"), SubResource("room_wind_pass"), SubResource("room_monk_cells"), SubResource("room_monastery"), SubResource("room_mirror_lake"), SubResource("room_avalanche_shrine"), SubResource("room_moon_bridge"), SubResource("room_outer_palace"), SubResource("room_trial_hall"), SubResource("room_sealed_archive"), SubResource("room_execution_yard"), SubResource("room_executioner_room"), SubResource("room_shadow_throne"), SubResource("room_heart_of_blades"), SubResource("room_last_heart"), SubResource("room_quarter_gate"), SubResource("room_red_street"), SubResource("room_camellia_house"), SubResource("room_umbrella_yard"), SubResource("room_festival_square"), SubResource("room_old_smithy"), SubResource("room_vein_run"), SubResource("room_field_road"), SubResource("room_red_paddies"), SubResource("room_headman_house"), SubResource("room_mother_field"), SubResource("room_burnt_hill"), SubResource("room_water_mill"), SubResource("room_sluice"), SubResource("room_granary"), SubResource("room_harbor_gate"), SubResource("room_ferry_pier"), SubResource("room_sunken_market"), SubResource("room_ship_graveyard"), SubResource("room_net_loft"), SubResource("room_drowned_hold"), SubResource("room_lighthouse"), SubResource("room_captain_deck"), SubResource("room_rain_roofs"), SubResource("room_prison"), SubResource("room_dojo_ink"), SubResource("room_storm_deck"), SubResource("room_mast_forest"), SubResource("room_eye_of_storm"), SubResource("room_wreck_belly"), SubResource("room_drowning_deck"), SubResource("room_morning_pier"), SubResource("room_fish_market"), SubResource("room_tea_house"), SubResource("room_hill_road"), SubResource("room_roof_lane"), SubResource("room_night_pier"), SubResource("room_hill_gate"), SubResource("room_tea_terraces"), SubResource("room_wind_shrine"), SubResource("room_wind_ravine"), SubResource("room_queue_road"), SubResource("room_guest_house"), SubResource("room_chair_hall"), SubResource("room_burning_hill"), SubResource("room_well_view"), SubResource("room_letter_road"), SubResource("room_origami_yard"), SubResource("room_mute_stage"), SubResource("room_scroll_houses"), SubResource("room_one_line_house"), SubResource("room_nameless_desk"), SubResource("room_folding_streets"), SubResource("room_blank_hall"), SubResource("room_name_archive"), SubResource("room_paper_inn")])
-connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6"), SubResource("Resource_ihk5s"), SubResource("Resource_ngmkp"), SubResource("Resource_5vfh0"), SubResource("Resource_2dqv3"), SubResource("Resource_cbnvr"), SubResource("link_f0"), SubResource("link_f1"), SubResource("link_f2"), SubResource("link_f3"), SubResource("link_f4"), SubResource("link_f5"), SubResource("link_f6"), SubResource("link_f7"), SubResource("link_f8"), SubResource("link_memory"), SubResource("link_training"), SubResource("link_c0"), SubResource("link_c1"), SubResource("link_c2"), SubResource("link_c3"), SubResource("link_c4"), SubResource("link_c5"), SubResource("link_c6"), SubResource("link_c7"), SubResource("link_c8"), SubResource("link_m0"), SubResource("link_m1"), SubResource("link_m2"), SubResource("link_m3"), SubResource("link_m4"), SubResource("link_m5"), SubResource("link_m6"), SubResource("link_m7"), SubResource("link_e0"), SubResource("link_e1"), SubResource("link_e2"), SubResource("link_e3"), SubResource("link_e4"), SubResource("link_e5"), SubResource("link_e6"), SubResource("link_e7"), SubResource("link_e8"), SubResource("link_e9"), SubResource("link_e10"), SubResource("link_e11"), SubResource("link_e12"), SubResource("link_e13"), SubResource("link_e14"), SubResource("link_e15"), SubResource("link_e16"), SubResource("link_q0"), SubResource("link_q1"), SubResource("link_q2"), SubResource("link_q3"), SubResource("link_q4"), SubResource("link_q5"), SubResource("link_q6"), SubResource("link_rice0"), SubResource("link_rice1"), SubResource("link_rice2"), SubResource("link_rice3"), SubResource("link_rice4"), SubResource("link_rice5"), SubResource("link_rice6"), SubResource("link_rice7"), SubResource("link_rice8"), SubResource("link_rice9"), SubResource("link_harbor0"), SubResource("link_harbor1"), SubResource("link_harbor2"), SubResource("link_harbor3"), SubResource("link_harbor4"), SubResource("link_harbor5"), SubResource("link_harbor6"), SubResource("link_harbor7"), SubResource("link_harbor8"), SubResource("link_harbor9"), SubResource("link_part0"), SubResource("link_part1"), SubResource("link_sea0"), SubResource("link_sea1"), SubResource("link_sea2"), SubResource("link_sea3"), SubResource("link_sea4"), SubResource("link_sea5"), SubResource("link_sea6"), SubResource("link_sea7"), SubResource("link_sea8"), SubResource("link_sea9"), SubResource("link_sea10"), SubResource("link_sea11"), SubResource("link_hill0"), SubResource("link_hill1"), SubResource("link_hill2"), SubResource("link_hill3"), SubResource("link_hill4"), SubResource("link_hill5"), SubResource("link_hill6"), SubResource("link_hill7"), SubResource("link_hill8"), SubResource("link_paper0"), SubResource("link_paper1"), SubResource("link_paper2"), SubResource("link_paper3"), SubResource("link_paper4"), SubResource("link_paper5"), SubResource("link_paper6"), SubResource("link_paper7"), SubResource("link_paper8"), SubResource("link_paper9")])
-memories = Array[ExtResource("memory")]([ExtResource("mem_gate"), ExtResource("mem_names"), ExtResource("mem_blade"), ExtResource("mem_scarecrow"), ExtResource("mem_footsteps"), ExtResource("mem_supper"), ExtResource("mem_lesson"), ExtResource("mem_blindfold"), ExtResource("mem_voices"), ExtResource("mem_wedding"), ExtResource("mem_thread"), ExtResource("mem_bow"), ExtResource("mem_cell"), ExtResource("mem_doll"), ExtResource("mem_last_boat"), ExtResource("mem_cargo"), ExtResource("mem_spring"), ExtResource("mem_blank_line"), ExtResource("mem_letter_yu"), ExtResource("mem_third_verse"), ExtResource("mem_roll_call"), ExtResource("mem_finger"), ExtResource("mem_to_ancestors"), ExtResource("mem_tea_home"), ExtResource("mem_no_one"), ExtResource("mem_boat_place"), ExtResource("mem_evening_tea"), ExtResource("mem_two_cups"), ExtResource("mem_ore"), ExtResource("mem_hollow"), ExtResource("mem_nameless"), ExtResource("mem_refusal"), ExtResource("mem_body"), ExtResource("mem_burial"), ExtResource("mem_vow"), ExtResource("mem_sentence"), ExtResource("mem_echo")])
+regions = Array[ExtResource("2_ovog3")]([ExtResource("3_yp705"), ExtResource("4_fayv2"), ExtResource("forest"), ExtResource("city"), ExtResource("mines"), ExtResource("mountain"), ExtResource("empire"), ExtResource("quarter"), ExtResource("fields"), ExtResource("harbor"), ExtResource("sea"), ExtResource("asagiri"), ExtResource("hills"), ExtResource("paper"), ExtResource("well"), ExtResource("night")])
+rooms = Array[ExtResource("2_hkou2")]([SubResource("Resource_sr4k2"), SubResource("Resource_866my"), SubResource("Resource_wawvf"), SubResource("Resource_wg7y5"), SubResource("Resource_2kt4d"), SubResource("Resource_hkou2"), SubResource("Resource_scld2"), SubResource("Resource_4owt8"), SubResource("Resource_bts6d"), SubResource("Resource_mfiof"), SubResource("room_forest_edge"), SubResource("room_bamboo_court"), SubResource("room_silent_falls"), SubResource("room_whisper_hall"), SubResource("room_bell_temple"), SubResource("room_silence_court"), SubResource("room_voice_nest"), SubResource("room_memory"), SubResource("room_training"), SubResource("room_city_gate"), SubResource("room_lantern_street"), SubResource("room_rooftops"), SubResource("room_watchtower"), SubResource("room_canals"), SubResource("room_shadow_theatre"), SubResource("room_widow_hall"), SubResource("room_mine_gate"), SubResource("room_lift_shaft"), SubResource("room_crystal_gallery"), SubResource("room_quiet_vein"), SubResource("room_ore_tunnels"), SubResource("room_blade_vault"), SubResource("room_soul_forge"), SubResource("room_snow_gate"), SubResource("room_ice_ascent"), SubResource("room_wind_pass"), SubResource("room_monk_cells"), SubResource("room_monastery"), SubResource("room_mirror_lake"), SubResource("room_avalanche_shrine"), SubResource("room_moon_bridge"), SubResource("room_outer_palace"), SubResource("room_trial_hall"), SubResource("room_sealed_archive"), SubResource("room_execution_yard"), SubResource("room_executioner_room"), SubResource("room_shadow_throne"), SubResource("room_heart_of_blades"), SubResource("room_last_heart"), SubResource("room_quarter_gate"), SubResource("room_red_street"), SubResource("room_camellia_house"), SubResource("room_umbrella_yard"), SubResource("room_festival_square"), SubResource("room_old_smithy"), SubResource("room_vein_run"), SubResource("room_field_road"), SubResource("room_red_paddies"), SubResource("room_headman_house"), SubResource("room_mother_field"), SubResource("room_burnt_hill"), SubResource("room_water_mill"), SubResource("room_sluice"), SubResource("room_granary"), SubResource("room_harbor_gate"), SubResource("room_ferry_pier"), SubResource("room_sunken_market"), SubResource("room_ship_graveyard"), SubResource("room_net_loft"), SubResource("room_drowned_hold"), SubResource("room_lighthouse"), SubResource("room_captain_deck"), SubResource("room_rain_roofs"), SubResource("room_prison"), SubResource("room_dojo_ink"), SubResource("room_storm_deck"), SubResource("room_mast_forest"), SubResource("room_eye_of_storm"), SubResource("room_wreck_belly"), SubResource("room_drowning_deck"), SubResource("room_morning_pier"), SubResource("room_fish_market"), SubResource("room_tea_house"), SubResource("room_hill_road"), SubResource("room_roof_lane"), SubResource("room_night_pier"), SubResource("room_hill_gate"), SubResource("room_tea_terraces"), SubResource("room_wind_shrine"), SubResource("room_wind_ravine"), SubResource("room_queue_road"), SubResource("room_guest_house"), SubResource("room_chair_hall"), SubResource("room_burning_hill"), SubResource("room_well_view"), SubResource("room_letter_road"), SubResource("room_origami_yard"), SubResource("room_mute_stage"), SubResource("room_scroll_houses"), SubResource("room_one_line_house"), SubResource("room_nameless_desk"), SubResource("room_folding_streets"), SubResource("room_blank_hall"), SubResource("room_name_archive"), SubResource("room_paper_inn"), SubResource("room_well_mouth"), SubResource("room_name_rings"), SubResource("room_voices_hall"), SubResource("room_spare_niche"), SubResource("room_name_stair"), SubResource("room_falling_tower"), SubResource("room_well_bottom"), SubResource("room_ink_mirror"), SubResource("room_festival_gate"), SubResource("room_festival_street"), SubResource("room_last_house"), SubResource("room_well_yard"), SubResource("room_scroll_sky")])
+connections = Array[ExtResource("1_p7ug6")]([SubResource("Resource_ovog3"), SubResource("Resource_yp705"), SubResource("Resource_fayv2"), SubResource("Resource_6o866"), SubResource("Resource_ox8l6"), SubResource("Resource_p7ug6"), SubResource("Resource_ihk5s"), SubResource("Resource_ngmkp"), SubResource("Resource_5vfh0"), SubResource("Resource_2dqv3"), SubResource("Resource_cbnvr"), SubResource("link_f0"), SubResource("link_f1"), SubResource("link_f2"), SubResource("link_f3"), SubResource("link_f4"), SubResource("link_f5"), SubResource("link_f6"), SubResource("link_f7"), SubResource("link_f8"), SubResource("link_memory"), SubResource("link_training"), SubResource("link_c0"), SubResource("link_c1"), SubResource("link_c2"), SubResource("link_c3"), SubResource("link_c4"), SubResource("link_c5"), SubResource("link_c6"), SubResource("link_c7"), SubResource("link_c8"), SubResource("link_m0"), SubResource("link_m1"), SubResource("link_m2"), SubResource("link_m3"), SubResource("link_m4"), SubResource("link_m5"), SubResource("link_m6"), SubResource("link_m7"), SubResource("link_e0"), SubResource("link_e1"), SubResource("link_e2"), SubResource("link_e3"), SubResource("link_e4"), SubResource("link_e5"), SubResource("link_e6"), SubResource("link_e7"), SubResource("link_e8"), SubResource("link_e9"), SubResource("link_e10"), SubResource("link_e11"), SubResource("link_e12"), SubResource("link_e13"), SubResource("link_e14"), SubResource("link_e15"), SubResource("link_e16"), SubResource("link_q0"), SubResource("link_q1"), SubResource("link_q2"), SubResource("link_q3"), SubResource("link_q4"), SubResource("link_q5"), SubResource("link_q6"), SubResource("link_rice0"), SubResource("link_rice1"), SubResource("link_rice2"), SubResource("link_rice3"), SubResource("link_rice4"), SubResource("link_rice5"), SubResource("link_rice6"), SubResource("link_rice7"), SubResource("link_rice8"), SubResource("link_rice9"), SubResource("link_harbor0"), SubResource("link_harbor1"), SubResource("link_harbor2"), SubResource("link_harbor3"), SubResource("link_harbor4"), SubResource("link_harbor5"), SubResource("link_harbor6"), SubResource("link_harbor7"), SubResource("link_harbor8"), SubResource("link_harbor9"), SubResource("link_part0"), SubResource("link_part1"), SubResource("link_sea0"), SubResource("link_sea1"), SubResource("link_sea2"), SubResource("link_sea3"), SubResource("link_sea4"), SubResource("link_sea5"), SubResource("link_sea6"), SubResource("link_sea7"), SubResource("link_sea8"), SubResource("link_sea9"), SubResource("link_sea10"), SubResource("link_sea11"), SubResource("link_hill0"), SubResource("link_hill1"), SubResource("link_hill2"), SubResource("link_hill3"), SubResource("link_hill4"), SubResource("link_hill5"), SubResource("link_hill6"), SubResource("link_hill7"), SubResource("link_hill8"), SubResource("link_paper0"), SubResource("link_paper1"), SubResource("link_paper2"), SubResource("link_paper3"), SubResource("link_paper4"), SubResource("link_paper5"), SubResource("link_paper6"), SubResource("link_paper7"), SubResource("link_paper8"), SubResource("link_paper9"), SubResource("link_well0"), SubResource("link_well1"), SubResource("link_well2"), SubResource("link_well3"), SubResource("link_well4"), SubResource("link_well5"), SubResource("link_well6"), SubResource("link_well7"), SubResource("link_well8"), SubResource("link_well9"), SubResource("link_well10"), SubResource("link_well11"), SubResource("link_well12"), SubResource("link_well13")])
+memories = Array[ExtResource("memory")]([ExtResource("mem_gate"), ExtResource("mem_names"), ExtResource("mem_blade"), ExtResource("mem_scarecrow"), ExtResource("mem_footsteps"), ExtResource("mem_supper"), ExtResource("mem_lesson"), ExtResource("mem_blindfold"), ExtResource("mem_voices"), ExtResource("mem_wedding"), ExtResource("mem_thread"), ExtResource("mem_bow"), ExtResource("mem_cell"), ExtResource("mem_doll"), ExtResource("mem_last_boat"), ExtResource("mem_cargo"), ExtResource("mem_spring"), ExtResource("mem_said_aloud"), ExtResource("mem_spare_niche"), ExtResource("mem_bottom_step"), ExtResource("mem_ink_cheek"), ExtResource("mem_no_one_home"), ExtResource("mem_blank_line"), ExtResource("mem_letter_yu"), ExtResource("mem_third_verse"), ExtResource("mem_roll_call"), ExtResource("mem_finger"), ExtResource("mem_to_ancestors"), ExtResource("mem_tea_home"), ExtResource("mem_no_one"), ExtResource("mem_boat_place"), ExtResource("mem_evening_tea"), ExtResource("mem_two_cups"), ExtResource("mem_ore"), ExtResource("mem_hollow"), ExtResource("mem_nameless"), ExtResource("mem_refusal"), ExtResource("mem_body"), ExtResource("mem_burial"), ExtResource("mem_vow"), ExtResource("mem_sentence"), ExtResource("mem_echo")])

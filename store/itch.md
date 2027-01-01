@@ -27,8 +27,8 @@ The Emperor wanted to defeat death and locked the souls of warriors inside their
 
 **Record yourself.** Record your attacks, jumps and blocks, and the Echo will repeat them at your side. Strike a foe from two directions, hold down two plates at once, swap places to slip away from a blow.
 
-- Thirteen regions joined into one world
-- Seventeen bosses, each with rules of its own
+- Fifteen regions joined into one world
+- Twenty bosses, each with rules of its own
 - People to talk to and quests to follow: a smith who never came home, a village that cannot stop reaping
 - Ten weapons with their own combos and techniques
 - Twelve relics that change the way you fight
@@ -71,4 +71,4 @@ This is an early version. Please tell me in the comments what broke, where you g
 
 Император хотел победить смерть и запер души воинов в клинках. Империя погибла. Среди её руин просыпается **Рэй** — ронин, который не помнит себя. В его катане живёт Эхо, и оно знает об этом мире больше, чем он.
 
-Запишите свои удары, прыжки и блоки — и Эхо повторит их рядом с вами. Тринадцать регионов, шестнадцать боссов, десять видов оружия, двенадцать реликвий и три концовки. Игра полностью на русском: **Settings → Language**.
+Запишите свои удары, прыжки и блоки — и Эхо повторит их рядом с вами. Пятнадцать регионов, двадцать боссов, десять видов оружия, двенадцать реликвий и три концовки. Игра полностью на русском: **Settings → Language**.

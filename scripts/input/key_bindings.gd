@@ -9,7 +9,7 @@ enum Kind { KEY, PAD }
 
 const MOVES: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down"]
 const ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"dodge",
-	&"light_attack", &"heavy_attack", &"block", &"echo", &"echo_record", &"map"]
+	&"light_attack", &"heavy_attack", &"block", &"echo", &"echo_record", &"map", &"journal"]
 ## Курок — это ось, а не кнопка. Его код — номер оси плюс сдвиг.
 const AXIS := 100
 ## Что можно назначить на геймпаде. Стик и крестовина заняты ходьбой.
@@ -125,20 +125,30 @@ static func _remember_defaults() -> void:
 
 
 ## Файл настроек могли испортить: две одинаковые кнопки — значит, вернуть обычные.
+## А если обычную кнопку нового действия игрок раньше отдал другому, берём свободную.
 static func _drop_broken(kind: Kind) -> void:
 	var chosen := _get_chosen(kind)
 	for action: StringName in chosen.keys():
 		if not action in ACTIONS or not can_change(action, kind) or not is_allowed(chosen[action], kind):
 			chosen.erase(action)
 	var seen: Array[int] = []
-	for action in ACTIONS:
-		if not can_change(action, kind):
-			continue
-		var code := get_current(action, kind)
-		if code in seen:
+	for action: StringName in chosen:
+		if chosen[action] in seen:
 			chosen.clear()
 			return
-		seen.append(code)
+		seen.append(chosen[action])
+	var rest := ACTIONS.filter(func(action: StringName) -> bool: return can_change(action, kind) and not chosen.has(action))
+	for action: StringName in rest:
+		if not get_default(action, kind) in seen:
+			seen.append(get_default(action, kind))
+			rest = rest.filter(func(other: StringName) -> bool: return other != action)
+	for action: StringName in rest:
+		for other in ACTIONS:
+			var free := get_default(other, kind)
+			if can_change(other, kind) and not free in seen:
+				chosen[action] = free
+				seen.append(free)
+				break
 
 
 static func _is_taken(code: int, action: StringName, kind: Kind) -> bool:

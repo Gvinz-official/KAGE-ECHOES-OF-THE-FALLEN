@@ -188,6 +188,40 @@ func test_journal_lists_quests() -> void:
 	journal.close()
 
 
+## Своя кнопка открывает задания прямо из игры, и она же возвращает в игру.
+func test_journal_button() -> void:
+	var manager := await _setup_game()
+	var map := _stage.find_children("*", "MapScreen", true, false)[0] as MapScreen
+	var journal := _stage.find_children("*", "JournalScreen", true, false)[0] as JournalScreen
+	manager.state.set_flag(Q + "started")
+	manager.state.set_flag(Q + "lamp")
+	for key: Key in [KEY_Q, KEY_TAB, KEY_ESCAPE]: # закрыть можно любой из трёх
+		await _tap(KEY_Q)
+		_check(journal.is_visible_in_tree() and get_tree().paused, "журнал не открылся")
+		var texts := journal._rows.get_children().map(func(row: Label) -> String: return row.text)
+		_check(QuestData.find(&"smith").steps[0] in texts and QuestData.find(&"smith").get_task(manager.state) in texts, "не все шаги: %s" % [texts])
+		await _tap(key)
+		_check(not journal.visible and not map.visible and not get_tree().paused, "игра не продолжилась")
+	# С карты журнал закрывается обратно на карту.
+	map.open()
+	await _tap(KEY_Q)
+	_check(journal.visible, "с карты журнал не открылся")
+	await _tap(KEY_Q)
+	_check(not journal.visible and map.visible, "журнал закрыл и карту")
+	map.close()
+
+
+func _tap(code: Key) -> void:
+	for is_pressed: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = is_pressed
+		Input.parse_input_event(event)
+		for i in 3:
+			await get_tree().process_frame
+
+
 # --- Меч-зонт ---------------------------------------------------------------
 
 func _take_umbrella() -> void:

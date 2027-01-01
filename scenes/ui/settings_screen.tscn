@@ -182,6 +182,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("3")
 editing = true
+has_journal = true
 
 [node name="Bar" type="HBoxContainer" parent="Editor"]
 layout_mode = 1

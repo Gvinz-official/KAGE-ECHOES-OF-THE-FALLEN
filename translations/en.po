@@ -5784,3 +5784,6 @@ msgstr "Press a new key. Esc to cancel"
 
 msgid "Нажмите кнопку геймпада. Esc — отмена"
 msgstr "Press a gamepad button. Esc to cancel"
+
+msgid "Перечитать — {journal}"
+msgstr "Read again: {journal}"

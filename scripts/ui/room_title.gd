@@ -43,7 +43,10 @@ func _ready() -> void:
 ## Чем кончилось — тоже новость: последняя строка задания говорит о награде.
 func _show_quest(quest: QuestData, task: String, is_new: bool, is_done: bool) -> void:
 	var heading := "Задание выполнено: %s" if is_done else "Новое задание: %s" if is_new else "Задание: %s"
-	show_text(tr(heading) % tr(quest.title), 4.5, tr(task))
+	var note := tr(task)
+	if is_new: # где перечитать, напоминаем один раз
+		note += " " + InputNames.fill("Перечитать — {journal}")
+	show_text(tr(heading) % tr(quest.title), 4.5, note)
 
 
 ## Если это был последний прилив, о рассвете скажет задание.

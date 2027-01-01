@@ -116,6 +116,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("4_choun")
+has_journal = true
 
 [node name="LessonGuide" type="Label" parent="UI" node_paths=PackedStringArray("room_manager", "player", "touch_controls")]
 anchors_preset = 10

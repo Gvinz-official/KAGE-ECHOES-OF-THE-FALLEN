@@ -12,6 +12,8 @@ const EDGE := 58.0
 @export var touch_controls: TouchControls
 
 var is_travelling: bool = false
+## Журнал открыли прямо из игры: закроется он — закроется и карта под ним.
+var _is_journal_only: bool = false
 
 var _fingers: Dictionary[int, Vector2] = {}
 
@@ -32,6 +34,9 @@ func _ready() -> void:
 	($Buttons/Settings as Button).pressed.connect(_settings.open)
 	($Buttons/Moves as Button).pressed.connect(func() -> void: _moves.open(room_manager.state))
 	($Buttons/Journal as Button).pressed.connect(func() -> void: _journal.open(room_manager.state))
+	_journal.closed.connect(func() -> void:
+		if _is_journal_only:
+			close())
 	($Buttons/Exit as Button).pressed.connect(_exit_to_title)
 	($Buttons/Previous as Button).pressed.connect(_step_destination.bind(-1))
 	($Buttons/Next as Button).pressed.connect(_step_destination.bind(1))
@@ -60,6 +65,15 @@ func open() -> void:
 func _show_progress() -> void:
 	_progress_label.text = tr("Исследовано: %d%%") % roundi(
 		room_manager.world.get_exploration(room_manager.state) * 100.0)
+
+
+## Журнал заданий одной кнопкой, без карты.
+func open_journal() -> void:
+	if not visible:
+		open()
+		_is_journal_only = visible
+	if visible and not is_travelling:
+		_journal.open(room_manager.state)
 
 
 ## Открыть карту у святилища, чтобы выбрать другое.
@@ -130,6 +144,7 @@ func _travel() -> void:
 func close() -> void:
 	if not visible:
 		return
+	_is_journal_only = false
 	_set_travelling(false)
 	_fingers.clear()
 	hide()
@@ -153,6 +168,8 @@ func _process(delta: float) -> void:
 		close()
 	elif Input.is_action_just_pressed(&"map"):
 		open()
+	elif Input.is_action_just_pressed(&"journal"):
+		open_journal()
 	if visible and is_travelling:
 		if Input.is_action_just_pressed(&"move_right"):
 			_step_destination(1)

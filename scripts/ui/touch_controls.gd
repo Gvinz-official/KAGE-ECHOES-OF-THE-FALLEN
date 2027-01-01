@@ -10,7 +10,7 @@ const MOVE_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up"
 const INK := Color(0.72, 0.82, 1.0)
 
 ## Кнопка: отступ центра от правого нижнего угла и радиус.
-## Карта — исключение: она в правом верхнем углу.
+## Карта и журнал — исключение: они в правом верхнем углу.
 const BUTTONS: Dictionary[StringName, Vector3] = {
 	&"jump": Vector3(54.0, 58.0, 30.0),
 	&"light_attack": Vector3(126.0, 50.0, 29.0),
@@ -20,6 +20,7 @@ const BUTTONS: Dictionary[StringName, Vector3] = {
 	&"echo": Vector3(174.0, 104.0, 25.0),
 	&"echo_record": Vector3(232.0, 92.0, 21.0),
 	&"map": Vector3(34.0, 30.0, 19.0),
+	&"journal": Vector3(94.0, 30.0, 19.0),
 }
 const LABELS: Dictionary[StringName, String] = {
 	&"jump": "Прыжок",
@@ -30,10 +31,14 @@ const LABELS: Dictionary[StringName, String] = {
 	&"echo": "Эхо",
 	&"echo_record": "Запись",
 	&"map": "Карта",
+	&"journal": "Журнал",
 }
+const TOP: Array[StringName] = [&"map", &"journal"]
 
 ## Режим расстановки в настройках: палец двигает кнопку, а не нажимает.
 @export var editing: bool = false
+## Задания есть только в основной истории: в играх на двоих журнала нет.
+@export var has_journal: bool = false
 
 ## Что сейчас нажато пальцами. Отдельно от Input, где действия с геймпада те же.
 static var held: Dictionary[StringName, bool] = {}
@@ -109,10 +114,17 @@ func release_all() -> void:
 		_finger_up(_stick_finger)
 
 
+func get_buttons() -> Array[StringName]:
+	var list: Array[StringName] = BUTTONS.keys()
+	if not has_journal:
+		list.erase(&"journal")
+	return list
+
+
 func get_button_center(action: StringName) -> Vector2:
 	var offset := Vector2(BUTTONS[action].x, BUTTONS[action].y) * _settings.button_scale
 	var right := size.x - SafeArea.get_margins(get_viewport()).y
-	var center := Vector2(right - offset.x, offset.y if action == &"map" else size.y - offset.y)
+	var center := Vector2(right - offset.x, offset.y if action in TOP else size.y - offset.y)
 	center += _settings.button_shifts.get(action, Vector2.ZERO)
 	# На другом экране сдвинутая кнопка не должна оказаться за краем.
 	var radius := Vector2.ONE * get_button_radius(action)
@@ -179,7 +191,7 @@ func _finger_down(finger: int, point: Vector2) -> void:
 func _find_button(point: Vector2) -> StringName:
 	var best: StringName = &""
 	var best_distance := 1.3
-	for action in BUTTONS:
+	for action in get_buttons():
 		var distance := point.distance_to(get_button_center(action)) / get_button_radius(action)
 		if distance < best_distance:
 			best = action
@@ -244,7 +256,7 @@ func _draw() -> void:
 		_draw_pulse(center, stick)
 
 	var font := get_theme_default_font()
-	for action in BUTTONS:
+	for action in get_buttons():
 		var radius := get_button_radius(action)
 		var point := get_button_center(action)
 		if is_echo_erased and action in [&"echo", &"echo_record"]:

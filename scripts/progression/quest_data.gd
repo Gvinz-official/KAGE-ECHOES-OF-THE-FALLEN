@@ -50,3 +50,13 @@ func get_flags(state: WorldState) -> Array[StringName]:
 
 func get_task(state: WorldState) -> String:
 	return (other_steps if is_other(state) else steps)[get_progress(state) - 1]
+
+
+## Шаги, которые уже позади. Пропущенных здесь нет: шаги можно сделать не по порядку.
+func get_past_tasks(state: WorldState) -> Array[String]:
+	var path := get_flags(state)
+	var result: Array[String] = []
+	for i in get_progress(state) - 1:
+		if state.has_flag(path[i]):
+			result.append((other_steps if is_other(state) else steps)[i])
+	return result

@@ -5,7 +5,7 @@ extends Control
 
 const MOVE_LABELS: Dictionary[StringName, String] = {
 	&"move_left": "Влево", &"move_right": "Вправо", &"move_up": "Вверх", &"move_down": "Вниз"}
-const ROWS := 6
+const ROWS := 7
 const IDLE_HINT := "Выберите кнопку, которую хотите сменить"
 const KEY_HINT := "Нажмите новую клавишу. Esc — отмена"
 const PAD_HINT := "Нажмите кнопку геймпада. Esc — отмена"
@@ -28,7 +28,8 @@ func _ready() -> void:
 	# Два столбца действий рядом, чтобы таблица поместилась по высоте.
 	for row in ROWS:
 		for column in 2:
-			_add_row(KeyBindings.ACTIONS[row + column * ROWS])
+			if row + column * ROWS < KeyBindings.ACTIONS.size():
+				_add_row(KeyBindings.ACTIONS[row + column * ROWS])
 
 
 func open() -> void:

@@ -239,8 +239,29 @@ func test_broken_keys_give_defaults() -> void:
 	file.close()
 	GameSettings._current = null
 	_check(GameSettings.get_current().difficulty == Difficulty.Level.HARD, "номер сложности не ограничен")
-	_check(_acts(KEY_J) == [&"light_attack"] and _acts(KEY_SPACE) == [&"jump"], "две одинаковые клавиши приняты")
+	_check(_acts(KEY_J) == [&"jump"] and _acts(KEY_SPACE) == [&"light_attack"], "удар остался без клавиши")
 	_check(_acts(JOY_BUTTON_A, KeyBindings.Kind.PAD) == [&"jump"] and GameSettings.get_current().pads.is_empty(), "принята чужая кнопка")
+	DirAccess.remove_absolute(GameSettings.path)
+	GameSettings._current = null
+	GameSettings.get_current()
+
+
+## Настройки из версии без журнала: Q и Start уже заняты игроком.
+func test_new_action_finds_a_free_key() -> void:
+	var file := FileAccess.open(GameSettings.path, FileAccess.WRITE)
+	file.store_string("[keys]\ndodge=81\nblock=70\n[pads]\nmap=6\n")
+	file.close()
+	GameSettings._current = null
+	GameSettings.get_current()
+	_check(_acts(KEY_Q) == [&"dodge"] and _acts(KEY_F) == [&"block"], "выбор игрока потерян")
+	_check(_acts(JOY_BUTTON_START, KeyBindings.Kind.PAD) == [&"map"], "кнопка карты потеряна")
+	for kind: KeyBindings.Kind in KeyBindings.Kind.values():
+		var codes: Array[int] = []
+		for action in KeyBindings.ACTIONS:
+			if KeyBindings.can_change(action, kind):
+				var code := KeyBindings.get_current(action, kind)
+				_check(KeyBindings.is_allowed(code, kind) and not code in codes, "%s: нет своей кнопки" % action)
+				codes.append(code)
 	DirAccess.remove_absolute(GameSettings.path)
 	GameSettings._current = null
 	GameSettings.get_current()

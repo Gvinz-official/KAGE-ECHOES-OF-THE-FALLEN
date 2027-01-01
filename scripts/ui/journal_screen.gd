@@ -1,11 +1,15 @@
 class_name JournalScreen
 extends Control
-## Журнал заданий, открывается с карты. Длинный список прокручивается вверх и вниз.
+## Журнал заданий, открывается своей кнопкой или с карты. Длинный список прокручивается вверх и вниз.
 ## В конце первой части журнал оказывается списком Писаря: заголовок другой,
 ## а выполненные задания зачёркнуты.
 
+signal closed
+
 const ACTIVE := Color(1.0, 0.86, 0.6)
 const DONE := Color(0.5, 0.54, 0.7)
+## Пройденные шаги: бледнее нынешнего.
+const PAST := Color(0.5, 0.54, 0.7)
 const STRUCK := Color(0.72, 0.16, 0.2)
 const LIST_FLAG := &"part_one/list"
 const WIDTH := 440.0
@@ -50,6 +54,7 @@ func open(state: WorldState) -> void:
 
 func close() -> void:
 	hide()
+	closed.emit()
 
 
 func _add_quest(quest: QuestData, state: WorldState, is_list: bool) -> void:
@@ -60,6 +65,8 @@ func _add_quest(quest: QuestData, state: WorldState, is_list: bool) -> void:
 			var length := title.get_theme_font(&"font").get_string_size(title.tr(title.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			title.draw_line(Vector2(-2.0, 9.0), Vector2(minf(length, WIDTH) + 2.0, 8.0), STRUCK, 2.0))
 	_add_label(quest.giver, 8, Color(0.55, 0.62, 0.85))
+	for step in quest.get_past_tasks(state):
+		_add_label(step, 8, PAST)
 	_add_label(quest.get_task(state), 8, DONE if is_done else Color(0.92, 0.93, 1.0))
 
 
@@ -92,7 +99,7 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if visible and (event.is_action_pressed(&"map") or event.is_action_pressed(&"ui_cancel")):
+	if visible and (event.is_action_pressed(&"map") or event.is_action_pressed(&"journal") or event.is_action_pressed(&"ui_cancel")):
 		get_viewport().set_input_as_handled()
 		_close_requested = true
 

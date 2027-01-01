@@ -181,6 +181,7 @@ func _make_touch(screen: Vector2) -> TouchControls:
 	var touch := TouchControls.new()
 	add_child(touch)
 	touch.size = screen
+	touch.has_journal = true
 	return touch
 
 

@@ -36,7 +36,8 @@ func test_guard_sends_rei_back() -> void:
 	_idle()
 	await _ticks(PrisonGuard.NOTICE_TICKS - 8)
 	_check(is_instance_valid(room) and guard.alert > 0, "страж не заметил Рэя")
-	await _until(func() -> bool: return not is_instance_valid(room), 120)
+	var link: WeakRef = weakref(room)
+	await _until(func() -> bool: return link.get_ref() == null, 120)
 	await _ticks(60)
 	_check(manager.current_data.id == &"prison", "Рэй в %s" % manager.current_data.id)
 	_check(_player.global_position.x < 14 * T, "Рэй не у входа: %s" % _player.global_position)
@@ -121,7 +122,8 @@ func test_prison_can_be_sneaked_through() -> void:
 			if ahead <= -30.0 and ahead > -150.0 and guard.facing > 0:
 				return
 		goal[0] += 1)
-	await _until(func() -> bool: return not is_instance_valid(room) or _player.global_position.x > 1300.0, 60 * 50)
+	var link: WeakRef = weakref(room)
+	await _until(func() -> bool: return link.get_ref() == null or _player.global_position.x > 1300.0, 60 * 50)
 	_check(is_instance_valid(room), "бот попался у ниши %d" % goal[0])
 	_check(_player.global_position.x > 1300.0, "бот застрял у ниши %d, %s" % [goal[0], _player.global_position])
 

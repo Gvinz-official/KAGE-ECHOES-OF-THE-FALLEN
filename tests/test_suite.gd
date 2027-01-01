@@ -11,6 +11,9 @@ const D := InputFrame.Btn.DODGE
 ## Запустить только этот тест. Пусто — все.
 var only: String = ""
 
+## Ошибки движка за время теста. Ставит test_runner.gd.
+var errors: ErrorCatcher
+
 var _failures: int = 0
 var _checks: int = 0
 var _stage: Node2D
@@ -28,6 +31,9 @@ func run_all() -> int:
 		_checks = 0
 		await call(test_name)
 		_check(_checks > 0, "тест ничего не проверил")
+		if errors != null:
+			for error in errors.take():
+				_check(false, "ошибка движка: " + error)
 		print("%s  %s" % ["ok  " if _failures == before else "FAIL", test_name])
 		if _stage != null:
 			_stage.free()

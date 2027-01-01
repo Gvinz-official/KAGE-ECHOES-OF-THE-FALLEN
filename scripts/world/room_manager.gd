@@ -124,6 +124,8 @@ func _prepare_enemies() -> void:
 	var is_dawn := RegionMood.of(current_room) == RegionMood.Mood.DAWN
 	for enemy in current_room.get_enemies():
 		var key := current_room.get_key(enemy)
+		if enemy.data.unique and state.has_flag(key) and enemy.linger(state):
+			continue
 		if enemy.data.unique and state.has_flag(key) or is_dawn and not enemy.data.unique:
 			enemy.free()
 			continue

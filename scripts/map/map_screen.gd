@@ -149,11 +149,10 @@ func _is_covered() -> bool:
 func _process(delta: float) -> void:
 	if _is_covered():
 		return # клавиши сейчас у открытого экрана
-	if Input.is_action_just_pressed(&"map"):
-		if visible:
-			close()
-		else:
-			open()
+	if visible and (Input.is_action_just_pressed(&"map") or Input.is_action_just_pressed(&"ui_cancel")):
+		close()
+	elif Input.is_action_just_pressed(&"map"):
+		open()
 	if visible and is_travelling:
 		if Input.is_action_just_pressed(&"move_right"):
 			_step_destination(1)

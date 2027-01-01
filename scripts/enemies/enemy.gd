@@ -287,6 +287,12 @@ func _get_prey_distance(player: Player) -> float:
 	return global_position.distance_to(player.global_position)
 
 
+## Побеждённый обычно исчезает из комнаты. Кто ещё нужен сцене после боя,
+## остаётся: возвращает true и больше не дерётся.
+func linger(_state: WorldState) -> bool:
+	return false
+
+
 ## Может ли друг Рэя сейчас помочь против этого врага.
 func can_be_helped_with() -> bool:
 	return state != State.DEAD and health.current > 1

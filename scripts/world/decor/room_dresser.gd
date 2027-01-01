@@ -54,6 +54,7 @@ const CLOSED: Array[String] = ["cave", "mines", "dojo", "palace", "well"]
 static func dress(room: Room) -> void:
 	var lamps: Array[RoomLight.Lamp] = []
 	var hanging: Array[Rect2] = []
+	var spans: Array[Rect2] = []
 	var decor := room.get_node_or_null(^"Decor")
 	if decor != null:
 		for child in decor.get_children():
@@ -70,9 +71,15 @@ static func dress(room: Room) -> void:
 			sprite.add_child(glow)
 			if sprite.texture == LANTERN:
 				hanging.append(Rect2(sprite.position + sprite.get_rect().position, sprite.get_rect().size))
+			elif sprite.texture == GARLAND: # верёвка начинается чуть ниже края картинки
+				spans.append(Rect2(sprite.position + sprite.get_rect().position + Vector2(0.0, 3.0), sprite.get_rect().size))
 	for node in room.find_children("*", "Area2D", true, true):
 		if node is Checkpoint or node is AbilityShrine:
 			lamps.append(RoomLight.Lamp.new((node as Node2D).position + Vector2(0.0, -30.0), SHRINE_LIGHT, 7.0))
+	for node in room.find_children("*", "StaticBody2D", true, true):
+		var hatch := node as FlagDoor
+		if hatch != null and hatch.size.x > hatch.size.y: # люк в небе держится на столбах
+			spans.append(Rect2(hatch.position - Vector2(hatch.size.x * 0.5 - 2.0, 0.0), hatch.size - Vector2(4.0, 0.0)))
 	var tiles := room.get_node_or_null(^"Tiles") as TileMapLayer
 	if tiles == null:
 		return
@@ -86,7 +93,7 @@ static func dress(room: Room) -> void:
 		if all[cell].x < SOLID_COLUMNS:
 			solid[cell] = all[cell]
 	_dress_tiles(tiles, solid)
-	var supports := Supports.create(all, SOLID_COLUMNS, hanging)
+	var supports := Supports.create(all, SOLID_COLUMNS, hanging, spans)
 	supports.use_parent_material = decor != null
 	(decor if decor != null else room).add_child(supports)
 	if decor != null:

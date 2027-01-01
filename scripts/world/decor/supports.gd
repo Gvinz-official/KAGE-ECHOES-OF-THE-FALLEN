@@ -16,15 +16,17 @@ const CHAIN := Color(0.36, 0.35, 0.45)
 var _tiles: Dictionary[Vector2i, Vector2i] = {}
 var _solid_columns: int
 var _lamps: Array[Rect2] = [] ## занятое картинкой место
+var _spans: Array[Rect2] = [] ## гирлянды и люки: держатся за оба верхних угла
 var _theme: int = 0
 
 
-static func create(tiles: Dictionary[Vector2i, Vector2i], solid_columns: int, lamps: Array[Rect2]) -> Supports:
+static func create(tiles: Dictionary[Vector2i, Vector2i], solid_columns: int, lamps: Array[Rect2], spans: Array[Rect2] = []) -> Supports:
 	var supports := Supports.new()
 	supports.name = "Supports"
 	supports._tiles = tiles
 	supports._solid_columns = solid_columns
 	supports._lamps = lamps
+	supports._spans = spans
 	if not tiles.is_empty():
 		supports._theme = tiles.values()[0].y
 	return supports
@@ -45,6 +47,9 @@ func _find(cell: Vector2i, step: int, limit: int) -> Variant:
 func _draw() -> void:
 	for lamp in _lamps:
 		_hold_lamp(lamp)
+	for span in _spans:
+		_hold_end(span.position)
+		_hold_end(Vector2(span.end.x, span.position.y))
 	for cell in _tiles:
 		if not _is_solid(cell) and (not _tiles.has(cell + Vector2i.LEFT) or _is_solid(cell + Vector2i.LEFT)):
 			_hold_ledge(cell)
@@ -65,6 +70,20 @@ func _hold_lamp(lamp: Rect2) -> void:
 		_draw_post(side, lamp.position.y - 5.0, below * CELL)
 		draw_rect(Rect2(x - 2.0, lamp.position.y - 4.0, 14.0, 3.0), EDGE)
 		draw_rect(Rect2(x - 1.0, lamp.position.y - 4.0, 12.0, 1.0), _get_color().lightened(0.25))
+
+
+## Конец гирлянды или люка: цепь к потолку, если он близко, иначе столб.
+func _hold_end(point: Vector2) -> void:
+	var cell := Vector2i((point / CELL).floor())
+	if _tiles.has(cell) or _is_solid(cell + Vector2i.LEFT) or _is_solid(cell + Vector2i.RIGHT):
+		return
+	var above: Variant = _find(cell, -1, MAX_CHAIN)
+	if above != null and _is_solid(Vector2i(cell.x, above)):
+		_draw_chain(point.x, (above + 1) * CELL, point.y)
+		return
+	var below: Variant = _find(cell, 1, 60)
+	if below != null:
+		_draw_post(point.x, point.y - 3.0, below * CELL)
 
 
 func _hold_ledge(cell: Vector2i) -> void:

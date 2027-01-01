@@ -48,6 +48,8 @@ func _ready() -> void:
 	if names.is_empty():
 		names = PackedStringArray(SUITES.keys())
 	var failures := 0
+	var errors := ErrorCatcher.new()
+	OS.add_logger(errors)
 	for full_name in names:
 		var suite_name := full_name.get_slice(":", 0)
 		if not SUITES.has(suite_name):
@@ -56,9 +58,11 @@ func _ready() -> void:
 			continue
 		var suite := SUITES[suite_name].new() as TestSuite
 		suite.only = full_name.trim_prefix(suite_name).trim_prefix(":")
+		suite.errors = errors
 		add_child(suite)
 		failures += await suite.run_all()
 		suite.free()
+	OS.remove_logger(errors)
 	SaveStorage.delete(TestSuite.get_test_save())
 	if FileAccess.file_exists(GameSettings.path):
 		DirAccess.remove_absolute(GameSettings.path)

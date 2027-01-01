@@ -98,6 +98,25 @@ func test_every_tide_can_be_fought_back() -> void:
 		_clear_stage()
 
 
+## Убитый исчезает с арены, но волна не кончается, пока живы остальные.
+func test_wave_waits_for_everyone() -> void:
+	var manager := await _flood(PLACES[2])
+	var tide := _tide(manager)
+	await _step_in()
+	_player.combat.grant_invulnerability(60 * 60)
+	await _until(func() -> bool: return manager.current_room.get_enemies().size() > 0, 200)
+	var first := tide._foes[0]
+	first.health.damage(first.health.current - 1)
+	while first.state != Enemy.State.DEAD:
+		_hit_enemy(first, "heavy")
+		await _ticks(2)
+	first = null
+	await _until(func() -> bool: return not is_instance_valid(tide._foes[0]), 400)
+	_check(not is_instance_valid(tide._foes[0]), "убитый не исчез")
+	await _ticks(10)
+	_check(tide.wave == 1 and tide._wait == 0, "вторая волна вышла, хотя первая ещё жива")
+
+
 func test_death_starts_the_tide_again() -> void:
 	var manager := await _flood(PLACES[2])
 	await _step_in()

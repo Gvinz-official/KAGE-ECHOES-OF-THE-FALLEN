@@ -204,11 +204,11 @@ func test_tiger_unfolds_into_a_crane() -> void:
 
 func test_runner_escapes_the_folding_street() -> void:
 	var manager := await _enter(&"folding_streets", &"west", [], true)
-	var wall := _object(manager, "Crumple") as CrumpleWall
 	_input.play(_run_bot(1))
 	var gap := [999.0]
 	await _until(func() -> bool:
-		if is_instance_valid(wall) and wall.is_chasing and wall._tick > CrumpleWall.WAKE_TICKS:
+		var wall := manager.current_room.get_node_or_null("Objects/Crumple") as CrumpleWall # после выхода её уже нет
+		if wall != null and wall.is_chasing and wall._tick > CrumpleWall.WAKE_TICKS:
 			gap[0] = minf(gap[0], _player.global_position.x - wall.front)
 		return manager.state.has_flag(&"folding_streets/escaped") or manager.is_changing(), 60 * 60)
 	print("      погоня: ближе всего стена была в %.0f px" % gap[0])

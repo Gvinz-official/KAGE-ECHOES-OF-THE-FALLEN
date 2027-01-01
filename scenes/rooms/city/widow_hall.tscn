@@ -172,7 +172,7 @@ ally = NodePath("../OldBoss")
 before = ExtResource("d_tide_city_before")
 trial = 0
 music = ExtResource("mu_tide")
-counts = PackedInt32Array(3, 5, 6)
+counts = PackedInt32Array(3, 4, 5)
 enemies = Array[PackedScene]([ExtResource("roof_shade"), ExtResource("faceless_spearman"), ExtResource("lamplighter")])
 
 [node name="OldBoss" type="Node2D" parent="Objects" node_paths=PackedStringArray("tide")]

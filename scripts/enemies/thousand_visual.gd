@@ -100,7 +100,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if boss.is_holding:
 		_draw_hold()
-	if boss.is_over(): # листы сыплются с него
+	if boss.is_over() and not points.is_empty(): # листы сыплются с него
 		for i in 26:
 			var part := fposmod(_time * 0.4 + i * 0.17, 1.0)
 			var from := points[(i * 3) % points.size()]

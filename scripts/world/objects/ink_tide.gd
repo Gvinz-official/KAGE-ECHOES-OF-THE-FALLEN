@@ -72,8 +72,17 @@ func _physics_process(_delta: float) -> void:
 			_rise()
 		return
 	_run_trial()
-	if not _foes.any(func(foe: Enemy) -> bool: return is_instance_valid(foe) and foe.state != Enemy.State.DEAD):
+	if not _is_anyone_alive():
 		_end_wave()
+
+
+## Убитые исчезают с арены. Ссылку на исчезнувшего нельзя отдавать функции,
+## которая ждёт Enemy, поэтому сначала проверяем её саму.
+func _is_anyone_alive() -> bool:
+	for foe in _foes:
+		if is_instance_valid(foe) and foe.state != Enemy.State.DEAD:
+			return true
+	return false
 
 
 func get_player() -> Player:

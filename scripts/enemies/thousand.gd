@@ -67,6 +67,15 @@ func is_lying() -> bool:
 	return step == Step.LIE
 
 
+## Игру закрыли посреди последней сцены: дракон ждёт, пока его не допишут.
+func linger(state: WorldState) -> bool:
+	if state.has_flag(end_flag):
+		return false
+	is_awake = true
+	step = Step.OVER
+	return true
+
+
 func is_over() -> bool:
 	return step == Step.OVER
 

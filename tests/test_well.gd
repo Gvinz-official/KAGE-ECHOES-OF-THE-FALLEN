@@ -213,8 +213,9 @@ func test_runner_escapes_the_falling_tower() -> void:
 	_input.play(_tower_bot)
 	var gap := [999.0]
 	await _until(func() -> bool:
-		if is_instance_valid(fall) and fall.is_falling and fall._tick > TowerFall.WAKE_TICKS:
-			gap[0] = minf(gap[0], _player.global_position.y - fall.front)
+		var now := manager.current_room.get_node_or_null("Objects/Fall") as TowerFall # после выхода его уже нет
+		if now != null and now.is_falling and now._tick > TowerFall.WAKE_TICKS:
+			gap[0] = minf(gap[0], _player.global_position.y - now.front)
 		return manager.state.has_flag(&"falling_tower/escaped") or manager.is_changing(), 60 * 90)
 	print("      обвал: за %d тиков, " % (fall._tick if is_instance_valid(fall) else 0))
 	print("      обвал: ближе всего был в %.0f px" % gap[0])
@@ -510,3 +511,14 @@ func test_lost_spirits_wait_for_the_voice() -> void:
 	manager.state.set_flag(YUKARI)
 	await _talk(manager, "StoneVoices")
 	_check(manager.state.has_flag(&"spirits/done"), "задание не засчитано")
+
+
+## Игру закрыли посреди финальной сцены: дракон на месте, но боя уже нет.
+func test_dragon_waits_for_the_last_line() -> void:
+	var manager := await _enter(&"scroll_sky", &"west", [DRAGON], true)
+	var dragon := manager.current_room.get_node_or_null("Enemies/Thousand") as Thousand
+	_check(dragon != null and dragon.is_over(), "дракон исчез посреди сцены")
+	_check(not (_object(manager, "GateWest") as ArenaGate).is_closed, "бой начался снова")
+	_clear_stage()
+	manager = await _enter(&"scroll_sky", &"west", [DRAGON, "thousand/signed"], true)
+	_check(manager.current_room.get_node_or_null("Enemies/Thousand") == null, "дописанный дракон вернулся")

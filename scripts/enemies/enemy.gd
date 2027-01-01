@@ -287,6 +287,24 @@ func _get_prey_distance(player: Player) -> float:
 	return global_position.distance_to(player.global_position)
 
 
+## Может ли друг Рэя сейчас помочь против этого врага.
+func can_be_helped_with() -> bool:
+	return state != State.DEAD and health.current > 1
+
+
+## Удар друга (FriendAlly): открывает врага, но последний удар оставляет Рэю.
+func take_help(damage: int, ticks: int) -> void:
+	health.damage(mini(damage, health.current - 1))
+	flash_left = 6
+	if ticks <= 0 or state == State.STAGGER:
+		return
+	runner.stop()
+	state = State.STAGGER
+	_poise_damage = 0
+	_stun_left = ticks
+	velocity = Vector2.ZERO
+
+
 func _stagger(hit: HitInfo, ticks: int) -> void:
 	runner.stop()
 	state = State.STAGGER

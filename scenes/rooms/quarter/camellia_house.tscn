@@ -118,6 +118,8 @@ position = Vector2(96, -80)
 position = Vector2(736, 288)
 frames = ExtResource("fr_o_rin")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_orin_truth_after"), ExtResource("d_orin_lie_after"), ExtResource("d_orin_told"), ExtResource("d_orin_after"), ExtResource("d_orin_meet"), ExtResource("d_orin_comb"), ExtResource("d_orin_wait"), ExtResource("d_orin_ask")])
+away_from = &"paper/arrived"
+away_until = &"paper/gone"
 
 [node name="Smith" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(856, 288)

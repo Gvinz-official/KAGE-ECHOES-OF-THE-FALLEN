@@ -8,7 +8,7 @@ const CELL := 16
 const MAX_CHAIN := 14 ## клеток
 const POST_COLORS: Array[Color] = [Color(0.27, 0.19, 0.2), Color(0.34, 0.2, 0.15), Color(0.21, 0.2, 0.29), Color(0.2, 0.26, 0.2),
 	Color(0.3, 0.16, 0.18), Color(0.27, 0.2, 0.2), Color(0.26, 0.22, 0.25), Color(0.29, 0.17, 0.16), Color(0.33, 0.23, 0.19), Color(0.2, 0.24, 0.29),
-	Color(0.3, 0.22, 0.21), Color(0.46, 0.32, 0.26), Color(0.5, 0.35, 0.24)]
+	Color(0.3, 0.22, 0.21), Color(0.46, 0.32, 0.26), Color(0.5, 0.35, 0.24), Color(0.6, 0.26, 0.28)]
 const EDGE := Color(0.07, 0.05, 0.09)
 const CHAIN := Color(0.36, 0.35, 0.45)
 

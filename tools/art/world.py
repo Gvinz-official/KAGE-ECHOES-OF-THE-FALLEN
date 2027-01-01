@@ -72,6 +72,7 @@ THEMES = [
     dict(top=[(34, 26, 34), (84, 62, 58), (128, 98, 80), (190, 156, 120)], side=[(20, 17, 28), (66, 52, 58)], plat=[(36, 28, 36), (84, 62, 58), (128, 98, 80), (190, 156, 120)]),
     dict(top=[(52, 44, 56), (112, 96, 96), (162, 144, 126), (224, 206, 170)], side=[(34, 32, 48), (98, 92, 104)], plat=[(56, 40, 42), (122, 84, 68), (174, 128, 92), (228, 184, 130)]),
     dict(top=[(34, 62, 48), (70, 112, 62), (118, 162, 76), (190, 214, 112)], side=[(38, 32, 40), (104, 80, 66)], plat=[(58, 42, 38), (124, 88, 62), (176, 130, 84), (232, 190, 124)]),
+    dict(top=[(104, 90, 100), (186, 170, 156), (226, 212, 190), (255, 248, 232)], side=[(52, 44, 64), (140, 124, 130)], plat=[(64, 30, 44), (134, 52, 60), (190, 92, 80), (244, 184, 150)]),
 ]
 
 
@@ -134,6 +135,15 @@ def tuft(theme, kind):
     """Мелочь на земле (низ у нижнего края) и под потолком (kind 7-9, верх у верхнего)."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); r = random
     hang = kind >= 7
+    if theme == 13 and not hang:  # сложенные листки, строчка туши, обрывок письма
+        r = random.Random(1300 + kind)
+        if kind % 3 == 0:
+            x = r.randint(3, 8); d.polygon([(x, 15), (x + 2, 8 + kind % 4), (x + 6, 15)], fill=(246, 238, 222)); d.line([x + 2, 8 + kind % 4, x + 3, 15], fill=(176, 160, 156))
+        elif kind % 3 == 1:
+            d.polygon([(2, 15), (5, 12), (13, 13), (12, 15)], fill=(232, 220, 200)); d.line([5, 14, 10, 14], fill=(44, 36, 74))
+        else:
+            for _ in range(4): x = r.randint(2, 13); d.line([x, 15, x + r.choice([-1, 1]), 15 - r.randint(2, 5)], fill=r.choice([(214, 200, 186), (246, 238, 222), (150, 134, 140)]))
+        return np.array(im)
     if theme == 12 and not hang:  # чайный куст, цветок, трава, бумажный листок
         if kind < 3:
             d.ellipse([1, 9 - kind, 14, 18], fill=(48, 92, 60)); d.arc([1, 9 - kind, 14, 18], 190, 350, fill=(146, 190, 96))
@@ -977,6 +987,64 @@ def hill_props():
     part('guest_rise', 240, 76, rise)
 
 
+def paper_props():
+    """Бумажный город: сосны-оригами, башни свитков, сцена без песни, постель с маской."""
+    seed(340); INK = (44, 36, 70); WOOD = wood((54, 30, 40), (128, 70, 66), (196, 128, 104)); PAPER = Mat(ramp((150, 136, 140), (232, 220, 204), (255, 250, 238)), 'cloth'); GREY = Mat(ramp((96, 84, 104), (176, 160, 166), (224, 212, 206)), 'cloth'); RED = Mat(ramp((104, 22, 38), (198, 52, 60), (246, 134, 110)), 'cloth'); BLACK = ramp((10, 8, 22), (34, 28, 56), (84, 76, 120))
+    def text(c, x0, y0, x1, y1, step=4):  # столбцы письма
+        for x in range(int(x0), int(x1), step): [c.dot((x, y), INK, glow=False) for y in range(int(y0), int(y1), 2) if (x * 7 + y * 3) % 5]
+    def pine(c):
+        c.capsule((26, 79), (26, 52), 2.6, 2.0, WOOD)
+        for i, (y, w_) in enumerate(((58, 24), (42, 19), (26, 14), (12, 9))): c.poly([(26 - w_, y + 8), (26, y - 12), (26 + w_, y + 8), (26, y + 3)], PAPER if i % 2 else GREY, base=2, folds=[((26, y - 12), (26, y + 3), 0), ((26 - w_ * .5, y - 2), (26, y + 3), 1)])
+    part('paper_pine', 52, 80, pine, 'props')
+    def tower(c):  # башня из сложенных свитков
+        for j in range(7):
+            y = 91 - j * 13; n = 4 - j // 2; x0 = 30 - n * 6.4
+            for i in range(n): x = x0 + 6.4 + i * 12.8; c.ellipse((x, y), 6.2, 6.2, PAPER if (i + j) % 3 else GREY); c.ellipse((x, y), 3.4, 3.4, GREY); c.ellipse((x, y), 1.5, 1.5, RED if (i * 3 + j) % 4 == 0 else BLACK)
+    part('scroll_tower', 60, 98, tower, 'props')
+    def cranes(c):  # нить журавлей
+        c.line((14, 0), (14, 66), (214, 200, 190))
+        for i in range(5): y = 8 + i * 13; m = (PAPER, RED, GREY)[i % 3]; c.poly([(14, y), (3, y - 6), (9, y + 4)], m, base=2); c.poly([(14, y), (25, y - 6), (19, y + 4)], m, base=1); c.poly([(10, y + 1), (18, y + 1), (14, y + 7)], m, base=2)
+    part('crane_string', 28, 68, cranes, 'props')
+    def arch(c):  # ворота из писем
+        for x in (8, 88): c.box(x - 4, 16, x + 4, 91, PAPER); text(c, x - 2, 22, x + 4, 88, 3)
+        c.poly([(0, 12), (48, 3), (96, 12), (92, 20), (48, 12), (4, 20)], RED, base=2, folds=[((48, 3), (48, 12), 0)]); c.box(12, 24, 84, 28, WOOD)
+        for i in range(5): c.poly([(20 + i * 13, 28), (28 + i * 13, 28), (27 + i * 13, 42 + i % 2 * 5), (21 + i * 13, 44 - i % 2 * 4)], PAPER if i % 2 else GREY, base=2); text(c, 22 + i * 13, 30, 27 + i * 13, 40, 3)
+    part('letter_arch', 96, 92, arch, 'props')
+    def jar(c):
+        c.ellipse((14, 17), 12, 11, BLACK); c.box(8, 4, 20, 9, BLACK); c.ellipse((14, 5), 6, 2, ramp((4, 4, 14), (16, 12, 34), (60, 54, 100))); c.line((17, 5), (25, 0), (170, 110, 80), width=2); c.poly([(8, 13), (20, 13), (20, 22), (8, 22)], PAPER, base=2); c.line((14, 14), (14, 21), INK, width=2)
+    part('ink_jar', 28, 29, jar, 'props')
+    def shelf(c):  # стеллаж с именами
+        c.box(0, 0, 80, 84, WOOD); c.box(4, 4, 76, 82, BLACK)
+        for j in range(4):
+            y = 21 + j * 20; c.box(2, y, 78, y + 3, WOOD); x = 7
+            while x < 72:
+                w_ = random.randint(5, 9)
+                if random.random() < .85: c.ellipse((x + w_ / 2, y - w_ / 2), w_ / 2, w_ / 2, random.choice([PAPER, PAPER, GREY])); c.dot((x + w_ / 2, y - w_ / 2), random.choice([(198, 52, 60), (40, 34, 70)]), glow=False)
+                x += w_ + 1
+    part('scroll_shelf', 80, 84, shelf, 'props')
+    def fan(c):  # задник сцены: раскрытый веер
+        for i in range(11):
+            a = -172 + i * 16.4; e0 = ang((64, 76), a - 8, 70); e1 = ang((64, 76), a + 8, 70); c.poly([ang((64, 76), a - 8, 22), e0, e1, ang((64, 76), a + 8, 22)], PAPER if i % 2 else GREY, base=2); c.line((64, 76), ang((64, 76), a - 8, 71), (128, 70, 66))
+        c.ellipse((64, 34), 17, 17, RED); c.capsule((64, 76), (64, 54), 3, 2, WOOD)
+    part('stage_fan', 128, 80, fan, 'props')
+    def futon(c):
+        c.poly([(1, 20), (3, 13), (70, 12), (74, 20)], GREY, base=1); c.poly([(18, 15), (24, 8), (66, 8), (73, 19), (20, 19)], RED, base=2, folds=[((34, 8), (32, 19), 0), ((50, 8), (52, 19), 1)]); c.capsule((7, 11), (17, 10), 4, 4, PAPER)
+    part('futon', 76, 22, futon, 'props')
+    def left_mask(c):  # маска на подушке
+        c.capsule((6, 15), (24, 14), 4.5, 4.5, PAPER); c.ellipse((15, 8), 6.4, 7.0, ramp((150, 130, 140), (238, 230, 232), (255, 255, 255))); c.line((10, 7), (13, 8), (40, 26, 44), width=2); c.line((17, 8), (20, 7), (40, 26, 44), width=2); c.line((14, 12), (16, 12), (190, 40, 54), width=2); c.line((9, 4), (3, 12), (190, 40, 54))
+    part('left_mask', 30, 20, left_mask, 'props')
+    def table(c):  # стол в ночлеге: четыре чашки и чайник
+        c.box(0, 12, 68, 16, WOOD); c.box(5, 16, 9, 24, WOOD); c.box(59, 16, 63, 24, WOOD); c.ellipse((34, 8), 6, 5, BLACK); c.line((39, 7), (43, 4), (84, 76, 120), width=2)
+        for x in (10, 21, 47, 58): c.box(x - 3, 8, x + 3, 12, PAPER)
+    part('inn_table', 68, 25, table, 'props')
+    def blue(c):
+        c.ellipse((8, 11), 6.5, 5.5, ramp((16, 34, 90), (50, 110, 206), (170, 220, 255))); c.box(5, 3, 11, 7, WOOD); c.dot((6, 9), (236, 250, 255))
+    part('blue_ink', 16, 18, blue, 'props', rim=(170, 214, 255), power=.5)
+    def ball(c):  # смятый ком улицы
+        pts = [ang((32, 32), a, 27 + random.uniform(-4, 4)) for a in range(0, 360, 30)]; c.poly(pts, PAPER, base=2, folds=[(pts[i], ang((32, 32), i * 30 + 70, random.uniform(3, 15)), i % 2) for i in range(12)]); text(c, 18, 22, 32, 40, 5)
+    part('paper_ball', 64, 64, ball, 'props')
+
+
 def effects():
     s = 64; y, x = np.mgrid[0:s, 0:s] - 31.5; d = np.hypot(x, y) / 32
     v = np.clip(1 - d, 0, 1) ** 1.6; b = np.tile(BAYER, (16, 16)); q = np.floor(v * 9 + b * .9) / 9
@@ -1006,4 +1074,4 @@ def effects():
 
 if __name__ == '__main__':  # плитки и фоны рисует scenery.py
     props(); objects(); effects(); forest_props(); memory_objects(); city_props(); city_objects(); mines_props(); snow_props(); empire_props()
-    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); hill_props(); umibozu(); part_one_props(); save_fine()
+    heart_blades(); weapon_objects(); relic_objects(); quarter_props(); field_props(); harbor_props(); sea_props(); hill_props(); paper_props(); umibozu(); part_one_props(); save_fine()

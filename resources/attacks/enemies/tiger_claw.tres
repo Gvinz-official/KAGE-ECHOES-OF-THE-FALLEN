@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tiger_claw"
+animation = &"claw"
+startup = 26
+active = 5
+recovery = 26
+chain_delay = 26
+damage = 14
+poise_damage = 0
+knockback = Vector2(120, -20)
+hitstop = 5
+shake = 2.0
+concentration_gain = 0
+lunge_speed = 70.0
+hitbox = Rect2(0, -42, 52, 40)

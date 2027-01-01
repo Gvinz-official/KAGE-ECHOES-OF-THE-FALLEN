@@ -1,5 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://resources/memories/roll_call.tres" id="mem_roll_call"]
+[ext_resource type="Resource" path="res://resources/memories/third_verse.tres" id="mem_third_verse"]
+[ext_resource type="Resource" path="res://resources/memories/letter_yu.tres" id="mem_letter_yu"]
+[ext_resource type="Resource" path="res://resources/memories/blank_line.tres" id="mem_blank_line"]
 [ext_resource type="Resource" path="res://resources/memories/no_one.tres" id="mem_no_one"]
 [ext_resource type="Resource" path="res://resources/memories/tea_home.tres" id="mem_tea_home"]
 [ext_resource type="Resource" path="res://resources/memories/to_ancestors.tres" id="mem_to_ancestors"]
@@ -247,3 +251,19 @@ memory = ExtResource("mem_tea_home")
 [node name="ScrollNoOne" parent="Objects" instance=ExtResource("memory_scroll")]
 position = Vector2(344, 288)
 memory = ExtResource("mem_no_one")
+
+[node name="ScrollBlankLine" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(304, 288)
+memory = ExtResource("mem_blank_line")
+
+[node name="ScrollLetterYu" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(264, 288)
+memory = ExtResource("mem_letter_yu")
+
+[node name="ScrollThirdVerse" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(224, 288)
+memory = ExtResource("mem_third_verse")
+
+[node name="ScrollRollCall" parent="Objects" instance=ExtResource("memory_scroll")]
+position = Vector2(168, 288)
+memory = ExtResource("mem_roll_call")

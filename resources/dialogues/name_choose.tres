@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/nameless.tres" id="nameless"]
+[ext_resource type="Resource" path="res://resources/dialogues/name_sota.tres" id="n_name_sota"]
+[ext_resource type="Resource" path="res://resources/dialogues/name_genji.tres" id="n_name_genji"]
+[ext_resource type="Resource" path="res://resources/dialogues/name_own.tres" id="n_name_own"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("nameless")])
+voices = PackedInt32Array(0, 0, 0)
+lines = Array[String](["Синие! Нашли! Теперь не смоет.", "Только вот… я забыл, что писать.", "Назовите меня. У вас, верно, много имён в запасе."])
+requires = Array[StringName]([&"quest_name/ink"])
+forbids = Array[StringName]([&"quest_name/done"])
+answers = Array[String](["Сота.", "Гэн.", "Выбери сам."])
+answer_flags = Array[StringName]([&"quest_name/as_sota", &"quest_name/as_gen", &"quest_name/as_own"])
+answer_next = Array[ExtResource("1")]([ExtResource("n_name_sota"), ExtResource("n_name_genji"), ExtResource("n_name_own")])

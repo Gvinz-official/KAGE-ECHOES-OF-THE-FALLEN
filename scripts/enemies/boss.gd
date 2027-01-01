@@ -72,6 +72,11 @@ func _receive_hit(hit: HitInfo) -> HitInfo.Result:
 	return result
 
 
+## Твёрдого босса друзья ранят, но не оглушают.
+func take_help(damage: int, ticks: int) -> void:
+	super(damage, 0 if is_steady() or is_roaring else ticks)
+
+
 ## Запоминает удар и отвечает, не надоел ли он боссу.
 func _reads(hit: HitInfo) -> bool:
 	if state == State.STAGGER or state == State.DEAD or hit.get_fighter() is Echo:

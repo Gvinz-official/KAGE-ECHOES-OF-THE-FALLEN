@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/objects/night_bed.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="a"]
+size = Vector2(72, 40)
+
+[node name="NightBed" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("a")
+
+[node name="Hint" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -80.0
+offset_right = 90.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+text = "Вверх — лечь"
+horizontal_alignment = 1

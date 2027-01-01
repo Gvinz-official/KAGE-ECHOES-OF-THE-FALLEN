@@ -273,6 +273,8 @@ position = Vector2(352, 608)
 frames = ExtResource("fr_bard")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_bard_rest"), ExtResource("d_bard_done"), ExtResource("d_bard_wait"), ExtResource("d_bard_ask")])
 facing = 1
+away_from = &"paper/arrived"
+away_until = &"paper/gone"
 
 [node name="Fans" parent="Objects" instance=ExtResource("weapon_stand")]
 position = Vector2(400, 608)

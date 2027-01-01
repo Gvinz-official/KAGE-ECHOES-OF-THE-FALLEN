@@ -53,6 +53,17 @@ def wooden(horizontal):
     return v
 
 
+def shoji():
+    """Бумажные ширмы в рейках, по бумаге — столбцы письма."""
+    v = .58 + (fbm(H, W, 26, 4) - .5) * .2
+    for x in range(14, W, 7):
+        y = 12
+        while y < 118: n = np.random.randint(2, 7); v[y:y + n, x:x + 2] -= .24; y += n + np.random.randint(2, 5)
+    for x in range(0, W, 40): v[:, x:x + 3] = .2; v[:, x] = .34
+    for y in (44, 88): v[y:y + 3] = .2; v[y] = .34
+    return v
+
+
 def stone():
     v = np.zeros((H, W))
     for r in range(8):
@@ -120,3 +131,4 @@ if __name__ == '__main__':
     wall('wall_ship.png', wooden(True), ((10, 12, 20), (27, 27, 36), (45, 42, 50), (72, 64, 66)), ship_frame, (34, 40, 62, 62), 14)
     wall('wall_tower.png', stone(), ((10, 14, 22), (28, 34, 46), (46, 54, 68), (74, 84, 98)), tower_frame, (70, 34, 92, 88), 11)
     roof()
+    wall('wall_paper.png', shoji(), ((40, 32, 54), (92, 78, 94), (150, 132, 134), (206, 190, 176)), house_frame, (52, 30, 116, 84), 16)

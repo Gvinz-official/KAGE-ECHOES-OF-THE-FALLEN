@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari_named")])
+voices = PackedInt32Array(0, 0)
+lines = Array[String](["А тебе приказали. И ты впервые не послушался. Не смей за это извиняться.", "Здесь рядом ночлег, твои уже там. Пойдём. На сегодня хватит имён."])
+requires = Array[StringName]([&"paper/truth"])
+forbids = Array[StringName]([&"paper/dinner"])

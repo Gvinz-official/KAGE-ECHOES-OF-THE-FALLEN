@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_slam.tres" id="a"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/blank.ogg" id="m"]
+
+[resource]
+script = ExtResource("s")
+id = &"blank_page"
+display_name = "Чистый лист"
+max_health = 940
+poise = 120
+shards = 320
+attack = ExtResource("a")
+stagger_ticks = 64
+parried_ticks = 60
+unique = true
+music = ExtResource("m")
+patrol_speed = 0.0
+sight = Vector2(1200, 500)
+lose_distance = 3000.0
+victory = "Имя вписано"
+knockback_scale = 0.2
+chase_speed = 84.0
+attack_range = 60.0
+attack_cooldown_ticks = 44

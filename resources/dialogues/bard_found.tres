@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+[ext_resource type="Resource" path="res://resources/speakers/bard.tres" id="bard"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("rei"), ExtResource("bard")])
+voices = PackedInt32Array(0, 1, 0, 0)
+lines = Array[String](["Ты играешь. Почему так тихо?", "…", "Струны в чернилах. И рот тоже.", "Не шевелись. Я разрублю строку."])
+forbids = Array[StringName]([&"paper/bard_found"])
+sets = &"paper/bard_found"

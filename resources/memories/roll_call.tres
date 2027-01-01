@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/memory_data.gd" id="data"]
+[ext_resource type="Script" path="res://scripts/story/memory_actor.gd" id="actor"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/scribe_frames.tres" id="s"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/executioner_frames.tres" id="e"]
+
+[sub_resource type="Resource" id="actor_0"]
+script = ExtResource("actor")
+frames = ExtResource("s")
+x = -40.0
+
+[sub_resource type="Resource" id="actor_1"]
+script = ExtResource("actor")
+frames = ExtResource("e")
+x = 38.0
+looks_left = true
+
+[resource]
+script = ExtResource("data")
+title = "Перекличка"
+place = "Бумажный город"
+flag = &"folding_streets/MemoryRoll"
+lines = Array[String](["— Ты помнишь, как их звали?", "— Это твоя работа, Содзю.", "— Моя — записать. Помнить — ничья.", "С того вечера Рэй стал считать сам."])
+actors = Array[ExtResource("actor")]([SubResource("actor_0"), SubResource("actor_1")])

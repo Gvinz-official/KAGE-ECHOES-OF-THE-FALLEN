@@ -4,8 +4,8 @@
 если кадров стало больше, она растёт так, чтобы анимация длилась столько же."""
 import json, os, re, sys
 
-LOOP = {'save', 'bare', 'idle_short', 'walk_short', 'kneel', 'raise', 'drop', 'wag', 'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'glide', 'swim', 'reach'}
-SPEED = {'idle_short': 7, 'walk_short': 13, 'kneel': 5, 'raise': 12, 'save': 14, 'bare': 6, 'hush': 7, 'kneel_down': 14, 'unmask': 9, 'stop': 14, 'drop': 5, 'wag': 10, 'idle': 7, 'walk': 10, 'run': 14, 'cling': 6, 'swim': 9, 'reach': 5, 'rest': 5, 'stagger': 8, 'roar': 10, 'death': 11}
+LOOP = {'hurt', 'idle_smith', 'idle_o_rin', 'idle_bard', 'idle_yukari', 'walk_smith', 'walk_o_rin', 'walk_bard', 'walk_yukari', 'save', 'bare', 'idle_short', 'walk_short', 'kneel', 'raise', 'drop', 'wag', 'idle', 'run', 'walk', 'fall', 'roar', 'stagger', 'cling', 'rest', 'guard', 'glide', 'swim', 'reach'}
+SPEED = {'idle_smith': 7, 'idle_o_rin': 7, 'idle_bard': 7, 'idle_yukari': 7, 'hurt': 6, 'idle_short': 7, 'walk_short': 13, 'kneel': 5, 'raise': 12, 'save': 14, 'bare': 6, 'hush': 7, 'kneel_down': 14, 'unmask': 9, 'stop': 14, 'drop': 5, 'wag': 10, 'idle': 7, 'walk': 10, 'run': 14, 'cling': 6, 'swim': 9, 'reach': 5, 'rest': 5, 'stagger': 8, 'roar': 10, 'death': 11}
 
 
 def old_values(path):

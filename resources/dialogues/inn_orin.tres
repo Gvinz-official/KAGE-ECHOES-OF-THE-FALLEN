@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/o_rin.tres" id="o_rin"]
+[ext_resource type="Resource" path="res://resources/speakers/bard.tres" id="bard"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("o_rin"), ExtResource("bard"), ExtResource("yukari_named")])
+voices = PackedInt32Array(0, 1, 2, 0)
+lines = Array[String](["Садитесь, господин. Рис настоящий, а топили бумагой.", "А я нашла четвёртую струну.", "…У вас всегда так шумно?", "Это мы ещё устали."])
+requires = Array[StringName]([&"paper/truth"])
+forbids = Array[StringName]([&"paper/dinner", &"quest_smith/met"])
+sets = &"paper/dinner"

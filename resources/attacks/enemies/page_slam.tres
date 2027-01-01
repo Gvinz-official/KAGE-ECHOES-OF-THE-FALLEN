@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"page_slam"
+animation = &"slam"
+startup = 40
+active = 5
+recovery = 46
+chain_delay = 46
+damage = 20
+poise_damage = 0
+knockback = Vector2(170, -80)
+hitstop = 8
+shake = 6.0
+concentration_gain = 0
+lunge_speed = 30.0
+hitbox = Rect2(0, -64, 70, 64)

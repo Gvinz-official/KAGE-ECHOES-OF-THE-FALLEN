@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/nameless.tres" id="nameless"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("nameless")])
+voices = PackedInt32Array(0, 0, 0, 0)
+lines = Array[String](["Осторожно, не наступите на меня. То есть на страницу. То есть… неважно.", "Я переписчик. Я вписал сюда четыреста человек, а себя оставил на последнюю строку.", "И тут пошёл дождь.", "Чёрные чернила он смывает. А синие нет. Банка стояла в Домах свитков, под самой крышей."])
+forbids = Array[StringName]([&"quest_name/started"])
+sets = &"quest_name/started"

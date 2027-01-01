@@ -232,7 +232,8 @@ position = Vector2(848, 288)
 frames = ExtResource("fr_smith")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_jin_work"), ExtResource("d_jin_forge")])
 appears_with = &"quest_smith/met"
-never_with = &"part_one/empty"
+away_from = &"part_one/empty"
+away_until = &"paper/gone"
 
 [node name="ScribeDesk" type="Sprite2D" parent="Decor"]
 position = Vector2(482, 255.0)
@@ -266,7 +267,8 @@ frames = ExtResource("fr_lamplighter")
 dialogues = Array[ExtResource("dd")]([ExtResource("d_lamp_dojo")])
 facing = 1
 appears_with = &"quest_lantern/done"
-never_with = &"part_one/empty"
+away_from = &"part_one/empty"
+away_until = &"paper/gone"
 
 [node name="ClueTea" parent="Objects" instance=ExtResource("npc")]
 position = Vector2(228, 288)

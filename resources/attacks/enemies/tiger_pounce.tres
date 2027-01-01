@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tiger_pounce"
+animation = &"pounce"
+startup = 32
+active = 5
+recovery = 34
+chain_delay = 34
+damage = 16
+poise_damage = 0
+knockback = Vector2(160, -60)
+hitstop = 5
+shake = 3.0
+concentration_gain = 0
+lunge_speed = 0.0
+hitbox = Rect2(-20, -40, 56, 40)
+active_until_land = true
+self_velocity_y = -250.0

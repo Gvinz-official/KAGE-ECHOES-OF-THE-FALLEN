@@ -68,6 +68,11 @@ func _show_titles() -> void:
 		return
 	_summary.text = "%s\n%s" % [tr("Воспоминания: %d из %d") % [
 		room_manager.world.count_memories(state), room_manager.world.memories.size()], tr("Спасибо, что прошли этот путь")]
+	# Имя, которое Рэй дал переписчику, не смывает даже конец игры.
+	var names := {&"quest_name/as_sota": "Сота", &"quest_name/as_gen": "Гэн", &"quest_name/as_own": "Хару"}
+	for flag: StringName in names:
+		if state.has_flag(flag) and state.has_flag(&"quest_name/done"):
+			_summary.text += "\n" + tr("Переписал набело: %s") % tr(names[flag] as String)
 
 
 func _process(delta: float) -> void:

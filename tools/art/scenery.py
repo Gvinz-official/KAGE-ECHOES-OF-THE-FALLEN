@@ -124,8 +124,9 @@ def face(theme):
     if theme == 10: return boards(((20, 19, 30), (36, 32, 44), (54, 47, 58), (82, 70, 74)))  # борт корабля
     s = SIZE; b = bayer(s, s); pal, crack = PALS[theme]
     if theme in (0, 4, 7, 11): edge, own = bricks((10, 11, 12, 13, 15), (13, 27)) if theme != 7 else bricks((16, 16, 20), (26, 44))
+    elif theme == 13: edge, own = bricks((7, 6, 9, 7, 8), (46, 90))  # стопки листов
     else: edge, own = stones({2: 40, 3: 46, 5: 36, 6: 38, 8: 30, 9: 42, 12: 40}[theme])
-    out, height, seam = masonry(edge, own, pal, crack, 5 if theme != 7 else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7, 12: 1.4}[theme])
+    out, height, seam = masonry(edge, own, pal, crack, 5 if theme not in (7, 13) else 3, {0: 1, 2: 1.2, 3: 1, 4: .8, 5: 1.3, 6: 1, 7: .45, 8: 1.5, 9: 1.2, 11: .7, 12: 1.4, 13: .5}[theme])
     big = fbm(s, s, 24, 3); lit = slope(height, -1) > .1
     def spill(where, colors, soft=.2):
         """Пятно поверх камня: мох, снег, копоть; рельеф под ним виден."""
@@ -153,6 +154,12 @@ def face(theme):
     elif theme == 7:
         gold = (edge > 3.4) & (edge < 5.2) & (np.random.rand(own.max() + 1)[own] > .7); out[gold] = (92, 58, 48); out[gold & lit] = (156, 108, 66)
         spill(big - .84, [(11, 8, 17), (20, 14, 28), (30, 21, 38)])
+    elif theme == 13:  # строки туши и тёмные потёки
+        for _ in range(16):
+            x, y = random.randrange(s), random.randrange(s)
+            for q in range(random.randint(8, 26)):
+                if random.random() < .7: out[(y + q) % s, [x % s, (x + 1) % s]] = (48, 38, 72)
+        spill(big - .8, [(28, 22, 48), (44, 36, 70), (66, 56, 98)])
     elif theme == 12: spill(big - .7, [(44, 78, 52), (76, 116, 62), (128, 164, 82)])  # тёплая земля и трава
     elif theme == 11: spill(big - .76, [(52, 72, 66), (84, 108, 82), (128, 150, 104)])  # тёплый камень и мох
     elif theme == 9:  # мокрый камень: водоросли, соль, ракушки в швах
@@ -181,13 +188,14 @@ PALS = [  # тона камня от тени к свету и цвет шва
     None,
     ([(40, 38, 56), (62, 58, 76), (88, 82, 96), (120, 110, 116), (160, 146, 140)], (28, 26, 42)),
     ([(46, 34, 40), (72, 54, 52), (102, 78, 64), (136, 106, 80), (176, 142, 102)], (34, 26, 36)),
+    ([(74, 64, 84), (108, 96, 110), (146, 132, 136), (184, 170, 164), (222, 210, 196)], (40, 32, 58)),
 ]
 
 
 def blade(theme, kind):
     """Тёмная трава и камни ПЕРЕД героем: низкие, чтобы не прятать ноги целиком."""
     im = Image.new('RGBA', (T, T)); d = ImageDraw.Draw(im); th = THEMES[theme]; dark = tuple(int(c * .55) for c in th['top'][0]); mid = tuple(int(c * .8) for c in th['top'][1])
-    if theme in (0, 2, 3, 6, 8, 9, 11, 12):
+    if theme in (0, 2, 3, 6, 8, 9, 11, 12, 13):
         for _ in range(7 + kind * 3):
             x, h, b = random.randint(0, 15), random.randint(2, 6), random.choice([-2, -1, 1, 2])
             d.line([x, 15, x + b // 2, 15 - h // 2, x + b, 15 - h], fill=random.choice([dark, dark, mid]))
@@ -821,7 +829,27 @@ def hills():
     terraces('burning_near.png', 237, 196, 30, [(26, 16, 28), (46, 24, 34), (82, 36, 38), (156, 66, 44)], (22, 14, 26), [(3, 1.6, .8), (7, .2, .35)], 15)
 
 
-ALL = [hills, open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
+def paper_city():
+    """Бумажный город: вечер цвета туши, башни из свитков, дома, сложенные из писем."""
+    heaven('paper_sky.png', 341, [(34, 28, 58), (58, 48, 84), (98, 82, 110), (152, 128, 136), (206, 180, 166)], (250, 96, 30, [(214, 196, 190), (236, 222, 210), (250, 240, 228), (255, 250, 240)]), (236, 206, 190), dict(y=110, h=130, cut=.46, pal=[(40, 32, 62), (68, 56, 88), (106, 90, 116), (160, 138, 144), (214, 190, 178)]), 20, craters=False)
+    for name, sd, n, base, k, tone, haze, fade in (('paper_far', 342, 15, 250, .8, .62, (120, 102, 124), (110, 300, .9)), ('paper_mid', 343, 9, 274, 1.25, .8, (84, 70, 100), (160, 300, .85))):
+        seed(sd); s = Sheet(960, 300); c = lambda r, g, b: (int(r * tone), int(g * tone), int(b * tone)); body = [c(150, 134, 142), c(182, 166, 166), c(216, 200, 190)]; ink = c(70, 58, 96)
+        for i in range(n):  # стоячие свитки: торец кругом, столбцы письма
+            x = (i + random.uniform(.2, .8)) * 960 / n; w = random.uniform(15, 24) * k; h = random.uniform(70, 170) * k; top = base - h
+            s.rect(x - w, top, x + w, 300, body[1]); s.rect(x - w, top, x - w + 4 * k, 300, body[0]); s.rect(x + w - 5 * k, top, x + w, 300, body[2])
+            for q in range(3): r = (1 - q * .3) * w; s.d.ellipse([x - r + s.m, top - r * .34, x + r + s.m, top + r * .34], fill=body[2 - q], outline=ink)
+            for t in range(int(-w + 7 * k), int(w - 6 * k), int(5 * k)):
+                y = top + 12 * k
+                while y < 300: l = random.uniform(2, 7) * k; s.line([(x + t, y), (x + t, y + l)], ink, max(1, int(k))); y += l + 3 * k
+            if random.random() < .7: y = top + random.uniform(.2, .5) * h; s.light(x - 4 * k, y, x + 4 * k, y + 9 * k, (255, 206, 140), 200)
+            if i % 2: s.line([(x + w, top + 20 * k), (x + w + 70 * k, top + 34 * k)], ink); [s.poly([(x + w + (10 + j * 13) * k, top + (22 + j * 3) * k), (x + w + (18 + j * 13) * k, top + (23 + j * 3) * k), (x + w + (14 + j * 13) * k, top + (35 + j * 3) * k)], body[2]) for j in range(4)]
+        s.finish(name + '.png', haze, fade, c(255, 240, 224), .5, glow=.5)
+    seed(344); s = Sheet(960, 300); p = dict(wall=[(112, 98, 112), (146, 130, 136), (184, 168, 160)], roof=[(92, 34, 52), (130, 50, 62), (170, 78, 78), (224, 150, 128)], beam=[(60, 40, 60), (104, 70, 82)], lit=[(255, 214, 150)], paper=(206, 192, 180), ground=(46, 38, 66)); yard(s, 270, p, 300)
+    for i, x in enumerate((70, 250, 470, 640, 850)): house(s, x, 272, 92 + i % 3 * 20, 1 + i % 3, p, 1.0, .45)
+    s.finish('paper_near.png', (54, 44, 76), (190, 300, .75), (255, 226, 206), .45, glow=.6)
+
+
+ALL = [paper_city, hills, open_sea, asagiri, harbor, fields, tiles, ash_sky, village, clouds, fog, rays, forest, city, under, snow, empire, last_heart, inside]
 if __name__ == '__main__':
     wanted = sys.argv[1:]
     for f in ALL:

@@ -1083,7 +1083,8 @@ def orin():
     idle = P(lean=4, arm=(74, -8), off=(80, 4), blade=0, bob=.4, wind=.2, back=(-2, 0), front=(3, 0))
     wait = P(lean=8, head=14, arm=(70, -30), off=(76, -24), blade=0, bob=.6, wind=.1, shut=True, back=(-2, 0), front=(3, 0))
     bow = P(lean=34, head=18, arm=(76, 60), off=(80, 64), blade=0, bob=1.6, wind=.2, shut=True, back=(-3, 0), front=(3, 0))
-    return rows_for(ORIN, [('idle', breathe(idle, 8, .7, 0)), ('rest', breathe(wait, 8, .5, 0)), ('bow', keys([idle, bow, bow, idle], 12))])
+    return rows_for(ORIN, [('idle', breathe(idle, 8, .7, 0)), ('rest', breathe(wait, 8, .5, 0)), ('bow', keys([idle, bow, bow, idle], 12)),
+      ('throw', strike(idle, P(lean=-14, arm=(-130, -150), off=(60, 20), blade=0, bob=1, wind=1, **STEP), P(lean=20, arm=(-10, 0), off=(110, 90), blade=0, bob=1.6, wind=4, head=-8, **WIDE), P(lean=14, arm=(50, 40), off=(96, 70), blade=0, bob=1, wind=1.6, **STEP)))])
 
 
 def smith_head(k):  # седая грива, повязка на лбу, опалённая борода
@@ -1700,7 +1701,7 @@ BARD = farmer(((70, 28, 50), (156, 74, 96), (212, 132, 138)), 'top', sash=((74, 
 def bard():
     sit = P(lean=12, head=10, arm=(50, -6), off=(80, 20), blade=0, bob=8.6, back=(-7, 0), front=(9, 0))
     play = [{**sit, 'arm': (50 + math.sin(i / 8 * 2 * math.pi) * 14, -6 + math.sin(i / 8 * 4 * math.pi) * 16), 'phase': i * .8, 'head': 10 + math.sin(i / 8 * 2 * math.pi) * 5} for i in range(8)]
-    return rows_for(BARD, [('idle', breathe(sit, 8, .4, 0)), ('rest', play), ('bow', keys([sit, {**sit, 'lean': 34, 'head': 20}, {**sit, 'lean': 34, 'head': 20}, sit], 12))])
+    return rows_for(BARD, [('idle', breathe(sit, 8, .4, 0)), ('rest', play), ('bow', keys([sit, {**sit, 'lean': 34, 'head': 20}, {**sit, 'lean': 34, 'head': 20}, sit], 12))]) + rows_for(dict(BARD, front=[biwa, strings]), [('song', strike(P(lean=8, arm=(50, -6), off=(80, 20), blade=0, bob=1), P(lean=-8, arm=(-40, -70), off=(80, 20), blade=0, bob=.6, head=-8, ring=4, **STEP), P(lean=14, arm=(70, 30), off=(80, 20), blade=0, bob=2, head=12, ring=15, **WIDE), P(lean=10, arm=(56, 0), off=(80, 20), blade=0, bob=1.4, ring=22, **STEP)))])
 
 
 TERU = farmer(((62, 74, 112), (146, 170, 214), (214, 230, 250)), 'top', sash=((90, 40, 60), (206, 96, 112)), hair=((24, 26, 48), (66, 74, 116), (128, 142, 186)), scale=.72, width=7.8, leg=7.0, torso=8.0, body=[], rim=(190, 220, 255), rim_power=.5)
@@ -2106,7 +2107,103 @@ def well_girl():
     return peasant(WELL_GIRL) + rows_for(st, [('hush', keys([sit, {**hush, 'hush': False}], 4) + [hush] * 4)])
 
 
-SHEETS = (('o_sei', osei, 192, 112), ('paper_guest', paper_guest, W, H), ('paper_crane', paper_crane, 80, 80), ('echo_hush', echo_hush, 96, 80), ('mask_truth', mask_truth, 128, 80),
+# --- Бумажный город -----------------------------------------------------------------
+
+NAMELESS = farmer(((88, 82, 100), (182, 174, 184), (236, 230, 228)), 'band', sash=((20, 18, 40), (56, 48, 84)), hair=((24, 20, 34), (62, 54, 78), (122, 110, 138)), width=7.0, body=[long_robe((150, 140, 156), None)], face=[brush_ear], rim=(210, 214, 255))
+NAMELESS['mat']['robe'] = ramp((88, 82, 100), (182, 174, 184), (236, 230, 228)); NAMELESS['mat']['skin'] = ramp((132, 104, 108), (226, 196, 182), (250, 230, 214))
+
+
+def blank_face(k):  # гладкий лист вместо лица: черт нет, только сгиб
+    c, s, h, u, f = k['c'], k['s'], k['head'], k['up'], k['side']; pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.poly([pt(-.9, 3.6), pt(2.4, 3.9), pt(4.3, .6), pt(3.4, -3.6), pt(.4, -4.4), pt(-1.2, -1.2)], PAPER, base=2, folds=[(pt(1.6, 3.6), pt(2.2, -3.8), 0)])
+
+
+def with_blank(style):  # знакомый человек, но без лица
+    return dict(style, face=style['face'] + [blank_face], rim=(214, 226, 255), rim_power=.5)
+
+
+def blank_head(k):  # голова самого листа: угол к углу, по краю подтёк туши
+    c, s, h, u, f = k['c'], k['s'], k['head'], k['up'], k['side']; pt = lambda a, b: ang(ang(h, f, a * s), u, b * s)
+    c.poly([pt(-4.4, .4), pt(-.4, 6.2), pt(4.8, 1.0), pt(2.8, -4.8), pt(-2.4, -4.6)], PAPER, base=2, folds=[(pt(-.4, 6.2), pt(.6, -4.8), 0), (pt(-4.4, .4), pt(4.8, 1.0), 1)])
+    for i, d in enumerate((-2.6, -.4, 1.8)): a = pt(d, -4.0); c.capsule(a, ang(a, 90, (2.6 + math.sin(k['P']['phase'] + i * 2) * 1.2) * s), .8 * s, .4 * s, INK)
+
+
+def blank_sheets(k):  # тело — листы, сложенные друг на друга, между ними тушь
+    c, s, P_ = k['c'], k['s'], k['P']; a, b, f, w = k['chest'], k['hip'], k['side'], k['w']
+    for i in range(5):
+        q = mix(a, b, .1 + i * .24); d = (i % 2 * 2 - 1) * (1.2 + math.sin(P_['phase'] + i) * .5) * s
+        c.poly([ang(ang(q, f, -w * .62), 0, d), ang(ang(q, f, w * .6), 0, d), ang(ang(q, 90, 4.0 * s), f, w * .74), ang(ang(q, 90, 3.4 * s), f, -w * .8)], PAPER, base=2 if i % 2 else 1, folds=[(ang(q, f, -w * .5), ang(ang(q, 90, 3 * s), f, w * .5), 0)])
+        c.line(ang(q, f, -w * .5), ang(q, f, w * .46), (70, 60, 110))
+
+
+BLANK = dict(GUEST_P, scale=1.16, width=9.4, body=[blank_sheets], face=[blank_head], rim=(206, 214, 255), rim_power=.6)
+
+
+def strings(k):  # струны звенят кольцами
+    if not k['P'].get('ring'): return
+    c, q = k['c'], mix(k['hand_f'], k['hand_b'], .5); r = k['P']['ring'] * k['s']
+    for i in range(18): c.dot(ang(q, i * 20, r), (186, 208, 255))
+
+
+def blank_page():
+    """Чистый лист: стоит сложенным листом, а бьёт в облике тех, кого Рэй вернул."""
+    size, foot = (144, 88), (72, 87); out = []; sm, orn, brd, yuk = with_blank(SMITH), with_blank(ORIN), with_blank(dict(BARD, front=[biwa, strings])), with_blank(YUKARI)
+    idle = P(lean=5, arm=(92, 70), off=(104, 84), blade=0, bob=1, wind=.8, back=(-4, 0), front=(4, 0)); claw = lambda **k: P(blade=0, **k)
+    out += rows_for(BLANK, [('idle', breathe(idle, 8, 1.4, 0)), ('walk', walk_of(P(lean=12, head=4, arm=(86, 60), off=(98, 70), blade=0, bob=1.2, wind=2), 12, 6, 3.6, 12)),
+      ('swap', strike(idle, claw(lean=-6, arm=(-30, -60), off=(-150, -120), bob=.4, wind=3, **WIDE), claw(lean=0, arm=(-70, -80), off=(-110, -100), bob=-1, wind=6, **WIDE), claw(lean=6, arm=(60, 30), off=(70, 40), bob=1, wind=2, **STEP))),
+      ('roar', [claw(lean=-12 - i % 2 * 3, head=-10, arm=(-20, -50), off=(-160, -130), bob=.2, wind=6 + i % 2, phase=i * 1.7, **WIDE) for i in range(4)]),
+      ('hurt', breathe(claw(lean=30, head=20, arm=(96, 96), off=(70, 60), bob=5, wind=.6, **WIDE), 8, 1.2, 1)),
+      ('stagger', keys([claw(lean=-26, head=18, arm=(130, 100), off=(10, -30), bob=2, wind=-3, **STEP), claw(lean=-14, head=18, arm=(110, 90), off=(60, 40), bob=4, back=(-10, 0), front=(5, 0))], 3)),
+      ('death', fall_down(claw(lean=-20, arm=(120, 90), bob=2, **STEP)))], size, foot)
+    for name, st, pose in (('smith', sm, P(lean=12, arm=(84, 60), off=(100, 60), blade=70, bob=1.2, back=(-5, 0), front=(5, 0))), ('o_rin', orn, P(lean=5, arm=(74, -8), off=(80, 4), blade=0, bob=.6, wind=.6, back=(-3, 0), front=(3, 0))),
+                           ('bard', brd, P(lean=8, arm=(50, -6), off=(80, 20), blade=0, bob=1, wind=.6, back=(-4, 0), front=(4, 0))), ('yukari', yuk, P(lean=8, arm=(66, 20), off=(118, 60), blade=30, bob=1.6, wind=1.4, **STEP))):
+        out += rows_for(st, [('idle_' + name, breathe(pose, 8, .9, 1)), ('walk_' + name, walk_of({**pose, 'lean': pose['lean'] + 6, 'wind': 2}, 12, 5.5, 3, 10))], size, foot)
+    si = P(lean=12, arm=(84, 60), off=(100, 60), blade=70, bob=1.2, back=(-5, 0), front=(5, 0))
+    out += rows_for(sm, [('slam', strike(si, P(lean=-16, arm=(-116, -104), off=(-90, -100), blade=-146, bob=1, head=10, **WIDE), P(lean=38, arm=(32, 28), off=(40, 36), blade=34, bob=6, wind=4, head=-12, **WIDE), P(lean=32, arm=(50, 40), off=(56, 46), blade=50, bob=5, wind=1, **WIDE)))], size, foot)
+    oi = P(lean=5, arm=(74, -8), off=(80, 4), blade=0, bob=.6, wind=.6)
+    out += rows_for(orn, [('throw', strike(oi, P(lean=-14, arm=(-130, -150), off=(60, 20), blade=0, bob=1, wind=1, **STEP), P(lean=20, arm=(-10, 0), off=(110, 90), blade=0, bob=1.6, wind=4, head=-8, **WIDE), P(lean=14, arm=(50, 40), off=(96, 70), blade=0, bob=1, wind=1.6, **STEP)))], size, foot)
+    bi = P(lean=8, arm=(50, -6), off=(80, 20), blade=0, bob=1)
+    out += rows_for(brd, [('song', strike(bi, P(lean=-8, arm=(-40, -70), off=(80, 20), blade=0, bob=.6, head=-8, wind=1, ring=4, **STEP), P(lean=14, arm=(70, 30), off=(80, 20), blade=0, bob=2, head=12, wind=5, ring=15, **WIDE), P(lean=10, arm=(56, 0), off=(80, 20), blade=0, bob=1.4, wind=2, ring=22, **STEP)))], size, foot)
+    yi = P(lean=8, arm=(66, 20), off=(118, 60), blade=30, bob=1.6, wind=1.4, **STEP)
+    out += rows_for(yuk, [('slash', strike(yi, P(lean=-12, arm=(-130, -150), blade=-170, two=True, bob=1.4, wind=1, **STEP), P(lean=28, arm=(16, 10), blade=14, two=True, bob=4, wind=6, head=-10, **WIDE), P(lean=22, arm=(70, 80), blade=84, two=True, bob=3.4, wind=2, **WIDE))),
+      ('slash_up', strike(P(lean=22, arm=(70, 80), blade=84, two=True, bob=3.4, **WIDE), P(lean=26, arm=(120, 130), blade=140, two=True, bob=4, wind=1, **WIDE), P(lean=0, arm=(-30, -40), blade=-36, two=True, bob=.6, wind=6, **WIDE), P(lean=-6, arm=(-80, -96), blade=-104, two=True, bob=.4, wind=2, **STEP)))], size, foot)
+    return out
+
+
+def paper_tiger():
+    """Тигр-оригами: широкие сгибы вместо мышц, полосы — строчки туши."""
+    W2, H2, GY = 112, 72, 71; SH = ramp((118, 108, 122), (202, 192, 190), (244, 238, 228)); DK = ramp((92, 84, 104), (164, 154, 164), (214, 204, 206))
+    def beast(x=0.0, y=0.0, tilt=0.0, head=0.0, legs=(0, 0, 0, 0), tail=0.0, jaw=0.0, flat=0.0):
+        c = Canvas(W2, H2); o = (54 + x, GY - 25 + y + flat * 16); pt = lambda a, b: ang(ang(o, tilt, a), tilt - 90, b * (1 - flat * .5))
+        def leg(a, d, mat, sh):
+            hip = pt(a, -2); knee = ang(hip, 90 + d * .6, 11); foot = ang(knee, 90 + d - (8 if a < 0 else -4), 13); foot = (foot[0], min(foot[1], GY - 1.0))
+            c.poly([ang(hip, 0, -6), ang(hip, 0, 6), ang(knee, 0, 3), ang(foot, 0, 5), ang(foot, 180, 2.4), ang(knee, 180, 3.4)], mat, base=sh, folds=[(hip, foot, 0)])
+        leg(-17, legs[0], DK, 0); leg(17, legs[1], DK, 0)
+        t0 = pt(-25, 6); t1 = ang(t0, 205 + tail, 14); t2 = ang(t1, 250 + tail * 1.6, 12); c.poly([ang(t0, 90, 3), ang(t0, -90, 3), t1], SH, base=1); c.poly([ang(t1, 40, 3), ang(t1, 220, 3), t2], PAPER, base=2); c.line(mix(t0, t1, .5), mix(t0, t1, .8), (60, 50, 90), width=2)
+        c.poly([pt(-27, 5), pt(-12, 13), pt(6, 10), pt(-6, -8), pt(-22, -7)], PAPER, base=1, folds=[(pt(-12, 13), pt(-22, -7), 0)]); c.poly([pt(-12, 13), pt(20, 15), pt(27, 3), pt(14, -9), pt(-6, -8)], PAPER, base=2, folds=[(pt(4, 12), pt(14, -9), 1), (pt(-12, 13), pt(-6, -8), 0)])
+        for a in (-19, -12, -4, 4, 11): c.poly([pt(a, 11.5), pt(a + 3, 11.8), pt(a + .4, 1.5)], INK, base=1)
+        leg(-14, legs[2], PAPER, 2); leg(20, legs[3], PAPER, 2)
+        h = ang(pt(27, 10), tilt + head, 5); q = lambda a, b: ang(ang(h, tilt + head, a), tilt + head - 90, b)
+        c.poly([q(-7, 8), q(-9, 14), q(-2, 9)], SH, base=1); c.poly([q(1, 8.4), q(2, 15), q(6, 7)], PAPER, base=2)
+        c.poly([q(0, -5 - jaw * .4), q(12, -4 - jaw), q(6, -8 - jaw)], SH, base=1)
+        c.poly([q(-9, 2), q(-5, 9), q(6, 8.4), q(15, 0), q(10, -5), q(-3, -6)], PAPER, base=2, folds=[(q(6, 8.4), q(-3, -6), 0), (q(6, 8.4), q(10, -5), 1)])
+        if jaw > 2: c.line(q(3, -5.4), q(11, -5.4), (30, 22, 50), width=2)
+        c.line(q(5.4, 3.2), q(9, 2.0), (226, 62, 62), width=2, glow=True); c.line(q(-4, 7), q(-2, 2), (60, 50, 90), width=2); c.line(q(0, 8), q(1, 4), (60, 50, 90), width=2); c.dot(q(14, -.4), (60, 50, 90), glow=False)
+        return c.finish((214, 226, 255), .5)
+    sn = lambda i, n, f=0.0: math.sin(i / n * 2 * math.pi + f); out = []
+    out.append(('idle', [beast(y=sn(i, 8) * .8, head=sn(i, 8, 1) * 3, tail=sn(i, 8) * 14, legs=(4, -4, -4, 4)) for i in range(8)]))
+    out.append(('walk', [beast(y=abs(sn(i, 12)) * -1.6, head=sn(i, 12) * 3, tail=sn(i, 12) * 18, legs=(sn(i, 12) * 30, sn(i, 12, 3.14) * 30, sn(i, 12, 3.6) * 30, sn(i, 12, .4) * 30)) for i in range(12)]))
+    low = dict(y=8, tilt=-6, head=8, legs=(34, -36, 30, -34), jaw=1); fly = dict(y=-10, tilt=-10, head=6, legs=(54, -58, 60, -66), jaw=7, tail=-20); land = dict(y=5, tilt=12, head=-10, legs=(20, -26, 14, -30), jaw=3)
+    out.append(('pounce', [beast(**{**low, 'y': 3 + i * 1.8, 'tail': i * 8}) for i in range(4)] + [beast(**{**fly, 'y': -6 - i * 1.5, 'tilt': -14 + i * 6}) for i in range(4)] + [beast(**{**land, 'y': 6 - i * 1.6, 'tilt': 12 - i * 3}) for i in range(4)]))
+    rear = dict(y=-3, tilt=-28, head=6, legs=(4, -60, 0, -84), jaw=3); swipe = dict(y=3, tilt=8, head=-4, legs=(12, -20, 8, -46), jaw=6)
+    out.append(('claw', [beast(**{**rear, 'tilt': -8 - i * 7}) for i in range(4)] + [beast(**{**swipe, 'x': i * 1.0}) for i in range(4)] + [beast(**{**swipe, 'tilt': 8 - i * 2, 'jaw': 2}) for i in range(4)]))
+    out.append(('stagger', [beast(y=2, tilt=-16, head=-24, legs=(20, 20, 24, 26), x=-3), beast(y=4, tilt=-10, head=-20, legs=(16, 14, 18, 20), x=-2), beast(y=3, tilt=-4, head=-8, legs=(8, 4, 8, 8))]))
+    out.append(('death', [beast(y=min(i * 2.0, 8), tilt=-10 + i * 2, head=-20 - i * 4, legs=(30 + i * 7, -30 - i * 7, 34 + i * 7, -34 - i * 7), flat=i / 7) for i in range(8)]))
+    return out
+
+
+SHEETS = (('nameless', lambda: peasant(NAMELESS), W, H), ('blank_page', blank_page, 144, 88), ('paper_tiger', paper_tiger, 112, 72),
+    ('o_sei', osei, 192, 112), ('paper_guest', paper_guest, W, H), ('paper_crane', paper_crane, 80, 80), ('echo_hush', echo_hush, 96, 80), ('mask_truth', mask_truth, 128, 80),
     ('pilgrim_man', pilgrim(PILGRIM_M), W, H), ('pilgrim_woman', pilgrim(PILGRIM_W), W, H), ('pilgrim_old', pilgrim(PILGRIM_O), W, H), ('well_girl', well_girl, W, H),
     ('rei_kanabo', rei_kanabo, 144, 96), ('hayao', hayao, 144, 96), ('avenger', avenger, W, H), ('miharu', tea_lady(MIHARU), W, H), ('sayo', tea_lady(SAYO), W, H), ('kiku', lambda: peasant(KIKU), W, H), ('boy', lambda: peasant(BOY), W, H),
     ('tami_son', lambda: peasant(TAMI_SON), W, H), ('fisher', lambda: peasant(FISHER), W, H), ('trader', lambda: peasant(TRADER), W, H), ('yukari_bare', yukari_eats, W, H), ('dog', dog, 64, 48),

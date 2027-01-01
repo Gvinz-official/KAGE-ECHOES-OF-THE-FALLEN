@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/blank_page.gd" id="script"]
+[ext_resource type="Resource" path="res://resources/enemies/blank_page.tres" id="data"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/attack_runner.gd" id="runner"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/blank_page_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/enemies/blank_page_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/combat/slash_visual.gd" id="slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_slam.tres" id="page_slam"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_throw.tres" id="page_throw"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_song.tres" id="page_song"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_slash.tres" id="page_slash"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_slash_up.tres" id="page_slash_up"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/page_burst.tres" id="page_burst"]
+[ext_resource type="PackedScene" path="res://scenes/combat/shockwave.tscn" id="wave"]
+[ext_resource type="PackedScene" path="res://scenes/combat/fire_lantern.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://scenes/combat/page_ring.tscn" id="ring"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/smith_frames.tres" id="f_smith"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/o_rin_frames.tres" id="f_orin"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/bard_frames.tres" id="f_bard"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/yukari_bare_frames.tres" id="f_yukari"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(20, 42)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(26, 48)
+
+[node name="BlankPage" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 64
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("script")
+slam = ExtResource("page_slam")
+throw = ExtResource("page_throw")
+song = ExtResource("page_song")
+slash = ExtResource("page_slash")
+slash_up = ExtResource("page_slash_up")
+burst = ExtResource("page_burst")
+wave_scene = ExtResource("wave")
+lantern_scene = ExtResource("lantern")
+ring_scene = ExtResource("ring")
+smith_frames = ExtResource("f_smith")
+orin_frames = ExtResource("f_orin")
+bard_frames = ExtResource("f_bard")
+yukari_frames = ExtResource("f_yukari")
+data = ExtResource("data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -21)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -24)
+shape = SubResource("hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="AttackRunner" type="Node" parent="."]
+script = ExtResource("runner")
+target_mask = 16
+
+[node name="Visual" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("enemy")]
+position = Vector2(0, -44)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+script = ExtResource("visual")
+enemy = NodePath("..")
+show_bar = false
+
+[node name="SlashVisual" type="Node2D" parent="." node_paths=PackedStringArray("runner")]
+script = ExtResource("slash")
+runner = NodePath("../AttackRunner")
+color_light = Color(0.85, 0.88, 1, 1)
+color_heavy = Color(0.6, 0.6, 1, 1)

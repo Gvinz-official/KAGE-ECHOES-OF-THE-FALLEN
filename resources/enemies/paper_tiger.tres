@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="s"]
+[ext_resource type="Resource" path="res://resources/attacks/enemies/tiger_claw.tres" id="a"]
+
+[resource]
+script = ExtResource("s")
+id = &"paper_tiger"
+display_name = "Бумажный тигр"
+max_health = 112
+poise = 46
+shards = 22
+attack = ExtResource("a")
+patrol_speed = 30.0
+chase_speed = 92.0
+sight = Vector2(230, 90)
+lose_distance = 360.0
+attack_range = 48.0
+attack_cooldown_ticks = 52

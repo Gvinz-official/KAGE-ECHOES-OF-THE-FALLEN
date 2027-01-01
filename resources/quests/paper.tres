@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"paper"
+title = "Вернуть своих"
+giver = "Юкари, Дорога писем"
+flags = Array[StringName]([&"paper/arrived", &"paper/bard_told", &"paper/pair_told", &"blank_hall/BlankPage", &"paper/truth", &"paper/gone"])
+steps = Array[String](["Друзей из додзё записали в строки Бумажного города. Найти первую: где-то над Двором оригами.", "О-Рин держат в Доме одной строки. Дорога туда — через Дома свитков.", "Друзья свободны, но город проснулся. Бежать по Складным улицам.", "Чистый лист получил своё имя. Дальше — Архив имён, там ждёт Юкари.", "Круг не замкнулся из-за пустого клинка. Отдохнуть со всеми в Ночлеге.", "Юкари ушла к Писарю одна, чтобы стать тысячной. Дорога за ней ещё не просохла."])

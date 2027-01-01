@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/yukari_named.tres" id="yukari_named"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("yukari_named"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1, 0, 1)
+lines = Array[String](["Вот он. Последний круг: тысяча строк.", "Одна пустая. Это мой последний клинок. Я сдал его и промолчал.", "Круг не замкнулся. Мёртвые не ушли и не вернулись. Так всё и застряло.", "Значит, всё это… из-за меня.", "Из-за меня. Это же я была в колодце.", "Тебе было семь."])
+requires = Array[StringName]([&"blank_hall/BlankPage"])
+forbids = Array[StringName]([&"paper/truth"])
+sets = &"paper/truth"

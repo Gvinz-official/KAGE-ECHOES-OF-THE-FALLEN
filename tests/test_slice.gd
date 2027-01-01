@@ -37,7 +37,8 @@ func test_every_enemy_attack_has_telegraph() -> void:
 				&"widow_fan_back", &"widow_needle", &"widow_needle_returned", &"lantern_hit", &"lantern_fire", &"crystal_fall",
 				&"novice_riposte", &"mirror_slash_up", &"mirror_riposte", &"executioner_riposte", &"guard_slash_up", &"palace_arrow", &"palace_arrow_returned", &"emperor_sweep_back", &"keeper_sweep_back", &"host_spin_up", &"rail_splinters",
 				&"mask_slash_up", &"mask_riposte", &"reaper_slash_up", &"crow_hit", &"crow_hit_returned",
-				&"harpoon_hit", &"harpoon_hit_returned", &"drowned_claw", &"rain_slash_up", &"rain_riposte", &"rain_last", &"ink_burn", &"hunter_knife", &"hunter_knife_returned", &"paper_charm", &"paper_charm_returned", &"hill_slash_up", &"hill_riposte"]:
+				&"harpoon_hit", &"harpoon_hit_returned", &"drowned_claw", &"rain_slash_up", &"rain_riposte", &"rain_last", &"ink_burn", &"hunter_knife", &"hunter_knife_returned", &"paper_charm", &"paper_charm_returned", &"hill_slash_up", &"hill_riposte",
+				&"page_ring", &"page_ring_returned"]:
 			continue
 		_check(attack.startup >= 20, "%s: замах слишком короткий" % attack.id)
 

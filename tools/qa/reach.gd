@@ -197,6 +197,9 @@ func _prepare(room: Room, closed: bool) -> bool:
 			for i in count + 1:
 				_add_platform(room, lift.position + lift.travel * (float(i) / count))
 			node.free()
+		elif node is PaperPiece:
+			_add_platform(room, node.position + Vector2((node as PaperPiece).width * 0.5, 0.0), (node as PaperPiece).width)
+			node.free()
 		elif node is WaterWheel:
 			var wheel := node as WaterWheel
 			for i in 12:
@@ -229,12 +232,12 @@ func _prepare(room: Room, closed: bool) -> bool:
 	return has_barriers
 
 
-func _add_platform(room: Room, point: Vector2) -> void:
+func _add_platform(room: Room, point: Vector2, width: float = 64.0) -> void:
 	var body := StaticBody2D.new()
 	body.collision_layer = 2
 	var shape := CollisionShape2D.new()
 	var box := RectangleShape2D.new()
-	box.size = Vector2(64, 6)
+	box.size = Vector2(width, 6)
 	shape.shape = box
 	shape.one_way_collision = true
 	shape.position = Vector2(0, 3)

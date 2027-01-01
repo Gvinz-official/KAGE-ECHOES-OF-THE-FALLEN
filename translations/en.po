@@ -4285,9 +4285,6 @@ msgstr "This seat is taken. He only stepped out for a moment."
 msgid "Самый высокий холм. Отсюда звали тех, кто не слышит."
 msgstr "The highest hill. From here they called to those who could not hear."
 
-msgid "Дальше дорога выложена чужими письмами. Она ещё не дописана."
-msgstr "Beyond here the road is paved with other people's letters. It isn't finished yet."
-
 msgid "Бумажный журавль"
 msgstr "Paper Crane"
 
@@ -4296,3 +4293,501 @@ msgstr "Paper Guest"
 
 msgid "{jump} в воздухе и держать"
 msgstr "{jump} in the air and hold"
+
+msgid "Безымянный"
+msgstr "The Nameless"
+
+msgid "Бумажный город. Его построил не плотник. Его написал Содзю."
+msgstr "The Paper City. No carpenter built it. Sozu wrote it."
+
+msgid "Где люди?"
+msgstr "Where are the people?"
+
+msgid "В строках. Кого он записал, тот выйти не может. Твои из додзё тоже тут."
+msgstr "Inside the lines. Whoever he writes down can't get out. Your friends from the dojo are here too."
+
+msgid "Пойдёт чёрный дождь — бумага пропадёт из-под ног. Жди: город дописывает сам себя."
+msgstr "When the black rain falls, the paper vanishes under your feet. Wait. The city rewrites itself."
+
+msgid "А что пропало совсем, вернёт имя. Тут всё держится на именах."
+msgstr "And what is gone for good, a name will bring back. Everything here hangs on names."
+
+msgid "Иди вперёд. Я поищу, где он хранит списки."
+msgstr "Go on ahead. I'll look for the place where he keeps his lists."
+
+msgid "Ты играешь. Почему так тихо?"
+msgstr "You're playing. Why is it so quiet?"
+
+msgid "Струны в чернилах. И рот тоже."
+msgstr "The strings are covered in ink. So is her mouth."
+
+msgid "Не шевелись. Я разрублю строку."
+msgstr "Hold still. I'll cut the line."
+
+msgid "…слышно? Меня слышно!"
+msgstr "…can you hear that? You can hear me!"
+
+msgid "Три дня я играла, и ни звука. Для музыканта хуже не придумаешь."
+msgstr "Three days I played without a sound. You couldn't invent anything worse for a musician."
+
+msgid "Кто ещё здесь?"
+msgstr "Who else is here?"
+
+msgid "О-Рин. Её увели к Домам свитков, в Дом одной строки. Она ругалась так, что бумага краснела."
+msgstr "O-Rin. They took her past the Scroll Houses, to the House of One Line. She cursed so hard the paper blushed."
+
+msgid "Ворота я вам открою. Они, оказывается, боятся громкой музыки."
+msgstr "I'll open the gate for you. It turns out it's afraid of loud music."
+
+msgid "Идите. Я сыграю, чтобы вы знали, где выход."
+msgstr "Go. I'll play, so you know where the way out is."
+
+msgid "Рэй! Наконец-то. Режь с моей стороны."
+msgstr "Rei! At last. Cut it from my side."
+
+msgid "С моей. Он храпит."
+msgstr "From mine. He snores."
+
+msgid "Я трое суток глаз не сомкнул!"
+msgstr "I haven't closed my eyes in three days!"
+
+msgid "Ты храпел стоя."
+msgstr "You snored standing up."
+
+msgid "Не двигайтесь."
+msgstr "Don't move."
+
+msgid "Вот и я ей говорю."
+msgstr "That's what I keep telling her."
+
+msgid "Господин? Осторожно, не капайте на строку."
+msgstr "Is that you, sir? Careful, don't drip on the line."
+
+msgid "Тут два имени: моё и Дзина. Рядом пусто, а связали нас всё равно вместе."
+msgstr "There are two names here: mine and Jin's. There's no one beside me, yet they tied us together all the same."
+
+msgid "Стойте тихо. Я разрублю."
+msgstr "Stand still. I'll cut it."
+
+msgid "Рубите. Только имя не заденьте."
+msgstr "Cut away. Just don't hit the name."
+
+msgid "Молот! Как же я скучал."
+msgstr "My hammer! How I've missed you."
+
+msgid "По молоту."
+msgstr "The hammer."
+
+msgid "…И по тебе. Мы стояли спиной, я тебя три дня не видел."
+msgstr "…And you. We were back to back. I didn't see you for three days."
+
+msgid "Помолчи. Слышите? Стены шуршат."
+msgstr "Hush. Do you hear that? The walls are rustling."
+
+msgid "Город понял, что строку порвали. Бегите через двор. Я уведу его в другую сторону."
+msgstr "The city knows its line is broken. Run through the yard. I'll lead it the other way."
+
+msgid "Три дня стояла. Ноги чужие."
+msgstr "Three days on my feet. They don't feel like mine."
+
+msgid "Слышите? Стены шуршат."
+msgstr "Do you hear that? The walls are rustling."
+
+msgid "Возвращайтесь. Чай за мной."
+msgstr "Come back. The tea is on me."
+
+msgid "Дзин? Ты должен быть во дворе."
+msgstr "Jin? You should be in the yard."
+
+msgid "…Молот держишь не той рукой. И лица у тебя нет."
+msgstr "…The hammer's in the wrong hand. And you have no face."
+
+msgid "Юкари? Ты нашла списки?"
+msgstr "Yukari? Did you find the lists?"
+
+msgid "…Нет. Она бы ответила. И лица у тебя нет."
+msgstr "…No. She would have answered. And you have no face."
+
+msgid "Твоё имя кто-то стёр. Но под ним остался след."
+msgstr "Someone erased your name. But there's a trace of it left."
+
+msgid "Тацу. Тебя звали Тацу."
+msgstr "Tatsu. Your name was Tatsu."
+
+msgid "Лист высох. На нём одно слово, и оно больше не исчезает."
+msgstr "The page has dried. There is one word on it, and it isn't fading any more."
+
+msgid "Вот он. Последний круг: тысяча строк."
+msgstr "Here it is. The last circle: a thousand lines."
+
+msgid "Одна пустая. Это мой последний клинок. Я сдал его и промолчал."
+msgstr "One is blank. That was my last blade. I handed it in and said nothing."
+
+msgid "Круг не замкнулся. Мёртвые не ушли и не вернулись. Так всё и застряло."
+msgstr "The circle never closed. The dead neither left nor came back. So everything got stuck."
+
+msgid "Значит, всё это… из-за меня."
+msgstr "Then all of this… is because of me."
+
+msgid "Из-за меня. Это же я была в колодце."
+msgstr "Because of me. I was the one in the well."
+
+msgid "Тебе было семь."
+msgstr "You were seven."
+
+msgid "А тебе приказали. И ты впервые не послушался. Не смей за это извиняться."
+msgstr "And you had orders. And for the first time, you disobeyed. Don't you dare apologize for it."
+
+msgid "Здесь рядом ночлег, твои уже там. Пойдём. На сегодня хватит имён."
+msgstr "There's an inn close by, and your people are already there. Let's go. Enough names for today."
+
+msgid "Садись! Она из бумаги суп сварила."
+msgstr "Sit down! She made soup out of paper."
+
+msgid "Из риса. Бумага была вместо дров."
+msgstr "Out of rice. The paper was the firewood."
+
+msgid "А я нашла четвёртую струну."
+msgstr "And I found my fourth string."
+
+msgid "…У вас всегда так шумно?"
+msgstr "…Are you always this loud?"
+
+msgid "Это мы ещё устали."
+msgstr "This is us tired."
+
+msgid "Садитесь, господин. Рис настоящий, а топили бумагой."
+msgstr "Sit down, sir. The rice is real. The fire was paper."
+
+msgid "Спину ломит. Спина к спине стояли, а ругались лицом к стене."
+msgstr "My back aches. We stood back to back and quarrelled facing the walls."
+
+msgid "Девочка почти не ела. Вы бы с ней поговорили. Она у окна."
+msgstr "The girl hardly ate. You should talk to her. She's by the window."
+
+msgid "Тише. Это колыбельная. Под неё даже бумага не шуршит."
+msgstr "Hush. It's a lullaby. Even the paper stops rustling for it."
+
+msgid "Писарю не хватает одного имени. Тысячного."
+msgstr "The Scribe is one name short. The thousandth."
+
+msgid "Он его не получит. Завтра мы его найдём."
+msgstr "He won't get it. We'll find him tomorrow."
+
+msgid "Он пишет, как я. Буква «ю», хвост вверх. Меня так никто не учил… Не помню кто."
+msgstr "He writes like I do. The letter Yu, tail up. Nobody taught me that… I don't remember who did."
+
+msgid "Ложись. Мёртвые не спят, но я просто полежу у двери."
+msgstr "Lie down. The dead don't sleep, but I'll rest here by the door."
+
+msgid "…Спасибо за колодец. Вот. Сказала."
+msgstr "…Thank you for the well. There. I said it."
+
+msgid "Завтра. Ложись уже, палач."
+msgstr "Tomorrow. Go lie down, executioner."
+
+msgid "Постель холодная. Она и не ложилась."
+msgstr "The bed is cold. She never lay down."
+
+msgid "Маска. Лицом вниз, как крышка."
+msgstr "The mask. Face down, like a lid."
+
+msgid "Под ней листок. «Пустая строка была моя. Пусть он впишет меня и отпустит остальных»."
+msgstr "There's a note beneath it. \"The blank line was mine. Let him write me in and let the others go.\""
+
+msgid "…Нет."
+msgstr "…No."
+
+msgid "Ушла? Одна, к Писарю?!"
+msgstr "Gone? Alone, to the Scribe?!"
+
+msgid "Она думает, что так закроет круг."
+msgstr "She thinks it will close the circle."
+
+msgid "Иди за ней. Мы вернёмся в додзё и разожжём горн. Дом должен ждать."
+msgstr "Go after her. We'll go back to the dojo and light the forge. Someone has to keep a home waiting."
+
+msgid "Следы ведут к старой дороге, к Колодцу имён. Чернила там ещё не высохли, не пройти."
+msgstr "The tracks lead to the old road, to the Well of Names. The ink there is still wet. No way through yet."
+
+msgid "Как высохнут — догоните. И скажите ей, что суп остался."
+msgstr "When it dries, go after her. And tell her there's soup left."
+
+msgid "Я слышала шаги. Думала, снится."
+msgstr "I heard footsteps. I thought I was dreaming."
+
+msgid "Господин… где девочка?"
+msgstr "Sir… where is the girl?"
+
+msgid "Осторожно, не наступите на меня. То есть на страницу. То есть… неважно."
+msgstr "Careful, don't step on me. On the page, I mean. I mean… never mind."
+
+msgid "Я переписчик. Я вписал сюда четыреста человек, а себя оставил на последнюю строку."
+msgstr "I'm a copyist. I wrote four hundred people into this city and saved the last line for myself."
+
+msgid "И тут пошёл дождь."
+msgstr "And then it rained."
+
+msgid "Чёрные чернила он смывает. А синие нет. Банка стояла в Домах свитков, под самой крышей."
+msgstr "It washes away black ink. Not blue. There was a jar in the Scroll Houses, right under the roof."
+
+msgid "Синяя банка, под крышей, в Домах свитков. Я бы сам сходил, но меня сдувает."
+msgstr "A blue jar, under the roof of the Scroll Houses. I'd go myself, but I get blown away."
+
+msgid "Сота. Кто это был?"
+msgstr "Sota. Who was he?"
+
+msgid "Мельник. Он говорил «спасибо» за пустой мешок."
+msgstr "A miller. He said \"thank you\" for an empty sack."
+
+msgid "Хорошее имя. Я постараюсь."
+msgstr "It's a good name. I'll do my best."
+
+msgid "Гэн. Коротко. Сколько бумаги сэкономим!"
+msgstr "Gen. Short. Think of the paper we'll save!"
+
+msgid "Так зовут того, кто не торопится."
+msgstr "It's a name for someone who takes his time."
+
+msgid "Тогда я напишу медленно."
+msgstr "Then I'll write it slowly."
+
+msgid "Сам?.. Мне ещё никто не предлагал."
+msgstr "Myself?.. No one has ever offered me that."
+
+msgid "Тогда Хару. Весна. Я её ни разу не записывал, всё было некогда."
+msgstr "Then Haru. Spring. I never once wrote it down. There was never any time."
+
+msgid "Хару."
+msgstr "Haru."
+
+msgid "…Слышали? Вы сказали, и я обернулся."
+msgstr "…Did you hear that? You said it, and I turned around."
+
+msgid "Синие! Нашли! Теперь не смоет."
+msgstr "Blue! You found it! It won't wash off now."
+
+msgid "Только вот… я забыл, что писать."
+msgstr "There's just one thing… I've forgotten what to write."
+
+msgid "Назовите меня. У вас, верно, много имён в запасе."
+msgstr "Name me. You must have plenty of names to spare."
+
+msgid "Сота."
+msgstr "Sota."
+
+msgid "Гэн."
+msgstr "Gen."
+
+msgid "Выбери сам."
+msgstr "Choose for yourself."
+
+msgid "Четыреста первая строка. Сохнет. Красиво, правда?"
+msgstr "Line four hundred and one. It's drying. Beautiful, isn't it?"
+
+msgid "Вернуть своих"
+msgstr "Bring Them Back"
+
+msgid "Юкари, Дорога писем"
+msgstr "Yukari, Letter Road"
+
+msgid "Друзей из додзё записали в строки Бумажного города. Найти первую: где-то над Двором оригами."
+msgstr "Your friends from the dojo were written into the lines of the Paper City. Find the first: somewhere above the Origami Yard."
+
+msgid "О-Рин держат в Доме одной строки. Дорога туда — через Дома свитков."
+msgstr "O-Rin is held in the House of One Line. The way there is through the Scroll Houses."
+
+msgid "Друзья свободны, но город проснулся. Бежать по Складным улицам."
+msgstr "Your friends are free, but the city is awake. Run through the Folding Streets."
+
+msgid "Чистый лист получил своё имя. Дальше — Архив имён, там ждёт Юкари."
+msgstr "The Blank Page has its name. Next is the Archive of Names, where Yukari is waiting."
+
+msgid "Круг не замкнулся из-за пустого клинка. Отдохнуть со всеми в Ночлеге."
+msgstr "The circle never closed because of an empty blade. Rest with the others at the Inn."
+
+msgid "Юкари ушла к Писарю одна, чтобы стать тысячной. Дорога за ней ещё не просохла."
+msgstr "Yukari went to the Scribe alone, to become the thousandth. The road after her is still wet with ink."
+
+msgid "Ненаписанное имя"
+msgstr "The Unwritten Name"
+
+msgid "Безымянный, Стол переписчика"
+msgstr "The Nameless, Copyist's Desk"
+
+msgid "Найти синие чернила: банка стоит в Домах свитков, под крышей."
+msgstr "Find the blue ink: the jar is in the Scroll Houses, under the roof."
+
+msgid "Отнести чернила переписчику. Его стол под Двором оригами."
+msgstr "Take the ink to the copyist. His desk is beneath the Origami Yard."
+
+msgid "Имя написано, и дождь его не смоет."
+msgstr "The name is written, and the rain won't wash it away."
+
+msgid "Пустая строка"
+msgstr "The Blank Line"
+
+msgid "— Последний клинок. Он лёгкий."
+msgstr "\"The last blade. It's light.\""
+
+msgid "— Рыбацкий дом, — сказал Рэй."
+msgstr "\"The fisherman's house,\" said Rei."
+
+msgid "Писарь ждал имени. Кисть высохла."
+msgstr "The scribe waited. The brush dried."
+
+msgid "И он ничего не спросил."
+msgstr "And he did not ask."
+
+msgid "Буква «ю»"
+msgstr "The Letter Yu"
+
+msgid "— Хвост вверх. Вот так."
+msgstr "\"Tail up. Like this.\""
+
+msgid "— Почему вверх?"
+msgstr "\"Why up?\""
+
+msgid "— Чтобы она улыбалась."
+msgstr "\"So that it smiles.\""
+
+msgid "Лицо девочки на листе стёрто."
+msgstr "The girl's face on the page is erased."
+
+msgid "Третий куплет"
+msgstr "The Third Verse"
+
+msgid "Шла свадьба. Играла музыка."
+msgstr "There was a wedding. Music played."
+
+msgid "— Палач? Здесь? Сегодня?"
+msgstr "\"The executioner? Here? Today?\""
+
+msgid "Он подождал до третьего куплета."
+msgstr "He waited until the third verse."
+
+msgid "Это было всё, что он мог."
+msgstr "It was all he could do."
+
+msgid "Перекличка"
+msgstr "The Roll Call"
+
+msgid "— Ты помнишь, как их звали?"
+msgstr "\"Do you remember their names?\""
+
+msgid "— Это твоя работа, Содзю."
+msgstr "\"That is your work, Sozu.\""
+
+msgid "— Моя — записать. Помнить — ничья."
+msgstr "\"Mine is to write. No one remembers.\""
+
+msgid "С того вечера Рэй стал считать сам."
+msgstr "From that night, Rei kept count."
+
+msgid "Бумажный город"
+msgstr "The Paper City"
+
+msgid "Дорога писем"
+msgstr "Letter Road"
+
+msgid "Двор оригами"
+msgstr "Origami Yard"
+
+msgid "Немая сцена"
+msgstr "The Mute Stage"
+
+msgid "Дома свитков"
+msgstr "Scroll Houses"
+
+msgid "Дом одной строки"
+msgstr "House of One Line"
+
+msgid "Стол переписчика"
+msgstr "Copyist's Desk"
+
+msgid "Складные улицы"
+msgstr "Folding Streets"
+
+msgid "Зал чистого листа"
+msgstr "Hall of the Blank Page"
+
+msgid "Ночлег"
+msgstr "The Inn"
+
+msgid "Чистый лист"
+msgstr "The Blank Page"
+
+msgid "Бумажный тигр"
+msgstr "Paper Tiger"
+
+msgid "Имя вписано"
+msgstr "The name is written"
+
+msgid "Дальше дорога выложена чужими письмами."
+msgstr "Beyond here the road is paved with other people's letters."
+
+msgid "Вверх — прочесть лист"
+msgstr "Up — read the page"
+
+msgid "Вверх — осмотреть постель"
+msgstr "Up — look at the bed"
+
+msgid "Вверх — лечь"
+msgstr "Up — lie down"
+
+msgid "Вверх — прочесть: %s"
+msgstr "Up — read: %s"
+
+msgid "Аяме"
+msgstr "Ayame"
+
+msgid "Кадзу"
+msgstr "Kazu"
+
+msgid "Нао"
+msgstr "Nao"
+
+msgid "Рэй!"
+msgstr "Rei!"
+
+msgid "Сота"
+msgstr "Sota"
+
+msgid "Гэн"
+msgstr "Gen"
+
+msgid "Хару"
+msgstr "Haru"
+
+msgid "Переписал набело: %s"
+msgstr "Fair copy by %s"
+
+msgid "Кто ты, решат другие. Садись и жди."
+msgstr "Others will decide who you are. Sit and wait."
+
+msgid "Улица ведёт вперёд. Назад её уже складывают."
+msgstr "The street leads onward. Behind you, it is already being folded."
+
+msgid "Здесь хранят тех, о ком написано. Входи молча."
+msgstr "Those who are written of are kept here. Enter in silence."
+
+msgid "Просим не хлопать: звук здесь запрещён."
+msgstr "Please do not clap. Sound is forbidden here."
+
+msgid "Имена по порядку. Последний порядок ещё не установлен."
+msgstr "Names in order. The final order has yet to be decided."
+
+msgid "Последнюю строку оставь себе. Если хватит чернил."
+msgstr "Keep the last line for yourself. If the ink holds out."
+
+msgid "Двоих писать дешевле, чем по одному."
+msgstr "Two are cheaper to write than one and one."
+
+msgid "Сложи журавля и загадай, чтобы тебя не разворачивали."
+msgstr "Fold a crane and wish that no one unfolds you."
+
+msgid "Ночлег для тех, кому некуда идти. Утро не обещаем."
+msgstr "A bed for those with nowhere to go. We do not promise morning."
+
+msgid "Дом стоит, пока помнят, чей он. Помнить можно только один."
+msgstr "A house stands while someone remembers whose it is. You can only remember one."

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/quest_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"name"
+title = "Ненаписанное имя"
+giver = "Безымянный, Стол переписчика"
+flags = Array[StringName]([&"quest_name/started", &"quest_name/ink", &"quest_name/done"])
+steps = Array[String](["Найти синие чернила: банка стоит в Домах свитков, под крышей.", "Отнести чернила переписчику. Его стол под Двором оригами.", "Имя написано, и дождь его не смоет."])

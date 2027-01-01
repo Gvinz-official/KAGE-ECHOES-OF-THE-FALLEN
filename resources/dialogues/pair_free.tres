@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/speakers/smith.tres" id="smith"]
+[ext_resource type="Resource" path="res://resources/speakers/o_rin.tres" id="o_rin"]
+[ext_resource type="Resource" path="res://resources/speakers/rei.tres" id="rei"]
+
+[resource]
+script = ExtResource("1")
+speakers = Array[ExtResource("2")]([ExtResource("smith"), ExtResource("o_rin"), ExtResource("rei")])
+voices = PackedInt32Array(0, 1, 0, 1, 2)
+lines = Array[String](["Молот! Как же я скучал.", "По молоту.", "…И по тебе. Мы стояли спиной, я тебя три дня не видел.", "Помолчи. Слышите? Стены шуршат.", "Город понял, что строку порвали. Бегите через двор. Я уведу его в другую сторону."])
+requires = Array[StringName]([&"paper/pair_fight", &"quest_smith/met"])
+forbids = Array[StringName]([&"paper/pair_told"])
+sets = &"paper/pair_told"

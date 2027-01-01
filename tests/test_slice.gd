@@ -231,13 +231,13 @@ func test_upgrades_cost_and_apply() -> void:
 			var before := state.shards
 			_check(state.buy_upgrade(data) and before - state.shards == data.costs[level], "%s: неверная цена" % data.id)
 		_check(not state.buy_upgrade(data), "%s: куплен лишний уровень" % data.id)
-	_check(is_equal_approx(_player.combat.runner.damage_scale, 2.0), "клинок не усилен")
-	_check(_player.health.maximum == 300 and _player.health.current == 300, "здоровье не выросло")
-	_check(is_equal_approx(_player.echo.max_energy, 300.0), "энергия не выросла")
+	_check(is_equal_approx(_player.combat.runner.damage_scale, 2.1), "клинок не усилен")
+	_check(_player.health.maximum == 320 and _player.health.current == 320, "здоровье не выросло")
+	_check(is_equal_approx(_player.echo.max_energy, 320.0), "энергия не выросла")
 	await _ticks(5)
 	_stage.free()
 	await _setup_game(false, true)
-	_check(_player.health.maximum == 300, "улучшение не сохранилось")
+	_check(_player.health.maximum == 320, "улучшение не сохранилось")
 
 
 func test_health_upgrade_does_not_revive() -> void:

@@ -1,7 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="room"]
-[ext_resource type="PackedScene" path="res://scenes/world/backgrounds/empire.tscn" id="bg_empire"]
+[ext_resource type="PackedScene" path="res://scenes/world/backgrounds/palace.tscn" id="bg_empire"]
 [ext_resource type="TileSet" path="res://resources/tilesets/tiles.tres" id="tiles"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/memory_stone.tscn" id="memory_stone"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/flag_door.tscn" id="flag_door"]

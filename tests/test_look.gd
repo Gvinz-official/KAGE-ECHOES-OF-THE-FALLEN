@@ -205,8 +205,13 @@ func test_fine_props_match_plain() -> void:
 ## Под открытым небом камень не висит: столбы ворот с крышей, потолка нет.
 func test_stone_does_not_hang_from_the_sky() -> void:
 	var world := load("res://resources/world/world_graph.tres") as WorldGraph
+	var paths: Array[String] = []
 	for data in world.rooms:
-		var room: Room = (load(data.scene_path) as PackedScene).instantiate()
+		paths.append(data.scene_path)
+	for file in ResourceLoader.list_directory("res://scenes/coop/rooms"): # главы на двоих
+		paths.append("res://scenes/coop/rooms/" + file)
+	for path in paths:
+		var room: Room = (load(path) as PackedScene).instantiate()
 		var background := room.get_node_or_null(^"Background")
 		var tiles := room.get_node_or_null(^"Tiles") as TileMapLayer
 		var is_open := background != null and not room.has_node(^"Interior") \
@@ -219,11 +224,11 @@ func test_stone_does_not_hang_from_the_sky() -> void:
 					solid[cell] = kind
 			var masonry := Masonry.create(solid, room.size)
 			for tower in masonry.get_towers():
-				_check(tower.position.y == 1, "%s: над башней должно быть место для крыши" % data.id)
+				_check(tower.position.y == 1, "%s: над башней должно быть место для крыши" % path.get_file())
 				for room_exit in room.get_exits(): # там невидимого потолка нет, башню бы перелезли
 					var gap := Rect2(room_exit.position.x - 80.0, -16.0, 160.0, 48.0)
-					_check(room_exit.position.y > 0.0 or not gap.intersects(Rect2(tower.position * 16, tower.size * 16)), "%s: башня у выхода наверх" % data.id)
+					_check(room_exit.position.y > 0.0 or not gap.intersects(Rect2(tower.position * 16, tower.size * 16)), "%s: башня у выхода наверх" % path.get_file())
 			for block in masonry.get_blocks():
-				_check(block.position.y > 1 or masonry.get_towers().has(block), "%s: камень свисает с неба" % data.id)
+				_check(block.position.y > 1 or masonry.get_towers().has(block), "%s: камень свисает с неба" % path.get_file())
 			masonry.free()
 		room.free()

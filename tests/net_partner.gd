@@ -10,6 +10,7 @@ var _bots_ready: bool = false
 var _frames: int = 0
 var _is_broken: bool = false
 var _holds: int = 0
+var _hold_news: int = 0 ## сколько раз узнали о паузе: началась, кончилась
 var _traced: int = -1
 var _log: FileAccess
 
@@ -46,6 +47,7 @@ func _on_joined() -> void:
 	_game.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_game)
 	var session := _get_session()
+	session.hold_changed.connect(func() -> void: _hold_news += 1)
 	if _game is CoopGame:
 		(_game as CoopGame).run.room_index = int(_options.room)
 	if _game is CoopGame and not _options.has("random"):
@@ -119,7 +121,7 @@ func _finish(problem: String) -> void:
 	var report := {"problem": problem}
 	if session != null:
 		report.merge({"tick": session.tick, "corrections": session.corrections, "stalls": session.stalls,
-			"delay": session.delay, "holds": _holds, "frames": _frames})
+			"delay": session.delay, "hold_news": _hold_news, "frames": _frames})
 		if _game is CoopGame:
 			report.room = (_game as CoopGame).run.room_index
 			report.phase = (_game as CoopGame).run.phase

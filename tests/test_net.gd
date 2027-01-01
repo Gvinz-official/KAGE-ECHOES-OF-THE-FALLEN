@@ -94,7 +94,8 @@ func test_difference_is_repaired() -> void:
 	var reports := await _play_pair({"mode": 0, "chapter": 0, "room": 2, "ticks": 900, "loss": 0.0, "break_at": 400, "hold_at": 200})
 	_check_same(reports)
 	_check(int(reports[1].get("corrections", 0)) in [1, 2], "расхождение не исправилось: %s" % [reports[1]])
-	_check(reports[1].get("holds", 0) > 5, "пауза не дошла до второго")
+	# Считаем новости, а не кадры: занятый компьютер может проскочить паузу за кадр.
+	_check(reports[1].get("hold_news", 0) == 2, "пауза не дошла до второго: %s" % [reports[1]])
 
 
 func _check_same(reports: Array[Dictionary]) -> void:
